@@ -12127,6 +12127,78 @@ który kolejne wpisy mają potwierdzić albo obalić.
 - Wymagane testy i dowody: zrzuty każdej sekcji Light/Dark, powiększenie rogu linii fokusu, odczyt 447 tekstów rozmiaru po zamianie spacji
 - Uwagi do pakietu: brief budowy powinien wprost wymieniać komplet ramek według `praca-w-figmie.md` także dla tabletu; wykonawca W2 nie sięgnął po istniejący zastępnik z karty braków, więc brief widoku powinien kazać przeczytać kartę braków przed budową nowych elementów
 
+### MPLRT-PANEL-ADO-PDF (aktualizacja PBI #3168, #3169 i #3070 po makietach Figmy) — 2026-11-30
+- Archetyp: ADO / przepisanie opisu i kryteriów PBI z dokumentacji, zrzuty z Figmy jako załączniki (pliki niezmiennika: brak)
+- Stawka: niska
+- Niepewność: niska
+- Wykonawca (linia / model / native effort): Claude / `wykonawca` Sonnet 5.5 / `high`
+- Recenzent (linia / model / native effort): brak osobnego; odbiór architekta odczytem `ado-wi.py` i surowego opisu #3070 przez MCP
+- Dopuszczone alternatywy: Gemini A Neon z MCP ADO i Figmy (zablokowane 429 do 03.12); Codex (tydzień 85 %); Muse odpada (bez MCP)
+- Powód wyboru: brief wymaga MCP ADO i Figmy do eksportu ramek; jedyna dostępna linia z oboma
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook ZIELONY, 30.11); Gemini A zablokowany; Codex ostrzegawczy
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: zaakceptowany; 66 wywołań, 345 tys. tokenów (ponad cel 300 tys.); #3070 zapisany dwa razy przez błąd w opisie odmiany „protokoły”, poprawiony przez wykonawcę
+- Rundy korekt: 0
+- Czas do akceptacji: ok. 10 min przebiegu i odbiór
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): brak recenzji; uwagi wykonawcy: teksty oznaczone w dokumentacji jako propozycje architekta trafiły do opisów, brief źle opisał #3241 jako wzorzec obok PBI układu
+- Defekty po odbiorze: brak znanych
+- Wymagane testy i dowody: odczyt trzech PBI (stan, rodzic, 4 załączniki, brak starych zdań), surowy HTML #3070 z czterema osadzonymi obrazami i linkami do Figmy
+- Uwagi do pakietu: załączniki binarne poszły przez REST z zasad ADO, bo MCP przyjmuje plik tylko jako base64 w parametrze (12 plików dałoby rzędu 500 tys. tokenów); brief ADO ze zrzutami powinien od razu wskazywać tę ścieżkę i `get_screenshot` w skali 1 zamiast `exportAsync`; trzy PBI w jednym briefie przekroczyły cel kontekstu, następnym razem najwyżej dwa
+
+### MPLRT-PANEL-HTML-AKT (makiety HTML Aktualności i Stron informacyjnych w panelu, 2 rundy) — 2026-11-30
+- Archetyp: makieta HTML z wariantami do wyboru właściciela, zrzuty skryptem Playwright (pliki niezmiennika: brak)
+- Stawka: niska
+- Niepewność: średnia (nowy edytor treści i wczytywanie pliku Word, bez wzorca w panelu)
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, `-Access write`, host Windows
+- Recenzent (linia / model / native effort): brak osobnego; odbiór architekta na zrzutach i wybór właściciela
+- Dopuszczone alternatywy: `wykonawca` Sonnet `high` (bez potrzeby MCP odrzucony, by oszczędzać pulę Claude'a); Gemini A Neon (zablokowane 429 do 03.12); Codex (tydzień 85 %)
+- Powód wyboru: makieta bez Figmy i bez niezmiennika, więc najpierw poza pulą Claude'a (reguła 3)
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse bez błędu limitu w obu przebiegach (wrapper, 30.11); Gemini A zablokowany; Codex ostrzegawczy
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: runda 1 (ok. 50 min, 272 zrzuty): warianty ekranu edycji E1–E3 i wczytania pliku W1–W3 oraz Strony informacyjne; link powrotu w kolorze tekstu zamiast koloru odnośnika. Właściciel wybrał E1, a odpowiedź „w2 i w3” była niejednoznaczna, więc runda 2 (ok. 17 min, 202 zrzuty) pokazała trzy połączenia WA–WC i poprawiła link; właściciel wybrał WC
+- Rundy korekt: 1 (runda 2 jako doprecyzowanie wyboru, z jedną poprawką wyglądu)
+- Czas do akceptacji: dwie rundy tego samego dnia, z decyzjami właściciela między nimi
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): brak recenzji; architekt znalazł kolor linku powrotu
+- Defekty po odbiorze: brak znanych
+- Wymagane testy i dowody: zrzuty każdego wariantu na telefonie, tablecie i komputerze w Light i Dark
+- Uwagi do pakietu: gdy właściciel wybiera dwa warianty naraz, osobna mała runda z połączeniami jest tańsza niż zgadywanie; Spark `max` dowiózł makietę z edytorem bez poprawek układu
+
+### MPLRT-PANEL-FIGMA-AKT (makiety Figmy widoków Aktualności i Strony informacyjne w panelu: komponenty edytora, 32 sekcje) — 2026-11-30
+- Archetyp: Figma / makieta widoku z komponentami (pliki niezmiennika: brak)
+- Stawka: niska
+- Niepewność: średnia (pierwszy edytor tekstu i okna z polami formularza w bibliotece bez takich komponentów)
+- Wykonawca (linia / model / native effort): Claude / `wykonawca` Sonnet 5.5 / `high`; A1 (komponenty) z kontynuacją A1b, potem A2–A5 i S1 równolegle; poprawki PA1 (komponenty), potem PA2 i PA3 równolegle
+- Recenzent (linia / model / native effort): Gemini / `gemini-4-hydrogen-xhigh` / konto C, `-Access read`, zrzuty, dokumenty i kod pomocniczy (545 s)
+- Dopuszczone alternatywy: wykonawca: Codex z Figmą (tydzień Plus 85 %), Gemini A Neon (zablokowane 429 do 03.12); recenzent: Codex Sol `high`, Spark `max`
+- Powód wyboru: Figma wymaga MCP; Muse bez MCP; Gemini A i Codex bez zapasu; recenzja zrzutów bez MCP, konto C zgodnie z naprzemiennością
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook ZIELONY, 30.11, okno 5 h 16–24 %, tydzień 14 %); Codex ostrzegawczy (`[pule]` tydzień 85 %); Gemini A zablokowany, B i C znane
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: A1 przekroczył próg strażnika (ok. 50 wywołań, 338 tys.) przed sekcjami — kontynuacja A1b (ok. 30 wywołań), błąd podziału: komponenty edytora i okien w jednym przebiegu to za dużo. Fala równoległa bez kontynuacji: A2 55 wywołań / 273 tys., A3 78 / 279 tys., A4 59 / 231 tys., A5 51 / 205 tys., S1 65 / 223 tys. Komponent edytora z A1 nie miał obrysu w żadnym stanie; wykryli to S1 i A3, nie odbiór A1. Mój brief S1 źle opisał pas pliku Word (poprawka wiadomością w trakcie)
+- Rundy korekt: 1 (PA1 47 wywołań plus dopytanie 11 wywołań, PA2 82, PA3 49), z czego dopytanie PA1 częściowo zbędne: biała kreska była artefaktem zrzutu złożonego z wycinków, a słuszna była tylko zmiana tła obszaru treści
+- Czas do akceptacji: ok. 1,5 h od startu A1 do odbioru PA2 i PA3
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 × 3: 1 potwierdzone (arkusz „Wstaw obraz” zasłaniał nagłówek na telefonie), 2 obniżone do P2 i potwierdzone częściowo (wysokość ramek okien: wzorzec Regulaminów to wysokość strony, ujednolicono jedną sekcję zamiast czterech; brak stanów Stron informacyjnych: tylko okno wyjścia z innym tekstem). P2 × 4 potwierdzone (przycisk „Zamknij” w oknach z polami, błędy okien wstawiania, kursor i fokus obszaru treści, komunikat pliku nad pasem), część jednego odrzucona (wyłączony przycisk przed wyborem obrazu, bez źródła w opisie). P3 × 4: 1 potwierdzone (data pod tytułem w stylu pomocniczym), 3 odrzucone, w tym krycie przyciemnienia obalone dopiero przez wykonawcę PA2 (recenzent porównał Light z Dark; zabrakło mojego sprawdzenia jednym odczytem przed briefem)
+- Defekty po odbiorze: brak znanych
+- Wymagane testy i dowody: zrzuty każdej sekcji Light/Dark, powiększenie rogu edytora w stanach zwykłym, fokusu i błędu, kontrola pikseli lewej krawędzi obszaru treści
+- Uwagi do pakietu: przebieg komponentów powinien kończyć się zrzutem każdego stanu komponentu (tu brak obrysu wyszedł dopiero w sekcjach); kod pomocniczy pisany pod jedną stronę nie przenosi się na drugą stronę bez zmian; P3 z liczbami (krycie, rozmiary) sprawdzam odczytem przed briefem poprawek tak samo jak P0/P1
+
+### MPLRT-PANEL-ADO-AKT (aktualizacja PBI #3200, #3202 i #3198 po makietach Figmy, 2 przebiegi równoległe) — 2026-11-30
+- Archetyp: ADO / przepisanie opisu i kryteriów PBI z dokumentacji, zrzuty z Figmy jako załączniki (pliki niezmiennika: brak)
+- Stawka: niska
+- Niepewność: niska
+- Wykonawca (linia / model / native effort): Claude / `wykonawca` Sonnet 5.5 / `high`; ADO-A (#3200) i ADO-S (#3202 z #3198) równolegle
+- Recenzent (linia / model / native effort): brak osobnego; odbiór architekta odczytem `ado-wi.py`
+- Dopuszczone alternatywy: Gemini A Neon z MCP ADO i Figmy (zablokowane 429 do 03.12); Codex (tydzień 85 %); Muse odpada (bez MCP)
+- Powód wyboru: brief wymaga MCP Figmy do zrzutów i zapisu w ADO; jedyna dostępna linia z oboma
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook ZIELONY, 30.11, okno 5 h 26 %); Gemini A zablokowany; Codex ostrzegawczy
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: zaakceptowany; ADO-A 33 wywołania / 178 tys., ADO-S 33 wywołania / 185 tys., ok. 5 min każdy. Oba zapisały opis i kryteria jednym PATCH REST z testem rewizji, zrzuty przez REST w skali 1. Przebiegi różnie potraktowały punkty oznaczone w dokumentacji jako propozycje architekta: ADO-A wpisał je z dopiskiem, ADO-S je pominął
+- Rundy korekt: 0
+- Czas do akceptacji: ok. 10 min od startu do odbioru
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): brak recenzji; uwagi wykonawców: status `do-weryfikacji` opisów widoków koliduje z zasadą ADO „pytaj przed utrwaleniem”, zależność od #3241 jest tylko w tekście (brak powiązania w ADO), skill ADO nadal wskazuje MCP z base64 jako preferowany
+- Defekty po odbiorze: brak znanych
+- Wymagane testy i dowody: odczyt trzech PBI (stan, rodzic, liczba załączników, brak starych zdań, nowe kryteria)
+- Uwagi do pakietu: dwa PBI na przebieg trzymają kontekst poniżej 200 tys. (poprzednio trzy PBI: 345 tys.); brief ADO powinien wprost mówić, co zrobić z propozycjami architekta, żeby przebiegi równoległe nie robiły tego różnie
+
 ## 5. Rytm przeglądów i ewaluacji
 
 Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie operacyjnym:
