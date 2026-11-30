@@ -12379,6 +12379,42 @@ który kolejne wpisy mają potwierdzić albo obalić.
 - Wymagane testy i dowody: odczyt PBI (tytuł, rewizja, liczba załączników, brak starego zdania)
 - Uwagi do pakietu: brief ADO nie powinien wprowadzać zachowań spoza dokumentacji; lista kryteriów w briefie to wskazanie zakresu, każde zachowanie musi mieć źródło w opisie widoku
 
+### MPLRT-PANEL-FIGMA-SPOJNOSC (pomiar skryptem i poprawki spójności wszystkich stron panelu w Figmie: link powrotu, odstęp do tytułu, przyciski i linki 44 px) — 2026-11-30
+- Archetyp: Figma / pomiar skryptem tylko do odczytu, potem mechaniczne poprawki skryptem na wielu stronach (pliki niezmiennika: brak)
+- Stawka: niska
+- Niepewność: średnia (16 stron, 1048 ramek, różna budowa starszych stron)
+- Wykonawca (linia / model / native effort): Claude / `wykonawca` Sonnet 5.5 / `high`; pomiar AS, poprawki PK-A, PK-B, PK-C równolegle (po stronach), pomiar 2 (wznowienie AS), poprawki linków PL-1 i PL-2 równolegle
+- Recenzent (linia / model / native effort): brak osobnego; wyrocznią jest pomiar skryptem przed i po (osobny agent pomiaru), plus wycinki zrzutów architekta
+- Dopuszczone alternatywy: Gemini A Neon (zablokowane 429 do 03.12); Codex z Figmą (tydzień 85 %)
+- Powód wyboru: Figma MCP; pomiar skryptem tańszy i pewniejszy niż recenzja starych zrzutów
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook ZIELONY, 30.11, okno 5 h 28–45 %, tydzień 24–27 %)
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: AS 35 wywołań / 183 tys. (412 ramek z linkiem 24 px na telefonie i tablecie, 640 z odstępem 12 px, 158 przycisków); PK-A 38 / 171 tys., PK-B 47 / 172 tys., PK-C 44 / 165 tys., każdy 0 odchyleń po zmianie; pomiar 2 (+36 wywołań, łącznie 329 tys.) wykrył samodzielne linki „Zobacz …” 24 px i linki 36 px na ekranach logowania; PL-1 41 / 167 tys., PL-2 57 / 198 tys. PL-2 zmienił komponent `Layout/Admin/Access/Mobile` wbrew zakazowi, bo `minHeight` nie da się nadpisać w instancji (przyjęte: komponent tylko na jego stronach)
+- Rundy korekt: 0 (pomiar 2 to rozszerzenie zakresu, nie korekta)
+- Czas do akceptacji: ok. 1,5 h od pomiaru do odbioru PL-2
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): brak recenzji; trafne uwagi wykonawców: definicja pola linku w briefie pomiaru nie działała na starszych stronach, przyciski podglądu strony publicznej trzeba wykluczyć, h1 w Redaktorach w wierszu z przyciskiem, kolor odnośnika mają też etykiety i treść wpisów
+- Defekty po odbiorze: brak znanych
+- Wymagane testy i dowody: pomiar skryptem przed i po na wszystkich stronach, zrzuty sekcji „Podstawowy” po zmianach, wycinki architekta
+- Uwagi do pakietu: zasady przekrojowe sprawdzane pomiarem skryptem po każdej rodzinie wykryłyby rozjazd wcześniej niż po pięciu rodzinach; agent pomiaru wznawiany do ponownego pomiaru ma już skrypt, ale jego kontekst rośnie szybko (329 tys.)
+
+### MPLRT-PANEL-ADO-ZRZUTY-TELEFONU (podmiana zrzutów telefonu w 7 PBI po poprawkach spójności, 3 przebiegi) — 2026-11-30
+- Archetyp: ADO / podmiana załączników i adresów obrazów w opisie bez zmiany treści (pliki niezmiennika: brak)
+- Stawka: niska
+- Niepewność: niska
+- Wykonawca (linia / model / native effort): Claude / `wykonawca` Sonnet 5.5 / `high`; T1 i T2 równolegle, T3 po PL-2
+- Recenzent (linia / model / native effort): brak osobnego; odbiór architekta (wycinki nowych zrzutów, raporty z rewizjami i HTTP 200)
+- Dopuszczone alternatywy: Gemini A Neon (zablokowane); Codex (tydzień 85 %); Muse odpada (bez MCP)
+- Powód wyboru: Figma MCP do zrzutów i zapis w ADO
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook ZIELONY, 30.11, okno 5 h 44–45 %)
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: zaakceptowany; T1 26 wywołań / 116 tys., 2,1 min (6 zrzutów); T2 25 / 151 tys., 2,5 min (7 zrzutów); T3 18 / 99 tys., 1,6 min (2 zrzuty, PBI logowania bez zrzutów telefonu)
+- Rundy korekt: 0
+- Czas do akceptacji: ok. 5 min na przebieg
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): brak recenzji; uwagi: zamienione w briefie tytuły #3203 i #3248 (wykonawca dobierał po nazwach załączników), równoległe przebiegi nadpisały sobie pliki pomocnicze we wspólnym katalogu tymczasowym
+- Defekty po odbiorze: brak znanych
+- Wymagane testy i dowody: rewizja przed i po, liczba załączników bez zmian, HTTP 200 obrazów, wycinki architekta
+- Uwagi do pakietu: równoległe briefy ADO powinny wskazywać osobny katalog roboczy na pliki pomocnicze
+
 ## 5. Rytm przeglądów i ewaluacji
 
 Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie operacyjnym:
