@@ -16607,3 +16607,108 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak znanych; dostarczenie maila do potwierdzenia prawdziwym wypełnieniem ankiety.
 - Wymagane testy i dowody: `dotnet build` 0 ostrzeżeń; testy z filtra 64/64; pełny zestaw 1620 zielonych, 226 pominiętych (brak SQL Servera — testy persystencji repozytorium ankiet nieuruchomione); deploy `deploy-mikrus.yml` run 46477857300 (`runner=local`) — kontener świeży, `/health` 200, webhook bez podpisu 401.
 - Uwagi do pakietu: po każdym przebiegu Muse z polskimi literałami sprawdzać wzorzec `Ĺ|Ä[™‡…]|â€`; brief z literałami ma wymagać UTF-8 bez BOM i samosprawdzenia znaków.
+
+### MPLRT #3024 i #3241 — BE pliki niezmiennika: sesja, limity prób logowania, tokeny zaproszeń i nowego hasła (B1, B1b, B1d, B1e, B1e-K1, B1e-K2, BS-K1, B3, B4, B4-K1, B5) — 2026-11-30
+- Archetyp: BE slice z niezmiennikiem bezpieczeństwa (sesja w ciasteczku z tabelą, liczniki prób z rezerwacją, jednorazowe tokeny, cykl w tle), port z Zebrani okrojony do dokumentacji MPLRT.
+- Stawka: wysoka z natury, ale lista wysokiej stawki MPLRT pusta z decyzji właściciela (30.11) — bez bramki Sol i bez recenzji Carbon; pliki niezmiennika i tak u `wykonawca-opus` jako za trudne dla Sonneta.
+- Niepewność: średnia (pierwszy taki rdzeń w MPLRT; współbieżność liczników i atomowe zużycie tokenów).
+- Wykonawca (linia / model / native effort): Claude / `wykonawca-opus` (Opus 5.5) / `xhigh`; 11 briefów (w tym 6 korekt i kontynuacji).
+- Recenzent (linia / model / native effort): Gemini B i C naprzemiennie / `gemini-4-hydrogen-xhigh` / odczyt; 7 recenzji pierwszych i ponownych.
+- Dopuszczone alternatywy: wykonawca — brak (C2 nierozstrzygnięte, pliki zostają u Opusa); recenzent — Spark `max`, Sol `high` (Codex tydzień 85–92 %, oszczędzany).
+- Powód wyboru: niezmienniki bezpieczeństwa i współbieżność → Opus; recenzja innej rodziny poza pulą Claude'a, Gemini A zablokowane do 03.12 → Hydrogen na B/C.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude ostrzegawczy (ŻÓŁTY, tempo +16–17 pp, hook 30.11–01.12); Gemini B/C znany ok, A zablokowany (`[pule]` 30.11 16:45).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wymagane korekty — B1 niepoprawny (P1 niejawna konwersja `nvarchar`→`varchar` pod `UPDLOCK, HOLDLOCK`), B1e niepoprawny (3 × P1 współbieżności liczników), B4 niepoprawny (P1 filtr `OperationCanceledException` zatrzymujący usługę w tle); B3 bez P0/P1.
+- Rundy korekt: rdzeń logowania 4 (B1b, B1d, B1e-K1, B1e-K2; B1c poprawki testów zlecone Sparkowi), nowe hasło 1 (B4-K1), limity BS-K1 1; B5 po odbiorze (niżej).
+- Czas do akceptacji: cała linia ok. 6 h zegarowych 30.11 (17:20–23:30), w tle równolegle z FE; ponowne recenzje 4–9 min każda.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 — 5 zgłoszonych, 4 przyjęte do korekt, 1 świadomie bez zmiany (kasowanie wiersza pary po sukcesie, decyzja w B1e-K1); ponowne recenzje B1e-K2 i B4-K1 bez znalezisk; P2/P3 częściowo w zbiorczym BE-K1 (Spark).
+- Defekty po odbiorze: 1 — klucz limitów dla IPv6 był pełnym adresem, więc zmiana adresu w sieci /64 omijała oba limity logowania i limit próśb o nowe hasło. Wykrył go automatyczny przegląd bezpieczeństwa commitu po pushu; ani wykonawca, ani 7 recenzji Hydrogena tego nie zgłosiły. Poprawka B5 (`wykonawca-opus`, 21 wywołań, ok. 5 min): klucz IPv6 = sieć /64 bez strefy; recenzja B5: Gemini B / `gemini-4-hydrogen-xhigh`, poprawny (0,95), 2 × P3 — mocniejsza asercja testu różnych sieci poprawiona przez architekta (reguła 11), test API prośby o nowe hasło z IPv6 pominięty (spięcie sprawdzone w kodzie); pełny zestaw 414/414, commit `8d24dda`. Recenzent zauważył, że abonent z delegacją /56 lub /48 nadal może zmieniać sieci /64 — kompromis zgłoszony właścicielowi.
+- Wymagane testy i dowody: pełny zestaw BE na SQL Server 410/410 przed bramą, po B5 414/414; `dotnet build` 0 ostrzeżeń; `browser-check` 12/12; przejścia aktywacji i nowego hasła z linkami z `.eml`.
+- Uwagi do pakietu: brief rdzenia z limitami prób ma od razu wymieniać rodzaje adresów (IPv4, IPv4 zapisany jako IPv6, IPv6 /64, brak adresu) jako przypadki testowe; recenzja liczników ma pytać o obejście klucza, nie tylko o współbieżność.
+
+### MPLRT #3024 — BE bez niezmiennika: reguły hasła, e-maile, testy i zbiorcze poprawki (B1c, B2, B2-K1, BE-K1, BE-K2, BS-T1) — 2026-11-30
+- Archetyp: BE moduły bez niezmiennika sesji (polityka hasła z listą i HIBP, MailKit i katalog `.eml`, szablony) oraz testy i poprawki zbiorcze po recenzjach rdzenia.
+- Stawka: średnia.
+- Niepewność: średnia (port z Zebrani, nowa lista popularnych haseł z SecLists).
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, `-MuseHost windows`, zapis; jedyny wykonawca BE w fali.
+- Recenzent (linia / model / native effort): Gemini C / `gemini-4-hydrogen-xhigh` / odczyt.
+- Dopuszczone alternatywy: wykonawca — `wykonawca` (Sonnet `high`); recenzent — Hydrogen B, Sol `high`.
+- Powód wyboru: brief bez Figmy i niezmiennika → najpierw poza pulą Claude'a; Codex oszczędzany, Gemini A zablokowane.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse znany 0–3 % tygodnia (`[pule]` 30.11–01.12); Gemini C znany ok.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: B2 wymagane korekty (2 × P1: tryb `PickupDirectory` w `appsettings.json` omijał walidację startu, brak `finally` wokół `DisconnectAsync`); BE-K1 poprawny (3 × P3).
+- Rundy korekt: B2 1 (B2-K1), zbiorczo 1 (BE-K1, potem BE-K2 z testami); BS-T1 dopisał brakujące testy po BS-K1.
+- Czas do akceptacji: B2 28 min + B2-K1 10 min; BE-K1 35 min (najdłuższy przebieg Sparka w zadaniu).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 2/2 przyjęte; P2/P3 przyjęte zbiorczo w BE-K1 i BE-K2; ponowne recenzje B2-K1 i BE-K1 bez P0/P1.
+- Defekty po odbiorze: brak znanych.
+- Wymagane testy i dowody: `dotnet test --filter` własnych klas, pełny zestaw u architekta po fali; raporty Sparka miały rzetelną sekcję „Co uważasz za błędne” (np. nieistniejąca nazwa pliku SecLists, reguła `S107` jako błąd kompilacji).
+
+### MPLRT #3024 i #3241 — FE bez Figmy: preset, rdzeń sesji, interceptory, proxy SSR i korekty po recenzjach (F0, F1, F0-K1, F1-K1, F2-K1, F34-K1, FE-K2…FE-K7, FE-S1, FE-T2, M1) — 2026-11-30
+- Archetyp: FE rdzeń sesji i preset motywu (bez ekranu z Figmy) oraz korekty ekranów po recenzjach.
+- Stawka: średnia (CSRF, nagłówki pośrednika w SSR, guardy; kontrast i fokus WCAG).
+- Niepewność: średnia.
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max` (M1 `high`), zapis; 16 briefów.
+- Recenzent (linia / model / native effort): Gemini B i C / `gemini-4-hydrogen-xhigh` (`high` dla FE-K5/K6 i FE-S1) / odczyt.
+- Dopuszczone alternatywy: wykonawca — `wykonawca` (Sonnet `high`); recenzent — Sol `high`.
+- Powód wyboru: brief bez Figmy i niezmiennika → poza pulą Claude'a; korekty ekranów Sonneta też do Sparka (treść poprawki znana z recenzji).
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse znany ok; Gemini B/C znany ok, A zablokowany.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: F0/F1 niepoprawny (5 × P1: dopasowanie adresu przez `includes`, wyścig `SessionStore.load()`, równoległe 401, `xfwd` ufający nagłówkowi klienta).
+- Rundy korekt: rdzeń sesji i proxy 3 (F1-K1 → FE-K2 → FE-K3; każda ponowna recenzja znalazła nowe P1 w nagłówkach pośrednika, aż do FE-K3 bez P0/P1); preset 1; po przeglądzie zgodności 4c 2 (FE-K4, FE-K5).
+- Czas do akceptacji: F1 14 min, F1-K1 20 min, FE-K2 25 min, FE-K3 7 min; ok. 7 h zegarowych całej linii FE z falami równoległymi.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 — F0F1 5, FE-K1 3, FE-K2 2, FE-K4 1: wszystkie przyjęte do korekt; P3 odrzucone 1 (`requirementsMet` w FE-K5); audyt SCSS (Spark `max`, odczyt) → FE-S1, ponowna recenzja bez defektów.
+- Defekty po odbiorze: brak znanych w kodzie; `ng test` pod Git Bash daje „Vitest failed to find the runner” (środowisko, nie kod — testy FE uruchamiać z PowerShella).
+- Wymagane testy i dowody: FE 502/502, lint, stylelint, prettier, build czyste; `browser-check` 12/12 na macierzy telefon/tablet/HD × jasny/ciemny.
+- Uwagi do pakietu: nagłówki pośrednika (`X-Forwarded-*`) w SSR wymagały 3 rund — następny brief z proxy ma od razu listę ataków do testów (nagłówek klienta, `Expect`, `/x/../api`, `TRUST_PROXY_HOPS`).
+
+### MPLRT #3241 i #3024 — FE z Figmą: układ panelu i ekrany dostępu, poprawka paska w Figmie (F2, F3, F4, FG-1 i poprawki makiety) — 2026-11-30
+- Archetyp: Frontend UI / Figma (ekrany i makieta).
+- Stawka: średnia (WCAG: fokus, kontrast, pola 44 px).
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): Claude / `wykonawca` (Sonnet 5.5) / `high`, z Figma MCP.
+- Recenzent (linia / model / native effort): kod — Gemini B i C / `gemini-4-hydrogen-xhigh` / odczyt; Figma FG-1 — Codex / `gpt-6.2-sol` / `medium`, odczyt z Figma MCP.
+- Dopuszczone alternatywy: wykonawca — brak z Figmą poza Claude'em (Gemini A zablokowane, Codex oszczędzany); recenzent Figmy — Codex był jedyną inną rodziną z Figma MCP.
+- Powód wyboru: wymagany faktyczny dostęp do Figmy.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude ostrzegawczy (ŻÓŁTY); Codex tydzień 92 % (`[pule]` 30.11 23:50).
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: F2 niepoprawny (6 × P1 a11y: obwódka fokusu na grafitowym pasku, kontrast fokusu 2,18:1, maska po poszerzeniu okna, rola wysuwanego menu); F3/F4 niepoprawny (5 × P1: ikony komunikatów, `aria-invalid`, ucięty fokus oka hasła, pola < 44 px, utrata fokusu po 410).
+- Rundy korekt: 1 na ekran, korekty wykonał Spark (F2-K1, F34-K1); FG-1 0.
+- Czas do akceptacji: korekty 18–21 min każda; FG-1 recenzja 2 przebiegi (1–2 min).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 11/11 przyjęte; FG-1 — pierwszy przebieg Codexa zatrzymał się na błędnym założeniu briefu architekta (pasek grafitowy w obu motywach uznany za błąd), drugi przebieg z dopiskiem poprawny.
+- Defekty po odbiorze: brak znanych; biblioteka Figmy nie ma jeszcze obrysów `outlined` w stopniu 700 (kod tak, decyzja 30.11).
+- Wymagane testy i dowody: specy komponentów, `browser-check` 12/12; zrzuty Figmy po zmianie paska telefonu (ok. 380 instancji odziedziczyło zmianę).
+
+### MPLRT #3024 i #3241 — dokumentacja techniczna i zgody właściciela (D1, D1-K1, D2, D2-K1, D3a, D3b, D4) — 2026-11-30
+- Archetyp: dokumentacja (projekt techniczny, plan uruchomienia, opisy widoków zatwierdzonych z dopiskami za zgodą).
+- Stawka: niska do średniej (dopiski w dokumentach `zatwierdzony` tylko za zgodą).
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, zapis.
+- Recenzent (linia / model / native effort): Gemini B i C / `gemini-4-hydrogen-high` / odczyt.
+- Dopuszczone alternatywy: wykonawca — `wykonawca`; recenzent — Hydrogen `xhigh`, Sol `high`.
+- Powód wyboru: brief tekstowy → Muse; recenzja niskiej stawki → Hydrogen `high`.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse i Gemini B/C znany ok.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: D1 i D2 wymagane korekty (D2: P1 błędny opis ponawiania żądania po błędzie CSRF); D3 niepoprawny (3 × P1: zły port w README BE, `AGENTS.md` FE ponad 64 000 B, sprzeczne zdanie o tablecie); D4 poprawki drobne.
+- Rundy korekt: D1 1, D2 1, D3 i D4 — drobne korekty architekta (reguła 11), bez briefu.
+- Czas do akceptacji: 3–6 min na przebieg Sparka.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 5/5 przyjęte; wynik recenzji D4 nie zapisał się do pliku (przekierowanie w PowerShellu) i był czytany z wyjścia zadania.
+- Defekty po odbiorze: brak znanych; rozjazd h1 36 px (opis zatwierdzony) wobec 42 px (makieta HTML) rozstrzygnięty na 36 px, zgłoszony właścicielowi.
+- Wymagane testy i dowody: sprawdzenie wspólnej sekcji `AGENTS.md` (`instr_check`), rozmiar `AGENTS.md` FE 63 985 B.
+
+### MPLRT #3024 — przeglądarka, makiety i fakty: przejścia panelu, makieta paska 360 px, makieta obrysów, fakty z Zebrani i do rejestru (PW-1, PW-2, makieta obrysów, 2 × fakty Zebrani, 3 × fakty rejestru) — 2026-11-30
+- Archetyp: worker przeglądarki (`pwcli`), makiety HTML do bramy, fakty z repo.
+- Stawka: niska.
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): PW-1 Muse / Spark / `high`; PW-2 i makieta obrysów Spark / `max`; fakty Gemini B i C / `gemini-4-hydrogen-xhigh` (Zebrani) i `high` (rejestr).
+- Recenzent (linia / model / native effort): brak — artefakty pomocnicze odbierał architekt.
+- Dopuszczone alternatywy: `zwiadowca` (Haiku `low`) dla faktów; Spark `high` dla makiet.
+- Powód wyboru: poza pulą Claude'a.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): znany ok.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: PW-1 i makiety zaakceptowane; PW-2 zostawił działający `python -m http.server` na porcie 8901 z całym drzewem `D:\projects\DTCode`, a w tym samym czasie (30.11 23:55) powstał serwer na 8765 nieustalonego pochodzenia, nasłuchujący na wszystkich interfejsach — oba zatrzymał architekt. Fakty do rejestru: Gemini C dwa razy zatrzymał się słusznie (brak narzędzia do listowania katalogów na koncie tylko do odczytu, puste pliki wyników), trzeci przebieg z listą plików kompletny.
+- Rundy korekt: 0 (fakty rejestru 2 ponowienia briefu).
+- Czas do akceptacji: PW-1 10 min, PW-2 5,5 min, fakty 1–3 min.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): nie dotyczy.
+- Defekty po odbiorze: nie dotyczy.
+- Wymagane testy i dowody: zrzuty `browser-check` i makiet w `_robocze/3024-brama`.
+- Uwagi do pakietu: brief z makietą HTML ma kazać zatrzymać serwer podglądu przed raportem; brief faktów dla Gemini B/C podaje listę plików, bo konto tylko do odczytu nie listuje katalogów.
