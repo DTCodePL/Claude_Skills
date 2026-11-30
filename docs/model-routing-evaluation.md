@@ -16589,3 +16589,21 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak znanych.
 - Wymagane testy i dowody: sondy Muse z 2026-11-26 (bez narzędzi OK, QA Sphere OK, ADO 400); diff plików pochodnych.
 - Uwagi do pakietu: skutek dla routingu — Muse bez MCP na stałe: brief wymagający MCP (ADO, Figma, Playwright MCP, QA Sphere, Mikrus) kwalifikujesz do innej linii; Figma nadal wymaga faktycznego dostępu (Claude, Codex, Gemini konto A); odczyt ADO dla Muse przez `ado-wi.py`, przeglądarka przez `pwcli`. Kopie sekcji routingu do innych repozytoriów robi architekt skryptem (`sync-routing.py`).
+
+### PBI #3255 — DTCodeBE: mail do zespołu po nowej odpowiedzi na ankietę Tally — 2026-11-30
+- Archetyp: BE slice bez niezmiennika (zdarzenie MediatR + wysyłka maila zespołowego + testy), 17 plików.
+- Stawka: średnia (ścieżka webhooka po zatwierdzonym zapisie, dane osobowe w mailu, niezmiennik architektury `McpNoOutboundTests`).
+- Niepewność: niska (wzorzec `ContactEmailSender`; niezmiennik wykryty przez architekta przed briefem, więc rozwiązanie zdarzeniem było w specyfikacji).
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, `-MuseHost windows`, zapis (`spark-20261130-172323-55168`, 750 s).
+- Recenzent (linia / model / native effort): Gemini konto B / `gemini-4-hydrogen-xhigh`, odczyt (`gemini-20261130-173740-50508`, 347 s).
+- Dopuszczone alternatywy: wykonawca — `wykonawca` (Sonnet 5.5 `high`); recenzent — Sol `high`, Hydrogen na koncie C.
+- Powód wyboru: brief bez Figmy i niezmiennika → najpierw poza pulą Claude'a; Gemini A zablokowane do 03.12, Codex tydzień 85 % i brief > 5 plików; recenzja średniej stawki → Hydrogen `xhigh` (inna rodzina niż Muse).
+- Sygnał dostępności: `[pule]` 2026-11-30 ok. 18:20 — Muse 1 %, Gemini B ok, A zablokowane; Claude okno 5 h 86–97 % (ŻÓŁTY → CZERWONY w trakcie).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wymagane korekty — build i testy zielone, ale 3 pliki z polskimi literałami zapisane jako mojibake cp1250 („odpowiedĹş”), a test porównywał te same krzaki (fałszywa zieleń); architekt odwrócił kodowanie skryptem i zmienił nazwę folderu handlera kolidującą z modelem (drobna korekta, reguła 11).
+- Rundy korekt: 1 (K1: Spark `max`, `spark-20261130-174421-49824`, 244 s — szeroki catch w handlerze zdarzenia, typ wyjątku zamiast obiektu w logu, 4 testy).
+- Czas do akceptacji: ok. 30 min aktywnej pracy workerów; wdrożenie opóźnione o ~2 h przez brak runnera `local` dla DTCodeBE (zarejestrowany 2026-11-30).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 × 2 potwierdzone (wyjątek po zatwierdzonym zapisie → 500 i zgubiony alert; kod poza `try` w senderze); P2 × 3 — 2 przyjęte (obiekt wyjątku SMTP w logu, luki testów: prawdziwy szablon, czas letni), 1 odrzucone (pusta nazwa firmy — stan niemożliwy); P3 × 2 odrzucone (renderer sprzed zmiany, `DateTimeKind.Local` niemożliwy). Mojibake recenzent przeoczył.
+- Defekty po odbiorze: brak znanych; dostarczenie maila do potwierdzenia prawdziwym wypełnieniem ankiety.
+- Wymagane testy i dowody: `dotnet build` 0 ostrzeżeń; testy z filtra 64/64; pełny zestaw 1620 zielonych, 226 pominiętych (brak SQL Servera — testy persystencji repozytorium ankiet nieuruchomione); deploy `deploy-mikrus.yml` run 46477857300 (`runner=local`) — kontener świeży, `/health` 200, webhook bez podpisu 401.
+- Uwagi do pakietu: po każdym przebiegu Muse z polskimi literałami sprawdzać wzorzec `Ĺ|Ä[™‡…]|â€`; brief z literałami ma wymagać UTF-8 bez BOM i samosprawdzenia znaków.
