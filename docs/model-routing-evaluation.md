@@ -12074,6 +12074,59 @@ który kolejne wpisy mają potwierdzić albo obalić.
 - Defekty po odbiorze: brak (do recenzji)
 - Wymagane testy i dowody: build 0 ostrzeżeń; filtr 764/764 (41 nowych lub zastąpionych przypadków); trzy mutacje czerwone (24, 9, 12 testów); pełny zestaw BE 9242 (2 pominięte); 283 tys. tokenów, 80 wywołań (blisko progu — brief z 4 plikami niezmiennika i dokumentacją był na granicy ~200 tys. dla Opusa)
 
+### MPLRT-PANEL-FIGMA-REG (makieta Figmy widoku panelu: komponenty i 11 stanów) — 2026-11-29
+- Archetyp: Frontend UI / Figma (makieta widoku z nowymi komponentami)
+- Stawka: niska (makieta, bez niezmiennika)
+- Niepewność: średnia (pierwszy widok rodziny, zastępniki biblioteki)
+- Wykonawca (linia / model / native effort): Claude / `wykonawca` Sonnet 5.5 / `high` (przebieg 1, kontynuacje A i B równolegle, poprawki B1, ramki B2a i B2b równolegle)
+- Recenzent (linia / model / native effort): Gemini / `gemini-4-hydrogen-xhigh` konto C, tylko odczyt (zrzuty i dokumenty); ponowna recenzja `gemini-4-hydrogen-high` konto B
+- Dopuszczone alternatywy: wykonawca: Codex z Figmą (odrzucony: tydzień Plus 85 %, rezerwa bramki), Gemini A Neon (zablokowane 429 do 03.12); recenzent: Codex Sol `high`, Spark `max` (zrzuty bez MCP)
+- Powód wyboru: Figma wymaga MCP; Muse bez MCP; Gemini A i Codex bez zapasu
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook ZIELONY, 29.11 ok. 22:00); Codex ostrzegawczy (`[pule]` tydzień 85 %); Gemini A zablokowany (429 tygodniowy), B i C znane
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: przebieg 1 zatrzymał się na progu miękkim strażnika po komponentach i 1 sekcji (błąd podziału: komponenty i 11 stanów w jednym briefie); kontynuacja w dwóch równoległych briefach A i B
+- Rundy korekt: 2 (B1 poprawki komponentów i sekcji; B2a i B2b brakujące ramki telefonu i tabletu, które pominął mój brief wbrew `praca-w-figmie.md`)
+- Czas do akceptacji: ok. 4 h; ponowna recenzja (Gemini Hydrogen B) potwierdziła poprawki i dała 1 P2 (brak ramek tabletu, potwierdzone), dobudowane w B3a i B3b (`wykonawca`, 56 i 33 wywołania)
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 × 4 potwierdzone (pola 44 px, strzałka ostatniego wiersza przy nowym wierszu, fokus „Anuluj”, brak ramek telefonu); P2 × 5: 4 potwierdzone, 1 odrzucone (kolor podpowiedzi w Dark był poprawny); P3 × 1 częściowo (zaznaczenie tekstu odrzucone); ponowna recenzja P2 × 1 potwierdzone
+- Defekty po odbiorze: recenzja Harmonogramu znalazła uciętą linię fokusu pierwszego wiersza na telefonie, wspólną z komponentem Regulaminów (poprawione w PH)
+- Wymagane testy i dowody: zrzuty każdej sekcji Light/Dark; kod pomocniczy z budową ramek skrócił dobudowę 10–12 ramek do 20–27 wywołań
+- Uwagi do pakietu: plan następnych widoków od razu dzieli budowę na przebieg komponentów i 3 równoległe przebiegi kolumn (Harmonogram H1–H4, Wyniki W1–W4); brief wymienia komplet ramek według `praca-w-figmie.md`
+
+### MPLRT-FOKUS-REC (recenzja przeróbki fokusu w całym pliku Figmy) — 2026-11-29
+- Archetyp: Recenzja / Figma (odczyt geometrii przez MCP)
+- Stawka: niska
+- Niepewność: niska
+- Wykonawca (linia / model / native effort): recenzent Codex / `gpt-6.2-sol` / `high` (`codex-20261129-222802-27276`, 1027 s); poprawki Claude / `wykonawca` Sonnet 5.5 / `high` (A strona publiczna, C panel)
+- Recenzent (linia / model / native effort): nie dotyczy (to recenzja pracy `wykonawca`)
+- Dopuszczone alternatywy: Gemini A Neon `high` (pierwszy wybór, zablokowany 429 tygodniowym, ponowna kwalifikacja do Codexa)
+- Powód wyboru: recenzja wymaga Figma MCP i innej rodziny niż Claude; Gemini B i C nie mają MCP
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Gemini A zablokowany (komunikat wrappera 429, 29.11 ok. 22:20; wrapper nie zapisał blokady przez błąd zasięgu `GetNewClosure`, poprawione); Codex ostrzegawczy
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: werdykt niezgodne 0,98, P0/P1 0, P2 5, P3 3
+- Rundy korekt: 1 (A: 7 poprawek strony publicznej, ok. 75 wywołań; C: panel)
+- Czas do akceptacji: A i C zaakceptowane po zrzutach (C ok. 55 wywołań)
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P2 × 5 potwierdzone (1 zmienione decyzją właściciela: pole z błędem zostaje czerwone, więc bez nowej sekcji), P3 × 3 potwierdzone; uwagi do briefu dały 3 doprecyzowania reguły fokusu przyjęte przez właściciela
+- Defekty po odbiorze: brak znanych
+- Wymagane testy i dowody: odczyt geometrii i zmiennych w 31 stronach, zrzuty poprawek A i C Light/Dark
+
+### MPLRT-PANEL-FIGMA-HARM i MPLRT-PANEL-FIGMA-WYN (makiety Figmy widoków Harmonogram i Wyniki w panelu) — 2026-11-30
+- Archetyp: Figma / makieta widoku z komponentami (pliki niezmiennika: brak)
+- Stawka: niska
+- Niepewność: niska (wzorzec z Regulaminów, kod pomocniczy z poprzedniej fali)
+- Wykonawca (linia / model / native effort): Claude / `wykonawca` Sonnet 5.5 / `high`; Harmonogram H1 (komponenty i kolumna 1), potem H2–H4 równolegle; Wyniki W1, potem W2–W5 równolegle; poprawki PH i PW
+- Recenzent (linia / model / native effort): Gemini / `gemini-4-hydrogen-xhigh` / konto C (Harmonogram, 528 s) i konto B (Wyniki), `-Access read`, zrzuty i dokumenty
+- Dopuszczone alternatywy: wykonawca: Codex z Figmą (odrzucony: tydzień Plus 85 %), Gemini A Neon (zablokowane 429 do 03.12); recenzent: Codex Sol `high`, Spark `max`
+- Powód wyboru: Figma wymaga MCP; Muse bez MCP; Gemini A i Codex bez zapasu; recenzja zrzutów nie wymaga MCP, więc Hydrogen B/C naprzemiennie
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook ZIELONY, 30.11, okno 5 h 33–48 %, tydzień 9–11 %); Codex ostrzegawczy (`[pule]` tydzień 85 %); Gemini A zablokowany, B i C znane
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: 9 przebiegów budowy bez kontynuacji po progu strażnika (22–74 wywołania, 150–340 tys. tokenów); podział na przebieg komponentów i równoległe kolumny zadziałał; mój brief znów pominął ramki tabletu w części sekcji, wykryte przeze mnie przed H2–H4 i W2–W5 (H1 i W1 dostały poprawkę wiadomością w trakcie)
+- Rundy korekt: 1 na widok (PH 47 wywołań, PW 62 wywołania)
+- Czas do akceptacji: ok. 2,5 h od startu H1 i W1 do odbioru poprawek
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): Harmonogram: P1 × 1 potwierdzone (ucięta linia fokusu pierwszego wiersza przy zaokrągleniu karty, także w Regulaminach), P2 × 2 odrzucone (fokus przycisków wspólny z Regulaminami; pole „Nazwa” miało obrys fokusu), P3 × 1 potwierdzone (ikona informacji). Wyniki: P1 × 1 potwierdzone (kontrast zaznaczonej opcji około 1,1:1 zamiast zastępnika z karty braków), P2 × 2 przyjęte (brak 3 stanów; pusty pas pod listą odrzucony przez wykonawcę pomiarem), P3 × 2: 1 przyjęte (twarda spacja w rozmiarze), 1 odrzucone (PrimeNG Select nie obraca strzałki)
+- Defekty po odbiorze: brak znanych
+- Wymagane testy i dowody: zrzuty każdej sekcji Light/Dark, powiększenie rogu linii fokusu, odczyt 447 tekstów rozmiaru po zamianie spacji
+- Uwagi do pakietu: brief budowy powinien wprost wymieniać komplet ramek według `praca-w-figmie.md` także dla tabletu; wykonawca W2 nie sięgnął po istniejący zastępnik z karty braków, więc brief widoku powinien kazać przeczytać kartę braków przed budową nowych elementów
+
 ## 5. Rytm przeglądów i ewaluacji
 
 Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie operacyjnym:
