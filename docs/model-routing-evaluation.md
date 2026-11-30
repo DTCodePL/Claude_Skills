@@ -12415,6 +12415,24 @@ który kolejne wpisy mają potwierdzić albo obalić.
 - Wymagane testy i dowody: rewizja przed i po, liczba załączników bez zmian, HTTP 200 obrazów, wycinki architekta
 - Uwagi do pakietu: równoległe briefy ADO powinny wskazywać osobny katalog roboczy na pliki pomocnicze
 
+### MPLRT-PANEL-ZATWIERDZENIE (zapis zatwierdzenia propozycji architekta: dokumentacja 23 pliki, ADO 5 PBI, drobne w Figmie) — 2026-11-30
+- Archetyp: dokumentacja / mechaniczny zapis decyzji właściciela w wielu plikach; ADO / usunięcie dopisków skryptem (pliki niezmiennika: brak)
+- Stawka: niska
+- Niepewność: niska
+- Wykonawca (linia / model / native effort): dokumentacja: Muse / `muse-spark-1.3-contributor` / `max`, `-MuseHost windows`, `-Access write`; ADO i Figma: Claude / `wykonawca` Sonnet 5.5 / `high` (przebieg DZ, jedno wznowienie)
+- Recenzent (linia / model / native effort): brak osobnego; odbiór architekta (diff, skrypt odnośników, wyszukanie pozostałych fraz)
+- Dopuszczone alternatywy: architekt sam (85+ zamian i sekcje decyzji); Gemini A Neon dla ADO (zablokowane)
+- Powód wyboru: dokumentacja poza pulą Claude'a; ADO i Figma wymagają MCP
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse znany (0 %), Claude znany (hook ZIELONY, okno 5 h 45–47 %)
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: Muse 6,7 min, 93 znaczniki w 14 plikach, 9 decyzji z sekcją „Ustalenia przyjęte”, nagłówek reguły i kotwica poprawione; zgłosił liczenie wierszy zamiast znaczników w briefie i dwa zdania spoza zakresu (poprawiłem sam). DZ 28 wywołań / 145 tys.: 75 dopisków z 3 PBI (pozostałe PBI ich nie miały), brak wzorca powiązania z #3241 (nie dodano), uchwyty arkuszy w Aktualnościach już były, link Access/Tablet 44 px
+- Rundy korekt: 1 drobna (DZ: przepisanie 4 nieaktualnych zdań w ADO po decyzji architekta)
+- Czas do akceptacji: ok. 25 min
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): brak recenzji; uwagi wykonawców trafne (zdania-legendy, wariant znacznika z etykietą, zdania opisujące dopisek w PBI)
+- Defekty po odbiorze: brak znanych
+- Wymagane testy i dowody: wyszukanie znaczników i fraz „do potwierdzenia” (0), skrypt odnośników na 23 plikach, rewizje PBI
+- Uwagi do pakietu: brief zatwierdzenia powinien obejmować zdania opisujące propozycje (legendy, „do potwierdzenia”) i całą decyzję źródłową, nie tylko znaczniki
+
 ## 5. Rytm przeglądów i ewaluacji
 
 Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie operacyjnym:
