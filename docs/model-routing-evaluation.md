@@ -12253,6 +12253,132 @@ który kolejne wpisy mają potwierdzić albo obalić.
 - Wymagane testy i dowody: odczyt trzech PBI (stan, rodzic, dzieci, liczba załączników, brak starych zdań, odwołania między PBI)
 - Uwagi do pakietu: przed briefem ADO sprawdzam, czy każdy widok rodziny ma swój PBI (odwołania między PBI potrafią być błędne); znacznik propozycji architekta stawiam przy jednym zdaniu albo w osobnym punkcie
 
+### MPLRT-PANEL-HTML-SPONSORZY (makieta HTML widoku Sponsorzy w panelu: 3 warianty listy × 3 warianty dodawania, 12 stanów) — 2026-11-30
+- Archetyp: makieta HTML z wariantami do wyboru właściciela, jeden plik, Playwright do zrzutów i asercji (pliki niezmiennika: brak)
+- Stawka: niska
+- Niepewność: średnia (pierwsza lista z przeciąganiem w siatce kafelków)
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, `-MuseHost windows`, `-Access write`
+- Recenzent (linia / model / native effort): brak osobnego; odbiór architekta (raport, wybrane zrzuty), potem wybór właściciela
+- Dopuszczone alternatywy: `wykonawca` Sonnet `high` (pula Claude'a); Gemini A Neon (zablokowane 429 do 03.12); Codex (tydzień 85 %)
+- Powód wyboru: brief bez Figmy i bez niezmiennika idzie najpierw poza pulę Claude'a (reguła 3); Spark `max` bez korekt w trzech poprzednich rodzinach
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse znany (`[pule]` 30.11, okno 1 %, tydzień 0 %)
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: zaakceptowany bez korekt; 36,5 min, 42/42 kontrole Playwright, 134 zrzuty. Odchylenia od briefu zgłoszone w raporcie (przewijane zakładki L3 na telefonie, błąd zapisu w oknie D2/D3, okno 520 px, zielony obrys nowej pozycji, podgląd strony publicznej). Odbiór wykrył łamanie pięciu przycisków kafelka L2 w trzy rzędy na telefonie; poprawione propozycją liczby kafelków w dokumentacji, nie korektą makiety
+- Rundy korekt: 0
+- Czas do akceptacji: ok. 50 min od startu do wyboru właściciela (L2 + D3, edycja wszędzie, kolejność u redaktora, plus przeciąganie pliku na grupę dodane przez właściciela)
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): brak recenzji; „Co uważasz za błędne w tym briefie?”: trafna uwaga o sprzeczności fokusu 1 px z plikiem bazowym 2 px (makieta HTML zostaje przy 2 px, Figma ma 1 px z decyzji)
+- Defekty po odbiorze: brak znanych
+- Wymagane testy i dowody: zrzuty w trzech szerokościach i obu motywach, asercje Playwright (przesuwanie, potwierdzenia, fokus, pliki złego typu i za duże, pola klikalne)
+- Uwagi do pakietu: w briefie makiety z siatką kafelków podaję liczbę przycisków na kafelek i sprawdzam, czy mieszczą się w jednym rzędzie na 360 px, zanim ustalę liczbę kafelków w rzędzie
+
+### MPLRT-PANEL-FIGMA-GALERIA (makieta Figmy widoku Galeria w panelu: 2 strony, 26 sekcji, 2 fale plus poprawki) — 2026-11-30
+- Archetyp: Figma / makieta widoku z komponentami (pliki niezmiennika: brak)
+- Stawka: niska
+- Niepewność: średnia (dwie strony, okno z kalendarzem zakresu, pierwszy widok z siatką zdjęć i zaznaczaniem)
+- Wykonawca (linia / model / native effort): Claude / `wykonawca` Sonnet 5.5 / `high`; fala 1 G1 i G2 równolegle (każdy zakłada stronę, komponenty i kolumnę 1), kontynuacja G1b, fala 2 G3, G4, G5, G7, G8 równolegle, potem G6; poprawki PG i PA równolegle (po jednej stronie)
+- Recenzent (linia / model / native effort): Gemini / `gemini-4-hydrogen-xhigh` / konto C, `-Access read`, zrzuty, opis widoku, raporty i kod pomocniczy (494 s)
+- Dopuszczone alternatywy: wykonawca: Codex z Figmą (tydzień Plus 85 %), Gemini A Neon (zablokowane 429 do 03.12); recenzent: Codex Sol `high`, Spark `max`
+- Powód wyboru: Figma wymaga MCP; Muse bez MCP; Gemini A i Codex bez zapasu; recenzja zrzutów bez MCP, konto C zgodnie z naprzemiennością
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook ZIELONY i ŻÓŁTY, 30.11, okno 5 h 50–71 %, tydzień 18–21 %); Codex ostrzegawczy; Gemini A zablokowany, B i C znane
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: fala 1 przekroczyła próg strażnika na samym czytaniu (G1 330 tys., G2 338 tys.), bo brief wskazywał całe dokumenty i wiele raportów innych rodzin; G1 wymagał kontynuacji (G1b: przełącznik widoku, wiązanie ikon, proporcje okładki). Fala 2 z sekcją „Czytaj oszczędnie” (linie opisu widoku, jeden raport, jeden plik kodu) zmieściła się w 116–220 tys. Mój brief miał błąd terminu w G6 (zakres nachodził na album źródłowy), wychwycony przez G4
+- Rundy korekt: 1 (PG 45 wywołań / 150 tys., PA 75 / 211 tys.)
+- Czas do akceptacji: ok. 3 h od startu fali 1 do odbioru poprawek
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 × 3 potwierdzone zrzutami (brak „Powrót do panelu” nad listą albumów, ucięta pozycja „Inne zawody” i zdanie w oknie przenoszenia na telefonie i tablecie, niewidoczne najechanie „Zamień” w Light). P2 × 4: 3 potwierdzone (krzyżyk w komunikatach pod polem terminu, dni września bez przygaszenia, obrys najechania miniatury ginący na zdjęciu), 1 częściowo (przypięte zdanie przyjęte, ucięty dolny wiersz listy odrzucony jako zamierzony znak przewijania). P3 × 2: 1 przyjęty do karty braków (h2 w Interze), 1 odrzucony (drugi fokus karty tylko na komputerze według briefu). Uwagi do briefu trafne: ograniczona lista lektury ukryła wymóg linku powrotu, sprzeczność „zamierzonego” stanu Active z prośbą o sprawdzenie widoczności
+- Defekty po odbiorze: brak znanych
+- Wymagane testy i dowody: zrzuty każdej sekcji Light/Dark, oględziny architekta potwierdzające P1, zrzuty sekcji po poprawkach
+- Uwagi do pakietu: lista „Czytaj oszczędnie” musi obejmować wymagania przekrojowe widoku (link powrotu, pola klikalne), inaczej oszczędność lektury kosztuje rundę poprawek; równoległe przebiegi poprawek dzielę po stronach Figmy, a każdy komponent ma jednego właściciela
+
+### MPLRT-PANEL-DOCS-SPONSORZY-GALERIA (dokumentacja: decyzja i opis widoku Sponsorzy, makieta Figmy Galerii w opisie i karta braków, 2 przebiegi) — 2026-11-30
+- Archetyp: dokumentacja / zapis decyzji właściciela i makiety w kilku plikach z odnośnikami (pliki niezmiennika: brak)
+- Stawka: niska
+- Niepewność: niska
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, `-MuseHost windows`, `-Access write`
+- Recenzent (linia / model / native effort): brak osobnego; odbiór architekta (diff, sprawdzenie odnośników, dwie drobne poprawki własne)
+- Dopuszczone alternatywy: `wykonawca` Sonnet `high`; architekt sam (koszt kontekstu sesji)
+- Powód wyboru: brief bez Figmy i bez niezmiennika najpierw poza pulą Claude'a (reguła 3); dokumentacja to archetyp Sparka `max`
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse znany (`[pule]` 30.11, 0–1 %)
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: zaakceptowany. Sponsorzy: 5,9 min, 8 plików, znaczniki propozycji przy wszystkich punktach listy B; poprawiłem sam „około 480 px” i powrót fokusu po oknie edycji. Galeria: 5,1 min, sekcja „Makieta” z 26 odnośnikami do sekcji Figmy z raportów, 7 braków biblioteki bez duplikatów
+- Rundy korekt: 0
+- Czas do akceptacji: ok. 10 min na każdy
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): brak recenzji; „Co uważasz za błędne w tym briefie?” trafne (błędy pliku to błędy pól, więc bez znacznika; wiersz strony publicznej mówiący o otwartej kolejności spoza listy plików; duplikat braku kursora)
+- Defekty po odbiorze: brak znanych
+- Wymagane testy i dowody: diff, sprawdzenie odnośników skryptem (dwa fałszywe alarmy przy powtórzonym nagłówku, skrypt nie liczy przyrostka „-1”)
+- Uwagi do pakietu: Spark `max` zastępuje edycję dokumentacji przez architekta przy kilku plikach naraz; brief z listą plików, decyzją i listą propozycji wystarcza
+
+### MPLRT-PANEL-ADO-GALERIA (aktualizacja PBI #3048 i #3049 po makiecie Figmy, 2 przebiegi równoległe) — 2026-11-30
+- Archetyp: ADO / przepisanie opisu i kryteriów PBI z dokumentacji, zrzuty z Figmy jako załączniki (pliki niezmiennika: brak)
+- Stawka: niska
+- Niepewność: niska
+- Wykonawca (linia / model / native effort): Claude / `wykonawca` Sonnet 5.5 / `high`; ADO-G1 (#3048) i ADO-G2 (#3049) równolegle
+- Recenzent (linia / model / native effort): brak osobnego; odbiór architekta odczytem `ado-wi.py`
+- Dopuszczone alternatywy: Gemini A Neon z MCP ADO i Figmy (zablokowane 429 do 03.12); Codex (tydzień 85 %); Muse odpada (bez MCP)
+- Powód wyboru: brief wymaga MCP Figmy do zrzutów i zapisu w ADO; jedyna dostępna linia z oboma
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook ZIELONY, 30.11, okno 5 h 10–17 %, tydzień 22–23 %)
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: zaakceptowany; ADO-G1 39 wywołań / 226 tys., 5,9 min, 44 kryteria, 7 zrzutów; ADO-G2 42 / 231 tys., 6,6 min, 38 kryteriów, 7 zrzutów. Oba zapisały jednym żądaniem REST z testem rewizji
+- Rundy korekt: 0
+- Czas do akceptacji: ok. 10 min
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): brak recenzji; uwagi wykonawców: status `do-weryfikacji` opisów widoków koliduje z zasadą ADO „pytaj przed utrwaleniem” (czwarty raz), brak powiązania #3049 z #3241 w ADO
+- Defekty po odbiorze: brak znanych
+- Wymagane testy i dowody: odczyt obu PBI (stan, liczba załączników, brak starego zdania)
+- Uwagi do pakietu: rozbieżność statusu `do-weryfikacji` z zasadą ADO wraca w każdej rodzinie; do rozstrzygnięcia przez właściciela w skillu ADO albo w briefach
+
+### MPLRT-PANEL-FIGMA-SPONSORZY (makieta Figmy widoku Sponsorzy w panelu: 4 komponenty, 17 sekcji, 2 fale plus poprawki) — 2026-11-30
+- Archetyp: Figma / makieta widoku z komponentami (pliki niezmiennika: brak)
+- Stawka: niska
+- Niepewność: średnia (kafelki z pięcioma przyciskami w siatce, przeciąganie kafelka i pliku, okno z pięcioma stanami)
+- Wykonawca (linia / model / native effort): Claude / `wykonawca` Sonnet 5.5 / `high`; fala 1 S1 (strona, kafelek, nagłówek grupy, kolumna 1), fala 2 S2, S3, S4 równolegle (każdy własne komponenty i kolumna); poprawki PS
+- Recenzent (linia / model / native effort): Gemini / `gemini-4-hydrogen-xhigh` / konto B, `-Access read`, zrzuty, opis widoku, raporty i kod pomocniczy (581 s)
+- Dopuszczone alternatywy: wykonawca: Codex z Figmą (tydzień Plus 85 %), Gemini A Neon (zablokowane 429 do 03.12); recenzent: Codex Sol `high`, Spark `max`
+- Powód wyboru: Figma wymaga MCP; Muse bez MCP; Gemini A i Codex bez zapasu; recenzja zrzutów bez MCP, konto B zgodnie z naprzemiennością
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook ZIELONY, 30.11, okno 5 h 10–24 %, tydzień 22–24 %); Codex ostrzegawczy; Gemini A zablokowany, B i C znane
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: S1 68 wywołań / 243 tys., S2 60 / 250 tys., S3 51 / 176 tys., S4 45 / 187 tys.; wszystkie w progu strażnika dzięki „Czytaj oszczędnie”. S1 skopiował link powrotu 24 px z Regulaminów mimo zasady 44 px (mój brief wskazał Regulaminy jako wzór), naprawione w S4 dopiskiem „Po raporcie S1”. Fala 2 przyjęła różne odstępy link–h1 (8 i 12 px) i różne wysokości ramek okien (pełna strona w S2, widok 1024/720 w S4 jak w Redaktorach)
+- Rundy korekt: 1 (PS 44 wywołania / 184 tys., 6,2 min; ujednolicił też odstęp na komputerze we wszystkich 17 sekcjach według warunku briefu)
+- Czas do akceptacji: ok. 2,5 h od startu S1 do odbioru PS
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 × 2: 1 potwierdzony zrzutem (zewnętrzna linia fokusu zamiast kursora w polu z błędem), 1 odrzucony wycinkiem zrzutów (link 24 px w oknach usuwania; link stoi jak w poprawionych ramkach). P2 × 3: 1 przyjęty (odstęp 8/12 px), 2 odrzucone jako konwencja Redaktorów i Galerii (ramki okien 1024/720, arkusz telefonu dłuższy niż 560 px). Uwagi do briefu trafne: jeden zrzut na sekcję utrudnia drugie sprawdzenie P0/P1, brak liczbowego odstępu link–h1 w dokumentach
+- Defekty po odbiorze: brak znanych
+- Wymagane testy i dowody: zrzuty każdej sekcji Light/Dark, wycinki zrzutów architekta do potwierdzenia i obalenia P1, zrzuty po poprawkach
+- Uwagi do pakietu: briefy fali 2 powinny podawać wartości wspólne liczbami (odstęp link–h1 8 px, rozmiar ramek okien), nie tylko wskazanie wzorca; recenzent Hydrogen bez wycinków zgłasza P1 z oglądu całej sekcji 5176 px, więc obalanie wycinkiem jest tanie i potrzebne
+
+### MPLRT-PANEL-DOCS-SPONSORZY-MAKIETA (dokumentacja: sekcja „Makieta” widoku Sponsorzy, propozycje z Figmy, braki biblioteki) — 2026-11-30
+- Archetyp: dokumentacja / zapis makiety Figmy w opisie widoku z odnośnikami (pliki niezmiennika: brak)
+- Stawka: niska
+- Niepewność: niska
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, `-MuseHost windows`, `-Access write`; równolegle z poprawkami PS w Figmie (brief opisał stan po poprawkach)
+- Recenzent (linia / model / native effort): brak osobnego; odbiór architekta (diff, skrypt odnośników)
+- Dopuszczone alternatywy: `wykonawca` Sonnet `high`; architekt sam
+- Powód wyboru: dokumentacja bez Figmy i niezmiennika najpierw poza pulą Claude'a (reguła 3)
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse znany (`[pule]` 30.11, 0 %)
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: zaakceptowany; 7,3 min, 22 odnośniki do Figmy zgodne z raportami, 6 propozycji ze znacznikami, 3 braki biblioteki. Poprawiłem sam: nazwy stanów w tabeli makiety według „Stanów”, dwie podwójne kropki po cudzysłowie, literówkę „Galierii” z poprzedniego przebiegu
+- Rundy korekt: 0
+- Czas do akceptacji: ok. 12 min
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): brak recenzji; Spark zgłosił rozbieżność nazwy stanu i sekcji zamiast ją zgadywać
+- Defekty po odbiorze: brak znanych
+- Wymagane testy i dowody: diff, skrypt odnośników (dwa znane fałszywe alarmy)
+- Uwagi do pakietu: równoległy przebieg dokumentacji z poprawkami Figmy działa, gdy poprawki nie zmieniają id sekcji, a brief opisuje stan docelowy
+
+### MPLRT-PANEL-ADO-SPONSORZY (aktualizacja PBI #3201 po makiecie Figmy, z nowym tytułem) — 2026-11-30
+- Archetyp: ADO / przepisanie tytułu, opisu i kryteriów PBI z dokumentacji, zrzuty z Figmy jako załączniki (pliki niezmiennika: brak)
+- Stawka: niska
+- Niepewność: niska
+- Wykonawca (linia / model / native effort): Claude / `wykonawca` Sonnet 5.5 / `high`; równolegle z audytem spójności Figmy (inne strony)
+- Recenzent (linia / model / native effort): brak osobnego; odbiór architekta odczytem `ado-wi.py`
+- Dopuszczone alternatywy: Gemini A Neon (zablokowane 429 do 03.12); Codex (tydzień 85 %); Muse odpada (bez MCP)
+- Powód wyboru: zrzuty przez Figma MCP i zapis w ADO; jedyna dostępna linia z oboma
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook ZIELONY, 30.11, okno 5 h 24–28 %, tydzień 24 %)
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: zaakceptowany; 37 wywołań / 215 tys., 6,3 min, 37 kryteriów, 7 zrzutów, zapis jednym żądaniem z testem rewizji. Wykonawca wychwycił, że mój brief dodał kryterium „zapis kolejności od razu” bez pokrycia w dokumentacji
+- Rundy korekt: 1 drobna (dopisek propozycji przy zapisie kolejności przez wznowienie tego samego agenta, 3 wywołania; propozycję dopisałem sam w opisie widoku)
+- Czas do akceptacji: ok. 15 min
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): brak recenzji; uwagi wykonawcy: `do-weryfikacji` a zasada ADO (piąty raz), nazwa raportu zajęta przez starszy przebieg
+- Defekty po odbiorze: brak znanych
+- Wymagane testy i dowody: odczyt PBI (tytuł, rewizja, liczba załączników, brak starego zdania)
+- Uwagi do pakietu: brief ADO nie powinien wprowadzać zachowań spoza dokumentacji; lista kryteriów w briefie to wskazanie zakresu, każde zachowanie musi mieć źródło w opisie widoku
+
 ## 5. Rytm przeglądów i ewaluacji
 
 Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie operacyjnym:
