@@ -12199,6 +12199,60 @@ który kolejne wpisy mają potwierdzić albo obalić.
 - Wymagane testy i dowody: odczyt trzech PBI (stan, rodzic, liczba załączników, brak starych zdań, nowe kryteria)
 - Uwagi do pakietu: dwa PBI na przebieg trzymają kontekst poniżej 200 tys. (poprzednio trzy PBI: 345 tys.); brief ADO powinien wprost mówić, co zrobić z propozycjami architekta, żeby przebiegi równoległe nie robiły tego różnie
 
+### MPLRT-PANEL-HTML-FORM (makiety HTML rodziny Formularze: Strona główna oraz Ustawienia z Redaktorami, 2 przebiegi równoległe) — 2026-11-30
+- Archetyp: makieta HTML z wariantami do wyboru właściciela, jeden plik, Playwright do zrzutów i asercji (pliki niezmiennika: brak)
+- Stawka: niska
+- Niepewność: średnia (pierwszy widok rodziny ustala jej wzorce)
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, `-MuseHost windows`, `-Access write`
+- Recenzent (linia / model / native effort): brak osobnego; odbiór architekta (raport, wybrane zrzuty), potem wybór właściciela
+- Dopuszczone alternatywy: `wykonawca` Sonnet `high` (pula Claude'a); Gemini A Neon (zablokowane 429 do 03.12); Codex (tydzień 85 %)
+- Powód wyboru: brief bez Figmy i bez niezmiennika idzie najpierw poza pulę Claude'a (reguła 3); Spark `max` dał dobre makiety w rodzinach Lista PDF i Edytor
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse znany (`[pule]` 30.11, tydzień po resecie, 0–1 %)
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: zaakceptowany bez korekt. Strona główna: 31,5 min, 58/58 asercji, 133 zrzuty, 2 warianty × 3. Ustawienia i Redaktorzy: 41,7 min, 68/68 kontroli, 232 zrzuty, 3 warianty × 3. Właściciel wybrał S2, P1, U1, L2+Z2 w jednym pytaniu
+- Rundy korekt: 0 (drobne usterki: nierówny opis w kafelku S2, łamanie tabeli L3, podwójny napis „Wygasło” w L2; poprawione od razu w briefie Figmy)
+- Czas do akceptacji: ok. 45 min od startu do wyboru właściciela
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): brak recenzji; sekcje „Co uważasz za błędne w tym briefie?” trafne (brak tekstu błędu złego formatu daty, niespójne miejsce komunikatu sukcesu w rodzinie, stany bez wyzwalacza, sprzeczność konta w menu z danymi listy)
+- Defekty po odbiorze: brak znanych
+- Wymagane testy i dowody: zrzuty w trzech szerokościach i obu motywach, asercje Playwright, brak poziomego przewijania i zakazanych znaków
+- Uwagi do pakietu: dwa przebiegi równoległe w jednym folderze działają, gdy brief wymienia dokładnie pliki każdego wykonawcy; jedno pytanie z czterema wyborami wystarczyło na całą rodzinę
+
+### MPLRT-PANEL-FIGMA-FORM (makiety Figmy rodziny Formularze: Strona główna, Ustawienia i Redaktorzy w panelu, 22 sekcje) — 2026-11-30
+- Archetyp: Figma / makieta widoku z komponentami (pliki niezmiennika: brak)
+- Stawka: niska
+- Niepewność: średnia (pierwszy formularz z kalendarzem i podglądem strony publicznej)
+- Wykonawca (linia / model / native effort): Claude / `wykonawca` Sonnet 5.5 / `high`; fala 1 F1, U1, R1 równolegle (komponenty i kolumna 1 każdej strony), fala 2 F2, F3, U2, R2, R3 równolegle, poprawki PF i PR równolegle
+- Recenzent (linia / model / native effort): Gemini / `gemini-4-hydrogen-xhigh` / konto B, `-Access read`, zrzuty, dokumenty, makiety HTML i kod pomocniczy (867 s)
+- Dopuszczone alternatywy: wykonawca: Codex z Figmą (tydzień Plus 85 %), Gemini A Neon (zablokowane 429 do 03.12); recenzent: Codex Sol `high`, Spark `max`
+- Powód wyboru: Figma wymaga MCP; Muse bez MCP; Gemini A i Codex bez zapasu; recenzja zrzutów bez MCP, konto B zgodnie z naprzemiennością
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook ZIELONY, 30.11, okno 5 h 43–50 %, tydzień 17–18 %); Codex ostrzegawczy (`[pule]` tydzień 85 %); Gemini A zablokowany, B i C znane
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: fala 1 bez kontynuacji, ale blisko progu strażnika (F1 76 wywołań / 347 tys., U1 71 / 334 tys., R1 64 / 270 tys.); fala 2 lżejsza (F2 68 / 241 tys., F3 55 / 184 tys., U2 47 / 144 tys., R2 33 / 163 tys., R3 34 / 181 tys.). Przebiegi fali 2 poprawiły po drodze trzy usterki fali 1 przypisane w briefie (kursor przed tekstem, promień fokusu kafelka, odliczanie na tarczy w podglądzie tabletu). Dwa błędy pochodziły z mojego briefu: wiersz tabletu w wariancie komputera (przyciski 36 px zamiast 44) i stany najechania i fokusu wiersza, który nie jest klikalny
+- Rundy korekt: 1 (PF 74 wywołania / 258 tys. plus dopisanie terminu w podglądzie, PR 72 / 217 tys.)
+- Czas do akceptacji: ok. 2 h od startu fali 2 do odbioru poprawek
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 × 4 potwierdzone (podgląd niezgodny z polami w „Błędach dat”, błąd pod podpowiedzią grupy zamiast pod polem, wybrany dzień kalendarza bez koloru głównego i przyciski 24 px, przyciski tabletu 36 px). P2 × 4: 2 potwierdzone (kursor przy zwykłym obrysie w błędzie wysyłki, przyciski okien usuwania na tablecie), 1 obalony przez wykonawcę PR (brak uchwytu arkusza: uchwyt był), 1 odrzucony (wersaliki podpisu odliczania: komponent strony publicznej). P3 × 3: 1 przeniesiony do karty braków biblioteki (krzyżyk komunikatu 24 px), 2 odrzucone (krzyżyk w błędzie zapisu, łamanie adresu e-mail). Uwagi do briefu: wiersz nieklikalny potwierdzony, kolor wpisanego tekstu obalony przez obu wykonawców. Recenzent trafnie wskazał błędy mojego briefu
+- Defekty po odbiorze: brak znanych
+- Wymagane testy i dowody: zrzuty każdej sekcji Light/Dark, zrzuty kolumny 1 po każdej zmianie komponentu, porównanie z makietą HTML wybranego wariantu
+- Uwagi do pakietu: P2 z twierdzeniem o braku elementu sprawdzam odczytem przed briefem poprawek, tak jak P0/P1 (uchwyt i kolor tekstu kosztowały dwa zbędne punkty briefu); brief Figmy dla listy powinien jawnie mówić, czy wiersz jest klikalny; warianty `Layout` komponentów mają mieć osobny tablet, gdy pola klikalne różnią się od komputera; zmiana komponentu w przebiegu fali 2 działa, gdy każdy komponent ma jednego właściciela
+
+### MPLRT-PANEL-ADO-FORM (aktualizacja PBI #3199 i #3203, nowy PBI #3248 z taskami, 3 przebiegi) — 2026-11-30
+- Archetyp: ADO / przepisanie opisu i kryteriów PBI z dokumentacji, nowy PBI z taskami, zrzuty z Figmy jako załączniki (pliki niezmiennika: brak)
+- Stawka: niska
+- Niepewność: niska (średnia dla nowego PBI: luka w backlogu wykryta przy briefie)
+- Wykonawca (linia / model / native effort): Claude / `wykonawca` Sonnet 5.5 / `high`; ADO-F (#3199) i ADO-R (nowy #3248) równolegle, potem ADO-U (#3203 z numerem #3248)
+- Recenzent (linia / model / native effort): brak osobnego; odbiór architekta odczytem `ado-wi.py`
+- Dopuszczone alternatywy: Gemini A Neon z MCP ADO i Figmy (zablokowane 429 do 03.12); Codex (tydzień 85 %); Muse odpada (bez MCP)
+- Powód wyboru: brief wymaga MCP Figmy do zrzutów i zapisu w ADO; jedyna dostępna linia z oboma
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude ostrzegawczy (hook ŻÓŁTY, 30.11, okno 5 h 50–53 %, tydzień 18 %); Gemini A zablokowany; Codex ostrzegawczy
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: zaakceptowany; ADO-F 42 wywołania / 243 tys., ADO-R 44 / 236 tys., ADO-U 39 / 191 tys., 4–5,5 min każdy. Wszystkie zapisały opis i kryteria jednym żądaniem REST, zrzuty przez REST w skali 1. Propozycje architekta z dopiskiem we wszystkich trzech PBI, jak kazał brief. Luka: widok Redaktorzy w panelu nie miał PBI (#3203 błędnie odsyłał do #3025); właściciel wybrał nowy PBI pod #3024
+- Rundy korekt: 0 (jedna drobna poprawka dopisku w #3248 wykonana przy ADO-U, po rozdzieleniu punktu w opisie widoku)
+- Czas do akceptacji: ok. 25 min od startu ADO-F do odbioru ADO-U
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): brak recenzji; uwagi wykonawców: status `do-weryfikacji` opisów widoków koliduje z zasadą ADO „pytaj przed utrwaleniem” (trzeci raz), znacznik propozycji na końcu wielozdaniowego punktu jest niejednoznaczny
+- Defekty po odbiorze: brak znanych
+- Wymagane testy i dowody: odczyt trzech PBI (stan, rodzic, dzieci, liczba załączników, brak starych zdań, odwołania między PBI)
+- Uwagi do pakietu: przed briefem ADO sprawdzam, czy każdy widok rodziny ma swój PBI (odwołania między PBI potrafią być błędne); znacznik propozycji architekta stawiam przy jednym zdaniu albo w osobnym punkcie
+
 ## 5. Rytm przeglądów i ewaluacji
 
 Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie operacyjnym:
