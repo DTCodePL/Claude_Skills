@@ -270,6 +270,43 @@ class LintMdTest(Base):
         _e, warns = self.lint_texts("TODO: dopisać.")
         self.assertTrue(any("TODO" in m for _i, _f, m in warns), warns)
 
+    def test_goly_url_z_obcym_znakiem_to_blad(self):
+        errors, _ = self.lint_texts("ok", "»https://example.com/a«")
+        found = [e for e in errors if "spoza ASCII" in e[2]]
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0][1], "steps[0].expected")
+        self.assertEqual(
+            found[0][2],
+            "goły adres zawiera znak spoza ASCII (np. cudzysłów « tuż po "
+            "adresie) — QA Sphere wciągnie go do linku; daj adres w kodzie "
+            "(`…`).")
+
+    def test_url_w_kodzie_cichy(self):
+        errors, _ = self.lint_texts("»`https://example.com/a`«")
+        self.assertEqual([e for e in errors if "spoza ASCII" in e[2]], [])
+
+    def test_goly_url_ascii_cichy(self):
+        for text in ("https://example.com/a.",
+                     "https://example.com/a «"):
+            with self.subTest(text=text):
+                errors, _ = self.lint_texts(text)
+                self.assertEqual(
+                    [e for e in errors if "spoza ASCII" in e[2]], [])
+
+    def test_cel_linku_z_obcym_znakiem_cichy(self):
+        for text in ("[opis](https://example.com/ą)",
+                     "[Zamek](https://pl.wikipedia.org/wiki/Zamek_(budowla))«",
+                     "<https://example.com/ą>"):
+            with self.subTest(text=text):
+                errors, _ = self.lint_texts(text)
+                self.assertEqual(
+                    [e for e in errors if "spoza ASCII" in e[2]], [])
+
+    def test_url_z_obcym_znakiem_w_bloku_kodu_cichy(self):
+        errors, _ = self.lint_texts(
+            "Skrypt:\n```\nhttps://example.com/a«\n```")
+        self.assertEqual([e for e in errors if "spoza ASCII" in e[2]], [])
+
 
 class LintShapeTest(Base):
     def test_nieznane_pole(self):
@@ -968,6 +1005,87 @@ class VerifyTest(Base):
             code, out, _ = self.run_cli(["verify", p])
         self.assertEqual(code, 1, out)
         self.assertIn("RÓŻNICA", out)
+
+    def test_podkreslenie_z_ukosnikiem_to_nie_roznica(self):
+        tc = make_case("T", seq=11, id="X")
+        tc["steps"] = [{"description": "Ustaw język pl_PL.",
+                        "expected": "ok"}]
+        p = self.write(make_payload(testCases=[tc]))
+        live = live_case(title="T")
+        live["steps"] = [{"description": "Ustaw język pl\\_PL.",
+                          "expected": "ok"}]
+        with mock.patch.object(qas, "rpc", FakeRpc(
+                lambda n, a: (False, "", live))):
+            code, out, _ = self.run_cli(["verify", p])
+        self.assertEqual(code, 0, out)
+
+    def test_podkreslenie_vs_myslnik_to_roznica(self):
+        tc = make_case("T", seq=11, id="X")
+        tc["steps"] = [{"description": "Ustaw a_b.", "expected": "ok"}]
+        p = self.write(make_payload(testCases=[tc]))
+        live = live_case(title="T")
+        live["steps"] = [{"description": "Ustaw a-b.", "expected": "ok"}]
+        with mock.patch.object(qas, "rpc", FakeRpc(
+                lambda n, a: (False, "", live))):
+            code, out, _ = self.run_cli(["verify", p])
+        self.assertEqual(code, 1)
+        self.assertIn("RÓŻNICA", out)
+
+    def test_requirements_kolejnosc_ignorowana(self):
+        req_a = {"text": "PBI #3241 — X",
+                 "url": "https://dev.azure.com/x/3241"}
+        req_b = {"text": "PBI #2996 — Y",
+                 "url": "https://dev.azure.com/x/2996"}
+        tc = make_case("T", seq=11, id="X",
+                       requirements=[req_a, req_b])
+        p = self.write(make_payload(testCases=[tc]))
+        live = live_case(title="T")
+        live["requirements"] = [req_b, req_a]
+        with mock.patch.object(qas, "rpc", FakeRpc(
+                lambda n, a: (False, "", live))):
+            code, out, _ = self.run_cli(["verify", p])
+        self.assertEqual(code, 0, out)
+
+    def test_requirements_brak_pozycji_to_roznica(self):
+        req_a = {"text": "PBI #3241 — X",
+                 "url": "https://dev.azure.com/x/3241"}
+        req_b = {"text": "PBI #2996 — Y",
+                 "url": "https://dev.azure.com/x/2996"}
+        tc = make_case("T", seq=11, id="X", requirements=[req_a])
+        p = self.write(make_payload(testCases=[tc]))
+        live = live_case(title="T")
+        live["requirements"] = [req_a, req_b]
+        with mock.patch.object(qas, "rpc", FakeRpc(
+                lambda n, a: (False, "", live))):
+            code, out, _ = self.run_cli(["verify", p])
+        self.assertEqual(code, 1)
+        self.assertIn("requirements", out)
+
+    def test_requirements_duplikat_to_roznica(self):
+        req_a = {"text": "PBI #3241 — X",
+                 "url": "https://dev.azure.com/x/3241"}
+        tc = make_case("T", seq=11, id="X",
+                       requirements=[req_a, dict(req_a)])
+        p = self.write(make_payload(testCases=[tc]))
+        live = live_case(title="T")
+        live["requirements"] = [req_a]
+        with mock.patch.object(qas, "rpc", FakeRpc(
+                lambda n, a: (False, "", live))):
+            code, out, _ = self.run_cli(["verify", p])
+        self.assertEqual(code, 1)
+        self.assertIn("requirements", out)
+
+    def test_links_kolejnosc_ignorowana(self):
+        link_a = {"text": "Figma — A", "url": "https://figma.com/a"}
+        link_b = {"text": "Figma — B", "url": "https://figma.com/b"}
+        tc = make_case("T", seq=11, id="X", links=[link_a, link_b])
+        p = self.write(make_payload(testCases=[tc]))
+        live = live_case(title="T")
+        live["links"] = [link_b, link_a]
+        with mock.patch.object(qas, "rpc", FakeRpc(
+                lambda n, a: (False, "", live))):
+            code, out, _ = self.run_cli(["verify", p])
+        self.assertEqual(code, 0, out)
 
 
 class ContextTest(Base):
@@ -1902,7 +2020,7 @@ class RetireTest(Base):
         self.assertTrue(data["retire"][1]["done"])
 
     def test_odczyt_niepelen_exit1_bez_update(self):
-        for live in ({}, None, {"title": "x"}):
+        for live in ({}, None, {"title": "x", "tags": "zle"}):
             with self.subTest(live=live):
                 self.auth()
                 p = self.write(make_retire_payload(
@@ -1938,6 +2056,19 @@ class RetireTest(Base):
         with mock.patch.object(qas, "rpc", fake):
             code, out, _ = self.run_cli(["retire", p])
         self.assertEqual(code, 0, out)
+        self.assertEqual(log[0]["tags"], ["[Removed]"])
+        self.assertTrue(qas.load_json(p)["retire"][0]["done"])
+
+    def test_odczyt_bez_tags_nie_przerywa_oznaczania(self):
+        self.auth()
+        p = self.write(make_retire_payload([{"seq": 5, "reason": "x"}]))
+        log = []
+        fake = FakeRpc(retire_dispatch(
+            reads={"5": {"title": "x"}}, updates_log=log))
+        with mock.patch.object(qas, "rpc", fake):
+            code, out, _ = self.run_cli(["retire", p])
+        self.assertEqual(code, 0, out)
+        self.assertEqual(log[0]["title"], "[Removed] x")
         self.assertEqual(log[0]["tags"], ["[Removed]"])
         self.assertTrue(qas.load_json(p)["retire"][0]["done"])
 

@@ -108,6 +108,10 @@ PLACEHOLDER_RE = re.compile(r"\b(todo|tbd|xxx|lorem)\b", re.IGNORECASE)
 FENCE_LANG_RE = re.compile(r"```[A-Za-z0-9_+#-]+")
 AUTOLINK_RE = re.compile(r"\[(https?://[^\]\s]+)\]\(\1\)")
 INLINE_CODE_RE = re.compile(r"(?<!`)`([^`\n]+?)`(?!`)")
+# Cel linku może mieć jeden poziom nawiasów, np. adres z Wikipedii `…_(budowla)`.
+MARKDOWN_LINK_RE = re.compile(r"\[[^\]\n]*\]\((?:[^()\n]|\([^()\n]*\))*\)")
+ANGLE_LINK_RE = re.compile(r"<https?://[^<>\s]*>")
+BARE_URL_RE = re.compile(r"https?://[^\s<]*")
 
 
 class QasError(Exception):
@@ -304,10 +308,14 @@ def norm_text(text):
     Serie pustych linii zwijamy do jednej, taką wstawioną linię usuwamy;
     pozostałe puste linie są znaczące. Goły URL zapisany przez MCP serwer
     autolinkuje, a odczyt zwraca go jako `[URL](URL)` — zwijamy z powrotem.
+    Podkreślnik poza kodem odczyt zwraca z ukośnikiem (`pl\\_PL`, zmierzone
+    2026-12-01, MPL) — ukośnik usuwamy w całym tekście, po obu stronach
+    porównania (w kodzie serwer ukośnika nie dodaje).
     """
     if not isinstance(text, str):
         return ""
     text = html.unescape(text)
+    text = text.replace("\\_", "_")
     text = AUTOLINK_RE.sub(r"\1", text)
     text = FENCE_LANG_RE.sub("```", text)
     lines = [line.rstrip() for line in text.split("\n")]
@@ -408,6 +416,21 @@ def check_markdown(text, errors, warnings, ident, field):
     if "\\n" in outside:
         errors.append(
             (ident, field, "podwójnie escapowany znak nowej linii (\\\\n)"))
+    # Goły adres serwer autolinkuje aż do białego znaku, więc znak spoza
+    # ASCII tuż po nim (np. cudzysłów «) trafia do linku i psuje adres
+    # (zmierzone 2026-12-01, MPL seq 170). Kod i cele linków są bezpieczne,
+    # więc czyścimy je przed szukaniem; wystarczy jeden błąd na pole.
+    clean = INLINE_CODE_RE.sub(" ", outside)
+    clean = MARKDOWN_LINK_RE.sub(" ", clean)
+    clean = ANGLE_LINK_RE.sub(" ", clean)
+    for match in BARE_URL_RE.finditer(clean):
+        if any(ord(char) > 127 for char in match.group(0)):
+            errors.append((
+                ident, field,
+                "goły adres zawiera znak spoza ASCII (np. cudzysłów « tuż po "
+                "adresie) — QA Sphere wciągnie go do linku; daj adres w kodzie "
+                "(`…`)."))
+            break
     for i, line in enumerate(lines):
         if mask[i] or not LIST_ITEM_RE.match(line):
             continue
@@ -2130,6 +2153,11 @@ def compare_case(tc, live, ident, partial=False):
                      for r in (tc.get(f) or []) if isinstance(r, dict)]
         live_list = [{"text": r.get("text", ""), "url": r.get("url", "")}
                      for r in (live.get(f) or []) if isinstance(r, dict)]
+        # Serwer zwraca wymagania i linki we własnej kolejności (zmierzone
+        # 2026-12-01, MPL) — porównujemy po posortowaniu, więc sama zmiana
+        # kolejności nie jest różnicą (brak i duplikat pozycji nadal tak).
+        file_list.sort(key=lambda item: (item["url"] or "", item["text"] or ""))
+        live_list.sort(key=lambda item: (item["url"] or "", item["text"] or ""))
         if file_list != live_list:
             diffs.append((ident, f, _short(json.dumps(file_list,
                                                       ensure_ascii=False)),

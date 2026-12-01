@@ -2,16 +2,19 @@
 name: qasphere-test-generator
 description: Generuje kompletny zestaw test case'ów (happy + negative paths, dążąc do 100% pokrycia przypadków użycia) na podstawie wykonanego zadania/feature'a — najpierw przegląda przypadki, które już są w QA Sphere w obszarze zmiany (zostaje / aktualizacja / `[Removed]`), potem dodaje brakujące — i tworzy je bezpośrednio w QA Sphere — przez serwer MCP `qasphere`, a w środowisku bez MCP przez REST API. Test casy są po polsku, standalone, z pełnymi repro stepami (dane wejściowe, wyjściowe, instrukcje konfiguracji) tak, by wykonała je osoba widząca aplikację pierwszy raz. Skill sam mapuje repozytorium na właściwy projekt w QA Sphere. UŻYWAJ ZAWSZE, gdy user prosi o wygenerowanie test case'ów, pokrycie testowe, "testy do tego feature'a", "pokryj testami", "wrzuć testy do QA Sphere", "test casy z tego co zrobiliśmy" — nawet jeśli nie padnie słowo "skill" ani "QA Sphere" wprost, a kontekstem jest właśnie ukończone zadanie deweloperskie.
 user-invocable: true
-version: 1.14
+version: 1.15
 ---
 
-# QA Sphere — Test Generator (v1.14)
+# QA Sphere — Test Generator (v1.15)
 
 > Kanoniczna, wersjonowana wersja skilla. Źródło prawdy: `DTCodePL/Claude_Skills`.
 > Lokalnie używany jest tylko cienki loader, który pobiera ten plik z GitHuba.
 >
 > **Changelog**
 >
+> - **1.15** — pomiary MPL seq 170 i 84 (2026-12-01): `lint` zgłasza goły adres ze znakiem spoza ASCII
+>   (serwer wciąga go do linku); `verify` pomija kolejność `requirements` i `links` oraz `\_`; adresy w treści
+>   przypadków pisze się w kodzie, nie w `»…«`.
 > - **1.14** — recenzja Gemini pliku Muse domyślnie na koncie B (2026-11-02): wrapper sam wybiera konto B dla
 >   `-Access read` i tłumaczy ścieżki Windows briefu; konto A tylko z `-GeminiPowod` (routing globalny, wiersz Gemini).
 > - **1.13** — drugie konto Gemini (B, WSL, tylko odczyt): autor Gemini = konto A, recenzja Gemini najpierw na B
@@ -68,7 +71,7 @@ version: 1.14
 >   `żółć ąćęłńóśźż — „"` przeżywają round-trip **przez MCP i przez REST** — ustalenie z 2026-09-06
 >   o „niszczeniu znaków przez serwer" było błędem klienta (literał w powłoce Windows) albo zostało
 >   naprawione w 26W36; reguła „ASCII-only" **przestaje obowiązywać**. Markdown→HTML: `**`→`<strong>`,
->   `1.`→`<ol>`, ```` ``` ````→`<pre><code>`, gołe URL-e autolinkują się; pojedynczy `\n` = nowy
+>   `1.`→`<ol>`, ```` ``` ````→`<pre><code>`, gołe adresy autolinkują się aż do białego znaku (znak spoza ASCII tuż po adresie trafia do linku — adresy pisz w kodzie); pojedynczy `\n` = nowy
 >   akapit, pusta linia = pusty `<p></p>`, po ostatniej pozycji listy pusta linia jest **konieczna**.
 >   REST **nie** konwertuje Markdown (zapisuje dosłownie) — na REST treść nadal w HTML. Nadal **brak
 >   narzędzia delete**. `update_test_case` podbija `version` i nadaje krokom nowe `id`.
@@ -360,9 +363,10 @@ Wykonalne przez osobę, która **pierwszy raz widzi aplikację**. Wszystko po **
 
 - Akapity i bloki oddzielaj **pojedynczym `\n`** — każdy `\n` to nowy `<p>`. **Pusta linia (`\n\n`) daje pusty akapit `<p></p>`** (zbędny odstęp w podglądzie) — nie używaj jej między akapitami.
 - Listy: `1.` / `-` w kolejnych liniach. **Po ostatniej pozycji listy pusta linia jest konieczna** — bez niej następny akapit wkleja się do ostatniego `<li>` jako `<br>`. Przed listą pojedynczy `\n` wystarcza.
-- Wyróżnienia: `**pogrubienie**` → `<strong>`, `*kursywa*` → `<em>`, `` `kod` `` → `<code>`, blok ```` ``` ```` (pojedynczy `\n` przed i po) → `<pre><code>` — to odpowiednik `<pre>` z v1.2 na dane wieloliniowe (JSON, SQL). Gołe URL-e autolinkują się.
+- Wyróżnienia: `**pogrubienie**` → `<strong>`, `*kursywa*` → `<em>`, `` `kod` `` → `<code>`, blok ```` ``` ```` (pojedynczy `\n` przed i po) → `<pre><code>` — to odpowiednik `<pre>` z v1.2 na dane wieloliniowe (JSON, SQL). Goły adres autolinkuje się aż do białego znaku, więc znak spoza ASCII tuż po nim (np. `«`, `”`) trafia do linku i psuje adres (zmierzone 2026-12-01, MPL seq 170); adres, który tester wpisuje albo porównuje, pisz w kodzie (`` `https://…` ``), nie w cudzysłowach `»…«`; `qas.py lint` zgłasza taki adres jako błąd.
 - **Blok ```` ``` ```` nie może stać wewnątrz listy numerowanej** (zmierzone 2026-09-23 na `ZEB/765`): blok zaraz po pozycji listy zamyka `<ol>`, następna pozycja renderuje się jako zwykły akapit „3. …", a jeszcze następna jako nowa lista od „1.". Skrypty i dane wieloliniowe dawaj **pod listą** (pusta linia po ostatniej pozycji), podpisane — np. „Skrypt **A** — odczyt kodu:" i blok — a w pozycjach listy odwołuj się do nich po podpisie („odczytaj skryptem **A** (poniżej)"). W krokach zamiast bloków używaj `data` z `format`. Kontrola po utworzeniu: `get_test_case(richTextFormat: "html")` — precondition ma **jedną** `<ol>` z kompletem `<li>`.
 - `„"`, `—`, `…` i ogonki przechodzą; `"` wraca w odczycie HTML jako `&#34;` — nieszkodliwe.
+- Podkreślnik poza kodem wraca w odczycie jako `\_` (wyświetla się bez zmian); wartości techniczne z `_` (klucze, identyfikatory, `pl_PL`) i tak pisz w kodzie.
 
 Przykład jednego payloadu (Markdown):
 
@@ -475,7 +479,8 @@ Zanim cokolwiek polecisz do QA Sphere:
 
 > **W Claude Code cały ten krok robi `qas.py`** (`folders` → `push` → `update` → `retire`, potem jedno pełne
 > `verify`; pośrednio tylko `verify --only`) —
-> reguły niżej są zaszyte w skrypcie. Ręcznie, narzędziami MCP, wyłącznie w claude.ai albo gdy skryptu nie da się
+> reguły niżej są zaszyte w skrypcie. `verify` pomija kolejność `requirements` i `links` oraz różnicę `\_`/`_`
+> (artefakty odczytu, zmierzone 2026-12-01, MPL). Ręcznie, narzędziami MCP, wyłącznie w claude.ai albo gdy skryptu nie da się
 > uruchomić — i wtedy po wysyłce porównaj **całą** treść z plikiem, nie tylko tytuły.
 
 1. `upsert_folders` wg 4b → wpisz `folderId` do pliku.

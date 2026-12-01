@@ -16953,3 +16953,20 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Znaleziska recenzji (potwierdzone/odrzucone, priorytet): 2 × P3 potwierdzone.
 - Defekty po odbiorze: brak; wdrożenie MPLRT FE — krok builda aplikacji wykonany (bez `CACHED`), zrzuty bez plakietki.
 - Wymagane testy i dowody: walidacja YAML 6 workflow, nazwy sekretów w każdym repo i środowisku (bez wartości), wdrożenie preprodu MPLRT, `browser-check` po zalogowaniu.
+
+### QA Sphere skill v1.15 — lint gołych adresów, verify bez kolejności wymagań — 2026-12-01
+- Archetyp: narzędzie Python (lint i weryfikacja) z testami unittest + specyfikacja skilla.
+- Stawka: niska (narzędzie wewnętrzne; błąd daje fałszywy alarm albo przeoczoną różnicę w QA Sphere).
+- Niepewność: niska (trzy artefakty zmierzone na MPL seq 170 i 84).
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, zapis (6,6 min).
+- Recenzent (linia / model / native effort): Gemini C / `gemini-4-hydrogen-high` / odczyt (3,9 min).
+- Dopuszczone alternatywy: wykonawca — `wykonawca`, Codex (tydzień 93 %); recenzent — Codex Sol `high` (pula), Gemini B (zablokowane do 08.12).
+- Powód wyboru: brief bez Figmy i niezmiennika poza pulą Claude'a.
+- Sygnał dostępności: Muse znany 5 %; Gemini C ok, B zablokowane (hook, 16:40).
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: poprawny; 167 testów zielonych (wcześniej 155, 1 czerwony — nieaktualny test `retire` poprawiony w zakresie briefu); wykonawca trafnie wskazał niespójność komunikatu lintu w briefie.
+- Rundy korekt: 0; poprawki architekta według reguły 11 (komunikat lintu, nawiasy w celu linku, klucz sortowania przy `None`, docstring, test).
+- Czas do akceptacji: ok. 30 min.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P2 fałszywy alarm dla linku z nawiasami w adresie — potwierdzony, poprawiony; P3 `None` w sortowaniu i P3 brak testów `<adres>` — poprawione; P3 `\_` w kodzie — poprawiony opis (normalizacja symetryczna); P3 kod w podwójnych backtickach — przyjęty bez poprawki (skill nie używa tego zapisu).
+- Defekty po odbiorze: brak znanych.
+- Wymagane testy i dowody: `python -m unittest test_qas` OK, ręczne próbki lintu i sortowania.
