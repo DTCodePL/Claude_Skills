@@ -16730,3 +16730,89 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: odbiór w przeglądarce wykrył przewijanie w poziomie 1500–1984 px w wersji lekkiej na telefonie (ukryte etykiety `position: absolute` w `marquee` uciekały spod `overflow: clip`, gdy pas stał) — nie złapały go testy jednostkowe ani obie recenzje; poprawione przed commitem.
 - Wymagane testy i dowody: pełne `lint`, `test` (zielone), `build`; pomiar klatek Playwright z GPU i bez (`_robocze/lite-mode-pomiar`), skrypt odbioru (zero żądań filmów, kursor, brak `backdrop-filter`, brak ukrytej treści, karuzela, trwałość przełącznika, 360–844 px bez przewijania w poziomie).
 - Uwagi do pakietu: `ng test` z Git Basha (`d:`) daje „Vitest failed to find the runner” — uruchamiać z PowerShella na `D:`; plan zmieniający wstrzykiwany serwis ma wymieniać specy całych stron, nie tylko bezpośrednich konsumentów; koordynator D w obu falach bez obalonych P0/P1 i bez zmian decyzji.
+
+### MPLRT #3248 i #3203 — fale 1 i 2 w pilotażu D: BE bez niezmiennika, FE z Figmą, dokumentacja (fakty, B1, B1-K1, B3, B3-K1, B3-K2, F1, F1-K2, F1-K3, F2, F2-K1, D1, D1-K1) — 2026-12-01
+- Archetyp: BE lista redaktorów, zaproszenia z panelu i API ustawień (bez usuwania kont); FE dwa widoki panelu z makiety Figmy (pierwsze `p-dialog` i `p-confirmdialog` w panelu); dokumentacja zachowań zatwierdzonych w planie.
+- Stawka: średnia (lista wysokiej stawki MPLRT pusta).
+- Niepewność: średnia (pierwszy chroniony kontroler BE, nowe komponenty PrimeNG w panelu).
+- Wykonawca (linia / model / native effort): BE i dokumentacja — Muse / `muse-spark-1.3-contributor` / `max`, zapis; FE — Claude / `wykonawca` Sonnet 5.5 / `high` (Figma MCP); korekty FE F1-K2, F1-K3 i F2-K1 — Spark `max`; fakty do planu — Gemini B i C / `gemini-4-hydrogen` (po 3 min). Fale 1 i 2 prowadził `koordynator-fali` Sonnet 5.5 `high`.
+- Recenzent (linia / model / native effort): Gemini B i C naprzemiennie / `gemini-4-hydrogen-xhigh` (D1: `high`) / odczyt.
+- Dopuszczone alternatywy: wykonawca BE i dokumentacji — `wykonawca`; FE — brak innej linii z Figmą (Gemini A zablokowane, Codex tydzień 92 %); recenzent — Spark `max` dla FE, Sol `high` dla BE przy zapasie Codexa.
+- Powód wyboru: briefy bez Figmy najpierw poza pulą Claude'a; Figma tylko u `wykonawca`; recenzje Hydrogenem zamiast Sparka (mniej P0/P1 do obalenia); korekty FE u Sparka przy tempie tygodnia +18–20 pp.
+- Sygnał dostępności: Claude ZIELONY (okno 11 %, tydzień 45 %, tempo +18 pp, hook 01.12 ok. 01:05); Muse znany 3 %; Codex ostrzegawczy (tydzień 92 %); Gemini A zablokowane do 03.12, B i C ok.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wszystkie briefy fal 1 i 2 wymagały korekt po recenzji.
+- Rundy korekt: B1 1, B3 2, D1 1, F1 2 (F1-K2 i F1-K3), F2 1 (plus drobna poprawka `errorKey` architekta).
+- Czas do akceptacji (przebiegi zewnętrzne): B1 13 + 6 min, B3 9 + 4 + 6 min, D1 6 + 2 min, F1-K2 29 min, F1-K3 14 min, F2-K1 11 min; recenzje 3–11 min.
+- Koszt: `koordynator-fali` 56 wywołań / 13,1 mln tokenów; `wykonawca` 233 wywołania / 43,2 mln; Spark F1-K2 38,0 mln (największy przebieg zadania).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P0/P1 rozstrzygał koordynator jednym poleceniem; liczby per brief są w jego raportach fal (transkrypt sesji), nie przeniesione tu po kompakcji.
+- Defekty po odbiorze: okno potwierdzenia usuwania pokazywało adres jako HTML (F1; poprawka architekta wg reguły 11, FE 144236e); reguła e-maila przepuszczała adresy, których biblioteka pocztowa nie przyjmuje albo zmienia (wpis o regule e-maila niżej).
+- Wymagane testy i dowody: odbiór fali 1 — BE 441/441, FE 597 + build; fali 2 — FE 677/677 + build, browser-check 24/24 po poprawce motywu.
+- Pilotaż D: fale 1 i 2 tego PBI to punkt danych do kryterium (rundy, defekty, koszt Claude'a na falę wobec linii bazowej); ocena przy przeglądzie.
+
+### MPLRT #3248 — BE plik niezmiennika: usuwanie konta pod blokadą zbioru kont (B2, B2-K1) — 2026-12-01
+- Archetyp: niezmiennik „w panelu zawsze zostaje jedno konto” zależny od współbieżności (`sp_getapplock`, kaskada sesji i tokenów).
+- Stawka: wysoka technicznie; lista wysokiej stawki MPLRT pusta, więc bez recenzenta Carbon i bramki Sol.
+- Niepewność: średnia.
+- Wykonawca (linia / model / native effort): Claude / `wykonawca-opus` Opus 5.5 / `xhigh`; korekta B2-K1 — Spark `max` (3 min).
+- Recenzent (linia / model / native effort): Gemini B / `gemini-4-hydrogen-xhigh` / odczyt (7 min).
+- Dopuszczone alternatywy: wykonawca — brak (C2 nierozstrzygnięte); recenzent — Spark `max`.
+- Powód wyboru: niezmiennik współbieżności → Opus.
+- Sygnał dostępności: Claude ZIELONY; Gemini B ok.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: przyjęty po jednej krótkiej korekcie.
+- Rundy korekt: 1.
+- Koszt: `wykonawca-opus` 52 wywołania / 7,2 mln tokenów.
+- Znaleziska recenzji: zamknięte korektą B2-K1.
+- Defekty po odbiorze: test `Delete_TwoEditorsDeletingEachOtherAtOnce_AlwaysLeavesOneAccount` niestabilny w CI (padł na f6a4e54, przeszedł na fe37836). Zakleszczenie przy sprawdzaniu sesji (`PanelSessionsRepository.FindActiveSessionAsync`) daje 500 zamiast 401, a niezmiennik się utrzymuje. Właściciel przyjął 500 w wyścigach usuwania jako znany efekt, ale test go nie toleruje; decyzja o poprawce u właściciela.
+- Wymagane testy i dowody: pełny BE 504/504; przejścia w przeglądarce 11/12 (1a to wada skryptu, wynik widoczny na zrzutach).
+
+### MPLRT #3248 i #3203 — audyt SCSS, motyw, ikony błędu pola i zgodność dokumentacji (audyt, audyt-K1, F3, F4, zgodność × 2, D2) — 2026-12-01
+- Archetyp: audyt SCSS i poprawki stylów bez niezmiennika; przegląd zgodności dokumentacji z kodem (4c).
+- Stawka: niska–średnia.
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max` (audyt odczyt, korekty i D2 zapis).
+- Recenzent (linia / model / native effort): zgodność — Gemini B i C / `gemini-4-hydrogen-high` / odczyt; audyt SCSS jest recenzją kodu Claude'a i Sparka.
+- Dopuszczone alternatywy: `wykonawca` dla korekt; `audytor-a11y` dla audytu.
+- Powód wyboru: audyt SCSS i korekty stylów bez Figmy poza pulą Claude'a.
+- Sygnał dostępności: Muse znany; Gemini B i C ok.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: audyt 6 min (P1 obalony: pomiar w trakcie animacji); korekta audytu 12 min / 15,0 mln tokenów (4 mixiny, 44 px w oknie); F3 (odwołania canvas w motywie) 11 min; F4 (ikony błędu pola na zastanych ekranach, decyzja na bramie) 2 min; zgodność 5 + 5 min; D2 2 min.
+- Rundy korekt: 0 po korektach.
+- Znaleziska recenzji: P1 audytu obalony pomiarem; README czekały na właściciela (zatwierdzone na bramie).
+- Defekty po odbiorze: brak znanych.
+- Wymagane testy i dowody: FE lint, prettier, pełne testy i build u architekta.
+
+### MPLRT #3248 i #3203 — QA Sphere: projekt MPL, 70 przypadków (Q1, Q2, Q1-K1, Q1-K2, Q2-K1, Q2-K2, Q-K3, R1, R2, R1-2, R2-2) — 2026-12-01
+- Archetyp: plik podglądu QA Sphere dla dwóch PBI według skilla v1.14.
+- Stawka: średnia.
+- Niepewność: średnia (nowy projekt MPL, pierwszy zestaw w projekcie).
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, zapis.
+- Recenzent (linia / model / native effort): Gemini B i C / `gemini-4-hydrogen-xhigh` (R1, R2), `high` (R1-2, R2-2) / odczyt.
+- Dopuszczone alternatywy: autor — Gemini A (zablokowane); recenzent — Sol `high` (Codex ostrzegawczy).
+- Powód wyboru: para ze skilla QA Sphere; Muse bez MCP pisze tylko plik, publikacja przez `qas.py` u architekta.
+- Sygnał dostępności: Muse znany 1–4 %; Gemini A zablokowane, B i C ok.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: Q1 (37 przypadków) 12 min, Q2 (33) 11 min; oba wymagały korekt.
+- Rundy korekt: 2 na plik (K1, K2) i wspólna K3 po zmianie reguły e-maila.
+- Czas do akceptacji: Q1 12 + 9 + 6 min, Q2 11 + 10 + 4 min, K3 6 min; recenzje R1 18 min, R2 8 min, R1-2 4 min, R2-2 5 min.
+- Znaleziska recenzji: P1 (m.in. U9, U19, R8, R20, R24) potwierdzone poleceniem przed korektą; uwaga R2 o fokusie rozstrzygnięta według zatwierdzonej decyzji, poprawiono przypadki, nie kod. Jeden punkt briefu architekta (wylogowanie w drugiej karcie) był błędny; Spark zastąpił go wygaśnięciem sesji w SQL.
+- Defekty po odbiorze: brak; `qas.py lint` 0 błędów, publikacja 70 przypadków, `verify` 0 różnic.
+- Wymagane testy i dowody: lint z kontekstem, `push --limit 1` + `verify --only`, pełne `verify`.
+
+### MPLRT #3248 — reguła e-maila zgodna z biblioteką pocztową (E-FE, E-BE, RE, E-FE-K1, E-BE-K1) i poprawka bezpieczeństwa okna potwierdzenia — 2026-12-01
+- Archetyp: wspólna reguła walidacji FE i BE z testami; wykryta na bramie QA Sphere (MimeKit odrzuca albo zmienia adresy, które przepuszczała stara reguła).
+- Stawka: średnia.
+- Niepewność: niska (zachowanie MimeKit 4.17 zmierzone przed briefem).
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, zapis; FE i BE osobne briefy równolegle, jedyny wykonawca BE.
+- Recenzent (linia / model / native effort): Gemini C / `gemini-4-hydrogen-high` / odczyt (RE, 4 min, diff FE, BE i dokumentacji naraz).
+- Dopuszczone alternatywy: wykonawca — `wykonawca`; recenzent — Hydrogen B.
+- Powód wyboru: małe briefy bez Figmy poza pulą Claude'a.
+- Sygnał dostępności: Muse znany 1–4 %; Gemini C ok.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: E-FE 3 min, E-BE 3 min; recenzja wskazała 3 poprawki.
+- Rundy korekt: 1 na stos (E-FE-K1, E-BE-K1, po 2 min).
+- Znaleziska recenzji: litery spoza BMP przechodziły w JS z flagą `u`, a .NET je odrzucał (potwierdzone wykonaniem); `$` w .NET przepuszcza końcowe `\n` (potwierdzone wykonaniem); powtórzone listy wektorów (P3). Wszystkie przyjęte.
+- Defekty po odbiorze: brak znanych.
+- Wymagane testy i dowody: FE 710/710, lint, prettier, build; BE 544/544, test `MailboxAddress` dla każdego poprawnego wektora.
+- Poprawka bezpieczeństwa okna potwierdzenia (FE 144236e) — architekt według reguły 11 (szablon wiadomości jako tekst, test ze znacznikami HTML w adresie).
