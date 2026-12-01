@@ -16816,3 +16816,36 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak znanych.
 - Wymagane testy i dowody: FE 710/710, lint, prettier, build; BE 544/544, test `MailboxAddress` dla każdego poprawnego wektora.
 - Poprawka bezpieczeństwa okna potwierdzenia (FE 144236e) — architekt według reguły 11 (szablon wiadomości jako tekst, test ze znacznikami HTML w adresie).
+
+### MPLRT #3248 — sprawdzenie sesji po zakleszczeniu z usuwaniem konta (B2-K2) — 2026-12-01
+- Archetyp: poprawka współbieżności w odczycie sesji po niestabilnym teście CI (500 zamiast 401 w wyścigu dwóch usunięć kont).
+- Stawka: średnia; lista wysokiej stawki MPLRT jest pusta, ale brief zawierał logikę przekrojową z cichym błędem.
+- Niepewność: niska (przyczyna ustalona z logu CI przed briefem).
+- Wykonawca (linia / model / native effort): `wykonawca-opus` / Opus 5.5 / `xhigh`.
+- Recenzent (linia / model / native effort): Gemini B / `gemini-4-hydrogen-xhigh` / odczyt, 6 min.
+- Dopuszczone alternatywy: wykonawca — brak (brief za trudny dla Sonneta); recenzent — Spark `max`.
+- Powód wyboru: współbieżność i zachowanie przy błędzie serwera bazy.
+- Sygnał dostępności: Claude ŻÓŁTY bez blokad; Gemini B ok.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: poprawny, recenzja 0,95 bez P0/P1.
+- Rundy korekt: 0. Dwie uwagi P3 do testów poprawił architekt według reguły 11; nowy plik testów miał końce linii LF i wymagał zamiany na CRLF przed `dotnet format`.
+- Defekty po odbiorze: brak; CI zielone.
+- Wymagane testy i dowody: filtr sesji i usuwania konta 13/13, `dotnet format --verify-no-changes`, CI.
+
+### MPLRT #3241, #3025, #3026, #3027 — przypadki QA Sphere (Q3, Q4, Q5 z korektami; R3–R7) — 2026-12-01
+- Archetyp: pliki podglądu QA Sphere dla czterech PBI, trzy pliki rozłączne (układ i start, logowanie, aktywacja i nowe hasło), z przeglądem 37 istniejących przypadków.
+- Stawka: średnia.
+- Niepewność: średnia (dużo stanów osiągalnych tylko przez SQL i przez kilka okien przeglądarki).
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max` (Q3, Q4, Q5, Q5-K1, Q3-K1, Q4-K1, Q4-K2), `high` (Q5-K2, Q-K3 z gotową treścią).
+- Recenzent (linia / model / native effort): Gemini B i C naprzemiennie / `gemini-4-hydrogen-xhigh` (R3, R4, R5, R7) i `gemini-4-hydrogen-high` (R6).
+- Dopuszczone alternatywy: wykonawca — Gemini A (zablokowane do 03.12); recenzent — Codex Sol `high` (tydzień 93 %, nie użyty).
+- Powód wyboru: briefy tekstowe poza pulą Claude'a, recenzja innej rodziny.
+- Sygnał dostępności: Muse 2–5 % tygodnia; Gemini B i C ok; Codex tydzień 93 %.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: Q3 8 min (20 przypadków), Q5 6 min (13), Q4 17 min (28 + przegląd 37); lint 0 błędów we wszystkich.
+- Rundy korekt: logowanie 3 (K1, K2, K3), układ 2 (K1, K3), aktywacja 2 (K1, K2). Każdy plik przeszedł pierwszą recenzję i jedną ponowną.
+- Czas do akceptacji: korekty 1–11 min; recenzje R3 7,5 min, R4 9 min, R5 10 min, R6 6 min, R7 8 min.
+- Znaleziska recenzji: pierwsza tura R3/R4/R5 — 3 × P0 i 7 × P1 potwierdzone poleceniem. Głównie stan zalogowania okna między krokami (strażnik gościa na logowaniu i prośbie o link), unieważnienie linku przez kolejną prośbę i kliknięcie w tło przed linkiem pomijania. Ponowne recenzje — 4 × P1 potwierdzone: nieodświeżona lista Redaktorów przed usunięciem konta, zmiana samego `#` w tej samej karcie, maksimum suwaka czcionki w Chrome. Żadne P0/P1 nie zostało obalone.
+- Defekty po odbiorze: brak znanych; publikacja 77 przypadków (seq 71–147), `verify` 0 różnic.
+- Wymagane testy i dowody: lint z kontekstem po każdej korekcie (architekt), `push --limit 1` + `verify --only`, pełne `verify`.
+- Wniosek: brief autora przypadków przechodzących przez ekrany dostępu powinien z góry podać fakty o stanie zalogowania okna, ponownym użyciu tej samej instancji ekranu i odświeżaniu listy. Druga tura recenzji znalazła P1 w każdym pliku, więc jest potrzebna przy plikach z wieloma oknami.
