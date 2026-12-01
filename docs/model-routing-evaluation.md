@@ -16712,3 +16712,21 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: nie dotyczy.
 - Wymagane testy i dowody: zrzuty `browser-check` i makiet w `_robocze/3024-brama`.
 - Uwagi do pakietu: brief z makietą HTML ma kazać zatrzymać serwer podglądu przed raportem; brief faktów dla Gemini B/C podaje listę plików, bo konto tylko do odczytu nie listuje katalogów.
+
+### DTCodeFE — wersja lekka strony publicznej, bez PBI: rdzeń decyzji i pomiaru, style, filmy, konsumenci, stopka (Z1, Z2, Z3, Z4, Z5, Z1-K1, K1) — 2026-12-01
+- Archetyp: implementacja FE bez niezmiennika i bez Figmy (serwis z logiką czasową, style globalne, efekty komponentów, stopka z i18n); dwie fale prowadzone przez `koordynator-fali` (pilotaż D, praca bez PBI).
+- Stawka: średnia (cichy błąd = strona utknięta w wersji lekkiej albo opóźniony film hero).
+- Niepewność: średnia dla Z1 i Z3 (pomiar klatek, wyścigi `play()`), niska dla Z2, Z4, Z5.
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, `-MuseHost windows`, zapis — wszystkie briefy i korekty (Z1-K1 przez koordynatora, K1 przez architekta).
+- Recenzent (linia / model / native effort): Gemini B / `gemini-4-hydrogen-xhigh` (fala 1), Gemini C / `gemini-4-hydrogen-xhigh` (fala 2), odczyt.
+- Dopuszczone alternatywy: wykonawca — `wykonawca` (Sonnet `high`), Codex Sol `high` po resecie; recenzent — drugie konto Gemini B/C, Sol `high` po resecie.
+- Powód wyboru: brief bez Figmy i bez niezmiennika → poza pulą Claude'a; Gemini A zablokowane, Codex 92–93 % tygodnia; tempo Claude'a +18–20 pp → koordynator fali.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse znany (4 % tygodnia), Gemini B/C znany ok, Gemini A zablokowany do 03.12 12:04, Codex ostrzegawczy (93 %) — `[pule]` 2026-12-01 ok. 08:00–10:00.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: Z2, Z3, Z4, Z5 zgodne bez korekt; Z1 zgodny z kontraktem, ale z P1 w mierniku (ukrycie karty nie anulowało klatki, przerwa liczona jako wolna klatka; test wołał `rAF` przy ukrytej karcie).
+- Rundy korekt: Z1 1 (Z1-K1); K1 — 8 speców stron publicznych bez atrapy `LiteMode` (luka planu, nie autora); drobne korekty architekta (reguła 11): bitrate MP4 w `decodingInfo`, strażnik gałęzi `error` w `play()`, zwolnienie `PointerAura` przy `isCalm`, `position: relative` na hostach `marquee` i tickera HUD.
+- Czas do akceptacji: Z1 857 s + 232 s, Z2 236 s, Z3 457 s, Z4 498 s, Z5 413 s, K1 134 s; recenzje 433 s i 440 s; całość ok. 2,5 h z pomiarem bazowym i odbiorem.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): fala 1 — 1 P1 potwierdzone, 2 P2 potwierdzone (testy, `scroll-behavior` na `html` przyjęty jako wyjątek), 3 P3; dodatkowo w „co błędne”: zły bitrate MP4 w planie (trafne). Fala 2 — 2 P1 zgłoszone, zdegradowane do P2 (strażnik `error` potwierdzony; cel dotyku 44 px spełniony przez etykietę), 2 P2/P3 (aura — przyjęte, testy — otwarte P3).
+- Defekty po odbiorze: odbiór w przeglądarce wykrył przewijanie w poziomie 1500–1984 px w wersji lekkiej na telefonie (ukryte etykiety `position: absolute` w `marquee` uciekały spod `overflow: clip`, gdy pas stał) — nie złapały go testy jednostkowe ani obie recenzje; poprawione przed commitem.
+- Wymagane testy i dowody: pełne `lint`, `test` (zielone), `build`; pomiar klatek Playwright z GPU i bez (`_robocze/lite-mode-pomiar`), skrypt odbioru (zero żądań filmów, kursor, brak `backdrop-filter`, brak ukrytej treści, karuzela, trwałość przełącznika, 360–844 px bez przewijania w poziomie).
+- Uwagi do pakietu: `ng test` z Git Basha (`d:`) daje „Vitest failed to find the runner” — uruchamiać z PowerShella na `D:`; plan zmieniający wstrzykiwany serwis ma wymieniać specy całych stron, nie tylko bezpośrednich konsumentów; koordynator D w obu falach bez obalonych P0/P1 i bez zmian decyzji.
