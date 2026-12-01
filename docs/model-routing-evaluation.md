@@ -16849,3 +16849,107 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak znanych; publikacja 77 przypadków (seq 71–147), `verify` 0 różnic.
 - Wymagane testy i dowody: lint z kontekstem po każdej korekcie (architekt), `push --limit 1` + `verify --only`, pełne `verify`.
 - Wniosek: brief autora przypadków przechodzących przez ekrany dostępu powinien z góry podać fakty o stanie zalogowania okna, ponownym użyciu tej samej instancji ekranu i odświeżaniu listy. Druga tura recenzji znalazła P1 w każdym pliku, więc jest potrzebna przy plikach z wieloma oknami.
+
+### MPLRT #2996 F1a + F1b — layout publiczny FE z Figmy (fale 1 i 2, pilotaż D) — 2026-12-01
+- Archetyp: Frontend UI / Figma — powłoka, nagłówek na 3 układach, panel Zawodów, menu, motyw, link pomijania, trasy i zastępniki (F1a); stopka i pływający pasek mediów (F1b).
+- Stawka: średnia (lista wysokiej stawki MPLRT pusta; dostępność klawiatury i fokus).
+- Niepewność: średnia.
+- Wykonawca (linia / model / native effort): `wykonawca` / Sonnet 5.5 / `high`, z Figma MCP; briefy uruchamiał `koordynator-fali` / Sonnet 5.5 / `high` (pilotaż D, fale 1 i 2).
+- Recenzent (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, odczyt (9,3 min, jedna recenzja F1a + F1b po F1b). Plan zakładał Gemini Hydrogen `xhigh`: konto B dało 429 z resetem tygodnia (12,8 min stracone), konto C 429 okna 5 h (2,1 min).
+- Dopuszczone alternatywy: wykonawca — brak (Figma tylko Sonnet, Gemini A zablokowane do 03.12); recenzent — Hydrogen B/C, Spark `max`.
+- Powód wyboru: ekran z Figmy wymaga MCP; recenzja innej rodziny niż Claude.
+- Sygnał dostępności: Claude ŻÓŁTY, tempo +21–23 pp (hook, 12:20–14:30); Gemini B zablokowane (429 tygodnia, 13:14), C 429 okna 5 h (13:27); Muse znany 3–5 %.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: F1a i F1b przyjęte do recenzji; w F1b korekta duplikatu listy stron stopki przed recenzją.
+- Rundy korekt: 1 (F1-K1: P0 fokusu panelu Zawodów, P2 kolory marek, P3).
+- Czas do akceptacji: nie mierzony osobno (fale w tle koordynatora); recenzja i audyt SCSS po 9 i 6 min.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P0 fokus panelu potwierdzony (także audyt SCSS Spark `max`, zrzutem) i poprawiony; P2 kolory marek i P3 przyjęte; P3 przesunięcia obalone.
+- Defekty po odbiorze: brak znanych; preprod sprawdzony zrzutami po zalogowaniu.
+- Wymagane testy i dowody: `fala-odbior --pelny` FE, `browser-check` 48/48 zrzutów + przejścia (fokus panelu), CI zielone.
+- Pilotaż D (koordynator fali 1 i 2): koszt Claude'a zadania — architekt 96,5 mln, wykonawca 31,6 mln, koordynator 15,7 mln tokenów razem (raport 2996). Porównanie z linią bazową archetypu przy przeglądzie pilotażu.
+
+### MPLRT #2995 F2 — SEO i wdrożenie FE (Dockerfile, workflow preprodu, robots, sitemap, version.json) — 2026-12-01
+- Archetyp: Konfiguracja / DevOps + SSR (Angular `server.ts`).
+- Stawka: średnia.
+- Niepewność: średnia (pierwsze wdrożenie projektu; wzorzec Zebrani).
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, zapis.
+- Recenzent (linia / model / native effort): Gemini C / `gemini-4-hydrogen-xhigh` / odczyt (9,3 min); ponowna po K2 — Gemini C / `gemini-4-hydrogen-high` (3,5 min).
+- Dopuszczone alternatywy: wykonawca — `wykonawca`; recenzent — Codex Sol `high` (tydzień 93 %, nie użyty).
+- Powód wyboru: brief bez Figmy poza pulą Claude'a.
+- Sygnał dostępności: Muse znany 3–5 %; Gemini C ok (12:25).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: 26,4 min; recenzja wskazała poprawki SEO i adresu serwisu.
+- Rundy korekt: 2 (F2-K1 6,5 min, F2-K2 8,6 min) + drobne korekty architekta według reguły 11 (port, host, Dockerfile).
+- Czas do akceptacji: ok. 1 h 30 min od startu do odbioru fali 1.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): potwierdzone poprawki w K1 i K2; szczegóły w raporcie fali.
+- Defekty po odbiorze: plakietka „Invalid PrimeUI License” na preprodzie — pamięć warstw BuildKita nie zależy od treści sekretu (naprawione osobnym briefem PrimeUI-cache).
+- Wymagane testy i dowody: `fala-odbior --pelny` FE (porażki pierwszego przebiegu — mała litera dysku w `--repo`), wdrożenie na preprod, `curl` robots, `X-Robots-Tag`, sitemap, og, `version.json`.
+
+### MPLRT #2995 B1 — wdrożenie BE na preprod i nagłówek X-Robots-Tag — 2026-12-01
+- Archetyp: Konfiguracja / DevOps + middleware BE z testem.
+- Stawka: średnia.
+- Niepewność: niska (wzorzec Zebrani).
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, zapis; jedyny wykonawca BE fali.
+- Recenzent (linia / model / native effort): Gemini B / `gemini-4-hydrogen-xhigh` / odczyt (14,7 min).
+- Dopuszczone alternatywy: wykonawca — `wykonawca`; recenzent — Hydrogen C, Codex Sol `high` (nie użyty, pula).
+- Powód wyboru: brief bez Figmy poza pulą Claude'a.
+- Sygnał dostępności: Muse znany; Gemini B ok (12:14, przed blokadą tygodnia).
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: 4,1 min, przyjęty.
+- Rundy korekt: 0.
+- Czas do akceptacji: ok. 35 min (z recenzją i odbiorem).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): brak P0/P1.
+- Defekty po odbiorze: brak; preprod — IP klienta, Secure cookies, e-mail, aktywacja i logowanie OK.
+- Wymagane testy i dowody: `fala-odbior --pelny` BE, wdrożenie na preprod, sonda `/health/ready`.
+
+### MPLRT #2996 D1 — dokumentacja layoutu publicznego, sezonu, preprodu i wyszukiwarek — 2026-12-01
+- Archetyp: Dokumentacja.
+- Stawka: niska.
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, zapis.
+- Recenzent (linia / model / native effort): Gemini C / `gemini-4-hydrogen-high` / odczyt (pierwsza próba 503, ponowna 4,5 min); przegląd 4c — Gemini C / `gemini-4-hydrogen-high` (5,8 min).
+- Dopuszczone alternatywy: wykonawca — `wykonawca`; recenzent — Hydrogen B, Spark `max` (ta sama rodzina co autor — odpada).
+- Powód wyboru: dokumentacja poza pulą Claude'a.
+- Sygnał dostępności: Muse znany; Gemini C ok po jednym 503.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: 6,5 min.
+- Rundy korekt: 1 (D1-K1, 2,5 min).
+- Czas do akceptacji: ok. 55 min.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): uwagi D1 przyjęte w K1; w 4c P1 obalony (porty 465 i 5194 to nie porty kontenerów preprodu).
+- Defekty po odbiorze: brak; dwa dokumenty zatwierdzone na bramie.
+- Wymagane testy i dowody: przegląd zgodności 4c, dziennik rozbieżności zamknięty.
+
+### MPLRT #2996 i #2995 — przypadki QA Sphere (Q, R, K1) — 2026-12-01
+- Archetyp: plik podglądu QA Sphere (layout publiczny, SEO, środowisko testowe) z przeglądem 18 istniejących przypadków.
+- Stawka: średnia.
+- Niepewność: średnia (SSR i pamięć przeniesienia ustawień, stan sesji panelu).
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max` (Q 11,3 min, K1 10,5 min).
+- Recenzent (linia / model / native effort): Gemini C / `gemini-4-hydrogen-xhigh` / odczyt (10,2 min).
+- Dopuszczone alternatywy: wykonawca — Gemini A (zablokowane); recenzent — Codex Sol `high` (pula).
+- Powód wyboru: skill QA Sphere (Spark `max` autor, inna rodzina recenzuje).
+- Sygnał dostępności: Muse znany; Gemini B zablokowane do 08.12, C ok.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: lint 0 błędów; recenzja wymagała korekty.
+- Rundy korekt: 1 (K1) + poprawka architekta po publikacji (S2: adresy w cudzysłowach `»…«` QA Sphere zamieniał na linki z cudzysłowem w adresie; podkreślniki w wartościach — znaczniki kodu).
+- Czas do akceptacji: ok. 40 min do podglądu, publikacja po bramie właściciela.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P0 L21 (blokada `public/settings` nie działa po F5 — SSR i pamięć przeniesienia) i 2 × P1 (link „Panel redaktora” przy zalogowanym, pomiar 44 px na złym elemencie) potwierdzone w kodzie; P2/P3 przyjęte; błąd briefu architekta (Esc i kliknięcie poza) potwierdzony — obowiązuje dokument.
+- Defekty po odbiorze: brak znanych; 33 nowe (seq 148–180), zaktualizowany 84, `verify` 0 różnic.
+- Wymagane testy i dowody: lint z kontekstem, `push --limit 1` + `verify --only`, pełne `verify`.
+- Wniosek: brief autora przypadków z adresami w tekście powinien kazać pisać adresy w znacznikach kodu, nie w cudzysłowach `»…«`; `qas.py verify` porównuje kolejność wymagań (fałszywa różnica przy aktualizacji).
+
+### PrimeUI-cache — odcisk klucza licencji jako argument builda w 6 frontendach — 2026-12-01
+- Archetyp: Konfiguracja / DevOps (Dockerfile i workflow, 12 plików w 6 repo).
+- Stawka: średnia (sekret w CI; wdrożenia produkcyjne innych projektów).
+- Niepewność: niska (przyczyna potwierdzona logiem `CACHED`).
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, zapis (3,9 min).
+- Recenzent (linia / model / native effort): Gemini C / `gemini-4-hydrogen-high` / odczyt (1,6 min).
+- Dopuszczone alternatywy: wykonawca — `wykonawca`; recenzent — Codex Sol `high` (pula).
+- Powód wyboru: mechaniczna zmiana według gotowego wzoru, bez Figmy.
+- Sygnał dostępności: Muse znany 5 %; Gemini C ok (15:05).
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: poprawny, recenzja 0,95 bez P0–P2.
+- Rundy korekt: 0; 2 × P3 (dublowane sprawdzenie sekretu, brak `shell: bash`) poprawił architekt według reguły 11.
+- Czas do akceptacji: ok. 25 min z testem na preprodzie.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): 2 × P3 potwierdzone.
+- Defekty po odbiorze: brak; wdrożenie MPLRT FE — krok builda aplikacji wykonany (bez `CACHED`), zrzuty bez plakietki.
+- Wymagane testy i dowody: walidacja YAML 6 workflow, nazwy sekretów w każdym repo i środowisku (bez wartości), wdrożenie preprodu MPLRT, `browser-check` po zalogowaniu.
