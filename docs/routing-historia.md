@@ -1231,6 +1231,10 @@ Rano 2.12 konta B i C uznano za utracone; użytkowników `gemini2` i `gemini3` u
 - `[pule]` pokazuje `Gemini: A …, B …`.
 - Skutek dla drabiny: na B idą tylko odczyty Hydrogenem `low` (proste fakty z repo). Recenzje Neonem, research, G4 i Carbon dalej biorą z puli A. Sonda 2.12 (`gemini-20261202-115348-66756`): B odpowiada, 7 s.
 
+**Hydrogen `medium` i `high` na B (właściciel, 2.12: „dopuszczamy … staramy się balansować użycie”).** AA 2.12 (indeks / koszt zadania): Hydrogen `low` 27 / 0,37 $, `medium` 41 / 0,80 $, `high` 51 / 1,87 $, `xhigh` 54 / 3,16 $; Neon `low` 44 / 0,88 $, `medium` 55 / 1,90 $, `high` 60 / 3,74 $. Hydrogen `medium` ≈ Neon `low`, `high` ≈ Neon `medium` (nieco niższy indeks przy tym samym koszcie), `xhigh` przegrywa z Neonem `high`. Reguła: odczyt bez MCP na poziomie Neona `low`/`medium` najpierw Hydrogenem `medium`/`high` na B; Neon na A przy MCP, mocniejszym odczycie albo blokadzie B; Hydrogen `xhigh` poza routingiem. Pewność niska, przegląd po 5 briefach per archetyp.
+
+**MCP na B — nie teraz.** Od 2.11 rekordy wrappera: 444 odczyty na B i 85 na C, 23 odczyty na A z `-GeminiHost windows`; powód „MCP” tylko 2 razy (zmienne w Figmie). Bez Node w WSL zostają serwery zdalne (Figma OAuth, QA Sphere z kluczem API); lokalne (Angular, ADO, Playwright) wymagałyby Node w Linuksie, a interop z Windows uruchamiałby je jako użytkownik Windows, poza izolacją `gemini2`. Strażnik B przepuszcza tylko narzędzia odczytu, więc każde narzędzie MCP trzeba by dopisać po nazwie z sondy na żywo. Wraca do oceny, gdy odczytów z powodem „MCP” przybędzie.
+
 ---
 
 ## Część 3 — globalny CLAUDE.md z 2026-11-05 sprzed drugiej diety (dosłownie)
