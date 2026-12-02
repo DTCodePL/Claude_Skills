@@ -12,7 +12,7 @@ version: 1.17
 >
 > **Changelog**
 >
-> - **1.17** — Gemini jako rezerwa o małej puli (2026-12-02): przy blokadzie Gemini plik Muse recenzuje
+> - **1.17** — jedno konto Gemini, jedna pula (2026-12-02): przy blokadzie Gemini plik Muse recenzuje
 >   Sol `high` (`-Engine codex -Access read`); recenzja krzyżowa innej rodziny bez zmian.
 > - **1.16** — jedno konto Gemini (2026-12-02): konta B i C utracone, recenzja Gemini pliku Muse idzie
 >   na jedyne konto (Gemini 4 Neon `-Access read`), bez `-GeminiHost` i `-GeminiPowod`.

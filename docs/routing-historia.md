@@ -1135,6 +1135,40 @@ Pewność niska: pojemność konta A to jeden pomiar okna, a lokalne recenzje Sp
 >
 > Reguła 13: „**Niska stawka:** preferujesz Sola `high` albo Gemini 4 Neon `high` przed Muse (właściciel, 2026-10-12: Spark zgłaszał najwięcej P0/P1 do obalenia, a tygodniowa pula Muse jest cenna). Codexa wybierasz, gdy `[pule]` zostawia zapas na bramkę.”; „dla średniej stawki Spark `max` albo Gemini 4 Neon `high` (właściciel, 2026-11-24).”
 
+## Drabina kosztu Gemini zamiast rezerwy — 2026-12-02
+
+**Zmiana.** Kilka godzin po „rezerwie” (sekcja wyżej) właściciel zwrócił uwagę, że Gemini ma też tańsze modele, które mogą balansować zużycie innych silników, i polecił nie używać tylko najmocniejszych. Rezerwa zakładała stały koszt przebiegu; pula Google liczy jednak koszt tokenów, więc o pojemności decyduje stopień, a nie liczba przebiegów.
+
+**Odczyt AA 2026-12-02** (indeks / koszt zadania indeksu w $; cena tokenu za 1M wejście / wyjście / cache):
+
+| Model | `low` | `medium` | `high` | `xhigh` | Cena tokenu |
+| --- | --- | --- | --- | --- | --- |
+| Gemini 4 Neon | 44 / 0,88 | 55 / 1,90 | 60 / 3,74 | 62 / 6,44 | 3 / 15 / 0,15 |
+| Gemini 4 Hydrogen | 27 / 0,37 | 41 / 0,80 | 51 / 1,87 | 54 / 3,16 | 1,5 / 7,5 / 0,075 |
+| Gemini 3.8 Flash | 22 / — | 30 / 2,61 | 31 / 3,02 | — | 0,75 / 3,75 / 0,075 |
+| dla porównania | Haiku 5.5 `low` 19 / 0,04; Sonnet 5.5 `high` 41 / 1,64; Spark 1.3 `max` 37 / 2,39; Sol 6.2 `high` 55 / 0,56 | | | | |
+
+Wnioski: Hydrogen `low` to najtańszy punkt puli (mocniejszy od Haiku `low`, na którym pracują `zwiadowca` i `mechanik`), Neon `low` jest mocniejszy od Sonneta `high` (`wykonawca`), a Neon `medium` dorównuje Solowi `high`. Hydrogen `medium` i wyżej przegrywa z Neonem na tym samym koszcie. Flash ma tani token, ale przez gadatliwość zadanie kosztuje więcej niż na Neonie `medium` przy indeksie 30, więc wypada z routingu. W pracy agentowej koszt to głównie ponowny odczyt kontekstu, więc tańszy model (Hydrogen) oszczędza więcej niż niższy effort; proporcje AA traktuję jako górną granicę oszczędności effortu.
+
+**Decyzja (architekt na polecenie właściciela).** Gemini to linia balansująca z drabiną kosztu, stopień najniższy, który udźwignie brief:
+- Hydrogen `low` — mechanika z gotową treścią (obok `mechanik`), proste fakty z repo (obok `zwiadowca`);
+- Neon `low` — fakty wymagające zrozumienia, audyt dokumentów, testy według wzorca;
+- Neon `medium` — wykonawca bez Figmy i niezmiennika, research, recenzja niskiej stawki (obok Sola `high`), recenzja QA Sphere;
+- Neon `high` — ekran z Figmy i makieta, złożony brief, recenzja średniej stawki;
+- Neon `xhigh` i Carbon `high` — tylko G4, audyt a11y i recenzent dodatkowy.
+
+Tanie stopnie najpierw przejmują pracę pomocniczą Claude'a, gdy Claude wyprzedza tempo tygodnia (2.12: +24 pp), a przy małym zapasie Codexa jego recenzje. Wrapper bez `-Model` uruchamia teraz `gemini-4-neon-medium` zamiast `gemini-3.8-flash-high` (zmiana architekta, reguła 11; testy 33/33, 128/128, 27/27, 17/17). Pewność niska: pojemność tygodnia to jeden pomiar (~50 przebiegów Neona `high`), a proporcje stopni dla naszych briefów nie są zmierzone. Do obserwacji: liczba przebiegów per stopień do następnego 429, rundy korekt i obalone znaleziska Hydrogena `low` i Neona `low` wobec `zwiadowca`, `mechanik` i `tester`.
+
+**Dokumenty.** Globalny `CLAUDE.md` (budżet Gemini, macierz: Gemini, `tester`, `mechanik`/`zwiadowca`; reguła 3 z nową „Drabiną Gemini”, reguła 13), sekcja „Working Mode” (19 plików; DomSztukiFE pominięte zgodnie z poleceniem właściciela z 2026-12-01), skille ADO Zebrani i MPLRT, opis 1.17 w `qasphere-test-generator`, `external-workers`, teksty `limity-hook.mjs`, domyślny model w `worker-run.ps1`. Kopie: `~/.claude/kopie/2026-12-02/przed-drabina/`.
+
+**Zmienione reguły (CLAUDE.md przed tą zmianą, dosłownie):**
+
+> Macierz, wiersz Gemini: „`gemini-4-neon-low/medium/high/xhigh`, `gemini-3.8-flash-*`, `claude-sonnet-5-5-high` tylko w próbie CA. Carbon `high` wyłącznie jako recenzent dodatkowy (reguła 13); Orchestrator i Hydrogen poza routingiem (AA 2026-11-24: Neon daje wyższy indeks przy niższym koszcie zadania, a wszystkie modele Gemini biorą z jednej puli)” oraz „Neon to **rezerwa o małej puli** (od 2026-12-02), w tej kolejności: próba G4 i Carbon; recenzja jako trzecia rodzina, gdy Spark i Sol odpadają (rodzina autora, zapas Codexa na bramkę), w tym plik QA Sphere od Muse; ekran z Figmy i makieta w Figmie poza pulą Claude'a. Wolumen (fakty z repo, research, audyt dokumentów, testy, wykonawstwo bez Figmy, rutynowe recenzje) tylko, gdy Spark, Sol i właściwa linia Claude'a są niedostępne. Effort najniższy wystarczający: `medium` w rutynie, `high` w złożonym briefie, `xhigh` w G4”
+>
+> Reguła 3: „Kwalifikujesz go najpierw do Sparka `max` albo krótkiego briefu Codexa (≤ 5 plików); Gemini 4 Neon tylko z rezerwy (macierz, od 2026-12-02).”; „testy według istniejącego wzorca: `tester` albo Spark `max`”; „fakty z repo: `zwiadowca` albo Spark `max` z `-Access read` (bez powłoki, więc bez historii gita; wynik ze ścieżką i linią);”
+>
+> Reguła 13: „preferujesz Sola `high` przed Muse (…). Codexa wybierasz, gdy `[pule]` zostawia zapas na bramkę; inaczej Spark `max`. Gemini 4 Neon `high` tylko z rezerwy (macierz, od 2026-12-02).”; „dla średniej stawki Spark `max` albo Sol `high` przy zapasie na bramkę; Gemini 4 Neon `high` z rezerwy (właściciel, 2026-11-24; rezerwa od 2026-12-02).”
+
 ---
 
 ## Część 3 — globalny CLAUDE.md z 2026-11-05 sprzed drugiej diety (dosłownie)
