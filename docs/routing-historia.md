@@ -1221,7 +1221,7 @@ Tanie stopnie najpierw przejmują pracę pomocniczą Claude'a, gdy Claude wyprze
 
 Odrzucone: Figma → Codex (pula Plus: jeden 8-minutowy research zjadł ok. 3 % tygodnia), `opusplan` (zmiana modelu zrywa cache), routing Claude Code do modeli spoza Claude przez bramę.
 
-Plan pomiaru: co tydzień `pula_tygodnie.py` (pp per grupa: architekt, Sonnet bez Figmy, Sonnet z Figmą, Opus) i rundy korekt per archetyp w rejestrze; porównanie z tygodniem 22–29.11 (102 pp: architekt 61, Sonnet bez Figmy 13, z Figmą 5, Opus 19).
+Plan pomiaru: co tydzień automatycznie hook SessionStart `~/.claude/bin/pomiar-tygodnia-hook.mjs` uruchamia `~/.claude/bin/pula-tygodnie.py` (pp per grupa: architekt, Sonnet bez Figmy, Sonnet z Figmą, Opus; tabele w `~/.claude/limity/pomiar-tygodnia/`; kod: Spark 1.3 `max`, `spark-20261202-121056-43084`, odbiór architekt) i rundy korekt per archetyp w rejestrze; porównanie z tygodniem 22–29.11 (102 pp: architekt 61, Sonnet bez Figmy 13, z Figmą 5, Opus 19).
 
 ## Konto Gemini B wraca — 2026-12-02
 
