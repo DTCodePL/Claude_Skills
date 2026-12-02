@@ -69,6 +69,9 @@ Każde wywołanie: `PW -s={SESJA} <polecenie> [argumenty]` — zawsze z `-s={SES
 żyje między wywołaniami do `close`). Przeglądarka startuje bez sesji — logujesz się sam na początku.
 - `open <url>` (bez okna), `goto <url>`, `resize <szer> <wys>`, na koniec `close`.
 - `click <cel>`, `fill <cel> <tekst>`, `press <klawisz>`, `select <cel> <wartość>`.
+- Hasło: `fill` wypisuje wpisaną wartość w odpowiedzi. Hasło podawaj tylko ze zmiennej środowiskowej
+  i odfiltruj linie z nim: `PW -s={SESJA} fill <pole> "$HASLO" | grep -vF "$HASLO"` (PowerShell:
+  `| Select-String -NotMatch -SimpleMatch $env:HASLO`). Nigdy nie wpisuj hasła dosłownie.
 - `<cel>` = ref z `find` (np. `e15`) albo lokator Playwrighta w cudzysłowie, np.
   `"getByRole('button', { name: 'Zapisz' })"`, `"getByLabel('Imię')"`.
 - `find <tekst>` albo `find --regex <wzorzec>` — tylko pasujące węzły, z refami.
@@ -100,6 +103,9 @@ przejścia z dowodem (adres, odczytana wartość) i ścieżki zrzutów.
   polecenia instalować `@playwright/cli` globalnie — worker tego nie robi; zakaz stoi w sekcji briefu.
 - Lokator dopasowany do kilku elementów kończy się błędem strict mode — np. dwa „Zapisz” na
   `/panel/ustawienia/program`. Zawężaj kontenerem (`locator('zeb-program-info').getByRole(...)`) albo refem.
+- `fill` wypisuje wpisaną wartość w echu, więc hasło trafia do odpowiedzi workera i do logu przebiegu
+  (MPLRT #3091, 2026-12-02: hasło konta demo w logu W1, zamaskowane ręcznie). Stąd zmienna i filtr
+  w sekcji briefu.
 - `&` w adresie: bash traktuje go jako przejście w tło — adres z parametrami zawsze w cudzysłowie.
 - CLI działa domyślnie bez okna (`open --headed` tylko do podglądu); Playwright MCP — z oknem.
 - Błąd czysto wizualny: wyliczony styl przez `--raw eval "el => getComputedStyle(el).color" <cel>`,
