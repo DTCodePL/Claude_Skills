@@ -17106,3 +17106,20 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak; `qas.py verify` 45/45 bez różnic (nowe 216–257, aktualizacje 72, 166, 211).
 - Wymagane testy i dowody: `qas.py lint` 0 błędów; pliki testowe w załącznikach #3201.
 - Cały cykl #3016 i #3201 (raport tokenów): Claude 144,8 mln (Opus architekt 93,9 mln, Sonnet 50,9 mln), Spark 164,1 mln, Gemini 42,1 mln, Codex 0, razem 351,0 mln.
+
+### Routing — jedno konto Gemini: wrapper i `[pule]` bez kont B i C (W1, W1-K1) — 2026-12-02
+- Archetyp: narzędzia routingu (PowerShell i Node), usunięcie funkcji z testami.
+- Stawka: średnia (zepsuty wrapper zatrzymuje wszystkich workerów; bez niezmiennika produktu).
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): Codex / `gpt-6.2-sol` / `high` (W1 i W1-K1).
+- Recenzent (linia / model / native effort): Muse / Spark 1.3 contributor / `max`, `-MuseHost windows`, odczyt.
+- Dopuszczone alternatywy: wykonawca Spark `max`; recenzent Gemini 4 Neon `high` (zablokowany do 03.12 12:04). Sol jako recenzent odpada (rodzina autora).
+- Powód wyboru: brief bez Figmy i bez niezmiennika, 4 pliki — najpierw poza pulą Claude'a (reguła 3); Gemini zablokowane, pula Codexa pełna.
+- Sygnał dostępności: `[pule]` 2026-12-02 rano — Codex 5 h 0 %, tydzień 0 %; Muse 7 %; Gemini A zablokowane do 03.12 12:04.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: pierwszy przebieg zatrzymał się na błędnym założeniu briefu (test 503, którego nie było) — błąd architekta, 58 s; drugi przebieg zielony u wykonawcy, u architekta 1 test padał (asercja na angielskim komunikacie PowerShella przy polskim systemie) — drobna korekta architekta.
+- Rundy korekt: 1 (K1 po recenzji, 175 s).
+- Koszt: przebiegi 58 s + 445 s + 175 s Codexa (5 h 0 → 9 %), recenzja 398 s Sparka.
+- Znaleziska recenzji: 7 × P3 potwierdzonych (nazwa pliku testów, brak testu `-GeminiPowod`, wartownik `MinValue`, zmienna ścieżki daleko od użycia, sygnatury domknięć, sprzątanie testów, brak testu starych sekcji `wsl`), obalone 0; werdykt poprawny, 0,85.
+- Defekty po odbiorze: brak.
+- Wymagane testy i dowody: `worker-run-gemini.tests.ps1` 33/33, `limity-gemini.tests.mjs` 17/17, `worker-run-console.tests.ps1` 128/128, `worker-wonder-cap.tests.ps1` 27/27; `-DryRun` na prawdziwym pliku stanu — odmowa przy blokadzie.
