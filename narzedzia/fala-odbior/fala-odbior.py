@@ -613,7 +613,11 @@ class RaportI18n:
 
 def sprawdz_i18n(repo: str) -> RaportI18n:
     klucze: dict[str, set[str]] = {}
-    for nazwa, rel in (("pl", I18N_PL), ("en", I18N_EN)):
+    # Projekt tylko po polsku (np. MPLRT) nie ma en.json: sprawdzamy wtedy sam pl.json.
+    jezyki = (("pl", I18N_PL), ("en", I18N_EN))
+    if not os.path.isfile(os.path.join(repo, I18N_EN)):
+        jezyki = (("pl", I18N_PL),)
+    for nazwa, rel in jezyki:
         pelna = os.path.join(repo, rel)
         if not os.path.isfile(pelna):
             return RaportI18n(ok=False, tekst=f"i18n: brak pliku {rel}")
@@ -625,6 +629,9 @@ def sprawdz_i18n(repo: str) -> RaportI18n:
         if not isinstance(dane, dict):
             return RaportI18n(ok=False, tekst=f"i18n: korzeń {rel} nie jest obiektem")
         klucze[nazwa] = splaszcz_json(dane)
+    if "en" not in klucze:
+        lp = len(klucze["pl"])
+        return RaportI18n(ok=True, tekst=f"i18n: tylko pl.json, {lp} {odmien_klucz(lp)}")
     tylko_pl = sorted(klucze["pl"] - klucze["en"])
     tylko_en = sorted(klucze["en"] - klucze["pl"])
     lp, le = len(klucze["pl"]), len(klucze["en"])
