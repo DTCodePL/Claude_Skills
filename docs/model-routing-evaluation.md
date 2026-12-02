@@ -17036,3 +17036,73 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak znanych; `qas.py verify` 41 przypadków, 0 różnic (seq 181–215, aktualizacje 72, 90, 156, 157, 159, 167).
 - Wymagane testy i dowody: `qas.py lint` 0 błędów, wyrywkowy przegląd architekta, pełne `verify` po publikacji.
 - Cały cykl #2997 i #3199 (raport tokenów): Claude 131,0 mln (Opus architekt 83,9 mln, Sonnet 47,1 mln), Spark 103,6 mln, Gemini 55,9 mln, razem 290,6 mln.
+
+### MPLRT #3016 i #3201 — fala 1: BE sponsorów z logotypami w bazie, logika FE, dokumentacja (B1, B1-K1, B1-K2, L1, L1-K1, D1) — 2026-12-02
+- Archetyp: BE CRUD z pierwszym wgrywaniem plików (Magick.NET, normalizacja do WebP, limity pamięci, adres z wersją i długim cache), kolejność z `UPDLOCK, HOLDLOCK` i 409; FE czyste helpery (sygnatura i wymiary z nagłówka PNG/JPEG, rozmiar pliku), klienci API, komponent logo; dokumentacja propozycji z planu.
+- Stawka: średnia (lista wysokiej stawki MPLRT pusta; ryzyko pamięci serwera przy obrazach zamknięte limitami i testami).
+- Niepewność: średnia (pierwsze pliki w MPLRT; biblioteka natywna w kontenerze sprawdzona dopiero na preprodzie).
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, zapis; fala przez `koordynator-fali` Sonnet 5.5 `high`.
+- Recenzent (linia / model / native effort): Gemini C / `gemini-4-hydrogen-xhigh` (B1, L1), `high` (D1, B1-K1) / odczyt.
+- Dopuszczone alternatywy: wykonawca — `wykonawca`; recenzent — Sol `high` po resecie Codexa 02.12.
+- Powód wyboru: briefy bez Figmy poza pulą Claude'a przy tempie tygodnia +24 pp; Gemini A i B zablokowane.
+- Sygnał dostępności: Claude ŻÓŁTY (tydzień 64 %, tempo +24 pp, hook 01.12 ~22:48); Muse 6 %; Codex tydzień 93 %; Gemini A do 03.12, B do 08.12, C ok.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: B1 i L1 z korektami po recenzji, D1 bez rund (błąd briefu poprawił architekt).
+- Rundy korekt: B1 2 (K1: `?v=` nieliczbowe, limity 8000 × 8000; K2: 413 zamiast 500 dla > 6 MiB, ICC → sRGB, katalog wg `AGENTS.md`), L1 1 (wymiar 0), D1 0.
+- Koszt (raport tokenów #3016): B1 15,4 mln, K1 8,4 mln, K2 12,1 mln; L1 20,8 mln, K1 2,5 mln; D1 1,9 mln; recenzje Hydrogen 0,8–5,3 mln.
+- Znaleziska recenzji: B1 3 × P1 potwierdzone; L1 1 × P1 potwierdzone; D1 1 × P1 (błąd briefu, nie wykonawcy); obalone 0.
+- Defekty po odbiorze: brak znanych; na preprodzie Magick.NET w kontenerze działa (PNG i JPG → WebP).
+- Wymagane testy i dowody: BE `--filter` i `--pelny`, CI BE zielone; FE spec. L1 140 testów; curl nagłówków obrazu lokalnie i na preprodzie.
+
+### MPLRT #3016 i #3201 — fale 2 i 3: strona Sponsorzy, wiersz organizatorów, okno logotypu i widok panelu z Figmy (F1, F2b, F2a, F2a-K1…K4, F2b-K1, S1, M1, W1) — 2026-12-02
+- Archetyp: FE ekrany z Figmy (strona publiczna z SSR, okno z wgrywaniem i upuszczaniem plików, widok kart z `cdkDropList` i kolejką zapisów kolejności), testy według wzorca, wspólne style, przejścia w przeglądarce.
+- Stawka: średnia.
+- Niepewność: średnia, dla F2a wysoka (współbieżność kolejki zapisów, fokus po błędach, 409 z ponownym pobraniem).
+- Wykonawca (linia / model / native effort): Claude / `wykonawca` Sonnet 5.5 / `high` (F1, F2b, F2a; Figma MCP); Muse / Spark 1.3 / `max` (F2a-K1 testy po progu strażnika, F2a-K2…K4, F2b-K1, S1), `high` (M1, W1 przez `pwcli`).
+- Recenzent (linia / model / native effort): fala 2 — Muse Spark `max` / odczyt; fala 3 i korekty — Gemini C `gemini-4-hydrogen-xhigh` (F2a z K1, F2b-K1, S1), `high` (K2 z poprawkami architekta, K3).
+- Dopuszczone alternatywy: Figma — brak (Gemini A zablokowane, Codex bez tygodnia); korekty — `wykonawca`.
+- Powód wyboru: Figma wymaga MCP, więc ekrany u `wykonawca`; kontynuacje i korekty bez Figmy poza pulą Claude'a; recenzja innej rodziny niż autor każdej części (Claude i Muse w F2a → Gemini).
+- Sygnał dostępności: jak fala 1; Claude ŻÓŁTY przez cały cykl, okno 5 h ≤ 15 %.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: F1 i F2b zaakceptowane (po ~310–320 tys. kontekstu, ponad cel); F2a przekazanie na progu strażnika (74 wywołania, ~317 tys.), testy dokończył Spark (K1).
+- Rundy korekt: F2b 1 (K1); F2a 3 (K2 kolejka, fokus i układ przycisków; K3 potwierdzona kolejność po 409, fokus przy ≤ 1 kafelku; K4 scalanie potwierdzonej kolejności, fokus przy otwartym oknie, `aria-live`); 2 drobne poprawki architekta (obrys kafelka w motywie ciemnym, plik odrzucony przez serwer znika z pola) i zmiana po bramie (komunikat błędu kolejności znika po udanym ponowieniu).
+- Koszt (raport tokenów #3016): `wykonawca` 37,3 mln (168 wywołań), `koordynator-fali` 13,6 mln; Spark K1 9,4 mln, K2 14,0 mln, K3 8,3 mln, K4 3,2 mln, F2b-K1 9,2 mln, S1 2,6 mln, M1 1,5 mln, W1 11,4 mln; recenzje: Spark fali 2 5,0 mln, Hydrogen fali 3 11,1 mln, K2 1,5 mln, K3 0,4 mln.
+- Znaleziska recenzji: fala 2 — 0 P0/P1, 2 × P2 i 2 × P3 potwierdzone, 1 × P3 obalone; fala 3 — 2 × P1 potwierdzone (okno usuwania bez Esc i maski; wyścig kolejności, obniżony do P2), 4 × P2 i 2 × P3 przyjęte; K2 i K3 — potwierdzone usterki kolejki (migawka gubiła zmiany z czasu żądania), poprawione w K3 i K4.
+- Defekty po odbiorze: brak znanych po W1 (14/14), browser-check 18/18 i preprodzie.
+- Wymagane testy i dowody: FE `--pelny` przed commitem: lint, format, build OK, 1285/1286 (timeout testu i18n pod obciążeniem, sam przechodzi), CI FE zielone; red-check nowych testów; W1 14/14; browser-check panel 6/6, publiczne 12/12.
+- Wniosek do planowania: brief ekranu z Figmą i dużą logiką stanu (F2a) dzielić na widok i logikę kolejki; trzy rundy korekt F2a dotyczyły jednej odpowiedzialności — kolejki zapisów.
+
+### MPLRT #3016 i #3201 — audyt SCSS i zgodność dokumentacji (audyt, S1, 4c) — 2026-12-02
+- Archetyp: audyt SCSS (odczyt) i przegląd zgodności dokumentów z kodem.
+- Stawka: niska.
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): audyt — Muse Spark `max` / odczyt; 4c — Gemini C `gemini-4-hydrogen-high` / odczyt; poprawka S1 — Spark `max` / zapis.
+- Recenzent (linia / model / native effort): S1 w recenzji fali 3 (Gemini C `xhigh`).
+- Dopuszczone alternatywy: Sol `high` po resecie Codexa.
+- Powód wyboru: archetyp audytu SCSS (reguła 8), przegląd dokumentów poza pulą Claude'a.
+- Sygnał dostępności: jak wyżej.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: audyt 0 P0/P1, P2 powielone reguły okien w 4 plikach → S1; 4c dwie rozbieżności (obrys kafelka w motywie ciemnym, plik po 400 serwera) → poprawki architekta.
+- Rundy korekt: 0.
+- Koszt (raport tokenów #3016): audyt 2,4 mln, S1 2,6 mln, 4c 6,2 mln.
+- Znaleziska recenzji: potwierdzone wszystkie; nazwa cienia `p-shadow-3` w dokumencie bez tokenu — dopisek po bramie.
+- Defekty po odbiorze: brak.
+- Wymagane testy i dowody: stylelint i prettier w `--pelny`.
+
+### MPLRT #3016 i #3201 — przypadki QA Sphere: plik podglądu, recenzja, korekty K1 i K2, publikacja — 2026-12-02
+- Archetyp: QA Sphere (plik podglądu manualnych przypadków).
+- Stawka: niska.
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 / `max` (podgląd, K1), `high` (K2 z gotową treścią).
+- Recenzent (linia / model / native effort): Gemini C / `gemini-4-hydrogen-high` / odczyt.
+- Dopuszczone alternatywy: Gemini A jako autor (zablokowane).
+- Powód wyboru: archetyp z reguły 8; recenzja innej rodziny.
+- Sygnał dostępności: jak wyżej.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: przegląd 74 istniejących (71 zostaje, 3 aktualizacje), 38 nowych; recenzja 3 × P0 (kolejność Tab, za mało logotypów dla liczby kafelków w rzędzie) i 2 × P1 (komunikat kolejności), wszystkie potwierdzone poleceniami; brief generatora miał złe ścieżki kluczy i18n i nieaktualne „w trakcie poprawek” (błąd architekta).
+- Rundy korekt: 2 (K1 po recenzji z 4 nowymi przypadkami; K2 po decyzji właściciela na bramie, 41 s).
+- Koszt (raport tokenów #3016): podgląd 26,2 mln, K1 9,4 mln, K2 0,6 mln, recenzja 12,9 mln.
+- Znaleziska recenzji: 5 potwierdzonych (3 × P0, 2 × P1), obalone 0.
+- Defekty po odbiorze: brak; `qas.py verify` 45/45 bez różnic (nowe 216–257, aktualizacje 72, 166, 211).
+- Wymagane testy i dowody: `qas.py lint` 0 błędów; pliki testowe w załącznikach #3201.
+- Cały cykl #3016 i #3201 (raport tokenów): Claude 144,8 mln (Opus architekt 93,9 mln, Sonnet 50,9 mln), Spark 164,1 mln, Gemini 42,1 mln, Codex 0, razem 351,0 mln.
