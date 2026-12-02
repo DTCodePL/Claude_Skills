@@ -17123,3 +17123,72 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Znaleziska recenzji: 7 × P3 potwierdzonych (nazwa pliku testów, brak testu `-GeminiPowod`, wartownik `MinValue`, zmienna ścieżki daleko od użycia, sygnatury domknięć, sprzątanie testów, brak testu starych sekcji `wsl`), obalone 0; werdykt poprawny, 0,85.
 - Defekty po odbiorze: brak.
 - Wymagane testy i dowody: `worker-run-gemini.tests.ps1` 33/33, `limity-gemini.tests.mjs` 17/17, `worker-run-console.tests.ps1` 128/128, `worker-wonder-cap.tests.ps1` 27/27; `-DryRun` na prawdziwym pliku stanu — odmowa przy blokadzie.
+
+### MPLRT #3090 i #3168 — fala 1: BE regulaminów z PDF-ami w bazie, wspólne FE, logika czytnika PDF.js, dokumentacja (B1, B1-K1, L1, L1-K1, L2, L2-K1, L2-K2, D1) — 2026-12-02
+- Archetyp: BE CRUD z PDF-ami (PDFtoImage/PDFium: liczba stron, miniatura WebP, adres z wersją, zakresy bajtów, kolejność z `UPDLOCK, HOLDLOCK` i 409, adresy z przyrostkami); FE helpery i klienci API; logika czytnika na nowej bibliotece (`pdfjs-dist` 6.5.438, SSR, powiększenie względem szerokości, szukanie bez polskich znaków); dokumentacja propozycji z planu.
+- Stawka: średnia (lista wysokiej stawki MPLRT pusta; pliki od zalogowanego redaktora, biblioteka natywna w kontenerze).
+- Niepewność: wysoka dla L2 (nowa biblioteka), średnia dla reszty.
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, zapis; fala przez `koordynator-fali` Sonnet 5.5 `high`.
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high`, odczyt (B1, L1+L2 jednym diffem, D1).
+- Dopuszczone alternatywy: wykonawca — `wykonawca`; recenzent — Gemini Neon `high` od 03.12 12:04.
+- Powód wyboru: briefy bez Figmy poza pulą Claude'a przy tempie +24 pp; Codex po resecie tygodnia; Gemini A zablokowane.
+- Sygnał dostępności: Claude ŻÓŁTY (tydzień 71 %, tempo +24 pp, hook 02.12 ~11:20); Codex 5 h 12 %, tydzień 2 %; Muse 7 %; Gemini A do 03.12 12:04.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: B1 z 1 korektą, L1 z 1, L2 z 2, D1 bez rund z kodu (2 × P0 w treści dokumentu poprawione w fali).
+- Rundy korekt: B1 1 (miniatura), L1 1, L2 2 (K1: 7 × P1 wspólnej recenzji L1+L2; K2: 4 z 5 P2), D1 0.
+- Koszt (raport tokenów #3090): B1 19,1 mln, K1 4,9 mln; L1 11,9 mln, K1 2,5 mln; L2 17,9 mln, K1 13,5 mln, K2 6,0 mln; D1 4,6 mln; recenzje Sola 0,4–2,5 mln.
+- Znaleziska recenzji: D1 2 × P0 potwierdzone; B1 2 × P1 (miniatura potwierdzona, 413 obalone do P3); L1+L2 7 × P1 potwierdzone; obalone 1.
+- Defekty po odbiorze: brak znanych; na preprodzie PDFium i SkiaSharp w kontenerze działają (miniatury WebP, liczba stron, odrzucenie uszkodzonego PDF-a).
+- Wymagane testy i dowody: BE `--pelny` 715/715 po K1; FE `--pelny` 1387/1387 po K1; curl nagłówków lokalnie i na preprodzie.
+
+### MPLRT #3090 i #3168 — fale 2 i 3: stan listy panelu, widok czytnika, strona Regulaminy i widok panelu z Figmy (L3, L3-K1, F3, F1, F2 × 3, S1, W1, T1) — 2026-12-02
+- Archetyp: logika stanu listy z kolejką kolejności (L3, wzorzec Sponsorów); ekrany z Figmy (czytnik, strona publiczna, panel); style arkusza PDF.js poza budżetem komponentu (S1); przejścia w przeglądarce (W1); pliki testowe PDF z programu .NET (T1).
+- Stawka: średnia.
+- Niepewność: średnia (PDF.js w SSR i stylach, fokus po ruchach).
+- Wykonawca (linia / model / native effort): L3, S1, T1 — Muse Spark 1.3 `max`; W1 — Spark `high` (`pwcli`); F1, F2, F3 — `wykonawca` Sonnet 5.5 `high` (Figma MCP); fale przez `koordynator-fali`.
+- Recenzent (linia / model / native effort): L3 i F2 — Codex Sol `high`; F1+F3 — Spark `max`; S1 — Gemini B `gemini-4-hydrogen-high`; wszystkie odczyt.
+- Dopuszczone alternatywy: Figma — Codex z Figmą, Neon od 03.12; recenzje — Neon `high`.
+- Powód wyboru: Figma wymaga MCP (Sonnet); logika i style bez Figmy poza pulą Claude'a; recenzja innej rodziny.
+- Sygnał dostępności: jak w fali 1; Gemini B wróciło 02.12 (tylko Hydrogen).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: F1 i F3 bez korekt; L3 z 1 korektą; F2 w 3 przebiegach (kontynuacja po progu strażnika i K1); S1 bez korekt; W1 14/14 przejść PASS.
+- Rundy korekt: L3 1, F2 1 (+ kontynuacja = błąd podziału briefu), F1 0, F3 0, S1 0.
+- Koszt (raport tokenów #3090): L3 20,4 mln, K1 4,9 mln; `wykonawca` łącznie 51,7 mln (260 wywołań, F1+F3+F2), `koordynator-fali` łącznie 31,8 mln (188 wywołań, 3 fale); S1 1,7 mln; W1 10,9 mln; T1 2,1 mln; recenzje: Spark F1+F3 8,5 mln, Sol L3 1,3 mln, F2 1,6 + 1,0 mln, Hydrogen S1 1,7 mln.
+- Znaleziska recenzji: L3 4 × P1 (3 potwierdzone, 1 obalone); F3 1 × P1 (budżet stylów → S1); F2 P1 poprawione w K1 i potwierdzone ponowną recenzją.
+- Defekty po odbiorze: drobne poprawki architekta (≤ 10 linii, reguła 11): alias importu, `tabindex` w czasie wczytywania, kolory trafień, fokus po „Usuń plik”, przewijanie listy przy powiększonym tekście; 2 pliki F2 poza wzorcem pakietu (luka pakietu architekta).
+- Wymagane testy i dowody: FE `--pelny` fali 2 1564/1564, fali 3 1640/1640 i build; `browser-check` 18/18 bez błędów konsoli.
+
+### MPLRT #3090 i #3168 — audyt SCSS, zgodność dokumentacji i polskie teksty PDF.js (A1, Z1, S2) — 2026-12-02
+- Archetyp: audyt SCSS (odczyt), przegląd zgodności 4c (odczyt), mała poprawka FE (tłumaczenie regionów PDF.js przez własne `l10n`).
+- Stawka: niska.
+- Niepewność: niska (S2 średnia: wewnętrzne API PDF.js).
+- Wykonawca (linia / model / native effort): A1 — Spark `max` odczyt; Z1 — Codex Sol `high` odczyt; S2 — Spark `max` zapis.
+- Recenzent (linia / model / native effort): S2 — Gemini B `gemini-4-hydrogen-high` / odczyt.
+- Dopuszczone alternatywy: Z1 — Neon `high` (zablokowane).
+- Powód wyboru: archetypy z reguł 3 i 8; konto B najpierw dla odczytu.
+- Sygnał dostępności: jak wyżej.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: A1 0 × P0/P1 (1 × P2 powielone style okna usuwania zostaje); Z1: Esc z rzędu szukania i twarda spacja w rozmiarze potwierdzone (poprawił architekt z testami), regiony PDF.js po angielsku → S2; S2 poprawny 0,95.
+- Rundy korekt: S2 0 (P3 `resume` bez pauzy poprawił architekt).
+- Koszt (raport tokenów #3090): A1 2,2 mln, Z1 3,0 mln, S2 8,0 mln, recenzja S2 4,4 mln.
+- Znaleziska recenzji: Z1 2 × P1 potwierdzone, 1 × P1 obniżone do P3 (`#strona-n` w otwartym czytniku), 1 × P1 obalone (409 kolejności); S2 1 × P3.
+- Defekty po odbiorze: CI „Instrukcje projektu” padło na `AGENTS.md` 64 253 B (wyjątek PDF.js dopisany przez architekta) — skrócone do 63 965 B w `87ac264`.
+- Wymagane testy i dowody: FE pełne 1654/1654, lint 0, build OK.
+
+### MPLRT #3090 i #3168 — przypadki QA Sphere: plik podglądu, recenzja, korekta K1, publikacja — 2026-12-02
+- Archetyp: QA Sphere (plik podglądu manualnych przypadków).
+- Stawka: niska.
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 / `max` (podgląd, K1).
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high`, odczyt (Gemini A zablokowane, skill v1.18).
+- Dopuszczone alternatywy: recenzent — Neon `high` na A od 03.12.
+- Powód wyboru: archetyp z reguły 8; przy blokadzie A Sol `high` według skilla.
+- Sygnał dostępności: Codex 5 h 16 %, tydzień 12 %; Gemini A do 03.12 12:04.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: przegląd 52 istniejących (49 zostaje, 3 aktualizacje), 52 nowe; recenzja 2 × P1 (E23: wyłączony backend wylogowuje; P20: blokada w DevTools nie działa przy renderowaniu na serwerze) — oba potwierdzone w kodzie; 15 × P2, 2 × P3; brief generatora miał podkatalog `duplikat`, którego nie ma w załącznikach ADO (błąd architekta).
+- Rundy korekt: 1 (K1: wszystkie uwagi, 5 nowych przypadków, 4 pominięcia z powodem).
+- Koszt (raport tokenów #3090): podgląd 21,2 mln, K1 6,0 mln, recenzja 2,2 mln.
+- Znaleziska recenzji: 2 × P1 potwierdzone, obalone 0; uwaga o wyborze kilku plików → poprawka linii 82 dokumentu panelu za zgodą właściciela.
+- Defekty po odbiorze: brak; `qas.py verify` 60/60 bez różnic (nowe 258–314, aktualizacje 72, 90, 166).
+- Wymagane testy i dowody: `qas.py lint` 0 błędów; pliki testowe w załącznikach #3168.
+- Cały cykl #3090 i #3168 (raport tokenów): Claude 200,6 mln (Opus architekt 116,9 mln, Sonnet 83,5 mln, Haiku 0,2 mln), Spark 166,5 mln, Codex 15,8 mln, Gemini 6,1 mln, razem 389,0 mln.
