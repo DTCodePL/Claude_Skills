@@ -1102,6 +1102,39 @@ Pewność średnia. Role Neona mają lokalne wyniki z recenzji niskiej stawki i 
 >
 > Pozostałe zmiany usuwają tylko „konto A” albo „na koncie A” (bramka Figmy, reguły 3, 4, 13 i 14, recenzent dodatkowy, wiersz QA Sphere „Gemini A”) i „konta A, B i C” z listy rodzin.
 
+## Gemini jako rezerwa o małej puli — 2026-12-02
+
+**Powód.** Właściciel potwierdził, że konta B i C nie wrócą, i zwrócił uwagę, że po przeniesieniu ich ról na Neona jedno konto może nie udźwignąć całości. Rekordy `worker-status` (`gemini-*.json`) to potwierdzają:
+- konto A w ostatnim oknie tygodniowym (26.11 11:04 → 29.11 22:26, 429 „Individual quota reached. Resets in 84h38m”) wykonało ~50 przebiegów, w tym 36 Neon `high` z zapisem (512 min), i wyczerpało tydzień;
+- konta B i C w tygodniu 2026-W49 (od 30.11 do rana 2.12) wykonały ~98 przebiegów Hydrogen `high`/`xhigh`, a w 2026-W47 ~180 przebiegów Flash `high`, prawie wyłącznie recenzje i research w odczycie;
+- AA (2026-11-24): Neon `xhigh` / `high` / `medium` / `low` — indeks 61,4 / 59,6 / 54,9 / 44,1, koszt zadania 6,44 / 3,74 / 1,90 / 0,75 $, a pula Google liczy koszt tokenów;
+- `[pule]` 2.12 rano: Codex tydzień 2 % (reset 9.12), Muse tydzień 7 %, Claude tempo +23 pp, Gemini zablokowane do 3.12 12:04.
+
+**Decyzja architekta.** Gemini 4 Neon staje się rezerwą o małej puli, w tej kolejności: próba G4 i Carbon; recenzja jako trzecia rodzina, gdy Spark i Sol odpadają (rodzina autora, zapas Codexa na bramkę), w tym plik QA Sphere od Muse; ekran z Figmy i makieta w Figmie poza pulą Claude'a. Wolumen (fakty z repo, research, audyt dokumentów, testy, wykonawstwo bez Figmy, rutynowe recenzje) idzie do Sparka `max` i Sola `high`; Neon dostaje go tylko wtedy, gdy te linie i właściwa linia Claude'a są niedostępne. Effort najniższy wystarczający (`medium` w rutynie).
+- Niska stawka: Sol `high` przed Muse zostaje (właściciel, 2026-10-12); miejsce Neona zajmuje Spark `max`, gdy Codex nie zostawia zapasu na bramkę.
+- Średnia stawka: Spark `max` albo Sol `high` przy zapasie na bramkę; Neon `high` z rezerwy.
+- Fakty z repo: `zwiadowca` albo Spark `max` z `-Access read` (bez powłoki, więc bez historii gita). Testy według wzorca: `tester` albo Spark `max`.
+- QA Sphere: plik Muse recenzuje Neon, a przy blokadzie Gemini Sol `high` (`-Engine codex -Access read`; skill v1.17).
+- Audyt a11y bez zmian (`audytor-a11y` albo Neon `xhigh`; mały wolumen).
+
+Pewność niska: pojemność konta A to jeden pomiar okna, a lokalne recenzje Sparka `max` z ostatnich tygodni (potwierdzone P1 i P2) słabiej wspierają uzasadnienie z 2026-10-12 niż wtedy. Do obserwacji: czy Gemini dociąga tydzień do resetu przy G4 i Carbonie, liczba recenzji Sola wobec zapasu na bramkę oraz potwierdzone i obalone P0/P1 Sparka `max` w niskiej stawce. Przegląd po 10–15 recenzjach w nowym podziale.
+
+**Konta B i C usunięte.** Użytkownicy WSL `gemini2` i `gemini3` (`userdel -r`, ~3,2 GB razem z binarkami `agy`) i sekcje `wsl`, `wsl-c` w `gemini-konta.json` (kopia: `~/.claude/kopie/2026-12-02/gemini-konta.json`).
+
+**Dokumenty.** Globalny `CLAUDE.md` (budżet Gemini, macierz: Gemini, `tester`, `zwiadowca`, QA Sphere; reguły 3 i 13), sekcja „Working Mode” (20 plików), skille ADO Zebrani i MPLRT, `qasphere-test-generator` v1.17, `external-workers`, teksty `limity-hook.mjs` (Muse/Codex zamiast Muse/Gemini). Kopie sprzed zmiany: `~/.claude/kopie/2026-12-02/przed-rezerwa/`.
+
+**Zmienione reguły (CLAUDE.md przed tą zmianą, dosłownie):**
+
+> Budżet Gemini: „… 429 blokuje całą linię do resetu; 503 wrapper ponawia. | Model (effort w nazwie). |”
+>
+> Macierz, wiersz Gemini: „Neon — wykonawca bez niezmiennika (także ekran z Figmy i makieta w Figmie), recenzja niskiej i średniej stawki, research, fakty z repo, audyt dokumentów, recenzja QA Sphere”
+>
+> Macierz: „testy według wzorca dzieli ze Sparkiem `max` i Neonem (reguła 3)”; „fakty z repo (tylko odczyt; dzieli z Gemini 4 Neon, reguła 3)”; wiersz QA Sphere: „plik Muse recenzuje Gemini (odczyt) i odwrotnie”
+>
+> Reguła 3: „Kwalifikujesz go najpierw do Sparka `max`, Gemini 4 Neon (od 2026-11-24) albo krótkiego briefu Codexa (≤ 5 plików).”; „testy według istniejącego wzorca: `tester`, Spark `max` albo Gemini 4 Neon; czerwony test Buga zostaje u `tester`;”; „fakty z repo: `zwiadowca` albo Gemini 4 Neon (effort per brief, tylko odczyt, wynik ze ścieżką i linią);”
+>
+> Reguła 13: „**Niska stawka:** preferujesz Sola `high` albo Gemini 4 Neon `high` przed Muse (właściciel, 2026-10-12: Spark zgłaszał najwięcej P0/P1 do obalenia, a tygodniowa pula Muse jest cenna). Codexa wybierasz, gdy `[pule]` zostawia zapas na bramkę.”; „dla średniej stawki Spark `max` albo Gemini 4 Neon `high` (właściciel, 2026-11-24).”
+
 ---
 
 ## Część 3 — globalny CLAUDE.md z 2026-11-05 sprzed drugiej diety (dosłownie)

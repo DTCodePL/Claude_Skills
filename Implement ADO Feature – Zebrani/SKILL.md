@@ -602,16 +602,16 @@ liczby/kosztu korekt, czasu do akceptacji i wiarygodnego sygnału dostępności.
 Złożoność, niepewność/nowość briefu oraz jego zależności wpływają też na
 dobór natywnego effortu.
 **Brief bez Figmy i bez niezmiennika — najpierw poza pulą Claude'a** (od
-2026-11-01, reguła 3): kwalifikujesz go najpierw do Sparka `max`, Gemini 4
-Neon (od 2026-11-24) albo krótkiego briefu Codexa (≤ 5 plików);
+2026-11-01, reguła 3): kwalifikujesz go najpierw do Sparka `max` albo krótkiego
+briefu Codexa (≤ 5 plików), Gemini 4 Neon tylko z rezerwy (od 2026-12-02);
 `wykonawca` (Sonnet) dostaje go tylko z powodem zapisanym w briefie —
 potrzebny kontekst sesji, linia Muse/Gemini/Codex niedostępna albo bez
 zapasu, lokalny wynik archetypu przemawia za Sonnetem. Recenzja innej
 rodziny i odbiór architekta bez zmian. **Pracę pomocniczą też rozkładasz**
 (właściciel, 2026-11-24: używać także innych silników, nie przenosić całej
-pracy z Claude'a): testy według wzorca — `tester`, Spark `max` albo Neon
+pracy z Claude'a): testy według wzorca — `tester` albo Spark `max`
 (czerwony test Buga zostaje u `tester`); fakty z repo — `zwiadowca` albo
-Gemini 4 Neon (odczyt, `ścieżka:linia`);
+Spark `max` w odczycie (bez powłoki, `ścieżka:linia`);
 delegowany audyt a11y — `audytor-a11y` albo Neon `xhigh` (odczyt, inna
 rodzina niż autor audytowanego kodu). **Tempo tygodnia**
 (reguła 2, podgląd do 2026-11-08): przy wyprzedzeniu tempa w linii
@@ -692,13 +692,13 @@ plan dzielisz drobniej. W #2913 trzy kontynuacje kosztowały ok. 1,7 h.
 | `wykonawca-sonnet-xhigh` — Sonnet 5.5 `xhigh` (próba C2 od 2026-11-01) | pliki niosące niezmiennik high-stakes wyłącznie jako ramię próby, naprzemiennie z `wykonawca-opus` | poza próbą nie dostaje briefów; ta sama para recenzenta co Opus, bramka Sol `max` bez zmian; rodzina Claude — nie recenzuje Claude'a |
 | `koordynator-fali` — Sonnet 5.5 `high` (pilotaż D od 2026-11-01) | wykonanie pakietu fali napisanego przez architekta: uruchomienie briefów, walidacja diffu i cichych sprawdzeń, recenzje, obalanie P0/P1, korekty, raport | bez kodu, bez zmiany decyzji, bez fal z plikami niezmiennika; odbiór fali (pełne lint/test/build) zostaje u architekta; rodzina Claude |
 | Muse (`-Engine spark`) — para per archetyp briefu od 2026-10-25 (reguła 8 globalnego `CLAUDE.md`; dwa szczeble kosztu: Spark contributor ~0,045 % tygodnia na przebieg `max`, Wonder ~3,2 % (≈ 70 Sparków) — tryb contributor go nie obejmuje): `muse-wonder-full-1.0-contributor` `max` tylko wyjątek CZERWONEGO i recenzja fali plików niezmiennika, w limicie Wondera egzekwowanym przez wrapper (10 przebiegów w tygodniu, 3 w dniu; obejście tylko `-WonderPowod` dla krytycznego briefu, z meldunkiem dla użytkownika); `muse-wonder-1.0-contributor` bez archetypu (liczy się do limitu jak Full); `muse-spark-1.3-contributor` `max` — pozostała implementacja, złożony brief bez niezmiennika, testy, dokumentacja, audyt SCSS, QA Sphere (także w funkcji high-stakes), korekty, recenzja niskiej i średniej stawki; Spark `high` — przeglądarka `pwcli`, PRE; para wyższa tylko z powodem w briefie; limit tygodniowy (reset pon. 00:00 UTC) — odczyt `muse usage --json` w `[pule]` (`minimal|low|medium|high|xhigh|max`; `none` i `ultra` wrapper odrzuca — `ultra` ma zamkniętą bramkę i biegnie jako `xhigh`); Wonder i Spark to jedna rodzina | natywnie na Windows (`-MuseHost windows`, zawsze `--no-foreign-personal-context`; WSL — tryb awaryjny); `-Access write`: Node/dotnet, pętla własnych testów, przeglądarka przez `pwcli`; `-Access read`: audyt i recenzja | bez MCP na stałe (właściciel, 2026-11-26): brief wymagający MCP (ADO, Figma, Playwright MCP, QA Sphere, Mikrus) kwalifikujesz do innej linii; high-stakes tylko w zachowanym wyjątku blokady hooka; bez gita i `npm install`; bez limitu slotów, ale rozłączne cele |
-| Gemini — `agy`, effort zakodowany w sufiksie identyfikatora; jedno konto Google AI Pro na Windows (konta B i C utracone 2026-12-02): `gemini-4-neon-low/medium/high/xhigh`, `gemini-3.8-flash-*`, `claude-sonnet-5-5-high` tylko w próbie CA; Hydrogen i Orchestrator poza routingiem | zapis i pętla lint/test na Windows, MCP ADO, Playwright, Angular, QA Sphere, Mikrus, Figma, odczyt `D:\projects\DTCode` i WWW; Gemini 4 Neon — wykonawca bez niezmiennika (także ekran z Figmy i makieta w Figmie), recenzja niskiej i średniej stawki, research, fakty z repo, audyt dokumentów, recenzja QA Sphere, w próbie G4 recenzja plików niezmiennika (`xhigh`) | nigdy pisanie plików niezmiennika; ścieżki absolutne, jawny odczyt `AGENTS.md`, zakaz powłoki w briefie recenzji zgodnie z `external-workers`; Gemini to jedna rodzina (Claude przez `agy` — rodzina Claude); zapis, Figma, recenzje i próby biorą z jednej puli — stan w linii `[pule]`, wrapper odmawia startu przy zapisanej blokadzie 429 |
+| Gemini — `agy`, effort zakodowany w sufiksie identyfikatora; jedno konto Google AI Pro na Windows (konta B i C utracone 2026-12-02): `gemini-4-neon-low/medium/high/xhigh`, `gemini-3.8-flash-*`, `claude-sonnet-5-5-high` tylko w próbie CA; Hydrogen i Orchestrator poza routingiem | zapis i pętla lint/test na Windows, MCP ADO, Playwright, Angular, QA Sphere, Mikrus, Figma, odczyt `D:\projects\DTCode` i WWW; Gemini 4 Neon — rezerwa o małej puli (od 2026-12-02), w tej kolejności: próba G4 (`xhigh`, pliki niezmiennika) i Carbon; recenzja jako trzecia rodzina, gdy Spark i Sol odpadają, w tym plik QA Sphere od Muse; ekran z Figmy i makieta w Figmie poza pulą Claude'a; wolumen (fakty z repo, research, audyt dokumentów, testy, wykonawstwo bez Figmy, rutynowe recenzje) tylko, gdy Spark, Sol i właściwa linia Claude'a są niedostępne; effort najniższy wystarczający (`medium` w rutynie) | nigdy pisanie plików niezmiennika; ścieżki absolutne, jawny odczyt `AGENTS.md`, zakaz powłoki w briefie recenzji zgodnie z `external-workers`; Gemini to jedna rodzina (Claude przez `agy` — rodzina Claude); zapis, Figma, recenzje i próby biorą z jednej puli — stan w linii `[pule]`, wrapper odmawia startu przy zapisanej blokadzie 429 |
 | Codex — `gpt-6.2-sol` (`low|medium|high|xhigh|max|ultra`; Terra poza routingiem od 2026-11-25 — reguła 7), `gpt-6-luna` (`low|medium|high|xhigh|max`) | implementacja, testy, research, audyt/recenzja; Figma (ekran z Figmy, makieta przez `use_figma`) i Playwright po potwierdzeniu dostępu w konkretnej sesji; `-Mode review` do odczytu | pełnoprawny kandydat, porcje ≤ 5 plików (implementacja/testy; recenzji nie dzielisz — bramka końcowa czyta cały diff w jednym przebiegu); nie zastępuje Opusa na high-stakes; nie recenzuje własnej rodziny; research bez poleceń powłoki; najmniejsza pula (Plus), zapas z `[pule]` — w funkcji high-stakes tylko krótkie briefy bez niezmiennika (≤ 5 plików, effort ≤ `high`) przy zapasie tygodnia na bramkę, po limicie przed bramką brak kolejnych briefów tej funkcji |
-| `tester` — Haiku 5.5 `xhigh` (od 2026-10-13, po próbie z reguły 14 globalnego `CLAUDE.md`; wcześniej Sonnet 5.5 `medium`) | speci Vitest / AXE / xunit; czerwony test Buga; testy według wzorca dzieli ze Sparkiem `max` i Neonem (reguła 3) | test przed łatką i bez edycji przez autora łatki; odrębne briefy testu i łatki; obowiązuje hook |
+| `tester` — Haiku 5.5 `xhigh` (od 2026-10-13, po próbie z reguły 14 globalnego `CLAUDE.md`; wcześniej Sonnet 5.5 `medium`) | speci Vitest / AXE / xunit; czerwony test Buga; testy według wzorca dzieli ze Sparkiem `max` (reguła 3) | test przed łatką i bez edycji przez autora łatki; odrębne briefy testu i łatki; obowiązuje hook |
 | `mechanik` — Haiku 5.5 `low` | pojedyncze klucze i18n, rename, przeniesienie pliku | mechaniczne drobiazgi, nie implementacja wysokiej stawki |
-| `zwiadowca` — Haiku 5.5 `low` | fakty z repo przed decyzją; dzieli z Gemini 4 Neon (reguła 3) | tylko odczyt |
+| `zwiadowca` — Haiku 5.5 `low` | fakty z repo przed decyzją; dzieli ze Sparkiem w odczycie (reguła 3) | tylko odczyt |
 | `audytor-a11y` — Opus `high` | delegowany audyt kontrastu/fokusu/tokenów; dzieli z Gemini 4 Neon `xhigh` (reguła 3) | audyt, nie przejęcie implementacji |
-| QA Sphere — autor Muse: Spark 1.3 `max`, także w funkcji high-stakes (od 2026-10-25); Gemini `-Access write`, gdy Muse zajęty albo z limitem | plik podglądu wg `qasphere-test-generator` | recenzja: plik Muse → Gemini `-Access read`, plik Gemini → Muse `-Access read`; publikacja/poprawki/weryfikacja przez architekta skryptem `qas.py`; sesja nie pisze przypadków i nie woła `create_test_case` / `update_test_case` |
+| QA Sphere — autor Muse: Spark 1.3 `max`, także w funkcji high-stakes (od 2026-10-25); Gemini `-Access write`, gdy Muse zajęty albo z limitem | plik podglądu wg `qasphere-test-generator` | recenzja: plik Muse → Gemini 4 Neon `-Access read` (przy blokadzie Gemini Sol `high`), plik Gemini → Muse `-Access read`; publikacja/poprawki/weryfikacja przez architekta skryptem `qas.py`; sesja nie pisze przypadków i nie woła `create_test_case` / `update_test_case` |
 | bramka końcowa — `gpt-6.2-sol` `max` (od 2026-10-05, zamiast Astry) | cały feature high-stakes po recenzjach fal; przy dużym diffie osobno FE i BE — równolegle przy zapasie okna 5 h Codexa w `[pule]`, inaczej sekwencyjnie | bramka z Fazy 4b; niezależna wobec plików niosących niezmiennik (pisze je Opus); nie zastępuje recenzji fal, także dla plików bez niezmiennika pisanych przez Codex |
 
 **Preferencje jakościowe — nie hard gates.** Dotychczasowe wyniki recenzji
@@ -978,14 +978,16 @@ w briefie recenzenckim. Sol jest kandydatem bez czekania na limit, ale
 nie recenzuje kodu rodziny Codexa; Muse nie recenzuje Muse, Gemini
 Gemini (Claude przez `agy` to rodzina Claude). Fable nie recenzuje (ta sama rodzina co Sonnet i Opus).
 Przy niskiej stawce preferujesz Sola `high` (tylko,
-gdy `[pule]` pokazuje zapas tygodnia Codexa na bramkę) albo Gemini 4 Neon
-`high` przed
+gdy `[pule]` pokazuje zapas tygodnia Codexa na bramkę) przed
 Muse (mniej zawyżonych P0/P1 do obalenia — zmierzone na Sparku 1.3,
-decyzja właściciela 2026-10-12 — oraz tygodniowa pula Muse); przy wyższej
+decyzja właściciela 2026-10-12 — oraz tygodniowa pula Muse); bez
+zapasu Codexa Spark `max`, a Gemini 4 Neon `high` tylko z rezerwy
+(od 2026-12-02); przy wyższej
 stawce Muse jest kandydatem z parą z tabeli reguły 8: Wonder Full `max`
 dla plików niezmiennika (w limicie Wondera; w próbie G4 naprzemiennie
-z Gemini 4 Neon `xhigh`), Spark `max` albo Gemini 4 Neon `high` dla
-średniej stawki (od 2026-11-24; wcześniej sam Spark `max`). **Recenzent dodatkowy**
+z Gemini 4 Neon `xhigh`), Spark `max` albo Sol `high` (przy zapasie na bramkę) dla
+średniej stawki, Gemini 4 Neon `high` z rezerwy (od 2026-12-02;
+od 2026-11-24 Neon był na równi, wcześniej sam Spark `max`). **Recenzent dodatkowy**
 (właściciel, 2026-11-24, reguła 13): cały diff feature'a wysokiej stawki
 czyta dodatkowo Gemini 4 Carbon `high` (`-Access read`), raz,
 po recenzjach fal i poprawkach, przed bramką Sol, FE i BE osobno;
