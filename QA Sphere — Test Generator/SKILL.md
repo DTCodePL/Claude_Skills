@@ -12,9 +12,9 @@ version: 1.18
 >
 > **Changelog**
 >
-> - **1.18** — konto Gemini B wróciło (2026-12-02): recenzja Gemini pliku Muse idzie bez parametru konta
->   na konto B w WSL (Neon, odczyt); przy blokadzie B — konto A z `-GeminiHost windows -GeminiPowod`,
->   przy blokadzie obu kont Sol `high` (`-Engine codex -Access read`).
+> - **1.18** — konto Gemini B wróciło (2026-12-02), ale ma wyłącznie Hydrogen: recenzja pliku Muse
+>   Neonem idzie dalej bez parametru konta na konto A (wrapper kieruje tam Neona sam); przy blokadzie A
+>   Sol `high` (`-Engine codex -Access read`).
 > - **1.17** — jedno konto Gemini, jedna pula (2026-12-02): przy blokadzie Gemini plik Muse recenzuje
 >   Sol `high` (`-Engine codex -Access read`); recenzja krzyżowa innej rodziny bez zmian.
 > - **1.16** — jedno konto Gemini (2026-12-02): konta B i C utracone, recenzja Gemini pliku Muse idzie

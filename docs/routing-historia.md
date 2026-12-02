@@ -1225,11 +1225,11 @@ Plan pomiaru: co tydzień `pula_tygodnie.py` (pp per grupa: architekt, Sonnet be
 
 ## Konto Gemini B wraca — 2026-12-02
 
-Rano 2.12 konta B i C uznano za utracone; użytkowników `gemini2` i `gemini3` usunięto, wrapper zszedł do jednego konta. Po południu właściciel: „nie potrzebnie usunęliśmy”. Adres dawnego konta C ma Gemini 4 Hydrogen i Neon. Wrócił jako **B** (WSL `gemini2`, tylko odczyt, bez MCP, `agy` 1.5.22); konto C nie istnieje.
+Rano 2.12 konta B i C uznano za utracone; użytkowników `gemini2` i `gemini3` usunięto, wrapper zszedł do jednego konta. Po południu właściciel: „nie potrzebnie usunęliśmy”. Adres dawnego konta C wrócił jako **B** (WSL `gemini2`, tylko odczyt, bez MCP, `agy` 1.5.22); konto C nie istnieje. Właściciel widział na jednym z kont Hydrogen i Neon, ale `agy models` na B po zalogowaniu pokazał wyłącznie Hydrogen (`low`–`xhigh`).
 - Użytkownik i konfiguracja odtworzone skryptem `~/.claude/kopie/2026-12-02/gemini2/instaluj.sh`; strażnik `dtcode-guard-ro.sh` dosłownie z sesji 2.11.
-- Wrapper przywrócony z kopii trzech kont i oczyszczony z C. Neon wypadł z listy modeli tylko-A, więc odczyt Neonem bez `-GeminiHost` idzie na B. Tylko-A: Carbon, Orchestrator, Claude przez `agy`.
+- Wrapper przywrócony z kopii trzech kont i oczyszczony z C. Tylko-A: Neon, Carbon, Orchestrator, Claude przez `agy`; bez `-GeminiHost` idą na A także przy odczycie. Domyślny model wrappera: Hydrogen `low` (jest na obu kontach).
 - `[pule]` pokazuje `Gemini: A …, B …`.
-- Skutek dla drabiny: recenzje, fakty, research, G4 i Carbon nie zjadają puli A, która zostaje na zapis, Figmę i MCP.
+- Skutek dla drabiny: na B idą tylko odczyty Hydrogenem `low` (proste fakty z repo). Recenzje Neonem, research, G4 i Carbon dalej biorą z puli A. Sonda 2.12 (`gemini-20261202-115348-66756`): B odpowiada, 7 s.
 
 ---
 
