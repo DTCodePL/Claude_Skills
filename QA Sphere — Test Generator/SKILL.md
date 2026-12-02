@@ -2,16 +2,19 @@
 name: qasphere-test-generator
 description: Generuje kompletny zestaw test case'ów (happy + negative paths, dążąc do 100% pokrycia przypadków użycia) na podstawie wykonanego zadania/feature'a — najpierw przegląda przypadki, które już są w QA Sphere w obszarze zmiany (zostaje / aktualizacja / `[Removed]`), potem dodaje brakujące — i tworzy je bezpośrednio w QA Sphere — przez serwer MCP `qasphere`, a w środowisku bez MCP przez REST API. Test casy są po polsku, standalone, z pełnymi repro stepami (dane wejściowe, wyjściowe, instrukcje konfiguracji) tak, by wykonała je osoba widząca aplikację pierwszy raz. Skill sam mapuje repozytorium na właściwy projekt w QA Sphere. UŻYWAJ ZAWSZE, gdy user prosi o wygenerowanie test case'ów, pokrycie testowe, "testy do tego feature'a", "pokryj testami", "wrzuć testy do QA Sphere", "test casy z tego co zrobiliśmy" — nawet jeśli nie padnie słowo "skill" ani "QA Sphere" wprost, a kontekstem jest właśnie ukończone zadanie deweloperskie.
 user-invocable: true
-version: 1.17
+version: 1.18
 ---
 
-# QA Sphere — Test Generator (v1.17)
+# QA Sphere — Test Generator (v1.18)
 
 > Kanoniczna, wersjonowana wersja skilla. Źródło prawdy: `DTCodePL/Claude_Skills`.
 > Lokalnie używany jest tylko cienki loader, który pobiera ten plik z GitHuba.
 >
 > **Changelog**
 >
+> - **1.18** — konto Gemini B wróciło (2026-12-02): recenzja Gemini pliku Muse idzie bez parametru konta
+>   na konto B w WSL (Neon, odczyt); przy blokadzie B — konto A z `-GeminiHost windows -GeminiPowod`,
+>   przy blokadzie obu kont Sol `high` (`-Engine codex -Access read`).
 > - **1.17** — jedno konto Gemini, jedna pula (2026-12-02): przy blokadzie Gemini plik Muse recenzuje
 >   Sol `high` (`-Engine codex -Access read`); recenzja krzyżowa innej rodziny bez zmian.
 > - **1.16** — jedno konto Gemini (2026-12-02): konta B i C utracone, recenzja Gemini pliku Muse idzie

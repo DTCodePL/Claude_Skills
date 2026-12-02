@@ -1169,6 +1169,68 @@ Tanie stopnie najpierw przejmują pracę pomocniczą Claude'a, gdy Claude wyprze
 >
 > Reguła 13: „preferujesz Sola `high` przed Muse (…). Codexa wybierasz, gdy `[pule]` zostawia zapas na bramkę; inaczej Spark `max`. Gemini 4 Neon `high` tylko z rezerwy (macierz, od 2026-12-02).”; „dla średniej stawki Spark `max` albo Sol `high` przy zapasie na bramkę; Gemini 4 Neon `high` z rezerwy (właściciel, 2026-11-24; rezerwa od 2026-12-02).”
 
+## Pula Claude'a: pomiar i wagi limitu — 2026-12-02
+
+**Cel.** Właściciel poprosił o analizę, jak odciążyć pulę Claude'a pod architekta bez straty jakości i bez większej licencji. Pomiar z transkryptów Claude Code (sesje i subagenci). Każdą odpowiedź modelu liczę raz, po `message.id`; wcześniejsze skrypty sumowały `usage` przy każdym bloku odpowiedzi i zawyżały subagentów ok. 2,3×. Wycena cennikiem API z 2026-12-02: odczyt cache Sonneta 5.5 kosztuje 0,10 $ za 1M, czyli połowę Opusa; zapis 5 min 1,25×, zapis 1 h 2× ceny wejścia.
+
+**Kalibracja.** Ok. 12,2 $ API na 1 pp tygodnia: tydzień 22–29.11 to 1245 $ ≈ 102 pp (limit wyczerpany 27.11), bieżący tydzień do 2.12 to 879 $ wobec 72 % w hooku. Wcześniejsze 13,5–14 $ zawyżało Sonneta (stara stawka odczytu 0,20 $) i zapisy subagentów (5 min liczone jak 1 h).
+
+| Grupa (liczba przebiegów) | 22–29.11 | 29.11–2.12 (48 % tygodnia) |
+| --- | --- | --- |
+| architekt (sesje DTCode) | 61 pp | 42 pp |
+| `wykonawca` z wywołaniami Figmy | 5 pp (31) | 15 pp (100) |
+| `wykonawca` bez Figmy | 13 pp (72) | 0,6 pp (6) |
+| `wykonawca-opus` | 19 pp (47) | 6 pp (15) |
+| `koordynator-fali` | 0,6 pp (2) | 1,9 pp (10) |
+| sesje poza DTCode | 3 pp | 7 pp |
+| Haiku (`zwiadowca`, `tester`, `web-fetch`) | 0,1 pp | 0 pp |
+| razem | 102 pp | 72 pp |
+
+**Wagi limitu.** Regresja przyrostu okna 5 h (historia hooka, okna 1–2 h, 101–227 okien, R² 0,95–0,98) na koszt API trzech składników. 1 $ odczytu cache daje ok. 0,53–0,57 pp okna, zapisu 0,51–0,59, a wyjścia razem z wejściem bez cache ok. 0,75. Przedziały bootstrapu 10–90 %: odczyt 0,44–0,66, zapis 0,32–0,70, wyjście 0,57–0,94. Model z jedną wagą (sam cennik API) ma R² 0,95, więc cennik dobrze przybliża całość. Wyjście waży jednak ok. 1,3–1,4× więcej na dolar niż cache. Licznik tygodnia ma rozdzielczość 1 pp i regresja na nim się nie udaje (R² ≤ 0,47, niestabilne znaki). Przeniesienie wag okna 5 h na tydzień jest założeniem. Pomiar społeczności (r/ClaudeCode, 18.09.2026: odczyt ok. 0,027× wejścia, zapis 1 h ok. 1,2×) wskazuje ten sam kierunek, mocniej.
+
+**Architekt.**
+- Koszt API: odczyt cache 47 %, zapis 31 %, wyjście 21 %; w wagach limitu ok. 44 / 29 / 27 %.
+- Ok. 7000 żądań tygodniowo. Kontekst żądania: mediana 250 tys., p90 343 tys.; kontekst startowy sesji 87–125 tys.
+- 126 kompakcji od 22.11 (ok. 85 tygodniowo) w 10 sesjach. Wszystkie automatyczne przy ok. 368 tys.: próg `auto` dla modeli z oknem 1M to okno 400 tys. z wyzwalaczem ok. 367 tys. Ręcznych kompakcji nie było. Kontekst przyrasta średnio o ok. 3 tys. tokenów na żądanie.
+- Zapisy cache (TTL 1 h): 49 mln tokenów od 22.11 = 28,5 pp. Z tego odbudowy po przerwie > 60 min: 29 razy, 3,4 pp.
+- 48 % wywołań narzędzi to własne czytanie; czytanie daje 2/3 tekstu wyników narzędzi.
+
+**Subagenci.** Wszystkie zapisy mają TTL 5 min, zgodnie z dokumentacją Claude Code dla abonamentu. Odbudowy po przerwie > 5 min od 22.11 kosztowały 0,4 pp (`wykonawca`), 0,3 pp (`wykonawca-opus`) i 0,7 pp (`koordynator-fali`), więc TTL subagentów nie jest dźwignią. Opisy przebiegów od 22.11:
+- `wykonawca` bez Figmy: głównie ekrany FE i BE AmmoBox (CRM, witryna, maile), karty Zebrani v2 i korekty. Reguła 3 kieruje takie briefy najpierw poza pulę Claude'a.
+- `wykonawca` z Figmą: głównie makiety panelu i stron MPLRT. Ok. 1/3 to poprawki, spójność i kontynuacje; kilkanaście przebiegów to elementy ADO ze zrzutami z Figmy.
+- `wykonawca-opus`: 62 przebiegi. Poza plikami niezmiennika m.in. warstwa wizualna MiszMasz (2) i audyty Opusa po pracy Opusa (3).
+
+**Inne pule (2.12, `[pule]`).** Codex: tydzień 4 %. Muse: tydzień 7 %. Gemini zablokowane do 3.12 12:04.
+
+**Research (2.12).** Codex Sol 6.2 `high` (oficjalna dokumentacja Claude Code, praktyki społeczności) i Spark 1.3 `max` (wzorce orkiestrator–wykonawca, context engineering, recenzja krzyżowa, effort). Logi: `~/.claude/worker-status/logs/codex-20261202-110144-48500.log` i `spark-20261202-110033-62292.log`. Najważniejsze fakty:
+- zmiana `/effort` na modelach 5.5 nie zrywa cache, a zmiana modelu (także `opusplan`) zrywa;
+- próg auto-compact ustawia `/autocompact`, `CLAUDE_CODE_AUTO_COMPACT_WINDOW` albo `autoCompactWindow`; `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` przy modelach 1M podnosi domyślne okno do 1M;
+- `idleCompaction` kompaktuje po ok. 1 h bezczynności przy ≥ 200 tys.;
+- `/mcp` (`disabledMcpServers`) i `enabledPlugins` wyłączają serwery i wtyczki per projekt;
+- `BASH_MAX_OUTPUT_LENGTH` nie obejmuje `Read` i `Grep`;
+- Figma oficjalnie wspiera zapis do canvasu z Codexa;
+- warunki Google (pkt 6) dopuszczają wywołanie `agy` przez innego agenta;
+- Anthropic nie wspiera routingu Claude Code do modeli spoza Claude przez bramę (np. `claude-code-router`).
+
+**Decyzja właściciela (2.12).** „Zrób to, co będzie działało automatycznie bez mojej ingerencji i pamiętania o zmianie lub ustawieniu”. MCP zostają, bo podłączone są tylko używane. Odpadły więc dźwignie wymagające ręcznej akcji: effort per faza (`/effort`) i nowa sesja per etap. Wdrożone tego dnia (pliki źródłowe i testy: `D:\projects\DTCode\_robocze\hooki-routing\`, kopia ustawień sprzed zmiany: `~/.claude/kopie/2026-12-02/przed-hookami/`):
+- `brief-hook.mjs` (PreToolUse `Agent|Task`) odmawia startu `wykonawca` bez linku do Figmy i bez `[powód: …]` oraz `wykonawca-opus` i `wykonawca-sonnet-xhigh` bez sekcji „Pliki niezmiennika” albo `[za trudny dla Sonneta: …]`; dziennik `~/.claude/limity/brief-hook.jsonl`. Cel: 13 pp tygodnia Sonneta bez Figmy i przebiegi Opusa poza niezmiennikiem.
+- `czytanie-hook.mjs` (PostToolUse) przypomina architektowi o `zwiadowca` albo Hydrogenie `low` po ≥ 80 tys. znaków własnego czytania w 30 min (bez raportów workerów i poleceń roboczych).
+- `kompakcja-hook.mjs` (PreCompact) podaje instrukcję streszczenia: decyzje, briefy w toku, znaleziska, bez treści plików; osobna dla subagenta.
+- `autoCompactWindow` sesji 400 tys. → 300 tys.; agenci mają 400 tys. we frontmatterze (Claude Code ≥ 2.1.296), żeby strażnik kontekstu zdążył przed kompakcją.
+- Testy: 32/32 (`node --test`). Kod napisał Spark 1.3 `max` (`spark-20261202-112744-56336`), odbiór i recenzja: architekt (inna rodzina).
+
+Odrzucone: Figma → Codex (pula Plus: jeden 8-minutowy research zjadł ok. 3 % tygodnia), `opusplan` (zmiana modelu zrywa cache), routing Claude Code do modeli spoza Claude przez bramę.
+
+Plan pomiaru: co tydzień `pula_tygodnie.py` (pp per grupa: architekt, Sonnet bez Figmy, Sonnet z Figmą, Opus) i rundy korekt per archetyp w rejestrze; porównanie z tygodniem 22–29.11 (102 pp: architekt 61, Sonnet bez Figmy 13, z Figmą 5, Opus 19).
+
+## Konto Gemini B wraca — 2026-12-02
+
+Rano 2.12 konta B i C uznano za utracone; użytkowników `gemini2` i `gemini3` usunięto, wrapper zszedł do jednego konta. Po południu właściciel: „nie potrzebnie usunęliśmy”. Adres dawnego konta C ma Gemini 4 Hydrogen i Neon. Wrócił jako **B** (WSL `gemini2`, tylko odczyt, bez MCP, `agy` 1.5.22); konto C nie istnieje.
+- Użytkownik i konfiguracja odtworzone skryptem `~/.claude/kopie/2026-12-02/gemini2/instaluj.sh`; strażnik `dtcode-guard-ro.sh` dosłownie z sesji 2.11.
+- Wrapper przywrócony z kopii trzech kont i oczyszczony z C. Neon wypadł z listy modeli tylko-A, więc odczyt Neonem bez `-GeminiHost` idzie na B. Tylko-A: Carbon, Orchestrator, Claude przez `agy`.
+- `[pule]` pokazuje `Gemini: A …, B …`.
+- Skutek dla drabiny: recenzje, fakty, research, G4 i Carbon nie zjadają puli A, która zostaje na zapis, Figmę i MCP.
+
 ---
 
 ## Część 3 — globalny CLAUDE.md z 2026-11-05 sprzed drugiej diety (dosłownie)
