@@ -17262,3 +17262,37 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Wymagane testy i dowody: `qas.py lint` 0 błędów; 11 plików testowych w załącznikach #3169.
 - Lekcje: panel preprodu tylko przez proxy FE (`pre.mplrt.eu/api`), bo `api.pre.mplrt.eu` wprost daje 500 antiforgery; z tego PC `curl -4`; `pwcli fill` wypisuje wartość w echu (poprawka w `browser-check/CLI-WORKER.md`).
 - Cały cykl #3091 i #3169 (raport tokenów): Claude 171,1 mln (Opus architekt 137,7 mln, Sonnet 33,3 mln), Spark 157,5 mln, Codex 19,8 mln, Gemini 4,6 mln, razem 352,8 mln.
+
+### MPLRT #3256 — porządki techniczne list PDF: spójny odczyt i kolejność blokad (BW1, K-BW1) — 2026-12-02
+- Archetyp: współbieżność z cichym błędem w BE (wskazówki blokad w trzech zapytaniach odczytu pliku, kolejność blokad przy usuwaniu) z testami na SQL Serverze; korekta samych testów po recenzji.
+- Stawka: średnia (lista wysokiej stawki MPLRT pusta), ale brief za trudny dla Sonneta.
+- Niepewność: średnia (wariant blokad wybierał wykonawca; dawny błąd okazał się zakleszczeniem 1205 → 500, a nie parą wersja–bajty).
+- Pliki niezmiennika / pliki briefu: 5 / 5 (BW1); K-BW1 tylko testy.
+- Wykonawca (linia / model / native effort): BW1 `wykonawca-opus` / Opus 5.5 / `xhigh` [za trudny dla Sonneta]; K-BW1 Muse / `muse-spark-1.3-contributor` / `max`, zapis (testy bez niezmiennika przy tempie +30 pp).
+- Recenzent (linia / model / native effort): Muse / `muse-wonder-full-1.0-contributor` / `max`, odczyt (G4 Neon `xhigh` zablokowany: Gemini A do 03.12 12:04).
+- Dopuszczone alternatywy: wykonawca — brak (C2 nierozstrzygnięte); recenzent — Sol `high`.
+- Sygnał dostępności: Claude ŻÓŁTY (tydzień 82–84 %, tempo +29–30 pp, hook 02.12 ~21:00); Codex 5 h 21 %, tydzień 25 %; Muse 9 %; Gemini A zablokowane, B ok.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: BW1 bez kontynuacji: 67 wywołań (cel ≤ 100), ale ~235 tys. kontekstu, o ~35 tys. ponad cel 200 tys.
+- Rundy korekt: 1 (K-BW1, 944 s, tylko testy).
+- Koszt: `wykonawca-opus` BW1 50 wywołań / 8,7 mln tokenów; recenzja R-BW1 Wonder Full `max` 2,7 mln (27); K-BW1 Spark `max` 10,9 mln (73).
+- Znaleziska recenzji: R-BW1 (773 s, werdykt poprawny 0,82) 2 × P2 i 3 × P3 w testach, wszystkie potwierdzone; 0 P0/P1.
+- Defekty po odbiorze: brak znanych.
+- Wymagane testy i dowody: BE `--pelny` 771/771 po K-BW1 (SQL Server, 0 pominiętych).
+
+### MPLRT #3256 — porządki techniczne list PDF: wspólna lista FE, transfer cache, 413, token, porządki BE, audyt SCSS, przeglądarka (FE1, BP1, K-BP1, K-FE1, K-FE2, K-BE2, A1, K-FE3, W1, V1) — 2026-12-02
+- Archetyp: refaktor dwóch odebranych paneli do wspólnych komponentów z istniejącymi specyfikacjami jako wyrocznią (FE1); BE według wzorców z `AGENTS.md` (BP1); korekty po recenzjach (K-*); audyt SCSS tylko do odczytu (A1); porządki SCSS bez zmiany wyglądu z wyrocznią zrzutów przed/po (K-FE3); przejście w przeglądarce przez `pwcli` (W1); zapis wersji skryptem (V1).
+- Stawka: średnia (lista wysokiej stawki MPLRT pusta).
+- Niepewność: średnia dla FE1 (transfer cache) i BP1 (413 za `[FromForm]`); niska dla reszty.
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, zapis (FE1 1626 s, BP1 1403 s, K-BP1 556 s, K-FE1 1831 s, K-FE2 627 s, K-BE2 1271 s, K-FE3 407 s); A1 `max` odczyt (367 s + 428 s); W1 `high` przez `pwcli`, WSL (605 s); V1 `low` (25 s).
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high`, `-Mode review` (R-FE1 468 s, R-FE2 385 s, R-BE2 428 s); Gemini B / `gemini-4-hydrogen-high`, odczyt (R-FE3 164 s; przegląd 4c D4C 369 s).
+- Dopuszczone alternatywy: wykonawca — Neon `medium`/`high` od 03.12 12:04, `wykonawca` [powód]; recenzent — Neon `high`, Hydrogen `high` na B.
+- Powód wyboru: briefy bez Figmy poza pulą Claude'a przy tempie +29–31 pp; konto B najpierw dla odczytu; Gemini A zablokowane; Codex z zapasem (tydzień 25–30 %), bez bramki Sol.
+- Sygnał dostępności: Claude ŻÓŁTY (tydzień 82–85 %, tempo +29–31 pp); Codex 5 h 21–52 %, tydzień 25–30 %; Muse 6–11 %; Gemini A zablokowane do 03.12 12:04, B ok (hook 02.12 21:00–23:20).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: FE1 z 1 korektą własną architekta (2 błędy stylelint) i K-FE1 po recenzji; BP1 trafnie zatrzymał dwa założenia planu (413 dawało 400, nie 500); A1 pierwszy przebieg nieodebrany — wiadomość końcowa urwana po wstępie (7200 tok. wyjścia, 6789 rozumowania), ponowiony z wymogiem pełnego raportu; K-FE3 bez zmiany wyglądu (zrzuty 5 paneli × 6: różnice tylko z wczytywania obrazków i licznika).
+- Rundy korekt: FE 3 (K-FE1, K-FE2, K-FE3 po audycie), BE 2 (K-BP1, K-BE2); drobne korekty architekta (reguła 11): test fokusu Harmonogramu, 2 × P3 R-FE3, mapowanie 413 w Sponsorach z przeglądu 4c.
+- Koszt: Spark `max` FE1 28,3 mln (119 wywołań), K-FE1 23,7 mln (127), K-FE2 7,5 mln (59), K-FE3 2,7 mln (24), BP1 17,3 mln (92), K-BP1 5,4 mln (44), K-BE2 26,8 mln (126), A1 1,7 + 3,2 mln (ponowiony po urwanym raporcie); Spark `high` W1 7,5 mln (95); Spark `low` V1 0,2 mln; Sol `high` R-FE1 5,5 mln, R-BE2 3,9 mln, R-FE2 3,0 mln (Codex po ostatnim przebiegu: 5 h 51 %, tydzień 30 %); Hydrogen `high` B D4C 5,7 mln, R-FE3 0,9 mln; architekt Opus `xhigh` 90,0 mln (351 wywołań, 99 % odczyt cache'u) na całe zadanie.
+- Znaleziska recenzji: R-FE1 3 × P2, 3 × P3; R-FE2 1 × P2, 3 × P3; R-BE2 3 × P2, 5 × P3; R-FE3 2 × P3; wszystkie potwierdzone, 0 P0/P1. A1: 0 P1, 5 martwych reguł i 4 duplikacje przyjęte, 3 uwagi odrzucone z powodem. D4C: 153 zgodne, 1 kod odbiega, 2 braki w dokumencie.
+- Defekty po odbiorze: brak znanych. Obserwacja: `initialize-translations.spec.ts` przekracza 5 s pod obciążeniem maszyny (równoległy `browser-check`), bez obciążenia przechodzi.
+- Wymagane testy i dowody: BE `--pelny` 787/787 (SQL Server, 0 pominiętych), test 413 na prawdziwym Kestrelu czerwony bez filtra; FE `--pelny` 1801/1801, eslint, stylelint, prettier, build; W1 21/21 PASS; transfer cache bez drugich żądań na 5 stronach publicznych.
