@@ -17296,3 +17296,54 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Znaleziska recenzji: R-FE1 3 × P2, 3 × P3; R-FE2 1 × P2, 3 × P3; R-BE2 3 × P2, 5 × P3; R-FE3 2 × P3; wszystkie potwierdzone, 0 P0/P1. A1: 0 P1, 5 martwych reguł i 4 duplikacje przyjęte, 3 uwagi odrzucone z powodem. D4C: 153 zgodne, 1 kod odbiega, 2 braki w dokumencie.
 - Defekty po odbiorze: brak znanych. Obserwacja: `initialize-translations.spec.ts` przekracza 5 s pod obciążeniem maszyny (równoległy `browser-check`), bez obciążenia przechodzi.
 - Wymagane testy i dowody: BE `--pelny` 787/787 (SQL Server, 0 pominiętych), test 413 na prawdziwym Kestrelu czerwony bez filtra; FE `--pelny` 1801/1801, eslint, stylelint, prettier, build; W1 21/21 PASS; transfer cache bez drugich żądań na 5 stronach publicznych.
+
+### MPLRT #3069 i #3070 — fale 1–4: Wyniki z PDF-ami, spisem protokołów i wpisami zawodów, czytnik PDF z warstwą, panel i strona z Figmy, generator danych (BE1–BE4, FE1, FE3, FE2-1–FE2-3, BT, K-FE1, K-FE1c, K-BE1, K-BE2) — 2026-12-03
+- Archetyp: BE CRUD z domeną, e-mailem i SQL według wzorca Regulaminów (BE1–BE4); logika czytnika PDF bez Figmy (FE1); panel i strona publiczna z Figmy (FE3, FE2-1–FE2-3); generator danych .NET (BT).
+- Stawka: średnia (lista wysokiej stawki MPLRT pusta).
+- Niepewność: średnia (nowy model spisu protokołów, warstwa czytnika z historią i `#strona-n`, sugestia zawodów).
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, zapis (BE1–BE4, FE1, BT, korekty); Claude / `wykonawca` Sonnet 5.5 / `high` (FE3, FE2-1–FE2-3, Figma); fale prowadził `koordynator-fali` Sonnet 5.5 `high` (pilotaż D).
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high`, odczyt (BE1–BE4); Gemini B / `gemini-4-hydrogen-high` / odczyt (FE1, FE1b, BT, K-FE1c); Muse / Spark `max` / odczyt (FE3, FE2-1–FE2-3).
+- Dopuszczone alternatywy: wykonawca Figmy — Neon `high` od 03.12 12:04, Codex porcjami ≤ 5 plików; recenzent FE — Sol `high`.
+- Powód wyboru: briefy bez Figmy poza pulą Claude'a przy tempie +29–34 pp; Figma na Sonnecie, bo Neon zablokowany na koncie A, a Codex ma porcje ≤ 5 plików; konto B najpierw dla odczytu.
+- Sygnał dostępności: Claude ŻÓŁTY (tydzień 85–91 %, tempo +29–34 pp); Codex 5 h 21–46 %, tydzień 30–37 %; Muse 11–12 %; Gemini A zablokowane do 03.12 12:04, B ok (hook 03.12 00:10–04:30).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: FE1 z 1 P0 i 3 P1 w recenzji (K-FE1, potem K-FE1c po ponownej recenzji); BE z dwiema korektami (K-BE1 nawigacja klas, K-BE2 kolejność grup); FE3 trzy kontynuacje po progu strażnika kontekstu, FE2-1 jedna (błąd podziału: panel i strona publiczna za duże na jeden brief); fale 3 i 4 bez rund.
+- Rundy korekt: FE1 2, BE 2, FE z Figmy 0 (kontynuacje osobno); drobne korekty architekta (reguła 11) po każdej fali, m.in. `goToPage`, wyszukiwanie po zniszczeniu sesji, `N''` i `XACT_ABORT` w generatorze, kolejność wysyłki e-maila, fokus po zamknięciu warstwy.
+- Koszt (raport tokenów #3069): Spark BE1 12,9 mln, BE2 7,2 mln, BE3 28,8 mln, BE4 20,3 mln, FE1 22,3 mln, K-FE1 15,5 mln, K-FE1c 3,0 mln, BT 10,3 mln, K-BE1 2,0 mln, K-BE2 0,8 mln; `wykonawca` Sonnet razem 84,6 mln (401 wywołań, FE3 z kontynuacjami i FE2-1–FE2-3); `koordynator-fali` 36,7 mln (197 wywołań, 4 fale, szczyt kontekstu fala 3 225 tys., fala 4 208 tys.); recenzje: Sol R-BE1 3,4 mln, R-BE2 1,5 mln, R-BE3 3,1 mln, R-BE4 3,1 mln; Hydrogen R-FE1 3,4 mln, R-FE1b 1,4 mln, R-BT 0,7 mln, R-KFE1c 0,5 mln; Spark R-FE3 8,8 mln, R-FE2-1 10,1 mln, R-FE2-2 4,0 mln, R-FE2-3 8,2 mln.
+- Znaleziska recenzji: fala 1 FE1 1 × P0 i 3 × P1 potwierdzone; fale 2–4 0 × P0/P1. P2 z R-BE4 (`PdfFormFile`: dwa pliki pod `file`, surowy 400) wspólny z Regulaminami i Harmonogramem, do osobnego PBI.
+- Defekty po odbiorze: brak znanych; dwie obserwacje P3 (pasek protokołu przy wejściu z `#strona-n`, „Wróć do klas” w dwóch liniach na 360 px).
+- Wymagane testy i dowody: BE `--pelny` 1011/1011 (SQL Server, 0 pominiętych); FE `--pelny` zielone (lint, testy, build); niestabilne pod obciążeniem `initialize-translations.spec` i `load-stylesheet.spec` (ten drugi naprawiony: selektor łapał link kanoniczny).
+
+### MPLRT #3069 i #3070 — przeglądarka, audyt SCSS, dokumentacja, zgodność 4c, wersje (W1, A1, D1, 4c, D2, V1) — 2026-12-03
+- Archetyp: worker przeglądarki `pwcli` (W1); audyt SCSS (A1); dokumentacja z faktów kodu (D1, D2); przegląd zgodności dokumentacji (4c); podbicie wersji (V1).
+- Stawka: niska.
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): Muse / Spark `high` (W1, WSL), Spark `max` (A1 odczyt, D1, D2 zapis), Spark `low` (V1); Gemini B / `gemini-4-hydrogen-high` / odczyt (4c, dwa przebiegi: strona publiczna i panel).
+- Recenzent (linia / model / native effort): architekt (odbiór W1, triaż 4c, wyrywkowy diff D1 i D2); D2 bez osobnej recenzji, bo poprawiał punkty z raportu 4c innej rodziny.
+- Dopuszczone alternatywy: 4c — Sol `high`; W1 — Codex z Playwright MCP.
+- Powód wyboru: archetypy Sparka z reguły 8; konto B najpierw dla odczytu.
+- Sygnał dostępności: jak w falach 1–4.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: W1 16/19 (C3 obalone przez odtworzenie, A8 i C8 na bramę jako osobne PBI); A1 poprawny, 1 × P3 bez korekty; 4c panel 75 zgodnych, 1 nieaktualne, 10 braków, strona publiczna 122 zgodne, 3 nieaktualne, 8 braków, 1 kod odbiega (rozstrzygnięty na korzyść kodu); D2 22 punkty bez rund; browser-check architekta panel 6/6 i strona publiczna 42/42 (pierwszy przebieg z błędem scenariusza architekta).
+- Rundy korekt: 0.
+- Koszt (raport tokenów #3069): Spark W1 21,0 mln (199 wywołań), A1 2,4 mln, D1 15,7 mln, D2 21,7 mln, V1 0,2 mln; Hydrogen 4c 7,1 + 4,6 mln.
+- Znaleziska recenzji: nie dotyczy (przeglądy i audyt same są znaleziskami; wszystkie braki 4c poprawione w D2).
+- Defekty po odbiorze: brak znanych.
+- Wymagane testy i dowody: zrzuty browser-check (8 tras × 3 ekrany × 2 motywy), raport W1, dziennik dokumentacji zamknięty poza dwoma punktami do właściciela.
+
+### MPLRT #3069 i #3070 — przypadki QA Sphere: plik podglądu, recenzja w trzech przebiegach, korekta K1, publikacja — 2026-12-03
+- Archetyp: plik podglądu QA Sphere dla strony publicznej i panelu (dwa foldery, przegląd jednego istniejącego przypadku).
+- Stawka: średnia.
+- Niepewność: średnia (dane przykładowe ze skryptów SQL, wpisy zawodów tworzone przez stronę główną).
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, zapis (plik i K1).
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high`, odczyt (Neon na koncie A zablokowany do 03.12 12:04, reguła QA Sphere 1.18).
+- Dopuszczone alternatywy: recenzent — Neon `-Access read` po 12:04.
+- Powód wyboru: archetyp QA Sphere z reguły 8; recenzja innej rodziny niż Muse.
+- Sygnał dostępności: Claude ŻÓŁTY (tydzień 91 %, tempo +33 pp); Codex 5 h 0–21 %, tydzień 37–40 %; Muse 12–13 %; Gemini A zablokowane, B ok (hook 03.12 04:30–05:50).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: 42 przypadki, lint 0 błędów; autor trafnie zgłosił błędne założenie briefu (brak seedów zawodów `Script95*`). Recenzja: przebiegi 1 i 2 (79 s i 86 s) zatrzymane na uwagach do briefu przez klauzulę „ZATRZYMAJ SIĘ” szablonu; przebieg 3 (625 s) pełny po dopisaniu „recenzję pliku wykonaj do końca”. Rekomendacja do skilla QA Sphere: w szablonie briefu recenzenta uwagi do briefu zgłaszać w sekcji raportu bez przerywania recenzji pliku.
+- Rundy korekt: 1 (K1, 17 punktów triażu, 46 przypadków po korekcie).
+- Koszt (raport tokenów #3069): Spark plik 46,6 mln (166 wywołań), K1 49,8 mln (177); Sol 0,3 mln (przebieg 1) i 6,7 mln (przebiegi 2 i 3).
+- Znaleziska recenzji: 3 × P1 (2 potwierdzone: „Ostatni dzień” w formularzu Sezon, niewykonalny krok S11; 1 obalone jako konwencja wzorca Regulaminów, przeniesione do P2), 13 × P2 i 2 × P3 w większości przyjęte; pominięte z powodem tylko luki wymagające nowych danych albo zmiany konfiguracji.
+- Defekty po odbiorze: brak znanych; `qas.py verify` 46/46, 5 różnic to zapis „01.” zamiast „1.” w listach od 10 punktów przy odczycie z serwera (artefakt konwersji, treść bez zmian).
+- Wymagane testy i dowody: `qas.py lint` 0 błędów, `push --limit 1` i `verify --only`, pełne `verify`; foldery 273 i 274, seq 377–422.
