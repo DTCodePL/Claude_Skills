@@ -17347,3 +17347,56 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Znaleziska recenzji: 3 × P1 (2 potwierdzone: „Ostatni dzień” w formularzu Sezon, niewykonalny krok S11; 1 obalone jako konwencja wzorca Regulaminów, przeniesione do P2), 13 × P2 i 2 × P3 w większości przyjęte; pominięte z powodem tylko luki wymagające nowych danych albo zmiany konfiguracji.
 - Defekty po odbiorze: brak znanych; `qas.py verify` 46/46, 5 różnic to zapis „01.” zamiast „1.” w listach od 10 punktów przy odczycie z serwera (artefakt konwersji, treść bez zmian).
 - Wymagane testy i dowody: `qas.py lint` 0 błędów, `push --limit 1` i `verify --only`, pełne `verify`; foldery 273 i 274, seq 377–422.
+
+### MPLRT #3264 i #3265 — BE: jeden plik PDF na wgranie i 413 zamiast 502 przez serwer strony, dokumentacja, wersja (B1, K1, K2, D1, V1, R1, R2) — 2026-12-03
+- Archetyp: BE poprawka zachowania HTTP (globalny filtr zasobów, atrybut na 6 akcjach, testy API z SQL i testy gniazda Kestrela) według wzorca Regulaminów (B1, K1, K2); dokumentacja z decyzji planu (D1); podbicie wersji (V1).
+- Stawka: średnia (lista wysokiej stawki MPLRT pusta).
+- Niepewność: wysoka w #3265 (hipoteza o RST przy pośredniku; problem wolnego wysyłania wyszedł dopiero w e2e architekta), niska w #3264.
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, zapis, host Windows (B1, K1, K2, D1); Spark `low` (V1).
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high`, `-Mode review` (R1 po B1, R2 po K1); D1 — przegląd 4c innej rodziny i diff architekta; V1 i K2 — odbiór architekta (pełny zestaw).
+- Dopuszczone alternatywy: wykonawca — Codex Sol `high` po podziale na porcje ≤ 5 plików; recenzent — Neon `high` (A od 12:04), Hydrogen `high` (B).
+- Powód wyboru: archetyp BE Sparka z #3069 (BE1–BE4); B1 ma ponad 5 plików, więc Codex odpada jako autor; Claude ŻÓŁTY, potem CZERWONY.
+- Sygnał dostępności: Claude tydzień 93→95 %, tempo +32–33 pp (ŻÓŁTY, potem CZERWONY); Codex 5 h 5→86 %, tydzień 1→13 %; Muse 13 %; Gemini A zablokowane do 03.12 12:04, B zablokowane do 08.12 09:34 (hook 03.12 09:20–11:40).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: B1 bez STOP, test gniazda (pełne wysłanie ciała) czerwony 3/3 → zielony 3/3, 12 testów API. Przy wolnym wysyłaniu (1 MB/s, 256 KB/s) Chromium w e2e architekta dostawał jednak błąd sieci zamiast 413, wprost do API i przez oba serwery strony. Założenie briefu było niepełne: po wczesnej odpowiedzi Kestrel doczytuje ciało najwyżej 5 s. Decyzja architekta: filtr doczytuje ciało (do 4 × limit) przed 413 → K1. curl dawał fałszywe 413, bo przy wczesnej odpowiedzi przerywa wysyłanie (`Expect`). Wniosek: przy poprawkach HTTP pośrednika dowód w przeglądarce z dławieniem przed recenzją. D1 i V1 bez rund.
+- Rundy korekt: 2 (K1: wolne wysyłanie, P2 i 4 × P3 z R1; K2: 2 × P2 i 3 × P3 z R2); drobna korekta architekta (komentarz `FormTooLargeAsync`, reguła 11).
+- Koszt (raport tokenów #3264): Spark B1 13,5 mln (83 wywołania), K1 12,0 mln (83), K2 4,4 mln (43), D1 1,3 mln, V1 0,2 mln; Sol R1 2,3 mln, R2 2,2 mln.
+- Znaleziska recenzji:
+  - R1: 0 × P0/P1; P2 potwierdzone 1 (urwany multipart daje 500), obalone 1 (część z dyspozycją inną niż `form-data`); P3 potwierdzone 4.
+  - R2: 0 × P0/P1; P2 potwierdzone 2 (408 brany za zerwanie połączenia, granica 4 × limit), obalone 2 (osobny budżet czasu doczytywania, `IOException` z dysku); P3 potwierdzone 3.
+- Defekty po odbiorze: brak znanych. Ryzyko szczątkowe zgłoszone na bramie: `Content-Length` > 4 × limit przy wolnym kliencie; ciało bez `Content-Length` zależy od 5 s doczytywania Kestrela.
+- Wymagane testy i dowody: BE `--pelny` 1037/1037 (SQL Server, 0 pominiętych). e2e dev: curl 413/400/200 oraz 502 przy wyłączonym BE; Chromium 413 w 9/9 wariantach (5194, 4000, 4201 × bez dławienia, 1 MB/s, 256 KB/s). Preprod po wdrożeniu.
+
+### MPLRT #3264 i #3265 — zgodność dokumentacji 4c (4c) — 2026-12-03
+- Archetyp: przegląd zgodności dokumentacji z kodem, tylko odczyt, bez MCP.
+- Stawka: niska.
+- Niepewność: niska (4 wiersze zmian dokumentacji, 5 plików produkcyjnych).
+- Wykonawca (linia / model / native effort): Gemini A / `gemini-4-neon-low` / odczyt.
+- Recenzent (linia / model / native effort): triaż architekta.
+- Dopuszczone alternatywy: Hydrogen `medium`/`high` na B (zablokowane do 08.12 09:34); Sol `high` (Codex 5 h 86 %).
+- Powód wyboru: drabina Gemini (audyt dokumentów → Neon `low`); B zablokowane; Muse był autorem D1, więc odpada jako ta sama rodzina; Codexowi brakowało okna 5 h, bo R1 i R2 zbiegły się z jego wzrostem z 5 % do 86 %.
+- Sygnał dostępności: Gemini A ok od 12:04 (hook 03.12 12:06); B zablokowane; Codex 5 h 86 %.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: 40 zgodnych w 10 sekcjach, 0 rozbieżności, 104 s. Recenzent sam znalazł właściwe `MPLRT/AGENTS.md` i `INSTRUKCJA-DLA-AI.md`, choć brief błędnie wskazał `Dokumentacja\AGENTS.md`. Na przyszłość brief 4c dla MPLRT podaje `Dokumentacja\MPLRT\AGENTS.md`.
+- Rundy korekt: 0.
+- Koszt (raport tokenów #3264): Neon `low` 0,6 mln (9 wywołań).
+- Znaleziska recenzji: nie dotyczy; uwagi do briefu potwierdzone (ścieżka `AGENTS.md`, brak id dwóch ekranów, odesłanie Wyników leży w „Uzupełnieniach z wdrożenia”).
+- Defekty po odbiorze: brak znanych.
+- Wymagane testy i dowody: macierz z `plik:linia`; wyrywkowe sprawdzenie architekta (`domena-i-hosting.md:30` wobec `server.ts:75-80`).
+
+### MPLRT #3264 i #3265 — przypadki QA Sphere: plik podglądu i recenzja (Q1, RQ1) — 2026-12-03
+- Archetyp: plik podglądu QA Sphere dla poprawki serwera bez zmian UI; przegląd 129 istniejących przypadków w pięciu folderach.
+- Stawka: średnia.
+- Niepewność: niska (panel bez zmian; nowe zachowanie osiągalne tylko z pominięciem panelu).
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max`, zapis, `-MuseHost windows`.
+- Recenzent (linia / model / native effort): Gemini A / `gemini-4-neon-medium` / odczyt.
+- Dopuszczone alternatywy: recenzent — Sol `high` (Codex 5 h 96 %, więc nie); wykonawca — Neon, gdy Muse zajęty.
+- Powód wyboru: archetyp QA Sphere z reguły 8; recenzja QA Sphere na drabinie Gemini to Neon `medium`; B zablokowane do 08.12.
+- Sygnał dostępności: Claude CZERWONY (tydzień 95 %, tempo +32 pp); Codex 5 h 96 %, tydzień 15 %; Muse 13 %; Gemini A ok, B zablokowane (hook 03.12 13:20–13:45 czasu lokalnego).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: 129 × zostaje, 1 nowy przypadek (N1, `fetch` z konsoli: 413 i 400), lint 0 błędów, 541 s. Autor słusznie pominął N2 z briefu: w dev `proxy.conf.js` nie ma obsługi błędu, więc 502 przychodzi bez `code` `BACKEND_UNAVAILABLE` (ten kształt daje tylko `src/server.ts`). Błąd briefu architekta, potwierdzony odczytem `proxy.conf.js`.
+- Rundy korekt: 0 (jedna drobna korekta architekta, reguła 11: pominięcie w `coverage.skipped`).
+- Koszt (raport tokenów #3264): Spark 9,8 mln (74 wywołania); Neon `medium` 1,4 mln (12), 219 s.
+- Znaleziska recenzji: 1 × P0 obalone (ponowna deklaracja `const` w konsoli Chrome; sprawdzone w Chromium 159 przez CDP `Runtime.evaluate` z `replMode`: dwa kolejne wklejenia z `const` bez błędu); 1 × P2 potwierdzone (brak uszkodzonego formularza i podmiany w `coverage.skipped`), poprawione przez architekta.
+- Defekty po odbiorze: brak znanych.
+- Wymagane testy i dowody: `qas.py lint` 0 błędów, `folders`, `push --limit 1`, `verify --only N1`, pełne `verify` 1/1 bez różnic; folder 270, seq 423.
