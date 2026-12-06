@@ -12433,6 +12433,108 @@ który kolejne wpisy mają potwierdzić albo obalić.
 - Wymagane testy i dowody: wyszukanie znaczników i fraz „do potwierdzenia” (0), skrypt odnośników na 23 plikach, rewizje PBI
 - Uwagi do pakietu: brief zatwierdzenia powinien obejmować zdania opisujące propozycje (legendy, „do potwierdzenia”) i całą decyzję źródłową, nie tylko znaczniki
 
+### MPLRT-F1-BE (parser warstwy tekstowej PDF, reguły kontroli i narzędzie pomiarowe BE) — 2026-12-04
+- Archetyp: Algorytmika / Logika + Backend .NET + Testy jednostkowe (pliki niezmiennika: brak — lista MPLRT pusta)
+- Stawka: średnia
+- Niepewność: wysoka
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max` (`-MuseHost windows`, `-Access write`)
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high` (`-Access read`)
+- Dopuszczone alternatywy: Gemini 4 Neon `high`; Codex `gpt-6.2-sol` `high` (Claude zablokowany przez właściciela)
+- Powód wyboru: duża praca algorytmiczna w .NET + dedykowane narzędzie pomiarowe; ochrona okna 5 h Codexa pod recenzję
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse `nieznany` (aktywny), Codex `znany`, Gemini A `znany`, Claude `zablokowany` (2026-12-04 11:20 CET)
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: wymagane korekty (11 potwierdzonych znalezisk z recenzji Codex Sol `high`)
+- Rundy korekt: 1 (`F1-BE-K1` na Muse Spark 1.3 `max`)
+- Czas do akceptacji: ok. 35 min
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): potwierdzone 11 (P1–P3: kontynuacja bez tabeli, R5 jednowierszowe/wielowierszowe, wielostronicowe R6, sufiks literowy, fallback kotwicy, priorytet i przepełnienie R3, słownik R4, `StartPage`, `CropBox`/wyjątki PdfPig, manifest benchmarku); odrzucone 0
+- Defekty po odbiorze: brak
+- Wymagane testy i dowody: `fala-odbior.py` OK (25 plików), 85/85 testów jednostkowych, pomiar na zbiorze testowym i archiwalnym (0 błędnych spisów opublikowanych)
+
+### MPLRT-F1-FE (odświeżanie stanu szczegółów po podmianie pliku w panelu FE) — 2026-12-04
+- Archetyp: Frontend Angular / serwis stanu + test Vitest (pliki niezmiennika: brak)
+- Stawka: niska
+- Niepewność: niska
+- Wykonawca (linia / model / native effort): Codex / `gpt-6.2-sol` / `medium` (`-Access write`)
+- Recenzent (linia / model / native effort): Gemini / `gemini-4-neon-medium` / `medium` (`-Access read`)
+- Dopuszczone alternatywy: Muse Spark 1.3 `max`, Gemini 4 Neon `medium` (Claude zablokowany)
+- Powód wyboru: mała, izolowana zmiana logiki stanu FE (2 pliki) z równoległą recenzją innej rodziny
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Codex `znany`, Gemini A `znany`, Claude `zablokowany` (2026-12-04 11:20 CET)
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: zaakceptowano (recenzja: poprawny, pewność 0,95, 0 znalezisk)
+- Rundy korekt: 0
+- Czas do akceptacji: ok. 12 min
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): potwierdzone 0, odrzucone 0
+- Defekty po odbiorze: brak
+- Wymagane testy i dowody: `fala-odbior.py --pelny` FE (`eslint`, `stylelint`, `prettier`, 268/268 plików testowych, `npm run build`), `browser-check` 24/24 PASS
+
+### MPLRT-F1-DOC (aktualizacja dokumentacji technicznej i biznesowej — 5 plików) — 2026-12-04
+- Archetyp: Dokumentacja produktowa i techniczna (pliki niezmiennika: brak)
+- Stawka: średnia
+- Niepewność: średnia
+- Wykonawca (linia / model / native effort): Gemini / `gemini-4-neon-medium` / `medium` (`-Access write`)
+- Recenzent (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max` (`-MuseHost windows`, `-Access read`)
+- Dopuszczone alternatywy: Muse Spark 1.3 `max`, Codex Sol `medium` (Claude zablokowany)
+- Powód wyboru: praca tekstowa rozłączna z kodem BE i FE w tej samej fali
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Gemini A `znany`, Muse `nieznany`, Claude `zablokowany` (2026-12-04 11:20 CET)
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: wymagane korekty (4×P1: duplikacja techniki między RB a AT, luka o podmianie, nieaktualne zdanie w UI)
+- Rundy korekt: 2 (pierwsza korekta zatrzymała się na klauzuli STOP wykrywając sprzeczność briefu architekta; druga czysta)
+- Czas do akceptacji: ok. 25 min
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): potwierdzone 4×P1 (recenzja F1-DOC) + 7 drobnych (Faza 4c: 2×`dokument nieaktualny`, 5×`brak w dokumencie`, 0×`kod odbiega`, 0×`brak w kodzie`); odrzucone 0
+- Defekty po odbiorze: brak
+- Wymagane testy i dowody: kontrola 127 linków wewnętrznych (0 martwych), macierz zgodności Fazy 4c
+
+### MPLRT-F2a-BE (integracja zapisu, powiadomień e-mail i handlerów zapisu BE) — 2026-12-04
+- Archetyp: Backend API / Persistence / Messaging + testy integracyjne SQL (pliki niezmiennika: brak)
+- Stawka: średnia
+- Niepewność: średnia
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max` (`-MuseHost windows`, `-Access write`)
+- Recenzent (linia / model / native effort): Gemini / `gemini-4-neon-high` / `high` (`-Access read`)
+- Dopuszczone alternatywy: Gemini 4 Neon `high`, Codex Sol `high` (Claude zablokowany)
+- Powód wyboru: naturalna kontynuacja po F1-BE (29 plików, porządek blokad SQL i szablony wiadomości) z niezależną recenzją Gemini
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse `nieznany`, Gemini A `znany`, Claude `zablokowany` (2026-12-04 12:15 CET)
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: zaakceptowano z 2 drobnymi P3 (recenzja: poprawny, pewność 0,90, 0×P0–P2)
+- Rundy korekt: 0 briefów korekty (2 drobiazgi P3 poprawione przez architekta wg reguły 11)
+- Czas do akceptacji: ok. 22 min
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): potwierdzone 2×P3 (jawna straż `Rejected` w mapperze, nieużywany `using` w fabryce testowej); odrzucone 0
+- Defekty po odbiorze: brak
+- Wymagane testy i dowody: `fala-odbior.py --pelny` BE z SQL Serverem (1 237/1 237 zielone), 8/8 testów po poprawce P3
+
+### MPLRT-F2b-BE (usługa przeliczania w tle, HostedService i polecenie CLI BE) — 2026-12-04
+- Archetyp: Backend / BackgroundService / CLI / współbieżność SQL + testy integracyjne (pliki niezmiennika: brak)
+- Stawka: średnia
+- Niepewność: średnia
+- Wykonawca (linia / model / native effort): Gemini / `gemini-4-neon-high` / `high` (`-Access write`)
+- Recenzent (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max` (`-MuseHost windows`, `-Access read`; po przekwalifikowaniu — pierwotnie Codex Sol `high`, zablokowany limitem 5 h)
+- Dopuszczone alternatywy: Muse Spark 1.3 `max`, Codex Sol `high` (zablokowany o 13:17 CET; Claude zablokowany)
+- Powód wyboru: równomierne rozłożenie pracy między rodziny; przekwalifikowanie recenzji z Codexa na Muse po rzeczywistym komunikacie limitu 5 h
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Gemini A `znany`, Codex `zablokowany` (komunikat limitu 5 h do 14:27 CET, 2026-12-04 13:17 CET), Muse `nieznany`, Claude `zablokowany`
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: wymagane korekty (1×P1 odporność pętli i `finally`, 1×P2 spekulacyjna opcja konfiguracji, 2×P3)
+- Rundy korekt: 1 (`F2b-BE-K1` na Gemini 4 Neon `high`, 4 pliki)
+- Czas do akceptacji: ok. 30 min
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): potwierdzone 1×P1, 1×P2, 2×P3; sporne 1×P3 (nieświeża nazwa po równoczesnym rename — zostawione bez zmian); odrzucone 0
+- Defekty po odbiorze: brak
+- Wymagane testy i dowody: pełny build i testy BE z SQL Serverem (1 268/1 268, 0 ostrzeżeń), weryfikacja na żywo w przeglądarce (`browser-check` 24/24 PASS) i przełącznika/e-maili
+
+### MPLRT-QASPHERE-3071 (przegląd 46 przypadków i generacja 18 nowych przypadków QA Sphere) — 2026-12-04
+- Archetyp: Testy manualne / QA Sphere (przegląd obszaru + nowe przypadki; pliki niezmiennika: brak)
+- Stawka: średnia
+- Niepewność: średnia
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max` (`-MuseHost windows`, `-Access write`)
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high` (`-Access read`; po przekwalifikowaniu — pierwotnie Gemini 4 Neon `medium`, przerwane przez 429 do 15:58 CET)
+- Dopuszczone alternatywy: Gemini 4 Neon `medium` (429 o 14:46 CET); Claude zablokowany na czas sesji przez właściciela
+- Powód wyboru: standardowa linia autora dla QA Sphere (Muse Spark 1.3 `max`) z krzyżową recenzją Codexa po limicie Gemini
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse `nieznany`, Gemini A `zablokowany` (429 do 15:58 CET), Codex `znany` (po resecie o 14:27 CET), Claude `zablokowany`
+- Pewność decyzji: wysoka
+- Wynik pierwszego podejścia: wymagane korekty (5×P1, 5×P2, 1×P3; dodatkowo wykryto nieaktualną fiksturę `wyniki-bez-spisu.pdf` w narzędziu pomocniczym)
+- Rundy korekt: 1 (`K2` na Muse Spark 1.3 `max`, 10/10 punktów)
+- Czas do akceptacji: ok. 45 min (łącznie z recenzją i korektą)
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): potwierdzone 5×P1, 5×P2, 1×P3 (m.in. aktualizacja `389` i `392`, nawigacja po F5, 2 pozycje w zbiorczym e-mailu, `NULL` w CLI, zmienne poczty); świadomie pominięte 3×P2 (pokryte testami automatycznymi); odrzucone 0
+- Defekty po odbiorze: brak
+- Wymagane testy i dowody: `qas.py lint --context` (0 błędów, 0 uwag), `qas.py verify` (28/28 sprawdzonych: 18 nowych `470–487`, 10 aktualizacji; 1 nieszkodliwy escape `\[` w Markdown `C2` `seq 484`)
+
 ## 5. Rytm przeglądów i ewaluacji
 
 Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie operacyjnym:
@@ -17348,6 +17450,38 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak znanych; `qas.py verify` 46/46, 5 różnic to zapis „01.” zamiast „1.” w listach od 10 punktów przy odczycie z serwera (artefakt konwersji, treść bez zmian).
 - Wymagane testy i dowody: `qas.py lint` 0 błędów, `push --limit 1` i `verify --only`, pełne `verify`; foldery 273 i 274, seq 377–422.
 
+### MPLRT — PDF z propozycją API listy zawodników dla wykonawcy systemu zapisów: skład, recenzja treści, porównanie z Figmą, korekta (P1, R1, F1, F2, P1-K1) — 2026-12-03
+- Archetyp: dokument zewnętrzny w identyfikacji DTCode (HTML i PDF z gotowej treści) oraz recenzja kontraktu API wobec dokumentacji i makiety Figmy.
+- Stawka: średnia (dokument trafia do zewnętrznego wykonawcy; za słaby kontrakt nie da danych potrzebnych stronie).
+- Niepewność: średnia (kontrakt nowy, dokumentacja strony normatywna, makieta gotowa).
+- Wykonawca (linia / model / native effort): P1 i P1-K1 — Muse / `muse-spark-1.3-contributor` / `max`, zapis, host Windows.
+- Recenzenci: R1 — Gemini / Hydrogen `high`, konto B, odczyt (treść wobec dokumentacji); F1 i F2 — Codex / `gpt-6.2-sol` / `high`, Figma MCP tylko odczyt (treść wobec makiety).
+- Dopuszczone alternatywy: skład — Neon `medium` (konto A zablokowane do 12:04), `wykonawca` bez powodu odpadał; recenzja — Spark `max` wykluczony jako rodzina autora składu.
+- Powód wyboru: brief bez Figmy i bez niezmiennika najpierw poza pulą Claude'a (reguła 3, tempo +32 pp); B przed A dla odczytu bez MCP; Codex jako jedyna wolna linia z Figma MCP poza Claude'em.
+- Sygnał dostępności: Claude ŻÓŁTY (tydzień 93 %, tempo +32 pp); Codex 5 h 5 %, tydzień 1 %; Muse 13 %; Gemini A zablokowane do 12:04, B ok (hook 03.12 09:50–10:20).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: P1 919 s, jedno przejście, zgodność 228/229 jednostek z treścią v1; treść zmieniła się w trakcie (v2, v3), więc korekta była skutkiem kolejności, nie jakości. R1 trafne: 4 × P0 i 3 × P1 potwierdzone, 1 × P1 obalone. F1 (152 s) zatrzymany przez klauzulę „ZATRZYMAJ SIĘ” w briefie po weryfikacji założenia — wada briefu; F2 (423 s) pełny po zmianie na „zgłoś i pracuj dalej”: 1 × P1 (nieznany status zapisów, potwierdzony, rozwiązany rozszerzeniem `NO_DATA`), 3 × P2 i 1 × P3 przyjęte. Wniosek: recenzję treści puszczać przed składem, a skład dopiero na treści po recenzji.
+- Rundy korekt: 1 (P1-K1, 512 s, 12 stron) plus drobna korekta architekta w CSS (ostatnia sekcja bez osieroconego punktu).
+- Defekty po odbiorze: brak znanych; tekst PDF zgodny z treścią (skrypt PyMuPDF, 0 brakujących jednostek poza logo), fonty Manrope, Inter i JetBrains Mono osadzone, 0 zakazanych znaków, stopki 2–12.
+- Wymagane testy i dowody: porównanie tekstu PDF z `tresc.md`, `get_fonts`, przegląd 12 podglądów stron.
+
+### MPLRT — lista zawodników v4 po sprawdzeniu pplrs.pl: treść kontraktu i dokumentacja (D1, D1-ciąg), warianty HTML (W1), Figma (F-1, F-2a), recenzja treści (R2), przebudowa PDF (P2) — 2026-12-03
+- Archetyp: dokumentacja produktowa i kontrakt API (D1), makieta HTML do wyboru wariantu (W1), makieta Figmy przez `use_figma` (F-1, F-2a), recenzja treści wobec dokumentacji (R2), dokument zewnętrzny HTML i PDF z gotowej treści (P2).
+- Stawka: średnia (kontrakt dla zewnętrznego wykonawcy, normatywny opis strony publicznej); Figma i warianty niska.
+- Niepewność: średnia (nowe ustalenia z pplrs.pl: 7 klas, zawody towarzyszące, zmiana i pozycja, numery z prefiksem).
+- Wykonawca (linia / model / native effort): D1, D1-ciąg, W1, F-1, F-2a — Codex / `gpt-6.2-sol` / `high`, zapis (D1-ciąg z `danger-full-access`); P2 — Muse / `muse-spark-1.3-contributor` / `max`, zapis, host Windows.
+- Recenzent (linia / model / native effort): R2 (treść i dokumentacja po D1) — planowo Gemini / Hydrogen `high`, konto B; po 429 Muse / Spark 1.3 `max`, odczyt. Figma F-1 i F-2a — Gemini / Neon `medium`, konto A (`-Access write`, tylko skrypty odczytu), uruchomiona po resecie A o 12:05; wynik dopiszę.
+- Dopuszczone alternatywy: D1 i W1 — Spark `max` (bez Figmy, ale jako autor PDF wykluczałby się z recenzji treści), Neon `medium` (A zablokowane do 12:04); F-1 i F-2a — Neon `high` (A zablokowane), `wykonawca` (Claude CZERWONY, tempo +32 pp); R2 — Sol `high` (rodzina autora D1, wykluczony).
+- Powód wyboru: Claude CZERWONY i +32 pp, więc wszystko poza pulą Claude'a; Codex jedyną wolną linią z Figma MCP; Muse do PDF, bo był autorem P1 i zna układ.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude zablokowany (CZERWONY, tydzień 95 %); Codex znany (5 h 61–86 %, tydzień 10–13 %); Muse znany (13 %); Gemini A zablokowany do 12:04, B zablokowany do 08.12 (429 przy starcie R2, 6 s) — hook i wrapper 03.12 10:40–11:30.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: D1 (575 s) zrobiony w `tresc.md`, a zapis w repo Dokumentacja odrzuciła piaskownica `workspace-write` (repo wskazane w `-Repo` było folderem roboczym) — wada wywołania, nie wykonawcy; D1-ciąg (443 s) z `-Repo` Dokumentacja i `danger-full-access` dokończył. W1 (836 s) trzy warianty do wyboru, przyjęte bez korekt (właściciel wybrał B). F-1 (1352 s, 60 ramek) z jednym defektem: pusta grupa ULTRA MAGNUM „0 zgłoszeń” wbrew regule. F-2a (823 s) usunął ją z 42 ramek i dodał 12 ramek oraz `MPLRT/TeamEntry`, przyjęty po wyrywkowym zrzucie. P2 (1030 s, 14 stron) zgodny z treścią, z dwiema wadami układu: numer w schemacie krojem mono („O101” jak „0101”) i ramka kontaktu sama na ostatniej stronie.
+- Rundy korekt: D1 — 0 rund wykonawcy, drobne korekty architekta w treści i README po R2; F-1 — 1 (w F-2a); P2 — drobna korekta architekta w CSS (krój numeru, `break-before: avoid` ramki kontaktu).
+- Czas do akceptacji: D1 ok. 1,5 h z R2 i korektami; W1 14 min do wyboru; P2 ok. 1,2 h; Figma w toku (F-2b i recenzja).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R2 — 0 × P0; 3 × P1 (2 potwierdzone: zakładki przy jedynej liście towarzyszącej, `endDate` bez `startDate`; 1 obalone i odroczone jako pytanie do dostawcy: dzień zmiany); 4 × P2 potwierdzone; 6 × P3 przyjęte. Werdykt Sparka: kontrakt wystarcza, pewność 0,85.
+- Defekty po odbiorze: brak znanych.
+- Wymagane testy i dowody: PDF — porównanie tekstu z `tresc.md` (PyMuPDF), `get_fonts` (Inter, Manrope, JetBrains Mono), 0 zakazanych znaków i 0 starych tekstów, stopki 2–14, przegląd podglądów; Figma — raport `get_screenshot` 54 ramek od wykonawcy i zrzut kontrolny architekta; dokumentacja — sprawdzenie znaków Pythonem (0 zakazanych).
+
 ### MPLRT #3264 i #3265 — BE: jeden plik PDF na wgranie i 413 zamiast 502 przez serwer strony, dokumentacja, wersja (B1, K1, K2, D1, V1, R1, R2) — 2026-12-03
 - Archetyp: BE poprawka zachowania HTTP (globalny filtr zasobów, atrybut na 6 akcjach, testy API z SQL i testy gniazda Kestrela) według wzorca Regulaminów (B1, K1, K2); dokumentacja z decyzji planu (D1); podbicie wersji (V1).
 - Stawka: średnia (lista wysokiej stawki MPLRT pusta).
@@ -17466,3 +17600,49 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
   - `R-Q3` (niepoprawny 0,96): P0 0, P1 1 (odzyskiwanie migawki po `PageKey` w scenariuszu dwóch równoległych testów na tej samej stronie), P2 4 (`P1` reset seedów, `E3`/`E4` dobór sesji przy równoległym logowaniu, `P5` obcięcie `REPLICATE` bez `nvarchar(max)` do 23+ akapitów, `E27`/`E33` brak walidacji obecności pól JSON), P3 2 (`E35` moment otwarcia Network, `E8` porównanie `lastModifiedAt` w UI). Triaż architekta: P1 obalone jako P1 (obniżone do nieblokującej uwagi P2) z dowodem z pliku (24/24 przypadków z migawką działa sekwencyjnie na dedykowanej lokalnej bazie `localhost\SQLEXPRESS`, gdzie dwa równoległe zapisy tej samej strony i tak się wzajemnie unieważniają; pierwotna utrata kopii po przerwaniu została usunięta przez atomowy zapis z `THROW 50001` i weryfikację przed usunięciem kopii); 4 × P2 i 2 × P3 odnotowane jako znane nieblokujące uwagi w raporcie.
 - Defekty po odbiorze: brak znanych w publikacji; 5 uwag P2 (w tym obniżone z P1) i 2 uwagi P3 z `R-Q3` zgłoszone w raporcie końcowym.
 - Wymagane testy i dowody: `qas.py lint --context` 0 błędów (1 oczekiwana uwaga o różnych `requirements` między #3198 i #3202), 13/13 skryptów Python (`ast.parse`) i 9/9 bloków PowerShell (`Parser::ParseInput`) bez błędów składni, 0 jawnych haseł, 0 `retire`; publikacja `qas.py`: foldery `275` (`MPLRT/Strona publiczna/Strony informacyjne`) i `276` (`MPLRT/Panel redaktora/Strony informacyjne`), nowe `seq 424–469` (46 przypadków), zaktualizowane `seq 72, 90, 166` (3 przypadki); pełne `qas.py verify`: 46/49 bezpośrednio OK, 3 przypadki (`P1`/`424`, `P5`/`428`, `E33`/`466`) potwierdzone odczytem `richTextFormat: "html"` jako 100 % zgodne z plikiem (wyłącznie artefakty serializacji Markdown serwera: `\[`, pusta linia po zamknięciu ```` ``` ````, zwinięcie 3 spacji w `<code>`).
+
+### MPLRT #3200 i #3263 — Fale 1–3: Aktualności w panelu i na stronie głównej, strona „Nie znaleziono strony”, makieta HTML, Figma, dokumentacja, przeglądarka, audyt SCSS z porządkami, 4c, SemVer (B1, F1, F2, D1, N1, N2, N3, N4, D2, W1, A1, S1, 4c G1–G3, V1, korekty i recenzje) — 2026-12-06
+- Archetyp: wielofalowa funkcja FE + BE + DB + dokumentacja: CRUD aktualności w panelu z edytorem i importem Worda (wspólna obróbka treści BE wydzielona do `Common/RichText`), sekcja Aktualności na `/` z Figmy, strona 404 (makieta HTML → wybór właściciela → Figma → kod z SSR 404 i `noindex`), audyt SCSS z porządkami, przegląd 4c i SemVer.
+- Stawka: średnia (lista wysokiej stawki MPLRT pusta).
+- Niepewność: średnia (edytor, import Worda i obróbka obrazów sprawdzone w #3198/#3202; nowe: strona 404 w SSR i wariant panelu z kodem 200).
+- Wykonawca (linia / model / native effort):
+  - Muse / `muse-spark-1.3-contributor` / `max` (zapis): BE `B1` (863 s), `K-B1` (322 s); dokumentacja `D1` (178 s), `N3` (379 s), `D2` (262 s); makieta HTML `N1` (1503 s); porządki SCSS `S1` (410 s);
+  - Muse / `muse-spark-1.3-contributor` / `high` (zapis, `pwcli`): przeglądarka panelu `W1` (431 s, 11/11);
+  - Gemini A / `gemini-4-neon-high` / `high` (zapis, Figma MCP): FE `/` `F2` (989 s), `K-F2` (458 s);
+  - Claude / `wykonawca` Sonnet 5.5 / `high` (Figma MCP): panel `F1` i `K-F1`, Figma `N2` i `K-N2`, FE 404 `N4` i `K-N4`;
+  - architekt: SemVer `V1` skryptem `release_version.py` (zamiast planowanego Sparka `low`, krótsze niż brief).
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high` (odczyt: `R-B1` 223 s, `R-F2` 391 s, `R-N4` 175 s); Gemini A / `gemini-4-neon-high` / `high` (odczyt: `R-F1` 552 s); Gemini A / `gemini-4-neon-medium` / `medium` (odczyt: `R-N2` Figma, `R-S1` 163 s); audyt SCSS `A1` Muse Spark `max` odczyt (340 s); 4c Gemini A Neon `medium` odczyt (`G1` 329 s, `G2` 202 s, `G3` 279 s).
+- Dopuszczone alternatywy: BE — Neon `high`, `wykonawca` z powodem; FE z Figmą — Neon `high` / `wykonawca`; dokumentacja — Neon `low`; recenzje — Sol `high` i Neon `medium`/`high` zamiennie (inna rodzina niż autor).
+- Powód wyboru: reguła 3 (BE, dokumentacja i makieta bez Figmy poza pulą Claude'a → Spark `max`), ekrany z Figmy rozłożone między `wykonawca` (panel, 404) i Neon `high` (`/`), recenzje innej rodziny; Codex oszczędzany na recenzje (tydzień 67–70 %); konto B Gemini zablokowane, więc odczyt Neonem na A.
+- Sygnał dostępności: Claude ZIELONY (okno 5 h 3 → 26 %, tydzień 0 → 4 %); Codex 5 h 0 → 22 %, tydzień 67 → 70 % (reset 10.12); Muse `nieznany` na starcie, potem tydzień 16 %; Gemini A ok, B zablokowane do 08.12 (hook 06.12 13:20–15:25).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wszystkie briefy bez STOP. Błędy briefów architekta: `N2` polskie nazwy stron Figmy (wykryte w `R-N2`), `N4` nieistniejące przekierowania Galerii, `D2` „zapis” zamiast „usunięcie”; wszystkie poprawione. `S1` Spark sam rozszerzył M8 na 4 konsumentów spoza listy plików briefu (słusznie, bez nich nie dało się usunąć starego mixinu) i zgłosił to w sekcji „Co uważasz za błędne”.
+- Rundy korekt: po jednej na brief z recenzją (`K-B1`, `K-F1`, `K-F2`, `K-N2`, `K-N4`); `S1` 0 rund.
+- Czas do akceptacji: ok. 2 h od startu fali 1 do bramy (plus wybór wariantu 404 przez właściciela); zestawienie kosztów w raporcie tokenów zadania.
+- Znaleziska recenzji:
+  - `R-B1` (Sol): 8 zgłoszeń, 1 × P1 (wyścig PUT/PUT, lista obrazów poza transakcją) potwierdzone i obniżone do P3 z przyjętym ryzykiem (wzorzec stron informacyjnych), 1 × P2 odrzucone, 6 do `K-B1`.
+  - `R-F1` (Neon `high`): 6 zgłoszeń, 1 × P1 (ochrona niezapisanych zmian w trakcie zapisu) obniżone do P2, 0 obalonych, 6 do `K-F1`.
+  - `R-F2` (Sol): 6 zgłoszeń, 0 × P0/P1, 5 do `K-F2`, 1 odrzucone (font Barlow wymagany przez makietę).
+  - `R-N2` (Neon `medium`, Figma): 1 × P1 obniżone do P2, P2/P3 potwierdzone częściowo (strona publiczna) i odrzucone dla panelu.
+  - `R-N4` (Sol): 0 × P0/P1, 3 × P2 (1 obniżone do P3) i 1 × P3 potwierdzone, poprawione w `K-N4`.
+  - `R-S1` (Neon `medium`): 0 znalezisk, poprawny 0,92.
+  - 4c: G1 zgodne (13 sekcji), G2 3 i G3 1 × „brak w dokumencie” uzupełnione, 0 × „kod odbiega”.
+- Defekty po odbiorze: brak znanych; P3 wyścigu PUT/PUT przyjęte świadomie (zgłoszone na bramie). W pełnym odbiorze FE dwa pojedyncze testy przekroczyły czas pod obciążeniem (`initialize-translations.spec`, `result-reader-history.spec`), osobno i w kolejnym pełnym przebiegu zielone.
+- Wymagane testy i dowody: `fala-odbior --pelny` FE po `S1` (281/281 plików, 2686/2686 testów, lint/stylelint/prettier OK, build bez ostrzeżenia budżetu); `fala-odbior --pelny` BE po `V1` (1335/1335 testów z bazą testową, build OK); `browser-check` publiczny 24/24, strona główna 6/6, panel 30/30; kody HTTP: nieznany adres publiczny i nieistniejąca pozycja wyników 404 z `noindex` w meta i nagłówku, panel 200; `W1` 11/11; `S1`: 7 plików śledzonych kompiluje się do CSS identycznego z HEAD, zrzuty panelu identyczne co do piksela, sekcja Aktualności na `/` bez różnic; SemVer FE `0.10.1 → 0.11.0`, BE `0.10.0 → 0.11.0`.
+
+### MPLRT #3200 i #3263 — przypadki QA Sphere: plik podglądu, recenzja, korekta, publikacja (Q1, RQ1, K1) — 2026-12-06
+- Archetyp: przegląd 92 istniejących przypadków w 5 folderach i nowe przypadki manualne (panel Aktualności, sekcja na stronie głównej, strona 404 publiczna i w panelu), plik podglądu według `qasphere-test-generator` 1.18, publikacja `qas.py`.
+- Stawka: średnia.
+- Niepewność: niska (wzorzec zestawów MPLRT #3071, #3198/#3202).
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max` (`-MuseHost windows`, zapis do `_robocze`): `Q1` (1350 s), `K1` (409 s).
+- Recenzent (linia / model / native effort): Gemini A / `gemini-4-neon-medium` / `medium` (odczyt): `RQ1` (369 s).
+- Dopuszczone alternatywy: autor Gemini Neon `-Access write`; recenzent Codex Sol `high` przy blokadzie Gemini.
+- Powód wyboru: tabela podziału pracy skilla (autor Muse Spark `max`, recenzent inna rodzina); konto B Gemini zablokowane, odczyt na A.
+- Sygnał dostępności: Muse tydzień 16 %; Gemini A ok, B zablokowane do 08.12; Codex tydzień 70 % (hook 06.12 15:25–16:15).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: `Q1` bez STOP; przegląd 91 `keep`, 1 `update` (174), 0 `retire`; 56 nowych; lint 0 błędów. Spark słusznie podważył zdanie briefu architekta o nagłówku `X-Robots-Tag` na publicznej 404 (nagłówek tylko przy wyłączonym indeksowaniu; na produkcji tylko meta).
+- Rundy korekt: 1 (`K1`).
+- Czas do akceptacji: ok. 50 min od briefu `Q1` do tabeli dla właściciela.
+- Znaleziska recenzji: `RQ1` (niepoprawny 0,95): 2 × P1 potwierdzone poleceniem (PN12–PN14 bez okna „Zastąpić treść?” przy niepustym edytorze; PH5 zamknięcie kliknięciem tła przy oknie na cały ekran), 1 × P2 i 2 × P3 przyjęte, 1 × P3 (obraz w odnośniku przez API) odrzucone jako nieosiągalne dla redaktora. Przy okazji wykryty martwy `dismissableMask` z mylącym komentarzem w `news-image-lightbox` — posprzątany przez architekta (reguła 11, FE `2d53b3b`).
+- Defekty po odbiorze: brak znanych.
+- Wymagane testy i dowody: `qas.py lint` 0 błędów (1 oczekiwana uwaga o dwóch PBI); `folders` (nowe 277 `Panel redaktora/Aktualności`, 278 `Strona publiczna/Nie znaleziono strony`; istniejące 265, 255); `push` seq 488–543 (56), `update` 174, `retire` brak; pełne `verify` 57/57 bez różnic.
