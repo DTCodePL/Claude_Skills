@@ -17646,3 +17646,40 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Znaleziska recenzji: `RQ1` (niepoprawny 0,95): 2 × P1 potwierdzone poleceniem (PN12–PN14 bez okna „Zastąpić treść?” przy niepustym edytorze; PH5 zamknięcie kliknięciem tła przy oknie na cały ekran), 1 × P2 i 2 × P3 przyjęte, 1 × P3 (obraz w odnośniku przez API) odrzucone jako nieosiągalne dla redaktora. Przy okazji wykryty martwy `dismissableMask` z mylącym komentarzem w `news-image-lightbox` — posprzątany przez architekta (reguła 11, FE `2d53b3b`).
 - Defekty po odbiorze: brak znanych.
 - Wymagane testy i dowody: `qas.py lint` 0 błędów (1 oczekiwana uwaga o dwóch PBI); `folders` (nowe 277 `Panel redaktora/Aktualności`, 278 `Strona publiczna/Nie znaleziono strony`; istniejące 265, 255); `push` seq 488–543 (56), `update` 174, `retire` brak; pełne `verify` 57/57 bez różnic.
+
+### MPLRT #3286 — sprzątanie starych liczników prób logowania i zakończonych sesji panelu: BE, dokumentacja, recenzja, korekta, SemVer, 4c (B1, D1, R-B1, K-B1, V1, 4c) — 2026-12-06
+- Archetyp: jedna fala BE + dokumentacja: usługa w tle (`BackgroundService`, pierwszy przebieg 5 min po starcie, potem co godzinę), dwa zapytania `DELETE` w plikach `Sql/`, polityka okresów, rejestracja, testy repozytoriów z bazą, testy usługi z zegarem i test API; nowa decyzja i opis w architekturze dostępu; bez FE, bez migracji.
+- Stawka: średnia (lista wysokiej stawki MPLRT pusta; ryzyko cichego błędu warunku `DELETE` zamknięte warunkami zapisanymi dosłownie w briefie i testami z bazą).
+- Niepewność: niska (wzorzec usługi w tle `PasswordResetRequestProcessingService`; fakty z repo od 2 przebiegów `zwiadowca` Haiku 5.5 `low`).
+- Pliki niezmiennika / pliki briefu: 0 / 23 (BE 21 + SemVer 2); dokumentacja 5.
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max` (`-MuseHost windows`, zapis): `B1` (494 s, 16 plików), `D1` (182 s), `K-B1` (544 s); Muse / `muse-spark-1.3-contributor` / `low`: SemVer `V1` (23 s).
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high` (`-Mode review`): `R-B1` (321 s); 4c Gemini A / `gemini-4-neon-medium` / `medium` (odczyt): przebieg 1 `failed` (błąd briefu architekta: zła ścieżka `AGENTS.md` i odrzucone `run_command`), przebieg 2 (159 s).
+- Dopuszczone alternatywy: BE — Gemini A Neon `high` (zapis), `wykonawca` z powodem (Codex odpadał, > 5 plików); dokumentacja — Neon `low`; recenzja — Neon `high` (odczyt); 4c — Sol `medium`.
+- Powód wyboru: reguła 3 (BE i dokumentacja bez Figmy najpierw poza pulą Claude'a → Spark `max`, archetyp z 1 rundą korekt w #3200 i #3198/#3202); Sol `high` znalazł prawdziwe P1 w BE #3200 i #3202, bez bramki Sol `max` zapas tygodnia wystarczał; konto B Gemini zablokowane, odczyt na A.
+- Sygnał dostępności: Claude ZIELONY (okno 5 h 33 %, tydzień 5 %); Codex 5 h 22 %, tydzień 70 % (reset 10.12); Muse tydzień 16 %; Gemini A ok, B zablokowane do 08.12 (hook 06.12 ok. 15:22).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: `B1` i `D1` bez STOP, odbiór pełny zielony; P1 wykryte dopiero w recenzji (pierwszy przebieg po 65 min zamiast po 5: `Task.Delay` + `PeriodicTimer` sumowały opóźnienia, a restart przed 65 min oznaczał brak sprzątania). 4c: przebieg 1 nieudany z winy briefu (poprawione w przebiegu 2).
+- Rundy korekt: 1 (`K-B1`: P1, dwa brakujące testy usuwania, progi w testach, jedna klasa na plik w `Support/`); do tego drobna korekta architekta po 4c (reguła 11: dwa komentarze BE o warunku licznika, dwa zdania w `uwierzytelnianie.md`).
+- Czas do akceptacji: ok. 40 min od startu fali do raportu bramy; zestawienie kosztów w raporcie tokenów zadania.
+- Znaleziska recenzji:
+  - `R-B1` (Sol `high`): 7 zgłoszeń. 1 × P1 potwierdzone i poprawione w `K-B1` (nowy test 4 min / 5 min / 65 min → 0 / 1 / 2 przebiegi, czerwony na starym kodzie). P2: 1 obalone (licznik z próbą w toku ponad dobę to stan niemożliwy), 2 odrzucone (anulowanie przy otwieraniu połączenia należy do wspólnej infrastruktury; pełny wyjątek w `LogError` jak w `PasswordResetRequestProcessingService`), 1 przyjęte (testy usuwania). P3: 2 przyjęte.
+  - 4c (Neon `medium`): 32 × zgodne, 1 × „brak w dokumencie” (zachowanie przy błędzie przebiegu i zatrzymaniu aplikacji) uzupełnione; uwaga o komentarzach „koniec okna” zamiast „początek okna” przyjęta; 0 × „kod odbiega”.
+- Defekty po odbiorze: brak znanych.
+- Wymagane testy i dowody: `fala-odbior --pelny` BE po `K-B1` i `V1` (23 pliki, 1348/1348 testów z bazą testową, 0 pominiętych, build `-warnaserror` OK); po korekcie komentarzy `dotnet build -warnaserror` testów OK; filtr `K-B1` 75/0/0; SemVer BE `0.11.0 → 0.11.1` (`patch`), FE `none`; commity BE `ffdc336`, Dokumentacja `6b11d11`; PRE niewdrożone (BE 0.11.0 o 19:19 UTC).
+
+### MPLRT #3286 — przypadki QA Sphere: plik podglądu, recenzja, korekta, publikacja (Q1, R-Q1, K-Q1) — 2026-12-06
+- Archetyp: przegląd 19 istniejących przypadków folderu `Logowanie i sesja` i nowe przypadki manualne zmiany bez UI (stan stawiany skryptami SQL na lokalnej bazie, restart backendu i oczekiwanie na pierwszy przebieg), plik podglądu według `qasphere-test-generator` 1.18, publikacja `qas.py`.
+- Stawka: średnia.
+- Niepewność: niska (wzorzec przypadków z SQL w folderze 258).
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max` (`-MuseHost windows`, zapis do `_robocze`): `Q1` (632 s), `K-Q1` (290 s).
+- Recenzent (linia / model / native effort): Gemini A / `gemini-4-neon-medium` / `medium` (odczyt): `R-Q1` (187 s).
+- Dopuszczone alternatywy: autor Gemini Neon `-Access write`; recenzent Codex Sol `high` przy blokadzie Gemini.
+- Powód wyboru: tabela podziału pracy skilla (autor Muse Spark `max`, recenzent inna rodzina); konto B Gemini zablokowane, odczyt na A.
+- Sygnał dostępności: Muse tydzień 16 %; Gemini A ok, B zablokowane do 08.12; Codex tydzień 71 % (hook 06.12 ok. 19:50–20:10 czasu lokalnego).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: `Q1` bez STOP; przegląd 19 `keep`, 0 `update`, 0 `retire`; 5 nowych (high 3, medium 2); lint 0 błędów. Architekt sprawdził wyrywkowo A1 i A2 oraz 4 fakty (klucz `bigint IDENTITY`, zakresy `IpAndEmail`/`Ip`, tekst logu, komunikaty `pl.json`) — zgodne.
+- Rundy korekt: 1 (`K-Q1`).
+- Czas do akceptacji: ok. 20 min od briefu `Q1` do tabeli dla właściciela.
+- Znaleziska recenzji: `R-Q1`: 0 × P0/P1; 1 × P2 potwierdzone (okna incognito Chrome dzielą ciasteczka, więc w A1 ciasteczko postarzonej sesji S2 dawało niezapowiedziany komunikat o końcu sesji; poprawione na jedno okno z zapowiedzianym komunikatem); 2 × P3 przyjęte (przypisanie pokrycia A1/A5, powód pominięcia kategorii „podwójne akcje”).
+- Defekty po odbiorze: brak znanych.
+- Wymagane testy i dowody: `qas.py lint --context` 0 błędów; `folders` (istniejący 258); `push` seq 544–548 (5), `update` brak, `retire` brak; pełne `verify` 5/5 bez różnic.
