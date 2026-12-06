@@ -17683,3 +17683,49 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Znaleziska recenzji: `R-Q1`: 0 × P0/P1; 1 × P2 potwierdzone (okna incognito Chrome dzielą ciasteczka, więc w A1 ciasteczko postarzonej sesji S2 dawało niezapowiedziany komunikat o końcu sesji; poprawione na jedno okno z zapowiedzianym komunikatem); 2 × P3 przyjęte (przypisanie pokrycia A1/A5, powód pominięcia kategorii „podwójne akcje”).
 - Defekty po odbiorze: brak znanych.
 - Wymagane testy i dowody: `qas.py lint --context` 0 błędów; `folders` (istniejący 258); `push` seq 544–548 (5), `update` brak, `retire` brak; pełne `verify` 5/5 bez różnic.
+
+### MPLRT #3047 — Fale 1–2: publiczna galeria (lista albumów, album, przeglądarka zdjęć z adresami, pasek na stronie głównej), pliki zdjęć na dysku, zestaw przykładowy, audyt SCSS z porządkami, 4c, SemVer, preprod (B1, F1, D1, B2, F2, F3, korekty i recenzje) — 2026-12-06
+- Archetyp: wielofalowa funkcja FE + BE + DB + dokumentacja: publiczne API galerii z plikami na dysku z `Gallery:StorageRoot` (Magick.NET: obrót, sRGB, `Strip()`, 3 wersje), polecenie CLI zestawu przykładowego, 3 widoki z Figmy (lista, album, przeglądarka z historią adresów i powrotem fokusu), pasek na stronie głównej, wdrożenie preprodu z folderem zdjęć podpiętym do kontenera.
+- Stawka: średnia (lista wysokiej stawki MPLRT pusta; ryzyko ścieżki pliku zamknięte identyfikatorem sprawdzanym wzorcem i wariantem jako enum).
+- Niepewność: średnia (nowe: pliki poza bazą, trasy SSR z `matcher`, historia przeglądarki; fakty z repo od zwiadowców).
+- Pliki niezmiennika / pliki briefu: 0 / BE 114 (18 zmienionych, 96 nowych), FE 119 (18 zmienionych, 101 nowych); dokumentacja 10.
+- Wykonawca (linia / model / native effort):
+  - Muse / `muse-spark-1.3-contributor` / `max` (`-MuseHost windows`, zapis): BE `B1` (1934 s), `K-B1` (658 s), `B2` (1287 s), `K-B2` (810 s); dokumentacja `D1` (302 s); porządki SCSS (228 s); `low`: SemVer `V1` (29 s);
+  - Gemini A / `gemini-4-neon-high` / `high` (zapis, Figma MCP): pasek `F3` (przebieg 1 304 s, ponowiony z dopisanymi decyzjami: 758 s); `gemini-4-neon-medium`: `K-F3` (213 s);
+  - Claude / `wykonawca` Sonnet 5.5 / `high` (Figma MCP): `F1` (lista i album), `F2` (przeglądarka, adresy, historia), `K-F2b`, `K-F2c`, `K-F2d` — razem 300 wywołań, 52,9 mln tokenów.
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high` (odczyt: `R-B1` 241 s, `R-B2` 293 s, `R-F2` 261 s); Gemini A / `gemini-4-neon-high` / `high` (odczyt: `R-F1` przebieg 1 `failed`, ponowienie bez MCP 532 s; `R-B2` przebieg 1 `failed`, przejęty przez Sol); Muse / Spark `max` (odczyt: `R-F3` 440 s, audyt SCSS 349 s, `R-K-F2b` 576 s, `R-K-F2c` 599 s); Gemini A / `gemini-4-neon-medium` / `medium` (odczyt: `R-SCSS` 481 s, 4c-A 328 s, 4c-B 250 s).
+- Dopuszczone alternatywy: BE — Neon `high` (zapis), `wykonawca` z powodem; FE z Figmą — Neon `high` / `wykonawca`; dokumentacja — Neon `low`; recenzje — Sol `high` i Neon `medium`/`high` zamiennie (inna rodzina niż autor).
+- Powód wyboru: reguła 3 (BE i dokumentacja bez Figmy poza pulą Claude'a → Spark `max`); duże ekrany z Figmą i logiką fokusu i historii u `wykonawca`, pasek u Neona `high` (archetyp `/` z #3200); recenzje innej rodziny; konto B Gemini zablokowane, odczyt Neonem na A.
+- Sygnał dostępności: Claude ZIELONY (okno 5 h 6 → 16 %, tydzień 6 → 10 %); Codex tydzień 71 → 74 % (reset 10.12); Muse tydzień 17 %; Gemini A ok, B zablokowane do 08.12 (hook 06.12 20:25 – 07.12 00:10).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: `B1`, `D1`, `B2`, `F1`, `F2` bez STOP. `F3` przebieg 1 ponowiony z decyzjami, których brief nie zawierał. Gemini `-Access read` bez interfejsu: 2 z 3 pierwszych przebiegów bez raportu (`R-F1` odmowa MCP Figmy po 189 krokach, `R-B2` odmowa polecenia PowerShell po 123 krokach): jedna odmowa uprawnienia kasuje cały wynik. Z zakazem powłoki i MCP w briefie `R-SCSS`, 4c-A, 4c-B i `RQ1` przeszły bez błędu.
+- Rundy korekt: BE 2 (`K-B1`, `K-B2`); przeglądarka 3 (`K-F2b`, `K-F2c`, `K-F2d`; poprawki po `R-F1` weszły do `F2`); pasek 1 (`K-F3`); porządki SCSS 0 (1 × P3 poprawione przez architekta, reguła 11).
+- Czas do akceptacji: ok. 3,5 h od startu fali 1 (19:44) do raportu bramy; commit, preprod i QA Sphere ok. 1 h po „ok” właściciela; zestawienie kosztów w raporcie tokenów zadania.
+- Znaleziska recenzji:
+  - `R-B1` (Sol): potwierdzone i poprawione w `K-B1` (numer zdjęcia w albumie, dni albumu, album paska, wersja pliku w adresie, testy).
+  - `R-F1` (Neon `high`): poprawki przeniesione do briefu `F2`.
+  - `R-B2` (Sol): 7 przyjętych do `K-B2` (sRGB przed `Strip()`, pliki przed wierszem bazy, wpisy z Wynikami zostają, uszkodzone bajty, liczebnik logu, README `-u root`); odrzucone m.in. kasowanie tylko zdjęć demo (dokument doprecyzowany).
+  - `R-F2` (Sol): 1 × P1 potwierdzone (SSR 404 dla `/galeria/{album}` i `/galeria/zdjecie/{id}`: `matcher` w korzeniu tras daje `**`) i 6 uwag, wszystko w `K-F2b`; 1 × P2 (animacja okna przy ograniczeniu ruchu) obalone przez wykonawcę — PrimeNG 22 wyłącza ją sam, dopisane specy.
+  - `R-F3` (Spark): poprawny 0,85, 3 × P3 (2 do `K-F3`, `font-family` do audytu SCSS).
+  - `R-K-F2b` (Spark): niepoprawny 0,85, P2 (Dalej po Wstecz dopisywało wpisy historii) i P3 potwierdzone → `K-F2c`. `R-K-F2c` (Spark): poprawny 0,85, 3 × P3 → `K-F2d`.
+  - Audyt SCSS (Spark): 13/13 plików, przyjęte wspólne mixiny i tokeny; `R-SCSS` (Neon `medium`): poprawny 0,95, 1 × P3.
+  - 4c-A (Neon `medium`): 2 × „kod odbiega” potwierdzone (44 px na komputerze, przewinięcie listy) → `K-F2d`; teksty i stany przyjęte na bramie. 4c-B: 1 × „kod odbiega” obalone (`no-store` na 404 to wzorzec kontrolerów), dokument doprecyzowany.
+- Defekty po odbiorze: brak znanych. Na PRE pierwsze przejście `browser-check` zaraz po wdrożeniu nie przeszło (kliknięcie „Zobacz wszystkie” bez zmiany adresu); osobny test linku i powtórka 2/2 zielone.
+- Wymagane testy i dowody: `fala-odbior --pelny` BE (1467/1467, build OK); FE (lint, stylelint, prettier, build OK; `ng test` 2862/2862 po jednym przekroczeniu czasu `initialize-translations.spec` pod obciążeniem); `browser-check` lokalnie 48/48 i przejścia 2/2, zestawy `one-album` i `empty`; wersja `large` bez EXIF i ICC; SemVer FE i BE `0.12.0` (`minor`); commity BE `a4802e9`, FE `9724daa`, Dokumentacja `854d1077`; PRE wdrożone (zestaw `full` 115 zdjęć, 91 MB), `browser-check` PRE 48/48.
+
+### MPLRT #3047 — przypadki QA Sphere: plik podglądu, recenzja, korekta, publikacja (Q1, RQ1, K-Q1) — 2026-12-07
+- Archetyp: przegląd 64 istniejących przypadków w 4 folderach i nowe przypadki manualne galerii publicznej, paska na stronie głównej i SEO, część na preprodzie z zestawem `full`, część lokalnie z poleceniem `gallery-sample`; plik podglądu według `qasphere-test-generator` 1.18, publikacja `qas.py`.
+- Stawka: średnia.
+- Niepewność: niska (wzorzec zestawów MPLRT #3200, #3286).
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max` (`-MuseHost windows`, zapis do `_robocze`): `Q1` (901 s), `K-Q1` (ok. 9 min).
+- Recenzent (linia / model / native effort): Gemini A / `gemini-4-neon-medium` / `medium` (odczyt, brief z zakazem powłoki i MCP): `RQ1` (243 s).
+- Dopuszczone alternatywy: autor Gemini Neon `-Access write`; recenzent Codex Sol `high` przy blokadzie Gemini.
+- Powód wyboru: tabela podziału pracy skilla (autor Muse Spark `max`, recenzent inna rodzina); konto B Gemini zablokowane, odczyt na A.
+- Sygnał dostępności: Muse tydzień 17 %; Gemini A ok, B zablokowane do 08.12; Codex tydzień 74 % (hook 06.12 23:45 – 07.12 00:15).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: `Q1` bez STOP; przegląd 61 `keep`, 3 `update` (159, 166, 190), 0 `retire`; 38 nowych; lint 0 błędów.
+- Rundy korekt: 1 (`K-Q1`; autor sam znalazł i poprawił jeszcze G10 i G19 tego samego rodzaju).
+- Czas do akceptacji: ok. 45 min od briefu `Q1` do tabeli dla właściciela.
+- Znaleziska recenzji: `RQ1` (do poprawy 0,95): 3 × P1 potwierdzone jednym odczytem kodu (`GALLERY_SELECTED_FRAMES_MIN_PHOTOS = 12`: „N-ty kafel od góry” w albumie z ≥ 12 zdjęciami to wybrany kadr, więc licznik w G12, G13 i G22 by się nie zgadzał); 2 × P2 przyjęte (brak przypadku ograniczenia ruchu w galerii → nowy G32; wskazania kafli bez sekcji); 2 × P3 przyjęte (G18 na zdjęciu z aktywnymi przyciskami, pełne polecenie zestawu `empty` w G29 i G30).
+- Defekty po odbiorze: brak znanych.
+- Wymagane testy i dowody: `qas.py lint --context` 0 błędów; `folders` (nowy 279 `Strona publiczna/Galeria`; istniejące 265, 263); `push` seq 549–587 (39), `update` 159, 166, 190, `retire` brak; pełne `verify` 42/42 bez różnic.
