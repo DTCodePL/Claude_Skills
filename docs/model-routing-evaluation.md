@@ -17782,3 +17782,57 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Znaleziska recenzji: 3 × P1 potwierdzone (zły adres albumu w P37, przeładowanie strony zamiast linku „Zobacz stronę” w P22, strzałki w przełączniku widoku w P33); 3 × P2 rozstrzygnięte (ścieżka paczek, e-mail konta demo zostaje, przypadek przejęcia albumu dodany); P3 przyjęte.
 - Defekty po odbiorze: brak znanych.
 - Wymagane testy i dowody: `qas.py lint --context` 0/0; `folders` (nowy 280 `Panel redaktora/Galeria`, istniejący 279); `push` seq 588–628 (41); `update` i `retire` brak; pełne `verify` 41/41 bez różnic.
+
+### MPLRT #3049 — poprawki albumów galerii w panelu: przenoszenie z przesunięciem dni, nazwa, usuwanie, przypięte kadry, przeciąganie z potwierdzeniem; domena, trwałość pod blokadą, API, ekran i okna z Figmy, dokumentacja, bramka Sol, audyt SCSS, 4c, preprod (O1–O7, B1, F1, F2, FD, FG, K1–K7, D1–D3) — 2026-12-07
+- Archetyp: wielofalowa funkcja FE + BE + DB + dokumentacja na silniku z #3048: widok albumu w panelu zamiast zaślepki, „Wybrane kadry” z „Zamień” i przypięciem (`GalleryPinnedFrames`), przeniesienie zaznaczonych i całego albumu na cel z listy albo z terminu z przesunięciem dni, nazwa albumu (`AlbumName`), usuwanie zdjęć i albumu z plikami po commicie, przeciąganie na inny album (wariant B z dialogiem potwierdzenia, wybrany przez właściciela z 3 wariantów HTML), kafel „Zdjęcie niedostępne” w panelu.
+- Stawka: wysoka z kategorii „za trudny dla Sonneta” (operacje pod blokadą `Gallery` z przeliczeniem i stałymi adresami, przypięte kadry zmieniające okładki i mozaiki publiczne).
+- Niepewność: średnia (nowe: przypięcia odporne na przeliczenie, przesunięcie dni z obcięciem, wyścig podpowiedzi celu z przeniesieniem).
+- Pliki niezmiennika / pliki briefu: `Domain/SelectedFrames.cs`, `HomeStrip`, porównywarka kolejności, `MovedPhotoDays`, serwis przeniesienia, serwis edycji albumu, zapis przypięć, sprzątanie w przeliczeniu, `Script000014`, odczyt celów pod blokadą (O1–O7) / BE 131 (91 nowych), FE 146 (99 nowych), dokumentacja 9 (1 nowy).
+- Wykonawca (linia / model / native effort):
+  - Claude / `wykonawca-opus` Opus 5.5 / `xhigh`: O1, O2, O3 (przekazanie po progu: 86 wywołań, 329 tys. → O3k), O4 rozbity na O4a i O4b, O5, O6 (70 wywołań, 234 tys.), O7 (50, 154 tys.); razem 541 wywołań, 96,7 mln tokenów;
+  - Claude / `wykonawca` Sonnet 5.5 / `high` (Figma MCP): F1 (przekazanie po progu → F1k), F2, V (3 warianty przeciągania w HTML, artefakt), FD (303 tys., na progu); razem 264 wywołania, 57,6 mln;
+  - Muse / `muse-spark-1.3-contributor` / `max` (`-MuseHost windows`, zapis): B1 (API, 1342 s), D1, D2, D3 (przebieg 1 STOP na niejasności briefu), FDk, FPk, FS (porządki SCSS), K1–K6; `high`: W-INT (worker przeglądarki `pwcli`, 26/27);
+  - Gemini A / `gemini-4-neon-high` (Figma MCP, zapis): FG (sekcja „Przeciąganie” w Figmie, 905 s); `gemini-4-neon-medium`: K-F, FVk, FGp; `gemini-4-hydrogen-low`: FGk (50 s);
+  - SemVer i K7 (1 linia SCSS po R-K56) zrobił architekt (reguła 11).
+- Recenzent (linia / model / native effort):
+  - pliki niezmiennika, próba G4: Gemini A / `gemini-4-neon-xhigh` (R-O1, R-O2); Wonder Full poza zasięgiem (limit dnia 3/3 od rana); po 429 Gemini A (13:55, blokada do 12.12): Codex / `gpt-6.2-sol` / `high` zastępczo (R-O3, R-O4);
+  - BE Muse: Gemini A / `gemini-4-neon-high` (R-B1);
+  - FE Claude: Muse Spark `max` (R-F, R-FD); FE Gemini i Muse: Spark `max` (R-FVk), Neon `medium` (R-FDk, R-FPk), po 429 Codex Sol `high` (R-FS, R-K3, R-K56);
+  - audyt SCSS: Muse Spark `max` (odczyt);
+  - recenzent dodatkowy: Gemini A / `gemini-4-carbon-high` — FE padł na 429 po 453 s, BE nieuruchomiony; jednorazowe odstępstwo właściciela (14:20): #3049 bez Carbona;
+  - bramka: Codex / `gpt-6.2-sol` / `max`, FE 2 rundy (1097 s + 813 s), BE 3 rundy (851 s + 612 s + 532 s), sekwencyjnie;
+  - 4c: Codex Sol `high` (zamiast Hydrogena `medium` na B — zablokowane).
+- Dopuszczone alternatywy: niezmiennik — brak (C2 nierozstrzygnięte); FE z Figmą — Neon `high` / `wykonawca`; BE i dokumentacja — Neon `high`/`low` (zablokowane od 13:55); recenzje — Sol `high`, Neon `medium`/`high`, Spark `max` z innej rodziny niż autor; recenzent dodatkowy — brak.
+- Powód wyboru: niezmiennik u Opusa; BE, dokumentacja i korekty bez Figmy poza pulą Claude'a (reguła 3, tempo Claude'a +9 → +14 pp); Figma u `wykonawca` i Neona `high`; po zablokowaniu Gemini A i B oraz limicie Wondera jedyną wolną rodziną dla recenzji plików Opusa i pracy Muse był Codex, więc bramka zjadła darmowy reset (decyzje właściciela 14:35 i ok. 17:30, reset użyty ok. 16:50).
+- Sygnał dostępności: Claude ZIELONY (tydzień 27 → 37 % przy 18 → 23 % upływu, tempo +9 → +14 pp, okno 5 h ≤ 26 %); Muse tydzień 9 → 10 %, Wonder dzień 3/3 (`zablokowany`); Gemini A `zablokowany` do 11:07, potem 429 od 13:55 do 12.12 22:51, B do 08.12 09:34; Codex tydzień 89 → 100 % → darmowy reset → 15 %, okno 5 h 93 → 95 % (hook 07.12 10:50 – 19:20).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: O1 bez STOP; O3, F1 i FD na progu strażnika (O3 i F1 → kontynuacje O3k, F1k: błąd podziału — O3 niósł dwie partie poprawek R-O1/R-O2); O4 za duży → O4a, O4b; D3, R-O3 i R-K56 po jednym przebiegu STOP na nieścisłości briefu architekta (wersja Angulara, opis zakresu); Carbon FE 429.
+- Rundy korekt: BE niezmiennik 4 (O4b, O5 po bramce runda 1, O6 po rundzie 2, O7 po rundzie 3 — same P3); FE 7 (K-F, FDk, FVk, FPk, FGp, K1–K6; K1–K2 po bramce runda 1, K3 po rundzie 2, K4–K6 po kolejnych recenzjach) + K7 architekta; dokumentacja 2 (D2, D3); brak bump `MPLRTBE.csproj` i `package.json` FE wykryty dopiero na PRE (0.13.0 w DLL) → osobne commity wersji.
+- Czas do akceptacji: ok. 8 h od fali 1 (D1 10:38) do pushu (FE 18:33, Dokumentacja 18:43, wersje 18:51); preprod, QA Sphere i ADO do 19:20; 46 przebiegów zewnętrznych.
+- Znaleziska recenzji:
+  - G4, Neon `xhigh`: R-O1 0 P0/P1, 2 P2 + 2 P3 potwierdzone; R-O2 3 P1 (2 potwierdzone, 1 przeniesione do zakresu O3), P2 testów, 3 P3.
+  - Sol `high` zastępczo: R-O3 0 P0/P1, P2 1 potwierdzone jako P3 + 1 obalone, 3 P3; R-O4 0 P0/P1, P2 1 obalone jako blokujące, 2 P3 przyjęte + 1 obalone.
+  - Bramka Sol `max`: FE r1 3 P1 (2 potwierdzone, 1 obniżone do P3), ok. 10 P2 → K1, K2; FE r2 0 P0/P1, 5 P2 → K3, 1 obalone, 3 P3; BE r1 1 P1 potwierdzone (podpowiedź celu liczona przed przeniesieniem → O5), 3 P2 (1 obalone), 2 P3; BE r2 1 P2 potwierdzone (wyścig odczytu `pending/targets` z przeniesieniem → odczyt pod blokadą w O6), 2 P3; BE r3 0 P0/P1, 3 P3 → O7 bez kolejnej rundy.
+  - FE: R-F (Spark) 4 P1 zgłoszone — 2 obalone, 2 obniżone do P2, 3 inne obalone; R-FD 3 P2 + 3 P3; R-FDk, R-FVk, R-FPk tylko P2/P3; R-K3 0 P0/P1; R-K56 1 P2 (kalendarz przy 20 px tekstu) + 1 P3; R-FS 1 P3 obalone, 1 poprawione.
+  - BE Muse: R-B1 0 P0/P1, 3 P3 poprawione.
+  - 4c: macierz — kod → K5, dokument → D3, 4 punkty odrzucone.
+- Defekty po odbiorze: brak znanych. Znane ograniczenie poza zakresem: kalendarz PrimeNG przy tekście 200 % wychodzi poza 360 px (tak samo na stronie głównej). Niestabilne testy obszaru wyników (`result-reader-history.spec.ts`, AXE w CI) bez związku z #3049.
+- Wymagane testy i dowody: pełny `dotnet test` po każdej fali BE (1999 → 2024/2024, build 0/0; po O7 tylko `--filter` 36/36); pełny odbiór FE po każdej korekcie (`ng test` do 3429/3430 z 1 niestabilnym spoza zakresu); `browser-check` lokalnie 42/42; W-INT 26/27 (E5 → FPk); SemVer FE i BE 0.14.0 (`minor`); commity FE `c4fb20c` + `9d23230`, BE `b2de44a` + `363c310`, Dokumentacja `2f25fe6e`; PRE: wdrożenie, `Script000014`, próba pwcli (nazwa, „Zamień”, przeniesienie, usunięcie zdjęcia i albumu z przekierowaniem), `browser-check` PRE 42/42, zestaw `full` przywrócony.
+- Tokeny (raport `--task 3049`): razem 673 mln; Claude 366 mln (architekt 212 mln = 58 % Claude'a, `wykonawca-opus` 97 mln, `wykonawca` 58 mln), Spark 230 mln, Codex 53 mln, Gemini 25 mln.
+
+### MPLRT #3049 — przypadki QA Sphere: plik podglądu, recenzja, korekta, publikacja — 2026-12-07
+- Archetyp: przegląd 73 istniejących przypadków folderów galerii (panel 280, publiczny 279) i nowe przypadki manualne albumu w panelu (kadry i przypięcia, przenoszenie z terminem, nazwa, usuwanie, przeciąganie, dostęp, podwójne akcje) oraz przekierowań publicznych; plik podglądu według `qasphere-test-generator`, publikacja `qas.py`.
+- Stawka: średnia.
+- Niepewność: średnia (oczekiwane kadry wyprowadzone z kodu `SelectedFrames` i `AlbumParts` oraz z EXIF paczek).
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max` (`-MuseHost windows`, zapis do `_robocze`): plik podglądu (143 wywołania, 1752 s), korekta K1 (92 wywołania, 1407 s).
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high`, tylko odczyt (Gemini A i B zablokowane; Codex po darmowym resecie).
+- Dopuszczone alternatywy: Gemini Neon `medium` (zablokowany 429); `wykonawca` Sonnet (pula Claude'a z tempem +14 pp).
+- Powód wyboru: tabela podziału pracy skilla; recenzja innej rodziny niż Muse.
+- Sygnał dostępności: Gemini A do 12.12, B do 08.12 (`zablokowany`); Codex tydzień 15 %, okno 5 h 95 % (`znany`); Claude ZIELONY (hook 07.12 18:00).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: plik bez STOP, lint 0/0.
+- Rundy korekt: 1 (14 punktów; 12 nowych przypadków M7–M9, F4–F7, S2–S4, Z1–Z2).
+- Czas do akceptacji: ok. 2 h od briefu do publikacji (potokiem, po pushu).
+- Znaleziska recenzji: 3 × P1 potwierdzone przez architekta w pliku (F1: wszystkie kadry przypięte, a krok oczekiwał zmiany pozycji 4 i 5; P3: przy jednym albumie `/galeria` od razu pokazuje album; A12: dane nie odróżniały poprawki od reguły awaryjnej), 9 × P2 i 2 × P3 przyjęte do K1.
+- Defekty po odbiorze: brak znanych.
+- Wymagane testy i dowody: `qas.py lint --context` 0/0; wyrywkowo F1, F4, P3, A12; `folders` (istniejące 280 i 279); `push` seq 629–676 (48); `update` 612, 625; `retire` 614 (zastąpiony przez 629); pełne `verify` 51/51 bez różnic.
