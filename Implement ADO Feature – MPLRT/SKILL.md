@@ -1324,6 +1324,17 @@ Wykonaj w tej kolejności:
    - **Gdy work item to Bug**, sub-taski to `Fix` i `Retest` (patrz
      `azure-devops-mplrt`): `Fix` → `Done`, `Retest` zostaje otwarty dla
      testera.
+   - **Bug techniczny — retest robi architekt** (decyzja właściciela
+     2026-12-07). Dotyczy Buga, który nie zmienia zachowania aplikacji
+     widocznego dla testera: przebiegi CI/CD, testy automatyczne,
+     środowisko testów, narzędzia. Tester go nie sprawdza. Plan (Faza 1)
+     zapisuje to w kroku domknięcia. Po pushu sprawdzasz kryteria
+     akceptacji na CI: wynik każdego wymaganego przebiegu, liczby plików
+     i testów (bez pominiętych i ponowionych) oraz wymagane braki w logu.
+     Wynik wpisujesz w komentarzu do taska `Retest` (tabela kryterium ×
+     przebieg). Potem `Retest` i Bug idą do `Done`, przypisane do
+     `kontakt@DTCode.pl`, a pkt 6 i 7 pomijasz. Bug ze zmianą
+     zachowania aplikacji idzie dalej do testera.
 3. **Przypadki testowe w QA Sphere — skill `qasphere-test-generator`, po
    pushu, przed przekazaniem testerowi** (decyzja właściciela 2026-10-13).
    Projekt QA Sphere dla MPLRT nie istnieje — przed pierwszym użyciem
@@ -1446,12 +1457,14 @@ Wykonaj w tej kolejności:
      odkładanym do raportu bramy (Faza 5) zostaje placeholderem, bo
      przypadki powstają dopiero po bramie.
 
-6. **Stan PBI / Buga → "Ready for tests".** Przed zapisem zweryfikuj dokładną
+6. **Stan PBI / Buga → "Ready for tests"** (Bug techniczny: `Done`, patrz
+   pkt 2). Przed zapisem zweryfikuj dokładną
    nazwę stanu dla typu work itemu (`Task`, `Product Backlog Item` i `Bug`
    mogą się różnić) przez `mcp__azure-devops__wit_work_item`
    `action: get_type`, żeby nie trafić błędem API na literówkę w nazwie stanu.
 7. **Przypisanie PBI / Buga** (`System.AssignedTo`) na testera — **Piotr
-   Tuński**, `Piotr.Tunski@DTCode.pl`.
+   Tuński**, `Piotr.Tunski@DTCode.pl` (Bug techniczny: `kontakt@DTCode.pl`,
+   patrz pkt 2).
 8. Zmiany 2, 6 i 7 rób przez `mcp__azure-devops__wit_work_item_write`
    `action: update_batch`, jednym wywołaniem na wszystkie PBI/taski naraz,
    gdzie to możliwe. **Zweryfikuj przez zwróconą treść odpowiedzi API** —

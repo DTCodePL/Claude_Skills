@@ -351,6 +351,12 @@ z kodem albo krok 6b wykazał „bez zmian" z uzasadnieniem.
   ```
 
 - Task **„Retest"** — **bez zmian** (czeka na test).
+- **Wyjątek: Bug techniczny** (decyzja właściciela 2026-12-07). Bug, który nie zmienia
+  zachowania aplikacji widocznego dla testera (przebiegi CI/CD, testy automatyczne,
+  środowisko testów, narzędzia), retestujesz sam po pushu. Na CI sprawdzasz kryteria
+  akceptacji: wynik przebiegów, liczby plików i testów bez pominiętych i ponowionych,
+  wymagane braki w logu. Wynik wpisujesz w komentarzu do „Retest”. Potem „Retest” i Bug
+  idą do `Done`, przypisane do `kontakt@DTCode.pl`, bez przekazania testerowi.
 
 #### 8c. Komentarz do Buga (obowiązkowy)
 
@@ -475,7 +481,7 @@ zanim wejdziesz `browser_navigate`. Po naprawie poczekaj na hot-reload przed ase
 - [ ] Commit `docs(<scope>): #<idBuga> ...` w repo `Dokumentacja` (tylko pliki tej naprawy),
       wypchnięty razem z kodem.
 - [ ] **Deploy pre-prod:** pominięty z powodu braku środowiska, użytkownik poinformowany.
-- [ ] Fix → Done; Bug → Ready for tests + przypisany do testera (`Piotr.Tunski@DTCode.pl`); Retest bez zmian.
+- [ ] Fix → Done; Bug → Ready for tests + przypisany do testera (`Piotr.Tunski@DTCode.pl`); Retest bez zmian. Bug techniczny (8b): retest na CI, Retest i Bug → Done, `kontakt@DTCode.pl`.
 - [ ] **Komentarz do Buga dodany** — nietechniczny opis „co naprawiono" + „jak zretestować
       ręcznie" (ekrany odniesienia i motywy wprost), informacja o braku środowiska pre-prod.
 - [ ] Podsumowanie + instrukcja weryfikacji przekazane użytkownikowi.
