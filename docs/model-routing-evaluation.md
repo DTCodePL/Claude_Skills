@@ -17836,3 +17836,32 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Znaleziska recenzji: 3 × P1 potwierdzone przez architekta w pliku (F1: wszystkie kadry przypięte, a krok oczekiwał zmiany pozycji 4 i 5; P3: przy jednym albumie `/galeria` od razu pokazuje album; A12: dane nie odróżniały poprawki od reguły awaryjnej), 9 × P2 i 2 × P3 przyjęte do K1.
 - Defekty po odbiorze: brak znanych.
 - Wymagane testy i dowody: `qas.py lint --context` 0/0; wyrywkowo F1, F4, P3, A12; `folders` (istniejące 280 i 279); `push` seq 629–676 (48); `update` 612, 625; `retire` 614 (zastąpiony przez 629); pełne `verify` 51/51 bez różnic.
+### MPLRT #3299 — niestabilne testy FE: wspólny stan jsdom między plikami w jednym wątku Vitest; diagnoza, czerwone testy środowiska, łatka, korekty, druga diagnoza, test jednostkowy, recenzje (F1, F2, R-F2, F3, R-F3, K2, K3, K4, R-K, D2, R-D2, U1, R-U1) — 2026-12-07
+- Archetyp: Bug test-first w infrastrukturze testów FE: diagnoza z odtworzeniami deterministycznymi (dwa speci w jednym wątku), czerwone testy środowiska w osobnym pliku, łatka w pomocnikach środowiska testów i w specach zostawiających stan, opis w `AGENTS.md`; kod aplikacji bez zmian.
+- Stawka: niska (tylko testy i środowisko testów; artefakt bez zmian, SemVer `none`).
+- Niepewność: wysoka na starcie (przyczyny zawieszenia i wycieków nieznane), średnia po F1.
+- Pliki niezmiennika / pliki briefu: 0 / 15.
+- Wykonawca (linia / model / native effort):
+  - Muse / `muse-spark-1.3-contributor` / `max` (`-MuseHost windows`, zapis): `F1` diagnoza (2774 s), `F3` łatka (270 s), `K2` (1119 s, STOP z dowodem), `K3` (537 s, STOP z dowodem), `K4` (211 s), `D2` diagnoza i poprawka drugiego niestabilnego testu (2907 s), `U1` test jednostkowy (510 s);
+  - Claude / `tester` Haiku 5.5 / `xhigh`: `F2` czerwone testy środowiska (1 plik, nietknięty do końca, SHA256 bez zmian).
+- Recenzent (linia / model / native effort):
+  - `R-F2`: Muse / `muse-spark-1.3-contributor` / `max` (odczyt, 481 s);
+  - `R-F3` i `R-K` (K2+K3): Claude / `wykonawca` Sonnet 5.5 / `high` (odczyt z briefu), zamiast planowanego Codexa — polecenie właściciela „recenzuj na innym modelu, a nie czekasz” przy oknie 5 h Codexa 95 %;
+  - `R-D2` (D2 i cała łatka) i `R-U1`: Codex / `gpt-6.2-sol` / `high` (`-Mode review`, 193 s i 209 s).
+- Dopuszczone alternatywy: diagnoza i łatka — Codex Sol `high` po resecie okna (≤ 5 plików), `wykonawca` z powodem; recenzja — Gemini 4 Neon `medium` (zablokowany), Sol `high`.
+- Powód wyboru: reguła 3 (implementacja i diagnoza bez Figmy i bez niezmiennika najpierw poza pulą Claude'a → Spark `max`; Claude wyprzedzał tempo tygodnia o +13 pp); czerwony test Buga u `tester` (reguła 3); recenzje innej rodziny niż autor; Gemini zablokowany na obu kontach.
+- Sygnał dostępności: Claude ostrzegawczy (ZIELONY, tempo +13 pp); Muse znany (5 h 1 %, tydzień 10 %); Codex ostrzegawczy (5 h 95 %, reset 22:06; tydzień 15 %); Gemini A zablokowane do 12.12 22:51, B do 08.12 09:34 (hook 07.12 ok. 19:45).
+- Pewność decyzji: niska przy F1 (brak lokalnych wyników diagnozy niestabilnych testów), średnia dla reszty.
+- Wynik pierwszego podejścia: F1 dał przyczyny A, B, C i zawieszenie D z odtworzeniami powtórzonymi przez architekta; F2 czerwony z powodu buga; F3 zielony w odbiorze, ale pierwsza pętla 10 pełnych przebiegów miała 2/10 błędów (wyciek typów DOM Domino i `ngServerMode` ze speca tras serwerowych — przyczyna nieznana w F1), a druga 1/10 (wyścig rAF w teście Wstecz/Dalej galerii).
+- Rundy korekt: 3 dla łatki (`K2` STOP z dowodem, że flaga wycieka; `K3` STOP z dowodem, że flagę ustawia import, korekta architekta: flaga zawsze usuwana; `K4` uwagi P3) + 1 poszerzenie (`D2` drugi niestabilny test, `U1` test jednostkowy zabezpieczenia); drobne korekty architekta (reguła 11): przywracanie `scrollIntoView` po `R-F2`, eslint i `describe` po `R-D2`, niszczenie wstrzykiwacza i angielskie identyfikatory po `R-U1`, limit `max-lines-per-function` rozwiązany przeniesieniem pomocnika.
+- Czas do akceptacji: ok. 4,5 h od startu F1 (18:53) do bramy potwierdzenia; zestawienie kosztów w raporcie tokenów zadania.
+- Znaleziska recenzji:
+  - `R-F2` (Spark `max`): 2 × P2 — 1 obalone (zmiana pary testów historii zepsułaby dowód na pliku czerwonym), 1 potwierdzone (wyciek `scrollIntoView` w specu galerii, poprawione przez architekta).
+  - `R-F3` (Sonnet `high`): 3 × P3 przyjęte, poprawione w `K3`.
+  - `R-K` (Sonnet `high`): 4 uwagi — 3 przyjęte (martwe przywracanie adaptera DOM, JSDoc i predykat, podział punktu `AGENTS.md`), 1 odrzucona (niepotwierdzona potrzeba resetu dokumentu).
+  - `R-D2` (Sol `high`): P2 potwierdzone (test nie zawsze ćwiczy zabezpieczenie → `U1`), 2 × P3 przyjęte.
+  - `R-U1` (Sol `high`): poprawny, 1 × P3 przyjęte.
+  - P0/P1: brak we wszystkich recenzjach.
+- Defekty po odbiorze: brak znanych; 3 przebiegi CI (FE) na `c0156f4` zielone.
+- Wymagane testy i dowody: czerwony → zielony `test-environment.spec.ts` bez zmiany pliku; odtworzenia A, B, C, D, S1, S2 zielone; `fala-odbior --pelny` OK (15 plików: lint, format, testy, build); pętla 10 pełnych `ng test` 10/10 (336 plików, 3442 testy), log bez `scrollIntoView is not a function` i `reading 'catch'`; SemVer FE `none`; commit FE `c0156f4`; CI: run 47933026870, próby 1–3 `success`.
+- Wniosek routingu: diagnoza niestabilnych testów na Sparku `max` trafna, ale nie wyczerpująca — dwie z pięciu przyczyn wyszły dopiero w pętli 10 pełnych przebiegów; przy kolejnym takim Bugu pętla pełnych przebiegów wchodzi do briefu diagnozy, a nie dopiero do odbioru łatki.
