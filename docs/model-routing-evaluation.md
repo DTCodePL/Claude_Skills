@@ -17904,3 +17904,62 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
     - 4 × P2 i 1 × P3 przyjęte: czytnik ekranu w D8, drugi link mapy w D3, ponowne wejście po zgodzie w D1, `keep` → `update` dla seq 159 (tryb Lite), układ z mapami w D6.
   - Rundy korekt: 1 (`KQ1`, 0 kolejnych).
   - Wniosek: brief recenzji QA ogranicza czytanie do plików z przypadków. Brief autora z kontrolą ruchu sieciowego podaje filtr obejmujący wszystkie domeny dostawcy.
+
+### MPLRT #3166 — strona publiczna Zawodnicy na danych przykładowych z zakładkami, rundą i wyszukiwaniem, lista dostawcy w ramce z polem w Ustawieniach, arkusz i wzorzec dla dostawcy; BE, FE, dokumentacja, recenzje, audyt SCSS, 4c, przeglądarka, preprod (B1, F1, F2, D1, F3, F4a, F4b, K1, RF1, RB1, RF3, RF4, AS1, KF1, KB1, KF2, KK2, 4c, DK1) — 2026-12-08
+- Archetyp: Frontend UI / Figma (strona publiczna, panel), Backend API / dane przykładowe, dokumentacja; praca bez nadzoru właściciela (zgody z góry W1–W9).
+- Stawka: średnia (lista MPLRT high-stakes pusta; ramka z treścią obcej domeny i dane osobowe tylko jako inicjały).
+- Niepewność: średnia (kontrakt dostawcy niezamrożony; tryb ramki i protokół wysokości nowe w projekcie).
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max` — B1 (BE), F1 (logika FE), F2 (pole w Ustawieniach), D1 (dokumentacja), F4a (tryb ramki), K1 (arkusz i wzorzec), korekty KF1, KB1, KK2, DK1; Claude / `wykonawca` Sonnet 5.5 / `high` — F3 (komponenty z Figmy), F4b (strona z Figmy), korekta KF2. Drobne korekty architekta (reguła 11): licznik `aria-hidden`, zakładki bez tła, pusta kolumna numeru w drużynie, wzorzec King Konga, strażnik `https` po przeglądzie bezpieczeństwa.
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high` (odczyt) — RF1, RB1, RF3, RF4; Gemini / Hydrogen / `high`, konto B (odczyt) — audyt SCSS AS1 i przegląd 4c (Spark odpadł z AS1 jako autor części stylów).
+- Dopuszczone alternatywy: `wykonawca` Sonnet `high` dla B1/F1/F2 z powodem; Codex porcjami ≤ 5 plików dla F3/F4; Sol `high` dla 4c przy blokadzie B; Gemini Neon `high` niedostępny (A zablokowane).
+- Powód wyboru: briefy bez Figmy i bez niezmiennika najpierw poza pulą Claude'a (reguła 3); F3/F4b z Figmą — Muse bez MCP, Gemini A zablokowane, Codex tylko porcjami; recenzje niskiej i średniej stawki Sol `high` przy zapasie Codexa (bez bramki Sol `max`).
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude `znany` ZIELONY (hook, 08.12 09:16, tempo +10 pp); Codex `znany` (`[pule]`, 5 h 0 %, tydzień 19 %); Muse `nieznany` (serwer bez zużycia); Gemini A `zablokowany` do 12.12, B `zablokowany` do 09:34, potem `znany` (wrapper).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wszystkie briefy odebrane po walidacji; recenzje bez P0/P1 w kodzie; poprawki P2/P3 i audytu w jednej korekcie na autora.
+- Rundy korekt: FE 2 (KF1 po RF1; KF2 + KK2 po RF4, AS1 i browser-check), BE 1 (KB1 po RB1), dokumentacja 1 (DK1 po 4c); poprawki RF3 włączone do F4b (ta sama linia).
+- Czas do akceptacji: ok. 1 h 40 min od bazy fali 1 (09:30) do commitów (11:05–11:08); Ready for tests 11:29.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet):
+  - RF1: 0 P0/P1; przyjęte P2 × 2 (numery z kilkoma liczbami, imię przed inicjałem) i P3 (testy, przeniesienia do `shared`); odrzucone P2 remis „ostatniej” rundy (dokument nie definiuje) i P3 obrona przed naruszeniem kontraktu.
+  - RB1: 0 P0/P1; przyjęte wszystkie 5 (przypadki brakujących pól, testy północy i przełomu roku, wyjątek przy operacji).
+  - RF3: 0 P0/P1; przyjęte wszystkie 8 (wiersze po rozwinięciu, komórka numeru, `role="list"`, tłumaczenia testowe, token czasu).
+  - RF4: 0 P0/P1; przyjęte d, e, f, g (transfer cache, fokus po zmianie rundy i ponowieniu, jeden region statusu) i b, c, h (źródło wiadomości, pomiar `body`, zakładki wzorca); odrzucone a (`allow-same-origin` potrzebne dla API dostawcy i sprawdzenia originu), P3 strona w `components/`, P3 import `pl.json`, P3 przycisk pod ramką (wzorzec #3167).
+  - AS1: P1 wysokość 44 px pól poniżej 992 px potwierdzone; P2 × 2 i P3 we wzorcu przyjęte.
+  - 4c: kod zgodny poza wzorcem (poprawione); dokumentacja bez decyzji architekta 1–12 → DK1; odrzucone zmiany kodu: sortowanie „22LR 9” (zgodne z decyzją), grupy DPO (puste pomijane).
+- Defekty po odbiorze: automatyczny przegląd bezpieczeństwa po pushu — MEDIUM, `bypassSecurityTrustResourceUrl` bez sprawdzenia schematu; poprawione strażnikiem `https` z testem `javascript:` (FE `cc960e0`).
+- Wymagane testy i dowody: pełny FE 3728/3728 w 370 plikach, lint, format, build; pełny BE 2066/2066; browser-check lokalnie: publiczny 60/60, panel 2/2, ramka 6/6, czyszczenie 1/1, wzorzec 9/9, zakładki 12/12; PRE: FE 0.16.0, BE 0.15.1 Healthy, warianty SSR, arkusz i wzorzec 200, font `access-control-allow-origin: *`, ramka 6/6 z panelu PRE i pole wyczyszczone; SemVer FE 0.16.0, BE 0.15.0.
+- Wniosek routingu: Spark `max` udźwignął B1/F1/F2/K1 bez P0/P1; Sol `high` jako jedyny recenzent kodu przy zablokowanym Gemini A dał trafne znaleziska z ok. 30 % odrzuconych P2/P3. Hydrogen `high` na B wystarczył do audytu SCSS (1 P1 trafne) i 4c.
+- QA Sphere (Q1, RQ1, KQ1, 2026-12-08): autor Muse / `muse-spark-1.3-contributor` / `max`; recenzent Codex / `gpt-6.2-sol` / `high` (odczyt; Gemini Neon zablokowany). 33 nowe (seq 685–717: 8 high, 22 medium, 3 low), 6 aktualizacji, 0 `[Removed]`; recenzja 1 × P1 potwierdzone (awaria niewidoczna przy wejściu przez adres z powodu SSR i transfer cache), P2/P3 przyjęte; 1 runda korekt; `qas.py verify` 39/39.
+
+### MPLRT #3302 — wydzielenie wgrywania zdjęć z galerii do osobnego feature'a BE bez zmiany zachowania (R1, RR1, KR1) — 2026-12-08
+- Archetyp: Refactoring / Architektura (BE).
+- Stawka: niska (bez zmiany tras, odpowiedzi, bazy; regresja testami).
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max` (R1, korekta KR1), jedyny BE w fali.
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high` (odczyt), RR1.
+- Dopuszczone alternatywy: `wykonawca` Sonnet `high` z powodem; Codex odpada (> 5 plików).
+- Powód wyboru: mechaniczny, duży refaktor bez Figmy i bez niezmiennika — poza pulą Claude'a.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): jak #3166 (08.12 09:16).
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: zaakceptowano po walidacji (103 przeniesienia, 98 identycznych poza `namespace`/`using`, filtr Gallery 685/685).
+- Rundy korekt: 1 (KR1).
+- Czas do akceptacji: w ramach fali 2 i 3 #3166; commit BE `fe7c24d` 11:06.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): RR1 0 P0/P1; przyjęte P2 tag OpenAPI (porównanie architekta pominęło tagi) i P3 × 3 (położenie dwóch klas, komentarz rejestracji); odrzucone P3 czytnik EXIF do Infrastructure (dług sprzed zmiany) i P3 położenie `GalleryUploadsConfiguration` (5 feature'ów ma je w korzeniu).
+- Defekty po odbiorze: brak znanych.
+- Wymagane testy i dowody: pełny BE 2066/2066; OpenAPI po KR1 identyczne z migawką sprzed podziału (76 ścieżek, 88 operacji, 99 schematów, tagi); CI BE zielony; deploy PRE BE 0.15.1 Healthy.
+
+### MPLRT #3309 — log testów FE bez ostrzeżenia jsdom o canvas: czerwony test, łatka `getContext`, 3 przebiegi CI (T1, RT1, P1) — 2026-12-08
+- Archetyp: Testy / narzędzia FE.
+- Stawka: niska.
+- Niepewność: średnia (kanał ostrzeżeń jsdom).
+- Wykonawca (linia / model / native effort): Codex / `gpt-6.2-sol` / `medium` — T1 (czerwony test, 1 plik); Muse / `muse-spark-1.3-contributor` / `max` — P1 (łatka i `AGENTS.md`, zakaz edycji testu).
+- Recenzent (linia / model / native effort): Muse / Spark / `max` (odczyt) — RT1; Codex / `gpt-6.2-sol` / `high` — P1 w przebiegu RF3.
+- Dopuszczone alternatywy: `tester` Haiku `xhigh` dla T1.
+- Powód wyboru: druga ręka wobec łatki (autor testu ≠ autor łatki), oba briefy bez Figmy poza pulą Claude'a.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): jak #3166 (08.12 09:16).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: T1 wymagał korekty (RT1 P1: test mógł przejść bez łatki); P1 zaakceptowano, test zielony bez zmian.
+- Rundy korekt: 1 (T1 — drobna korekta architekta: podsłuch `getContext` i asercja wywołania); P1 0.
+- Czas do akceptacji: commit FE `c5a2c9d` 11:05; trzeci zielony przebieg CI i Done ok. 11:35.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): RT1 P1 potwierdzone i poprawione, P3 × 2 przyjęte; RF3 bez uwag do łatki.
+- Defekty po odbiorze: drugi przebieg CI na `cc960e0` czerwony — niestabilny audyt AXE Sponsorów, niezwiązany z łatką: spec `result-details` (sprzed zmiany) zostawiał w dokumencie hosty z własnym `id`, których TestBed nie usuwa, a pliki dzielą jeden dokument jsdom. Odtworzone lokalnie w jednym wątku, poprawione w specu (FE `2736c3f`).
+- Wymagane testy i dowody: T1 czerwony z powodu ostrzeżenia, po P1 zielony bez zmian testu; pełny FE 3728/3728, 0 × „getContext”, inne ostrzeżenia jsdom widoczne; CI FE na `2736c3f` (run 48039686521, próby 1–3): wszystkie zielone, 370/370 plików, 3729 testów, 0 × „getContext”, 2 inne ostrzeżenia jsdom w logu; retest techniczny zaliczony, PBI i task FE → Done.
