@@ -17997,3 +17997,20 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R-ORG — P1 × 1 odrzucone (utrata `load` przed hydracją SSR; HTML z serwera ma `jsaction="error:;load:;"`, a bootstrap przechwytuje `load`, zrzut z drugiego wczytania poprawny), P3 × 1 pominięte (test podmiany pliku); R-DYMEK — brak znalezisk.
 - Defekty po odbiorze: brak znanych.
 - Wymagane testy i dowody: lint, format i stylelint plików fali zielone; testy konsumentów logotypów 55 plików / 495 testów zielone; `fala-odbior --brief` OK; zrzuty lokalnego FE na API preprodu (komputer, tablet, telefon w ramce 360 px, podpowiedź po najechaniu przez Playwright z kanałem `chrome`); CI FE po pushu.
+
+### MPLRT bez PBI — pasek zdjęć na stronie głównej: przybliżenie po najechaniu i przeglądarka zdjęć Galerii po kliknięciu, tryb klawiatury (FE-PASEK, R-PASEK, K-PASEK) — 2026-12-08
+- Archetyp: FE zmiana zachowania komponentu według istniejącego wzorca (kafel Galerii, otwieranie przeglądarki z listy), 5 plików z testami; dokumentacja ekranu (architekt).
+- Stawka: niska.
+- Niepewność: niska; wygląd z zaakceptowanego wzorca Galerii, bez makiety HTML.
+- Wykonawca (linia / model / native effort): FE-PASEK i K-PASEK — Muse / `muse-spark-1.3-contributor` / `max` (host Windows).
+- Recenzent (linia / model / native effort): R-PASEK — Gemini / `gemini-4-hydrogen-high` / konto B, odczyt.
+- Dopuszczone alternatywy: Codex Sol `high` (≤ 5 plików) jako wykonawca; recenzja Sol `high`; Neon niedostępny (konto A zablokowane).
+- Powód wyboru: brief bez Figmy i bez niezmiennika poza pulą Claude'a (tempo +14–16 pp); odczyt niskiej stawki najpierw na koncie B.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude ZIELONY → ŻÓŁTY 08.12 (hook); Muse tydzień 12 % znany; Codex tydzień 28 % znany; Gemini A zablokowany do 12.12, B znany ok.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: FE-PASEK zgodny z briefem, wszystkie sprawdzenia zielone; wykonawca dopisał 2 testy ponad listę i naprawił atrapę `getComputedStyle` w specu. Dwa defekty dostępności wynikały z luk briefu architekta (opener z kopii listy, fokus na zdjęciu schowanym za krawędzią toru w pętli).
+- Rundy korekt: 1 (K-PASEK: powrót fokusu na główną listę, tryb nieruchomy po wejściu z klawiatury, usunięcie pauzy `:focus-within`).
+- Czas do akceptacji: FE-PASEK 1033 s, R-PASEK 198 s, K-PASEK 364 s; od zgłoszenia do odbioru ok. 1 h 40 min.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R-PASEK — P2 × 2 potwierdzone (fokus wraca na przycisk w `aria-hidden`; fokus z klawiatury na zdjęciu poza widokiem, zmierzone w Chrome −414..17 px), P2 × 1 odrzucone jako świadomy kompromis (obwódka ucięta z boku na skrajnym zdjęciu; 3 boki widoczne, zapas poziomy wysunąłby pasek poza kolumnę), P3 × 2 pominięte (Dalej/F5 na kanoniczny adres zdjęcia — zamierzone; luki testów przewinięcia — sprawdzone w przeglądarce, dopisana tylko asercja anulowania pobrania).
+- Defekty po odbiorze: brak znanych.
+- Wymagane testy i dowody: eslint, prettier, stylelint zielone; specy paska, strony głównej i Galerii 66 testów zielone; skrypt Playwright z kanałem `chrome` na lokalnym FE z API preprodu: przybliżenie `scale(1.04)` w ramce stałej wielkości, okno 1280×720 na całym ekranie, licznik „z 90”, Esc i Wstecz z powrotem adresu, przewinięcia i fokusu, kopia listy oddaje fokus głównej liście, Tab przełącza pasek w tryb nieruchomy, konsola bez błędów.
