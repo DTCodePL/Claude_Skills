@@ -17980,3 +17980,20 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P3 × 1 potwierdzone (osierocona mapa etykiet grup) i poprawione; 0 P0/P1.
 - Defekty po odbiorze: brak znanych.
 - Wymagane testy i dowody: pełny FE 369 plików / 3742 testy zielone, build zielony; lint i format czerwone wyłącznie w plikach równoległej sesji (sponsorzy, strona główna), poza falą.
+
+### MPLRT bez PBI — logotypy organizatorów na stronie głównej: wyższe kafelki po trzy w rzędzie, wyrównanie optyczne logo, podpowiedź z nazwą sponsora; makieta HTML z wariantami, FE, Figma, dokumentacja (FE-ORG, FE-DYMEK, FG-ORG, R-ORG, R-DYMEK) — 2026-12-08
+- Archetyp: FE zmiana wyglądu wspólnego komponentu z testami (12 plików, potem 3); Figma: odmiany komponentu i 102 ramki makiety; dokumentacja ekranu (architekt).
+- Stawka: niska.
+- Niepewność: niska po wyborze wariantu B na makiecie HTML (5 wariantów, Damian wybrał B).
+- Wykonawca (linia / model / native effort): FE-ORG i FE-DYMEK — Muse / `muse-spark-1.3-contributor` / `max` (host Windows); FG-ORG — Claude `wykonawca` / Sonnet 5.5 / `high` (Figma MCP).
+- Recenzent (linia / model / native effort): R-ORG — Gemini / `gemini-4-hydrogen-high` / konto B, odczyt; R-DYMEK — Gemini / `gemini-4-hydrogen-medium` / konto B, odczyt. Figma: zrzut sekcji przez architekta (rodzina Claude, bez niezależnej recenzji makiety).
+- Dopuszczone alternatywy: Codex Sol `high` porcjami (FE-ORG > 5 plików, odrzucony); recenzja Sol `high`; Figma przez Codexa (dostęp niepotwierdzony w sesji) albo Gemini 4 Neon (konto A zablokowane).
+- Powód wyboru: briefy bez Figmy i bez niezmiennika poza pulą Claude'a (tempo +13–16 pp); Figma wymaga MCP; Gemini A zablokowane, B wolne.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude ZIELONY → ŻÓŁTY 08.12 12:10–12:50 (hook); Muse tydzień 12 % znany; Codex tydzień 28 % znany; Gemini A zablokowany do 12.12, B znany ok.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: FE-ORG zaakceptowany po drobnej korekcie architekta (stała wykładnika w pliku z funkcją łamała regułę AGENTS.md; błąd briefu, zgłoszony przez wykonawcę w sekcji „Co uważasz za błędne”). FE-DYMEK zaakceptowany bez korekt. FG-ORG zaakceptowany; wykonawca słusznie odszedł od briefu (odmiana kafelka była wspólna z 1038 instancjami, dodał właściwość `Size` zamiast ją zmieniać) i poprawił też sekcje Najechanie i Fokus.
+- Rundy korekt: 0 (jedna drobna korekta architekta).
+- Czas do akceptacji: FE-ORG 268 s, R-ORG 132 s, FG-ORG 585 s, FE-DYMEK ok. 4 min; od wyboru wariantu do commitów ok. 50 min; commity FE `372d9d9`, Dokumentacja `79ff0ca5`.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R-ORG — P1 × 1 odrzucone (utrata `load` przed hydracją SSR; HTML z serwera ma `jsaction="error:;load:;"`, a bootstrap przechwytuje `load`, zrzut z drugiego wczytania poprawny), P3 × 1 pominięte (test podmiany pliku); R-DYMEK — brak znalezisk.
+- Defekty po odbiorze: brak znanych.
+- Wymagane testy i dowody: lint, format i stylelint plików fali zielone; testy konsumentów logotypów 55 plików / 495 testów zielone; `fala-odbior --brief` OK; zrzuty lokalnego FE na API preprodu (komputer, tablet, telefon w ramce 360 px, podpowiedź po najechaniu przez Playwright z kanałem `chrome`); CI FE po pushu.
