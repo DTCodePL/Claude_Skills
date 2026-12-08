@@ -18015,3 +18015,20 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak znanych.
 - Wymagane testy i dowody: eslint, prettier, stylelint zielone; specy paska, strony głównej i Galerii 66 testów zielone; skrypt Playwright z kanałem `chrome` na lokalnym FE z API preprodu: przybliżenie `scale(1.04)` w ramce stałej wielkości, okno 1280×720 na całym ekranie, licznik „z 90”, Esc i Wstecz z powrotem adresu, przewinięcia i fokusu, kopia listy oddaje fokus głównej liście, Tab przełącza pasek w tryb nieruchomy, konsola bez błędów.
 - FG-PASEK (Figma, po odbiorze kodu): Claude `wykonawca` / Sonnet 5.5 / `high` (Figma MCP; Codex bez potwierdzonego dostępu w sesji, Neon na zablokowanym koncie A); 2 ramki Najechanie i 6 Fokus przez nadpisanie w instancji, bez zmian komponentów; 234 s, 27 wywołań, zaakceptowany bez korekt po zrzucie architekta (rodzina Claude, bez niezależnej recenzji makiety). Przybliżenie na jednolitych zastępnikach zdjęć nie jest widoczne na zrzucie, tylko w warstwach.
+
+### MPLRT #3326 — link do strony sponsora: makieta HTML z wariantami, dokumentacja, recenzja, korekta, Figma strony publicznej i panelu, recenzja Figmy, korekta Figmy (M1, D1, R-D1, K1, FG-PUB, FG-PAN, R-FG, K-FG) — 2026-12-08
+- Archetyp: dokumentacja decyzji i 7 plików specyfikacji; makieta HTML z 6 wariantami; zmiana komponentów i ramek Figmy na 3 stronach (publiczna, główna, panel).
+- Stawka: niska (bez niezmiennika; walidacja adresu opisana, kod w osobnych taskach).
+- Niepewność: niska; zasady linku zatwierdzone przez właściciela przed briefami.
+- Wykonawca (linia / model / native effort): M1, D1, K1 — Muse / `muse-spark-1.3-contributor` / `max` (host Windows); FG-PUB, FG-PAN, K-FG — Claude `wykonawca` / Sonnet 5.5 / `high` (Figma MCP).
+- Recenzent (linia / model / native effort): R-D1 — Gemini / `gemini-4-hydrogen-high` / konto B, odczyt; R-FG — Codex / `gpt-6.2-sol` / `high`, `exec -Access read`, Figma MCP.
+- Dopuszczone alternatywy: dokumentacja Sol `high`; Figma Codex albo Neon `high` (konto A zablokowane do 12.12); recenzja dokumentacji Sol `high`.
+- Powód wyboru: tekst poza pulą Claude'a (tempo +16–19 pp); Figma wymaga MCP, Neon niedostępny, Codex zostawiony na recenzję Figmy jako jedyna inna rodzina z Figma MCP.
+- Sygnał dostępności: Claude ŻÓŁTY → CZERWONY (okno 5 h 95 % przy odbiorze K-FG, hook); Muse tydzień 12–13 % znany; Codex okno 5 h 55 → 78 %, tydzień 28 → 31 % znany; Gemini A zablokowany do 12.12, B znany.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: M1 (784 s) i D1 (489 s) zgodne z briefem; R-D1 (281 s) potwierdzone P1 × 6 i P2/P3 × 4 (limit 500 po dopisaniu https, kolejność sprawdzania schematu, ikona na logo organizatora, 44 px, przypadki brzegowe adresu, stan „Zły plik”). FG-PUB (725 s, 57 wywołań) i FG-PAN (901 s, 83 wywołania) zgłosiły odstępstwa uczciwie, ale FG-PUB nie podpiął `Logo` i `Nazwa` w nowych odmianach `Link=On` (474 kafelki z cudzym logo), czego jego zrzuty nie wychwyciły.
+- Rundy korekt: dokumentacja 1 (K1, 365 s) + 2 drobne korekty architekta; Figma 1 (K-FG, 1122 s, 100 wywołań, świeży agent zamiast wznowienia dwóch kontekstów po ~250 tys.).
+- Czas do akceptacji: od zatwierdzenia propozycji do odbioru K-FG ok. 2 h 15 min.
+- Znaleziska recenzji: R-FG — dwa pierwsze przebiegi zatrzymane przez architekta-błąd briefu (14 px dla `Size=Desktop` sprzeczne ze stroną główną; brak 4 ramek równoległej pracy) po 61 s i 124 s; trzeci (522 s): P1 × 1 potwierdzony zrzutem (zły logotyp w `Link=On`), P2 × 3 i P3 × 3 przyjęte, uwaga o spójności przykładowych linków przyjęta. Lekcja: brief recenzenta Codexa mówi, kiedy notować nieścisłość i recenzować dalej, zamiast „ZATRZYMAJ SIĘ” przy każdej.
+- Defekty po odbiorze: brak znanych; K-FG odebrany na skryptach kontrolnych wykonawcy (0 niezgodnych kafelków) i jego zrzutach, bez ponownej recenzji (CZERWONY w puli Claude'a, Codex okno 78 %).
+- Wymagane testy i dowody: diff dokumentacji (tylko własne zdania, linki do istniejących plików i sekcji, bez „—”); Figma: skrypty kontrolne (logo, nazwa, ikony, marginesy, wysokość wiersza 44 px), zrzuty ramek.
