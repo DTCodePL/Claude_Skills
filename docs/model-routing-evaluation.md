@@ -17998,7 +17998,7 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak znanych.
 - Wymagane testy i dowody: lint, format i stylelint plików fali zielone; testy konsumentów logotypów 55 plików / 495 testów zielone; `fala-odbior --brief` OK; zrzuty lokalnego FE na API preprodu (komputer, tablet, telefon w ramce 360 px, podpowiedź po najechaniu przez Playwright z kanałem `chrome`); CI FE po pushu.
 
-### MPLRT bez PBI — pasek zdjęć na stronie głównej: przybliżenie po najechaniu i przeglądarka zdjęć Galerii po kliknięciu, tryb klawiatury (FE-PASEK, R-PASEK, K-PASEK) — 2026-12-08
+### MPLRT bez PBI — pasek zdjęć na stronie głównej: przybliżenie po najechaniu i przeglądarka zdjęć Galerii po kliknięciu, tryb klawiatury (FE-PASEK, R-PASEK, K-PASEK, FG-PASEK) — 2026-12-08
 - Archetyp: FE zmiana zachowania komponentu według istniejącego wzorca (kafel Galerii, otwieranie przeglądarki z listy), 5 plików z testami; dokumentacja ekranu (architekt).
 - Stawka: niska.
 - Niepewność: niska; wygląd z zaakceptowanego wzorca Galerii, bez makiety HTML.
@@ -18014,3 +18014,4 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R-PASEK — P2 × 2 potwierdzone (fokus wraca na przycisk w `aria-hidden`; fokus z klawiatury na zdjęciu poza widokiem, zmierzone w Chrome −414..17 px), P2 × 1 odrzucone jako świadomy kompromis (obwódka ucięta z boku na skrajnym zdjęciu; 3 boki widoczne, zapas poziomy wysunąłby pasek poza kolumnę), P3 × 2 pominięte (Dalej/F5 na kanoniczny adres zdjęcia — zamierzone; luki testów przewinięcia — sprawdzone w przeglądarce, dopisana tylko asercja anulowania pobrania).
 - Defekty po odbiorze: brak znanych.
 - Wymagane testy i dowody: eslint, prettier, stylelint zielone; specy paska, strony głównej i Galerii 66 testów zielone; skrypt Playwright z kanałem `chrome` na lokalnym FE z API preprodu: przybliżenie `scale(1.04)` w ramce stałej wielkości, okno 1280×720 na całym ekranie, licznik „z 90”, Esc i Wstecz z powrotem adresu, przewinięcia i fokusu, kopia listy oddaje fokus głównej liście, Tab przełącza pasek w tryb nieruchomy, konsola bez błędów.
+- FG-PASEK (Figma, po odbiorze kodu): Claude `wykonawca` / Sonnet 5.5 / `high` (Figma MCP; Codex bez potwierdzonego dostępu w sesji, Neon na zablokowanym koncie A); 2 ramki Najechanie i 6 Fokus przez nadpisanie w instancji, bez zmian komponentów; 234 s, 27 wywołań, zaakceptowany bez korekt po zrzucie architekta (rodzina Claude, bez niezależnej recenzji makiety). Przybliżenie na jednolitych zastępnikach zdjęć nie jest widoczne na zrzucie, tylko w warstwach.
