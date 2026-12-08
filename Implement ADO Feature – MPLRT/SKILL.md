@@ -294,6 +294,21 @@ Zanim zlecisz jakikolwiek kod, wejdź w Plan Mode i ustal:
   per komponent (własny CSS/SCSS). Do układu i responsywności strony używaj
   grida Bootstrapa (`src/vendor/bootstrap-grid.min.css`) zamiast własnych
   media query/flexboksa tam, gdzie grid wystarcza.
+- **Najpierw gotowa biblioteka** (właściciel, 2026-12-08; sekcja „Najpierw
+  gotowa biblioteka” w globalnym `CLAUDE.md`). Zanim plan zleci własny kod
+  ogólnego mechanizmu (widżet UI, obróbka obrazów i plików, parsowanie,
+  wykresy, edytor, przeciąganie itp.), sprawdzasz po kolei:
+  1. co projekt już ma (PrimeNG, Angular CDK, obecne zależności FE i BE);
+  2. darmową, utrzymywaną bibliotekę (MIT, Apache-2.0, BSD, ISC), ocenioną
+     na faktach z rejestru pakietów i jej kodu: wydanie w ~12 miesięcy,
+     peer dependencies, klawiatura i ARIA, SSR i praca bez Zone.js, brak
+     skryptów instalacyjnych, rozmiar, pokrycie wymagań;
+  3. dopiero potem własny kod.
+
+  Plan podaje bibliotekę z wersją i odrzuconych kandydatów z powodem albo
+  uzasadnia własny kod. Różnicę zachowania biblioteki od dokumentacji
+  rozstrzyga właściciel w planie. Zależność instaluje architekt przed briefem,
+  który jej używa; brief podaje bibliotekę, wersję i API.
 - **Enumy zamiast union types** — również w szkicach sygnatur w brifach dla
   subagentów, nie tylko w finalnym kodzie.
 - **Taski, które nie mają sensu dla tego zadania** (typowo BE/DB przy czysto
