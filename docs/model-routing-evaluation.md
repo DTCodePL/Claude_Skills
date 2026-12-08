@@ -17865,3 +17865,42 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak znanych; 3 przebiegi CI (FE) na `c0156f4` zielone.
 - Wymagane testy i dowody: czerwony → zielony `test-environment.spec.ts` bez zmiany pliku; odtworzenia A, B, C, D, S1, S2 zielone; `fala-odbior --pelny` OK (15 plików: lint, format, testy, build); pętla 10 pełnych `ng test` 10/10 (336 plików, 3442 testy), log bez `scrollIntoView is not a function` i `reading 'catch'`; SemVer FE `none`; commit FE `c0156f4`; CI: run 47933026870, próby 1–3 `success`.
 - Wniosek routingu: diagnoza niestabilnych testów na Sparku `max` trafna, ale nie wyczerpująca — dwie z pięciu przyczyn wyszły dopiero w pętli 10 pełnych przebiegów; przy kolejnym takim Bugu pętla pełnych przebiegów wchodzi do briefu diagnozy, a nie dopiero do odbioru łatki.
+
+### MPLRT #3167 — Strona publiczna „Dojazd i noclegi”: dwie mapy Google po jednej zgodzie, instrukcja, hotel; ekran z Figmy, dokumentacja, przeglądarka, audyt SCSS z porządkami, 4c, SemVer (F1, K-F1, R1, D1, W1, A1, K2, 4c, D2, T2, V1) — 2026-12-08
+- Archetyp: ekran publiczny FE z Figmy bez BE i DB (treść stała w kodzie), z niezmiennikiem prywatności strony (zero żądań do Google przed zgodą i po jej wycofaniu), timerem awarii ramki 15 s i fokusem; plus dokumentacja materiałów z decyzji właściciela.
+- Stawka: średnia (lista wysokiej stawki MPLRT pusta; prywatność map to niezmiennik strony, nie pliku high-stakes).
+- Niepewność: średnia (wykrywanie awarii ramki tylko timeoutem, bo `load` przychodzi także dla zablokowanej ramki; materiały z lrctorun.pl).
+- Wykonawca (linia / model / native effort):
+  - Claude / `wykonawca` Sonnet 5.5 / `high` (Figma MCP): FE `F1` (38 plików, ok. 7,3 min) i `K-F1` (ok. 1,2 min), uruchomione przez `koordynator-fali` (pilotaż D, fala 1);
+  - Muse / `muse-spark-1.3-contributor` / `max` (zapis): dokumentacja `D1` (420 s), `D2` (528 s); porządki SCSS `K2` (638 s); spec `T2` (345 s);
+  - Muse / `muse-spark-1.3-contributor` / `high` (zapis, `pwcli`, WSL): przeglądarka `W1` (192 s);
+  - architekt: SemVer `V1` skryptem `release_version.py` (zamiast Sparka `low`), drobne korekty (reguła 11): stała czasu do `constants/` (`AGENTS.md` jedna deklaracja na plik), ścisły helper kliknięcia w specu, dwa pominięte przez `K2` miejsca SCSS, 4 zdania dokumentacji.
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high` (odczyt, `-Mode review`: `R1` 228 s); audyt SCSS `A1` Muse Spark `max` odczyt (264 s); 4c Codex / `gpt-6.2-sol` / `medium` odczyt (397 s).
+- Dopuszczone alternatywy: F1 — Codex Sol `high` w porcjach ≤ 5 plików; R1 — Spark `max` odczyt; D1 — `wykonawca` z powodem; 4c — Sol `high`. Gemini (Neon) niedostępny na obu kontach.
+- Powód wyboru: bramka Figmy (Muse bez MCP, Gemini zablokowany, Codex porcjami przy ~38 plikach jednej warstwy) → `wykonawca`; tempo tygodnia Claude'a +14 pp → fala przez `koordynator-fali`, reszta (dokumentacja, porządki, spec, przeglądarka, audyt) poza pulą Claude'a na Sparku; recenzje i 4c na Codeksie (inna rodzina niż Claude i Muse, tydzień 15–18 %).
+- Sygnał dostępności: Claude ZIELONY (okno 5 h 30 → 13 % po resecie, tydzień 39 → 41 %, tempo +14 → +15 pp); Codex 5 h 1 → 22 %, tydzień 15 → 18 %; Muse tydzień 11 %; Gemini A zablokowane do 12.12, B do 08.12 09:34 (hook 07.12 22:25 – 08.12 00:12).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: F1 bez STOP, zgodny z kontraktem (odchylenia zgłoszone: nazwa pliku tokenu wg konwencji repo, tokeny tła z presetu). Błędy briefów architekta: F1 kazał trzymać stałą w pliku klasy wbrew `AGENTS.md`; D1 odwoływał się do nieistniejącego „trybu rewizji §12/§13” i kazał zastąpić zdanie zatwierdzonej decyzji (Spark słusznie dopisał rewizję zamiast usuwać historię, §14); D2 wskazał nieistniejącą sekcję; K2 założył identyczną skorupę karty hotelu (brak `color`). W1 krok wycofania zgody nie przeszedł, bo równoległa edycja architekta wywołała przeładowanie `ng serve` (live reload) — powtórzone ręcznie `pwcli`, zgodne.
+- Rundy korekt: F1 1 (`K-F1`: 2 × P2 z R1); D1 0 (+ `D2` po 4c); `K2` po A1 0 (2 miejsca dokończone przez architekta); `T2` po 4c 0.
+- Czas do akceptacji: ok. 1 h 45 min od startu koordynatora (23:27) do bramy potwierdzenia; zestawienie kosztów w raporcie tokenów zadania.
+- Znaleziska recenzji:
+  - `R1` (Sol `high`): 0 × P0/P1, 2 × P2 potwierdzone i poprawione (timer nie kasowany wprost przy `load`; cele dotyku 44 px), 4 × P3 (1 poprawione przez architekta: stała w pliku klasy; 1 domknięte `T2`; 1 sprawdzone jako fałszywy alarm przy ścisłym helperze; 1 przyjęte: `flex-direction` w media query).
+  - `A1` (Spark `max`): 7/7 plików, 0 twardych naruszeń; 14 propozycji: istniejące mixiny `tap-target` (4) i `public-page-meta` (1), nowe `public-page-card` i `public-page-card-title` (z `info-page`), `__message` zostawione (konwencja BEM).
+  - 4c (Sol `medium`): 195 zgodne, 3 dokument nieaktualny, 10 brak w dokumencie, 1 brak w kodzie, 0 kod odbiega; 13 domkniętych (`D2`, `T2`, architekt), 1 pominięte z uzasadnieniem (odsunięcie treści z mixina wszystkich stron publicznych).
+- Defekty po odbiorze: brak znanych.
+- Wymagane testy i dowody: `fala-odbior --pelny` FE na stanie końcowym (339/339 plików, 3477/3477 testów, lint/stylelint/prettier/build OK; ostrzeżenia tylko o plikach wspólnych F1/K2); `browser-check` 18/18 (dojazd przed i po zgodzie, polityka prywatności; 3 ekrany × 2 motywy, 0 błędów konsoli i sieci); zrzuty stanu przed zgodą po `K2` identyczne co do piksela z przebiegiem przed porządkami; `W1` + powtórka: przed zgodą 0 żądań do Google i 0 ramek, po zgodzie 2 ramki z tytułami i fokus na h2 poniżej nagłówka, po wycofaniu 0 ramek, fokus na „Pokaż mapy” i 0 nowych żądań przez 10 s, po odświeżeniu 0; `scrollWidth` = `clientWidth` na 360/768/1280; cele dotyku 44 px; linki `noopener noreferrer`; SemVer FE `0.14.0 → 0.15.0`, BE `none`.
+- Wniosek routingu: pilotaż D (fala 1) — koordynator domknął F1 + D1 + R1 + korektę w ok. 15 min bez interwencji architekta; pytania koordynatora trafne (stała wbrew `AGENTS.md`, status decyzji, rewizja). Przy briefach równoległych do pracy w przeglądarce architekt nie edytuje plików FE (live reload psuje pomiar).
+- QA Sphere (Q1, RQ1, KQ1, 2026-12-08):
+  - Autor: Muse / `muse-spark-1.3-contributor` / `max` (zapis pliku podglądu): `Q1` (434 s) i korekta `KQ1` (479 s).
+  - Recenzent: Codex / `gpt-6.2-sol` / `high` (odczyt), `RQ1`. Gemini Neon był niedostępny (A do 12.12, B do 08.12 09:34).
+    - Pierwszy przebieg (ok. 1 h) nie oddał raportu i zginął razem z końcem sesji architekta. Czytał serwer SSR i inne strony spoza zakresu.
+    - Powtórka z zawężonym zakresem czytania trwała 269 s.
+  - Wynik:
+    - 8 nowych przypadków (seq 677–684): 3 × high, 3 × medium, 2 × low;
+    - przegląd 42 istniejących: 40 zostaje, aktualizacje seq 166 i 159, 0 `[Removed]`;
+    - `qas.py verify`: 10/10, 0 różnic.
+  - Znaleziska `RQ1`:
+    - 2 × P1 potwierdzone, oba w D2. Lista Network była czyszczona po kliknięciu „Wycofaj”. Filtr `google` nie łapał `gstatic.com`; ten filtr pochodził z briefu architekta `Q1`.
+    - 4 × P2 i 1 × P3 przyjęte: czytnik ekranu w D8, drugi link mapy w D3, ponowne wejście po zgodzie w D1, `keep` → `update` dla seq 159 (tryb Lite), układ z mapami w D6.
+  - Rundy korekt: 1 (`KQ1`, 0 kolejnych).
+  - Wniosek: brief recenzji QA ogranicza czytanie do plików z przypadków. Brief autora z kontrolą ruchu sieciowego podaje filtr obejmujący wszystkie domeny dostawcy.
