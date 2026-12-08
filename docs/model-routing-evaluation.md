@@ -17963,3 +17963,20 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Znaleziska recenzji (potwierdzone/odrzucone, priorytet): RT1 P1 potwierdzone i poprawione, P3 × 2 przyjęte; RF3 bez uwag do łatki.
 - Defekty po odbiorze: drugi przebieg CI na `cc960e0` czerwony — niestabilny audyt AXE Sponsorów, niezwiązany z łatką: spec `result-details` (sprzed zmiany) zostawiał w dokumencie hosty z własnym `id`, których TestBed nie usuwa, a pliki dzielą jeden dokument jsdom. Odtworzone lokalnie w jednym wątku, poprawione w specu (FE `2736c3f`).
 - Wymagane testy i dowody: T1 czerwony z powodu ostrzeżenia, po P1 zielony bez zmian testu; pełny FE 3728/3728, 0 × „getContext”, inne ostrzeżenia jsdom widoczne; CI FE na `2736c3f` (run 48039686521, próby 1–3): wszystkie zielone, 370/370 plików, 3729 testów, 0 × „getContext”, 2 inne ostrzeżenia jsdom w logu; retest techniczny zaliczony, PBI i task FE → Done.
+
+### MPLRT porządki bez PBI — ponowienie zasobów, martwe zastępniki, dokumentacja decyzji #3166 (FE-1208, DOK-1208) — 2026-12-08
+- Archetyp: FE poprawka wzorca w wielu komponentach z testami + usunięcie martwego kodu; dokumentacja (przepisanie statusów decyzji).
+- Stawka: niska.
+- Niepewność: niska (wzorzec `status() === 'error'` już w repo).
+- Wykonawca (linia / model / native effort): Muse / `muse-spark-1.3-contributor` / `max` — FE-1208 (31 plików) i DOK-1208 (5 plików), równolegle.
+- Recenzent (linia / model / native effort): Gemini / `gemini-4-hydrogen-high` / konto B, odczyt — oba diffy w jednym przebiegu.
+- Dopuszczone alternatywy: Codex Sol `medium` porcjami (FE > 5 plików, więc odrzucony); recenzja Sol `high`.
+- Powód wyboru: briefy bez Figmy i bez niezmiennika poza pulą Claude'a (tempo +14 pp); Gemini A zablokowane, B wolne.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude ZIELONY/ŻÓŁTY 08.12 11:00–11:30 (hook); Muse tydzień 12 % znany; Gemini A zablokowany do 12.12, B znany ok.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: oba zaakceptowane. DOK: architekt dopisał usunięcie wymagania „brak ciasteczek” w 3 miejscach (wykonawca zgłosił je jako niepewne). FE: wszystkie 17 miejsc, 10 testów; wykonawca sam rozróżnił miejsca naprawiane i neutralne.
+- Rundy korekt: 0 (drobna korekta architekta: usunięty osierocony `public-nav-group-labels.ts`).
+- Czas do akceptacji: start 11:05, DOK 447 s, FE 1172 s, recenzja 283 s; commity FE `9b7909b`, `8441744`, Dokumentacja `4855fd0a` ok. 11:32.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P3 × 1 potwierdzone (osierocona mapa etykiet grup) i poprawione; 0 P0/P1.
+- Defekty po odbiorze: brak znanych.
+- Wymagane testy i dowody: pełny FE 369 plików / 3742 testy zielone, build zielony; lint i format czerwone wyłącznie w plikach równoległej sesji (sponsorzy, strona główna), poza falą.
