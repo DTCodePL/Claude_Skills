@@ -18176,3 +18176,21 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Znaleziska recenzji: Q-R — P1 potwierdzone (po ustawieniu hasła panel loguje od razu, krok logowania niewykonalny); P1 przekazane właścicielowi jako decyzja (usuwanie wspólnych danych na preprodzie), dopisana ostrożność; P2 potwierdzone (zaproszenie wysyła dopiero „Wyślij zaproszenie”); P3 potwierdzone (przy kafelku ikona kosza z podpowiedzią „Usuń: {nazwa}”, nie przycisk „Usuń”).
 - Defekty po odbiorze: 0; `qas.py update` 19, `verify` 0 różnic.
 - Uwagi do pakietu: stare treści przypadków MPL mają pustą linię przed listą — każda aktualizacja warunku wstępnego musi ją usunąć, bo `lint` traktuje ją jako błąd. Recenzja znów znalazła realne luki niewykrywalne `lint` (zachowanie sesji po aktywacji konta).
+
+### MPLRT hero — nowe filmy tła i samoczynna wersja Lite (R-LITE, R-LITE-2) — 2026-12-09
+- Archetyp: zmiana FE bez Figmy (szablon `<video>` z osobnym źródłem dla telefonu, serwis preferencji z wykrywaniem stanu łącza, spec serwisu) plus podmiana zasobów wideo; recenzja kodu tylko do odczytu.
+- Stawka: niska; bez plików niezmiennika, bez Carbon i bramki Sol `max`.
+- Niepewność: niska — zachowanie oparte na istniejącym przełączniku „Lite version”; decyzje właściciela zebrane z góry.
+- Wykonawca (linia / model / native effort): sesja architekta (Opus `xhigh`, reguła 11 — zmiana ok. 30 linii kodu tańsza od briefu); filmy generowane w Google Flow i obrabiane ffmpeg w sesji.
+- Recenzent (linia / model / native effort): Gemini / `gemini-4-hydrogen-high` / konto B, odczyt.
+- Dopuszczone alternatywy: Codex `gpt-6.2-sol` `high` (`-Mode review`); Spark `max` z `-Access read`; Neon odpada (konto A zablokowane do 12.12).
+- Powód wyboru: recenzja niskiej stawki na najtańszym stopniu, który ją udźwignie (drabina Gemini, konto B najpierw dla odczytu); okno Codexa zostawione na inne prace.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude ostrzegawczy (ŻÓŁTY, tydzień 74 %, tempo +26 pp, hook 2026-12-09 ok. 12:40); Gemini A zablokowany, B znany (hook); Codex znany (5 h 17–37 %, tydzień 59–62 %).
+- Pewność decyzji: średnia (Hydrogen jako recenzent kodu — mała próbka).
+- Wynik pierwszego podejścia: R-LITE nieudany — model sięgnął po wyszukiwanie w sieci, na koncie B zablokowane, tura pusta (exit 3, 119 s); R-LITE-2 z zakazem sieci w briefie — raport pełny.
+- Rundy korekt: 0 u autora + 1 drobna korekta architekta po recenzji (tekst cookies, helper testowy, `DOCUMENT`, polskie opisy testów, 3 przypadki testowe).
+- Czas do akceptacji: R-LITE 119 s (nieudany), R-LITE-2 166 s; od decyzji właściciela do wdrożenia 0.22.1 ok. 30 min.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): potwierdzone P2 (tekst cookies „włączoną wersję Lite” nieścisły po zmianie), P3 (`definePropertyWithRestore` wymagany przez AGENTS.md), P3 (brak testów zapisu innego typu i wyłączenia samoczynnej wersji Lite), P3 (`DOCUMENT` i polskie opisy testów); odrzucone 0.
+- Defekty po odbiorze: 0 do domknięcia.
+- Wymagane testy i dowody: pełny lint 0, `ng test` 395 plików / 4146 testów zielone, `ng build` bez błędów (ostrzeżenie budżetu stylów paska galerii sprzed zmiany); wdrożenie preprod 0.22.0 sukces.
+- Uwagi do pakietu: brief recenzji dla konta B musi wprost zakazać wyszukiwania i pobierania stron — Hydrogen sam sięga po sieć przy pytaniach o wsparcie przeglądarek, a odmowa narzędzia zeruje turę.
