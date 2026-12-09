@@ -18248,3 +18248,21 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak znanych; role biblioteki dla najechania linku, stopki i paska dopisane do braków.
 - Wymagane testy i dowody: zrzuty ramek nagłówka, stopki i logowania w obu motywach; odczyt kolorów i `textDecoration` przez wykonawców; dokumentacja z adresami ramek `ffe5fe38`.
 - Uwagi do pakietu: brief Figmy podawał node-id z tabeli dokumentacji odczytane ostatnim dopasowaniem wiersza (ramka „Fokus” zamiast „Najechanie”) — przy wyciąganiu adresów z tabel brać link po etykiecie, nie ostatni w wierszu.
+
+### MPLRT #3367 — ruch strony publicznej (przejście z kaskadą C i rozwijanie z kaskadą 3): research standardów i trendów, makieta HTML z wariantami, dokumentacja decyzji, dwie recenzje, dwie korekty, PBI w ADO (R-STD, R-TR, M1, DOK, R1, K1, R2, K2) — 2026-12-09
+- Archetyp: dokumentacja decyzji wyglądu (nowa karta decyzji i skróty w 6 dokumentach `interfejsy/` i `produkt/`) według wyboru właściciela na makiecie HTML.
+- Stawka: niska; bez plików niezmiennika, bez kodu.
+- Niepewność: średnia (wybór właściciela zostawił kilkanaście przypadków brzegowych, które wyszły dopiero w recenzjach).
+- Wykonawca (linia / model / native effort): DOK, K1, K2 — Muse / Spark 1.3 contributor / `max` (`-Access write`); research R-STD i R-TR — Spark `max` po odmowie Gemini B (exit 3, `search_web` wymaga uprawnienia, którego tryb bez okna nie daje); makieta M1 — architekt.
+- Recenzent (linia / model / native effort): R1 i R2 — Gemini / 4 Hydrogen / `high`, konto B, `-Access read`.
+- Dopuszczone alternatywy: recenzja Sol `high` (Codex 5 h 25–48 %, tydzień 71–74 %); Neon na koncie A zablokowany do 12.12.
+- Powód wyboru: brief tekstowy bez Figmy poza pulą Claude'a (tempo tygodnia +28…+29 pp); odczyt bez MCP najpierw na koncie B.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude ostrzegawczy (ŻÓŁTY, tydzień 78–79 %, hook 2026-12-09 15:00–15:35); Muse nieznany (`allowance` brak w `[pule]`); Gemini A zablokowany, B znany; Codex znany.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: DOK zgodny z briefem (356 s), 7 plików z zakresu, linki sprawdzone; sam zgłosił 3 nieścisłości briefu (wszystkie trafne).
+- Rundy korekt: 2 (K1 349 s, 6 plików; K2 405 s, 4 pliki) plus 3 drobne korekty architekta (numer PBI, szyk, liczba).
+- Czas do akceptacji: ok. 40 min od startu DOK.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R1 (190 s) — 6 P1 potwierdzonych jako luki specyfikacji (przeglądarka zdjęć galerii poza wyjątkami, kolejność przenikania i kaskady, brak 40 ms w skrótach, skrót o starszej przeglądarce, tablet, strona główna przy ograniczonym ruchu), 4 P2 i 1 P3 potwierdzone; 0 odrzuconych. R2 (172 s) — 9/9 zgłoszeń R1 rozwiązanych; 2 P1 potwierdzone (0,6 s celownika w skrócie, „kliknięcie nagłówka” wykluczało najechanie i klawiaturę), 3 P2 potwierdzone, 1 P2 częściowo i 1 P2 obalone (liczby w skrótach linkujących do decyzji), 1 P3 potwierdzone (rozstrzygnięcia architekta przypisane właścicielowi).
+- Defekty po odbiorze: brak znanych.
+- Wymagane testy i dowody: diff 8 plików, linki i kotwice, brak „—” w nowym tekście, PBI #3367 z 6 taskami.
+- Uwagi do pakietu: Hydrogen `high` na B dał w recenzji dokumentacji wyłącznie trafne P1 przy niskim koszcie (wynik do porównania z Neonem po 5 briefach archetypu). Brief dokumentacji decyzji wyglądu powinien od razu wymieniać przypadki brzegowe do rozstrzygnięcia (pierwsze wejście, zmiany bez akcji odwiedzającego, strony spoza menu, ograniczony ruch per strona); bez tego wyszły dopiero w dwóch rundach recenzji. Rozstrzygnięcia architekta od razu w osobnej sekcji karty decyzji.
