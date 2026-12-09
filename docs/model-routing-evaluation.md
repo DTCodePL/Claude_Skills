@@ -18230,3 +18230,21 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: 0 znanych.
 - Wymagane testy i dowody: pełny lint 0, prettier zmienionych plików czysty, `ng test` 395 plików / 4156 testów zielone, `ng build` bez błędów; nowe ostrzeżenia budżetu stylów (4 kB): `public-footer` 4,68, `public-header` 4,58, `news-list` 4,45, `access-layout` 4,14 kB; przeglądarka (`pwcli`, lokalny FE bez BE): nagłówek, menu Zawody, stopka jasna i ciemna, logowanie ciemne, logo DTCode po K1; kontrasty nowych par tokenów w `app-preset.spec.ts`.
 - Uwagi do pakietu: konto B (Hydrogen) nie nadaje się do researchu wymagającego treści stron — tylko `search_web`; research żywych serwisów kwalifikować od razu do Sparka z `pwcli`. Brief Codexa do researchu ma podawać dzisiejszą datę i wersje stosu z `package.json`, bo Sol zatrzymuje się na rozjeździe z datą środowiska. Miksin wspólny dla wielu konsumentów (pigułka) warto planować z wariantami (span, pseudoelement, liniowy) od razu — recenzja znalazła 2 rozjazdy w konsumentach o innym układzie.
+
+### MPLRT #3360 — Figma: ramki najechania bez podkreśleń na stronie publicznej, w panelu i na logowaniu, odstęp logo w stopce (FG-PUB, FG-PAN, K-FG) — 2026-12-09
+- Archetyp: makieta w Figmie według gotowego kodu i decyzji — nowe ramki stanów i poprawki komponentów, dwa briefy równoległe na rozłącznych stronach pliku.
+- Stawka: niska; bez plików niezmiennika.
+- Niepewność: niska (wartości z kodu FE i decyzji).
+- Wykonawca (linia / model / native effort): Claude `wykonawca` / Sonnet 5.5 / `high` (Figma MCP), oba briefy; K-FG — ten sam agent wznowiony wiadomością.
+- Recenzent (linia / model / native effort): architekt na zrzutach `get_screenshot` (rodzina Claude, bez niezależnej recenzji makiety, jak przy FG-ORG).
+- Dopuszczone alternatywy: Gemini 4 Neon `high` (konto A zablokowane do 12.12); Codex (dostęp do Figmy niepotwierdzony w sesji).
+- Powód wyboru: Figma wymaga MCP; jedyna potwierdzona linia z Figmą w tej chwili.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude ostrzegawczy (ŻÓŁTY, tydzień 76–77 %, tempo +27…+28 pp, hook 2026-12-09 14:00–14:20); Gemini A zablokowany, B znany; Codex znany (okno 5 h 0 %).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: FG-PAN zgodny (369 s, 69 wywołań, 173 tys. tokenów); słusznie odmówił przeróbki „Wpisz inny adres” (link w zdaniu) i poprawił błędne node-id z briefu (architekt wziął ramki „Fokus” zamiast „Najechanie”). FG-PUB zgodny (737 s, 96 wywołań, 285 tys. tokenów), z odłączonymi instancjami w nowych ramkach i dryfem odstępu logo w komponencie stopki.
+- Rundy korekt: 1 (K-FG: odstęp 10 px w 6 wariantach stopki, 107 wywołań łącznie z kontekstem FG-PUB, 904 s).
+- Czas do akceptacji: ok. 30 min od startu obu briefów.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): odbiór architekta — 1 dryf komponentu (odstęp 6 px wobec 10 px w kodzie) potwierdzony i poprawiony; 0 odrzuconych.
+- Defekty po odbiorze: brak znanych; role biblioteki dla najechania linku, stopki i paska dopisane do braków.
+- Wymagane testy i dowody: zrzuty ramek nagłówka, stopki i logowania w obu motywach; odczyt kolorów i `textDecoration` przez wykonawców; dokumentacja z adresami ramek `ffe5fe38`.
+- Uwagi do pakietu: brief Figmy podawał node-id z tabeli dokumentacji odczytane ostatnim dopasowaniem wiersza (ramka „Fokus” zamiast „Najechanie”) — przy wyciąganiu adresów z tabel brać link po etykiecie, nie ostatni w wierszu.
