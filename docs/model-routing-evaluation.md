@@ -18302,3 +18302,21 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak znanych.
 - Wymagane testy i dowody: raport pomiaru z liczbami i zrzutami, raport audytu per plik, macierz zgodności, odczyt wersji z trzech plików.
 - Uwagi do pakietu: brief pomiaru ruchu musi podawać, które dane istnieją lokalnie (albumy, harmonogram, kilka lat wyników), i czy nawigacja czeka na API; inaczej część punktów jest niewykonalna.
+
+### MPLRT #3367 — QA Sphere: przegląd 98 przypadków i 18 nowych dla ruchu strony publicznej (generator, recenzja, korekta) — 2026-12-09
+- Archetyp: QA Sphere — plik podglądu (przegląd istniejących w trzech folderach i nowe przypadki).
+- Stawka: niska (feature bez niezmiennika; przypadki dla testera).
+- Niepewność: średnia (ruch trudny do zaobserwowania okiem, dane lokalne trzeba przygotować w panelu).
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 contributor / `max` (`-Access write`, host Windows) — generator 955 s, korekta 1858 s.
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high` (`-Access read`), 420 s.
+- Dopuszczone alternatywy: autor — Gemini 4 Neon `medium` (konto A zablokowane do 12.12); recenzent — Neon `medium` (zablokowany), więc Sol `high` według macierzy QA Sphere.
+- Powód wyboru: macierz QA Sphere (Spark `max`), recenzja innej rodziny przy blokadzie Gemini A.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse nieznany (`allowance` brak, przebiegi bez 429); Codex znany (5 h 0–10 %, tydzień 78–80 %, `[pule]` 19:00–20:20); Gemini A zablokowany.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: lint 0/0; 97 `keep`, 1 `update`, 18 nowych. Spark trafnie obalił punkt briefu architekta (strony publiczne z resolverami czekają na API) i zgłosił nieaktualny krok w seq 166.
+- Rundy korekt: 1 (14 punktów: 3 P1, uwagi P2/P3, seq 166 → `update`).
+- Czas do akceptacji: ok. 1 h 30 min od startu generatora do akceptacji właściciela.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): 3 P1 potwierdzone (krok z zapytaniem w pasku adresu przeładowywał dokument; dane dawały jeden album zamiast dwóch; próba celownika nie odróżniała czekania na minimum i startowała ze strony bez znacznika); ok. 10 P2 i 1 P3 przyjęte; 0 obalonych.
+- Defekty po odbiorze: brak; `qas.py verify` zgłosił 2 różnice „1.” → „01.” w listach z 10 pozycjami (artefakt zapisu Markdown, HTML z jedną poprawną listą).
+- Wymagane testy i dowody: `qas.py lint` 0/0 po korekcie, `verify` 20 przypadków (seq 836–853, aktualizacje 166 i 719), odczyt HTML seq 852.
+- Uwagi do pakietu: przy zachowaniu ruchu recenzja wyłapała trzy przypadki, które przeszłyby przy błędnym kodzie — brief generatora powinien żądać próby, która odróżnia poprawne zachowanie od błędnego. Brief podaje trasy z resolverami i pozwala pisać przygotowanie danych z dokumentacji panelu. `qas.py verify` nie zna artefaktu numeracji „01.”.
