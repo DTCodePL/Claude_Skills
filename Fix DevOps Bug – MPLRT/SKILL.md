@@ -48,8 +48,9 @@ na plik, komentarz wyjaśnia „dlaczego” w 1–3 zdaniach.
   `Ready for Review`, `QA Blocked`, `Conflict`, `Done`, `Postponed`, `Rejected`, `Removed`.
 - **Repozytoria:**
   - FE: `DTCodePL/MPLRTFE` — `d:\projects\DTCode\MPLRT_FE` (Angular 22, SSR, zoneless).
-  - BE: `DTCodePL/MPLRTBE` — **repozytorium jest puste (samo README)**. Backend MPLRT
-    dopiero powstaje (patrz „Bug backendowy" niżej).
+  - BE: `DTCodePL/MPLRTBE` — `d:\projects\DTCode\MPLRT_BE` (.NET, projekt `MPLRTBE`,
+    testy xunit w `MPLRTBE.Tests`; lokalnie `dotnet run --launch-profile http`
+    w `MPLRT_BE\MPLRTBE`, port 5194). Przed zmianą przeczytaj `AGENTS.md` repo BE.
 - **Dokumentacja produktowa — źródło prawdy:** `d:\projects\DTCode\Dokumentacja\MPLRT`
   (osobne repozytorium; przed zmianą przeczytaj jego `AGENTS.md` i stosuj `INSTRUKCJA-DLA-AI.md`).
   Kod, testy, przypadki QA Sphere i makiety idą za nią — nigdy odwrotnie. Status
@@ -101,9 +102,8 @@ z `Dokumentacja\MPLRT\wymagania-przekrojowe\czytelnosc-i-nawigacja.md` × oba mo
 - **Playwright MCP** (`mcp__playwright__*`): `browser_navigate`, `browser_evaluate`,
   `browser_take_screenshot`, `browser_snapshot`, `browser_resize`, `browser_click`,
   `browser_wait_for`, `browser_console_messages`. Schematy doładuj przez `ToolSearch`.
-- **MSSQL MCP** (`mcp__mssql__execute_sql`) — 🛈 **na dziś nieaktywne dla MPLRT:
-  backend i baza jeszcze nie istnieją, `MPLRTBE` to samo README. Pomiń tę sekcję,
-  dopóki BE nie ruszy.** Gdy baza powstanie, obowiązują poniższe zasady:
+- **MSSQL MCP** (`mcp__mssql__execute_sql`) — gdy jest dostępny w sesji, obowiązują
+  poniższe zasady:
   - ✅ **Bez pytania dozwolone tylko odczyty** — wyłącznie `SELECT` (ewentualnie
     `SELECT` w CTE). Nic, co zmienia stan bazy.
   - ⛔ **Każda zmiana danych lub schematu wymaga wcześniejszej zgody użytkownika.** Zanim
@@ -163,9 +163,11 @@ z `Dokumentacja\MPLRT\wymagania-przekrojowe\czytelnosc-i-nawigacja.md` × oba mo
   `npm run wplyw` dopisujesz do mapy w kroku 6b, bo dopiero tam istnieje
   diff poprawki.
 - **Bug backendowy:** jeśli repro dotyczy API, danych, bazy albo logiki serwerowej —
-  `MPLRTBE` jest puste, więc nie ma czego naprawiać. **Zatrzymaj się, zgłoś to
-  użytkownikowi i zapytaj o dalsze kroki.** Nie szukaj „gdzieś indziej" i nie próbuj
-  załatać tego w FE, jeśli zgłoszenie tego nie mówi wprost.
+  poprawka idzie do `MPLRT_BE`, nie do FE. Czerwony test to test xunit
+  w `MPLRTBE.Tests` (ten sam test zielony po łatce), zmiany schematu tylko numerowanymi
+  skryptami SQL (`MPLRTBE/Scripts/Script{NNNNN}...`). Nie łataj tego w FE, jeśli
+  zgłoszenie tego nie mówi wprost. Gdy Bug dotyka logowania, sesji, haseł albo innej
+  pozycji listy wysokiej stawki, pliki niezmiennika pisze `wykonawca-opus`.
 - Jeśli repro dotyczy koloru, kontrastu albo powierzchni — sprawdź tokeny
   w presetach motywu. Pamiętaj o pułapce Aury: wypełnione warianty przycisku żyją pod
   `button.root.<severity>`, a token wpisany w złej ścieżce jest **po cichu ignorowany**
@@ -182,8 +184,9 @@ z `Dokumentacja\MPLRT\wymagania-przekrojowe\czytelnosc-i-nawigacja.md` × oba mo
 występuje.
 
 - Upewnij się, że dev server działa (`npm start` w tle; poczekaj aż wstanie na
-  `http://localhost:4200`). Ekrany zależne od backendu **nie zadziałają** — BE nie istnieje;
-  jeśli repro tego wymaga, zgłoś to i ustal z użytkownikiem.
+  `http://localhost:4200`). Ekrany zależne od backendu potrzebują też BE: uruchom
+  w tle `dotnet run --launch-profile http` w `MPLRT_BE\MPLRTBE` (FE kieruje `/api`
+  na `http://localhost:5194`). Gdy BE nie wstaje, zatrzymaj się i zgłoś brak dowodu.
 - `browser_navigate` na właściwą trasę, a następnie przejdź **całą macierz 3×2**:
   1. `browser_resize(360, 560)` → Light → asercja + screenshot
   2. `browser_resize(360, 560)` → Dark → asercja + screenshot
@@ -356,8 +359,7 @@ nie jest skończona.
 Przygotowanie kopii (szczegóły w `README.md` instrukcji
 `d:\projects\DTCode\Dokumentacja\MPLRT\instrukcja-redaktora\README.md`):
 kopia uruchamia FE z `D:\projects\DTCode\MPLRT_FE` i BE z
-`D:\projects\DTCode\MPLRT_BE` (backend istnieje i działa lokalnie, mimo
-uwag o pustym `MPLRTBE` wyżej), więc zwolnij porty 4201 i 5194 (zatrzymaj
+`D:\projects\DTCode\MPLRT_BE`, więc zwolnij porty 4201 i 5194 (zatrzymaj
 serwer deweloperski z wcześniejszych kroków), uruchom
 `powershell -NoProfile -File D:\projects\DTCode\Dokumentacja\MPLRT\instrukcja-redaktora\narzedzia\srodowisko.ps1 -NowaBaza`,
 ustaw `INSTRUKCJA_EMAIL` i `INSTRUKCJA_HASLO` z konta demo z README BE (bez
@@ -547,7 +549,7 @@ zanim wejdziesz `browser_navigate`. Po naprawie poczekaj na hot-reload przed ase
 ## Checklista zamknięcia
 
 - [ ] Każdy punkt repro potwierdzony w kodzie (plik:linia).
-- [ ] Bug backendowy → zatrzymany i zgłoszony (`MPLRTBE` jest puste), nie „załatany" w FE.
+- [ ] Bug backendowy → naprawiony w `MPLRT_BE` z czerwonym, a potem zielonym testem xunit, nie „załatany" w FE.
 - [ ] **Mapa dokumentacji** z kroku 2 (dokument, sekcja, id, status); zgłoszenie sprzeczne
       z dokumentem → zatrzymane i zgłoszone, nie „naprawione" wbrew dokumentowi.
 - [ ] **Playwright BEFORE:** asercja odtwarza buga na wszystkich sześciu kombinacjach
