@@ -18161,3 +18161,18 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: 0 do domknięcia; CI FE 07f256d i BE 90ca156 zielone.
 - Wymagane testy i dowody: czerwień FE 3 testy i BE 10 testów z powodu buga, po łatce zielone z niezmienionymi plikami testów (migawki); FE `fala-odbior --pelny` lint/format 0, 394 pliki, 4135/4135, build OK; BE build 0 ostrzeżeń, 2253/2253, 0 pominiętych; po korektach testy sponsorów 174/174; QA Sphere 2 nowe (MPL/831–832), 2 aktualizacje (241, 819), 0 [Removed], `verify` 0 różnic. `browser-check` pominięty (panel z logowaniem); PRE niewdrożony — retest czeka.
 - Uwagi do pakietu: brief testera BE musi podawać zmienną `MPLRT_TEST_SQLSERVER` (inaczej testy API są pomijane, a czerwień niepełna) i wymieniać istniejące testy sprzeczne z decyzją. Codex w piaskownicy nie łączy się z lokalnym SQL (SSPI) — testy API BE uruchamia architekt. Recenzja QA Sphere znów znalazła realne słabości przypadków, których nie wychwycił `lint` — utrzymać ją jako obowiązkową.
+
+### MPLRT QA Sphere — warunki wstępne 19 przypadków panelu Sponsorzy na preprodzie (Q, Q-K1, Q-R, Q-K2) — 2026-12-09
+- Archetyp: plik podglądu QA Sphere z samymi aktualizacjami (`precondition`) 19 istniejących przypadków: jak zdobyć konto redaktora preprodu i jak doprowadzić panel do pustego stanu; bez nowych przypadków i bez `[Removed]`. Odrzucone P3 z R-QAS Buga #3347, przyjęte jako osobne zadanie przez właściciela.
+- Stawka: niska; bez plików niezmiennika.
+- Niepewność: średnia — dokumentacja nie mówiła, kto na preprodzie wysyła zaproszenia ani czy wolno usuwać cudze logotypy; obie sprawy rozstrzygnął właściciel na bramie (zaproszenia wysyła Damian; usuwanie dozwolone).
+- Wykonawca (linia / model / native effort): Q — Muse / `muse-spark-1.3-contributor` / `max` (Windows, write); Q-K1, Q-K2 — Muse / Spark / `high` (korekty z gotową treścią); fraza z bramy — architekt (wyjątek skilla QA Sphere).
+- Recenzent (linia / model / native effort): Q-R — Codex / `gpt-6.2-sol` / `high`, odczyt (Neon na A zablokowany do 12.12).
+- Dopuszczone alternatywy: Gemini 4 Neon `medium` (autor albo recenzent) po odblokowaniu konta A.
+- Dostępność: Muse `nieznany` (brak danych z serwera), Codex `znany` (5 h 12 %, tydzień 58 %), Gemini A `zablokowany`, B `znany` — hook 2026-12-09 ok. 09:45.
+- Pierwsze przejście: treść zgodna z briefem i ze źródłami (każdy napis z linią w `pl.json`/README), ale `lint` odrzucił 19 × „pusty akapit” (pusta linia przed listą „Przed testem”, odziedziczona ze starej treści).
+- Rundy korekt: 2 (Q-K1 kształt, Q-K2 po recenzji) + 1 fraza architekta z bramy.
+- Czas do akceptacji: Q 281 s, Q-K1 bez pomiaru w raporcie, Q-R 238 s, Q-K2 146 s; od polecenia właściciela do bramy ok. 40 min (równolegle z Bugiem #3350 i workflowami wdrożenia).
+- Znaleziska recenzji: Q-R — P1 potwierdzone (po ustawieniu hasła panel loguje od razu, krok logowania niewykonalny); P1 przekazane właścicielowi jako decyzja (usuwanie wspólnych danych na preprodzie), dopisana ostrożność; P2 potwierdzone (zaproszenie wysyła dopiero „Wyślij zaproszenie”); P3 potwierdzone (przy kafelku ikona kosza z podpowiedzią „Usuń: {nazwa}”, nie przycisk „Usuń”).
+- Defekty po odbiorze: 0; `qas.py update` 19, `verify` 0 różnic.
+- Uwagi do pakietu: stare treści przypadków MPL mają pustą linię przed listą — każda aktualizacja warunku wstępnego musi ją usunąć, bo `lint` traktuje ją jako błąd. Recenzja znów znalazła realne luki niewykrywalne `lint` (zachowanie sesji po aktywacji konta).
