@@ -18266,3 +18266,39 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak znanych.
 - Wymagane testy i dowody: diff 8 plików, linki i kotwice, brak „—” w nowym tekście, PBI #3367 z 6 taskami.
 - Uwagi do pakietu: Hydrogen `high` na B dał w recenzji dokumentacji wyłącznie trafne P1 przy niskim koszcie (wynik do porównania z Neonem po 5 briefach archetypu). Brief dokumentacji decyzji wyglądu powinien od razu wymieniać przypadki brzegowe do rozstrzygnięcia (pierwsze wejście, zmiany bez akcji odwiedzającego, strony spoza menu, ograniczony ruch per strona); bez tego wyszły dopiero w dwóch rundach recenzji. Rozstrzygnięcia architekta od razu w osobnej sekcji karty decyzji.
+
+### MPLRT #3367 — wdrożenie FE ruchu strony publicznej: przejście z kaskadą, rozwijanie z kaskadą, nagłówek, kaskada na 12 stronach, korekty (A, B1, B2, C, A-K, B-K, K2, K3) — 2026-12-09
+- Archetyp: Frontend UI bez Figmy (View Transitions routera Angular 22.3, dyrektywa kaskady, przejścia CSS rozwijania, szablony 12 stron) według karty decyzji.
+- Stawka: średnia; bez plików niezmiennika, ale cicha awaria mogła zostawić treść niewidoczną, zepsuć fokus albo hydratację.
+- Niepewność: wysoka (nowe API przejść routera, kolejność zdarzeń routera wobec przejścia widoku, enkapsulacja pseudoelementów).
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 contributor / `max` (`-Access write`, host Windows) we wszystkich ośmiu briefach; drobne korekty architekta (reguła 11): asercje `hidden` w specu Wyników, opóźnienie wejścia strony głównej, ukrycie starego obrazu nagłówka, dwa komentarze.
+- Recenzent (linia / model / native effort): fala 1 i fala 2 — Codex / `gpt-6.2-sol` / `high` (`-Mode review`); korekty K2+K3 — Gemini / 4 Hydrogen / `high`, konto B, `-Access read`.
+- Dopuszczone alternatywy: Codex Sol `high` w porcjach ≤ 5 plików jako wykonawca; `wykonawca` Sonnet `high` tylko z powodem; recenzja Hydrogen `high` B dla fal (słabsza dla średniej stawki).
+- Powód wyboru: briefy bez Figmy i bez niezmiennika poza pulą Claude'a (tempo tygodnia +29…+30 pp); 9–68 plików na brief przekraczało porcję Codexa.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude ostrzegawczy (ŻÓŁTY, tydzień 79–81 %, hook 16:30–18:10); Codex znany (5 h 48–73 %, tydzień 74–78 %); Muse nieznany (`allowance` brak, przebiegi bez 429); Gemini A zablokowany do 12.12, B znany.
+- Pewność decyzji: niska (brak lokalnych wyników tego archetypu).
+- Wynik pierwszego podejścia: A (1844 s), B1 (977 s), B2 (588 s), C (1253 s) zgodne z briefami, testy własne zielone; wymagane korekty po recenzjach. A zgłosił trafnie, że przenikanie samej treści skacze przy przewiniętej stronie (przejście objęło cały widok); B1 trafnie zostawił lata Wyników w HTML z serwera.
+- Rundy korekt: 3 (A-K 1049 s i B-K 223 s po fali 1; K2 243 s po fali 2; K3 637 s po audycie SCSS i przeglądzie 4c). A-K zatrzymał się na martwym mixinie wejścia strony głównej (dokończył architekt); K3 słusznie zatrzymał się na przeniesieniu reguły `aria-expanded` do arkusza globalnego (zmiana specyficzności).
+- Czas do akceptacji: ok. 2 h 40 min od startu A do zielonego pełnego odbioru po K3.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): fala 1 (359 s) — 1 P1 potwierdzone (serwis startował leniwie, kaskada niepodpięta), 6 P2 potwierdzonych, 1 P2 przyjęte jako przypadek brzegowy, 1 P3 obalone (parametry matrix), 1 P3 potwierdzone. Fala 2 (310 s) — 0 P0/P1; 7 P2 i 3 P3: 3 potwierdzone i poprawione (uzbrojenie kaskady po dociągnięciu kodu strony, klasa rozjaśnienia po nowej nawigacji, zamrożony obraz nagłówka), 1 P3 potwierdzone jako naruszenie AGENTS.md (6 kopii reguły miejsca kaskady), 6 przyjętych jako przypadki brzegowe. K2+K3 (120 s) — 0 P0/P1, 2 P3 (wyścig w oknie jednej klatki przyjęty, komentarze poprawione).
+- Defekty po odbiorze: brak znanych; ostrzeżenie budżetu stylów nagłówka 4,80 kB (przed K3 6,06 kB, przed zadaniem < 4 kB) przyjęte.
+- Wymagane testy i dowody: pełny `fala-odbior --pelny` po fali 1, fali 2 i K3 (402 pliki, 4246 testów, lint i build zielone); `browser-check` 66/66 przed K3 oraz 28/28 (telefon, tablet) i 14/14 (komputer) po K3 z twardymi krokami rozwijania i przejść; pomiar ruchu w przeglądarce zgodny z kartą decyzji.
+- Uwagi do pakietu: recenzent Sol `high` znalazł w fali 1 jedyne P1 (serwis bez wstrzyknięcia nie startuje), którego testy jednostkowe nie łapały. Kolejność zdarzeń routera (`ResolveEnd` przed `loadComponent`) i to, że dyrektywy w szablonie powstają przy `createComponent`, warto podawać w briefie od razu. Scenariusz `browser-check` z krokami zależnymi od szerokości ekranu trzeba dzielić na pliki per zestaw viewportów (macierz nie ma kroków per viewport).
+
+### MPLRT #3367 — weryfikacja: pomiar ruchu w przeglądarce, audyt SCSS, przegląd zgodności 4c, zapis wersji — 2026-12-09
+- Archetyp: weryfikacja (worker przeglądarkowy `pwcli`), audyt SCSS, audyt dokumentów, operacyjne podbicie wersji.
+- Stawka: niska.
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): pomiar — Muse / Spark 1.3 contributor / `high` (`-MuseHost wsl -Access write`, `pwcli`); audyt SCSS — Spark 1.3 `max` (`-Access read`); 4c — Gemini / 4 Hydrogen / `high`, konto B; SemVer — Spark 1.3 `low`.
+- Recenzent (linia / model / native effort): nie dotyczy (wyniki weryfikuje architekt).
+- Dopuszczone alternatywy: pomiar — Codex Sol `medium` z Playwright MCP; audyt SCSS i 4c — Codex Sol `medium` read; SemVer — `mechanik`.
+- Powód wyboru: preferencje archetypów z reguły 8; odczyt bez MCP najpierw na koncie B.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): jak we wpisie wdrożenia.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: pomiar (644 s) — wszystkie mierzalne punkty zgodne; 3 punkty niewykonalne na danych lokalnych (puste: Harmonogram, galeria; celownik nie pojawia się, bo strony publiczne nie czekają na API); 7 trafnych uwag do briefu (m.in. `getTiming().easing` zwraca `linear` dla animacji CSS, zrzut CLI po `eval` jest za późno). Audyt SCSS (281 s) — 13/13 plików, propozycje przyjęte; szacunek budżetu nagłówka zaniżony (4,4 wobec 4,80 kB w buildzie). 4c (296 s) — 6 rozbieżności, 1 fałszywy alarm, reszta zgodna. SemVer (69 s) — 0.22.1 → 0.23.0 w trzech plikach.
+- Rundy korekt: 0.
+- Czas do akceptacji: ok. 45 min.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): 4c — 1 `kod odbiega` potwierdzone (pasek mediów i karta cookies przenikały), 3 `brak w dokumencie` potwierdzone, 1 duplikacja reguł w layoucie potwierdzona, 1 obalone (strony bez własnego opisu kaskady).
+- Defekty po odbiorze: brak znanych.
+- Wymagane testy i dowody: raport pomiaru z liczbami i zrzutami, raport audytu per plik, macierz zgodności, odczyt wersji z trzech plików.
+- Uwagi do pakietu: brief pomiaru ruchu musi podawać, które dane istnieją lokalnie (albumy, harmonogram, kilka lat wyników), i czy nawigacja czeka na API; inaczej część punktów jest niewykonalna.
