@@ -18189,7 +18189,7 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Pewność decyzji: średnia (Hydrogen jako recenzent kodu — mała próbka).
 - Wynik pierwszego podejścia: R-LITE nieudany — model sięgnął po wyszukiwanie w sieci, na koncie B zablokowane, tura pusta (exit 3, 119 s); R-LITE-2 z zakazem sieci w briefie — raport pełny.
 - Rundy korekt: 0 u autora + 1 drobna korekta architekta po recenzji (tekst cookies, helper testowy, `DOCUMENT`, polskie opisy testów, 3 przypadki testowe).
-- Czas do akceptacji: R-LITE 119 s (nieudany), R-LITE-2 166 s; od decyzji właściciela do wdrożenia 0.22.1 ok. 30 min.
+- Czas do akceptacji: R-LITE 119 s (nieudany), R-LITE-2 166 s; od decyzji właściciela do pierwszego wdrożenia ok. 30 min; wersja końcowa 0.22.0 pod PBI #3353 (Feature #2994), preprod potwierdzony.
 - Znaleziska recenzji (potwierdzone/odrzucone, priorytet): potwierdzone P2 (tekst cookies „włączoną wersję Lite” nieścisły po zmianie), P3 (`definePropertyWithRestore` wymagany przez AGENTS.md), P3 (brak testów zapisu innego typu i wyłączenia samoczynnej wersji Lite), P3 (`DOCUMENT` i polskie opisy testów); odrzucone 0.
 - Defekty po odbiorze: 0 do domknięcia.
 - Wymagane testy i dowody: pełny lint 0, `ng test` 395 plików / 4146 testów zielone, `ng build` bez błędów (ostrzeżenie budżetu stylów paska galerii sprzed zmiany); wdrożenie preprod 0.22.0 sukces.
