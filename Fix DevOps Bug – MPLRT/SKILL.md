@@ -66,8 +66,13 @@ na plik, komentarz wyjaśnia „dlaczego” w 1–3 zdaniach.
 - Po każdej implementacji: `npm run lint:fix` + `npm run format` (wymóg CLAUDE.md).
 - **Dev server:** `npm start` (= `ng serve`) → **http://localhost:4200**.
   Konkretne trasy do przetestowania wyprowadź z repro / work itema (nie zakładaj stałej listy).
-- **Środowisko pre-prod:** **nie istnieje** — serwery, porty i workflow nie zostały jeszcze
-  ustalone (`AT-DOMENA-I-HOSTING`). Nigdy nie kieruj testera na `mplrt.eu` (produkcja nie istnieje).
+- **Środowisko pre-prod:** działa na mikr.us `jan211` (`srv37.mikr.us`): FE
+  `https://pre.mplrt.eu` (kontener `mplrtfe-preprod`, port 40011), BE
+  `https://api.pre.mplrt.eu` (`mplrtbe-preprod`, port 40012). Adresy i zastępcze
+  domeny podaje sekcja „Environments” w `AGENTS.md` repo. Wdrożenie w obu repo jest
+  **wyłącznie ręczne** (`deploy-preprod.yml`, `workflow_dispatch`): push na `main`
+  uruchamia tylko CI. Produkcja (`mplrt.eu`) jeszcze nie istnieje — nigdy nie kieruj
+  tam testera.
 
 ### Macierz testowa — 3 ekrany odniesienia × 2 motywy (stała, obowiązkowa)
 
@@ -113,7 +118,11 @@ z `Dokumentacja\MPLRT\wymagania-przekrojowe\czytelnosc-i-nawigacja.md` × oba mo
   - 🛈 Zmiany schematu i tak realizujemy przez **numerowane skrypty SQL**
     (`MPLRTBE/Scripts/Script{NNNNN}...`, wymóg CLAUDE.md), a nie przez ten MCP.
 - `Bash`/`PowerShell` do git, `npm`. Edycja kodu zwykłymi narzędziami plikowymi.
-- **`gh` CLI** (GitHub) — krok deployu pre-prod na dziś nieaktywny (środowisko jeszcze nie istnieje).
+- **`gh` CLI** (GitHub) — ręczne wdrożenie pre-prod (`gh workflow run deploy-preprod.yml`)
+  tylko za zgodą użytkownika (krok 8a) i odczyt przebiegów
+  (`gh run list --workflow deploy-preprod.yml`).
+- **MCP Mikrusa** (`mcp__mikrus__exec`, `srv: jan211`) — odczyt stanu kontenerów pre-prod
+  (`docker inspect`, `docker ps`). Sekretów kontenerów nigdy nie wypisuj.
 
 ## Procedura
 
@@ -410,15 +419,24 @@ Co-Authored-By: Claude <noreply@anthropic.com>
 
 ### 8. Deploy pre-prod i aktualizacja statusów w Azure DevOps
 
-#### 8a. Deploy pre-prod — środowisko jeszcze nie istnieje
+#### 8a. Wdrożenie pre-prod — ręczne, za zgodą użytkownika
 
-W projekcie MPLRT środowisko pre-prod jeszcze **nie istnieje** — serwery, porty, baza danych
-ani workflow GitHub Actions nie zostały skonfigurowane (kontrakt B oraz sekcja „Environments” w `AGENTS.md`).
+Pre-prod działa (adresy wyżej i w sekcji „Environments” w `AGENTS.md`). Wdrożenie to
+osobny, ręczny workflow `deploy-preprod.yml` („Build & Deploy (FE) — pre-prod” albo
+„Build & Deploy (BE) — pre-prod”) w każdym repo, którego dotyczy poprawka. Push na
+`main` niczego nie wdraża.
 
-- Krok deployu jest **pomijany i zgłaszany użytkownikowi**.
-- Poinformuj użytkownika: *„Środowisko pre-prod jeszcze nie istnieje — deploy został pominięty. Fix znajduje się na gałęzi `main`.”*
-- Nie uruchamiaj żadnego workflow ani nie zakładaj adresu hosta, dopóki sekcja „Environments” w `AGENTS.md` repozytorium nie poda serwera i nazwy workflow.
-- Do komentarza w work itemie wpisz informację: `Fix jest na main — środowisko pre-prod nie istnieje / wymaga konfiguracji i wdrożenia.`
+- Po pushu zapytaj użytkownika, czy wdrożyć poprawkę na pre-prod i które repo (FE, BE
+  albo oba). Bez jego zgody nie uruchamiasz workflow.
+- Po zgodzie: `gh workflow run deploy-preprod.yml -R DTCodePL/MPLRTFE --ref main -f runner=github`
+  (dla BE `-R DTCodePL/MPLRTBE`), potem `gh run watch` na tym przebiegu. Gdy BE i FE
+  zmieniają się razem, najpierw wdrażasz BE.
+- Wdrożenie sprawdzasz: wynik przebiegu w `gh run list --workflow deploy-preprod.yml`,
+  czas startu kontenera przez MCP Mikrusa (`docker inspect mplrtfe-preprod` albo
+  `mplrtbe-preprod`, `srv: jan211`) i wersję widoczną w aplikacji, gdy ją pokazuje.
+- Bez zgody albo przy nieudanym przebiegu Bug i tak idzie do `Ready for tests`, ale
+  komentarz w 8c mówi wprost, że retest czeka na wdrożenie. Nieudany przebieg zgłaszasz
+  użytkownikowi z linkiem do przebiegu.
 
 #### 8b. Statusy
 
@@ -457,7 +475,7 @@ Szablon:
 
 ```
 Co zostało naprawione:
-Fix jest na main (środowisko pre-prod jeszcze nie istnieje — deploy pominięty, retest lokalny na dev serverze lub po wdrożeniu środowiska).
+<Fix jest na main i wdrożony na pre-prod (<FE / BE>, <data>).> albo <Fix jest na main, jeszcze niewdrożony na pre-prod — retest po wdrożeniu.>
 <1–3 zdania prostym językiem, co teraz działa poprawnie>
 
 Jak zretestować ręcznie:
@@ -477,7 +495,7 @@ Naprawiono na main (commit <hash>).
 
 Wypisz: które punkty potwierdzone w kodzie (plik:linia), **wynik testów Playwright
 (before → after) dla wszystkich sześciu kombinacji (3 ekrany odniesienia × Light / Dark)**, zmienione pliki, hash commita,
-informację o pominięciu deployu (brak środowiska pre-prod), nowe statusy (#Fix=Done,
+stan wdrożenia na pre-prod (wdrożone i sprawdzone / czeka na zgodę / nieudane z linkiem), nowe statusy (#Fix=Done,
 #Bug=Ready for tests → tester) oraz ewentualne niepowiązane zmiany pominięte w commicie.
 Wskaż screenshoty „przed/po" i zgodność ze specyfikacją interfejsów / Figmą. Punkt **„Dokumentacja"**: mapa
 z kroku 2, macierz z kroku 6b (każda rozbieżność z rozstrzygnięciem), zmienione pliki
@@ -567,8 +585,9 @@ zanim wejdziesz `browser_navigate`. Po naprawie poczekaj na hot-reload przed ase
 - [ ] Commit `fix(<scope>): #<idBuga> ...` + stopka Co-Authored-By; push po wyraźnej zgodzie.
 - [ ] Commit `docs(<scope>): #<idBuga> ...` w repo `Dokumentacja` (tylko pliki tej naprawy),
       wypchnięty razem z kodem.
-- [ ] **Deploy pre-prod:** pominięty z powodu braku środowiska, użytkownik poinformowany.
+- [ ] **Wdrożenie pre-prod:** użytkownik zapytany; wdrożone ręcznym `deploy-preprod.yml` i sprawdzone
+      albo w komentarzu jawnie „czeka na wdrożenie”.
 - [ ] Fix → Done; Bug → Ready for tests + przypisany do testera (`Piotr.Tunski@DTCode.pl`); Retest bez zmian. Bug techniczny (8b): retest na CI, Retest i Bug → Done, `kontakt@DTCode.pl`.
 - [ ] **Komentarz do Buga dodany** — nietechniczny opis „co naprawiono" + „jak zretestować
-      ręcznie" (ekrany odniesienia i motywy wprost), informacja o braku środowiska pre-prod.
+      ręcznie" (ekrany odniesienia i motywy wprost), stan wdrożenia na pre-prod.
 - [ ] Podsumowanie + instrukcja weryfikacji przekazane użytkownikowi.
