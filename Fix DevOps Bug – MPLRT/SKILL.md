@@ -148,6 +148,20 @@ z `Dokumentacja\MPLRT\wymagania-przekrojowe\czytelnosc-i-nawigacja.md` × oba mo
     nigdy nie naprawiasz wbrew dokumentowi;
   - dwa dokumenty sobie przeczą — zatrzymaj się; konflikt idzie do `kwestie-otwarte/`
     (§13 instrukcji repo), decyzja należy do człowieka.
+- **Instrukcja redaktora (punkt mapy).** Gdy poprawka dotyka czegoś, co
+  redaktor widzi albo robi w panelu, lub miejsca na stronie publicznej
+  opisanego w instrukcji (`DEC-INSTRUKCJA-REDAKTORA`), mapa notuje
+  oczekiwane „wydanie X, Y lub Z” z listą rozdziałów, inaczej „bez
+  wydania” z powodem. Poziom: `Y`, gdy dochodzi działanie albo zmienia
+  się sposób jego wykonania; `X`, gdy stare wydanie wprowadza w błąd
+  w wielu rozdziałach; `Z` w pozostałych przypadkach (tekst, zrzuty,
+  te same kroki). Gdy `wersja.json` instrukcji ma puste `data`,
+  instrukcja nie była jeszcze wydana: naprawa jej nie wydaje (pierwsze
+  wydanie 1.0.0 robi PBI linku „Instrukcja” z `npm run wydaj -- --pierwsze
+  --fe D:\projects\DTCode\MPLRT_FE`), tylko zapisuje w mapie, które
+  rozdziały zmieni pierwsze wydanie, i zmienia ich źródła. Wynik
+  `npm run wplyw` dopisujesz do mapy w kroku 6b, bo dopiero tam istnieje
+  diff poprawki.
 - **Bug backendowy:** jeśli repro dotyczy API, danych, bazy albo logiki serwerowej —
   `MPLRTBE` jest puste, więc nie ma czego naprawiać. **Zatrzymaj się, zgłoś to
   użytkownikowi i zapytaj o dalsze kroki.** Nie szukaj „gdzieś indziej" i nie próbuj
@@ -294,6 +308,62 @@ Werdykty: `zgodne` · `dokument nieaktualny` · `kod odbiega` · `brak w dokumen
   dodaje (np. drobna korekta marginesu), kończy się macierzą „wszystko
   `zgodne`" albo „brak dokumentu w zakresie" z uzasadnieniem — nigdy pominięciem kroku.
 
+**Instrukcja redaktora** — weryfikacja decyzji z mapy na difie poprawki.
+W katalogu narzędzi instrukcji uruchamiasz:
+
+```powershell
+cd D:\projects\DTCode\Dokumentacja\MPLRT\instrukcja-redaktora\narzedzia
+npm run wplyw -- --fe D:\projects\DTCode\MPLRT_FE --dokumentacja D:\projects\DTCode\Dokumentacja
+```
+
+Narzędzie czyta niezatwierdzone zmiany obu repozytoriów i wskazuje
+rozdziały do sprawdzenia po identyfikatorach dokumentów interfejsów,
+ścieżkach FE i kluczach tłumaczeń (`opisuje` w nagłówku rozdziału);
+przy zmianie pliku współdzielonego każe sprawdzić wszystkie rozdziały.
+`wplyw` porównuje tylko zmiany w `MPLRT_FE` i w `interfejsy/` — zmiana
+w `MPLRT_BE`, `reguly-biznesowe/` albo `procesy-biznesowe/` wymaga
+ręcznego porównania z krokami i częściami „Dobrze wiedzieć” rozdziałów.
+Wynik dopisujesz do mapy. Gdy wynik nie zgadza się z decyzją z kroku 2,
+rozstrzygasz na korzyść wydania: brak rozdziału na liście nie zwalnia
+z wydania, gdy poprawka dotyka opisanego zachowania.
+
+Gdy `wersja.json` instrukcji ma puste `data`, instrukcja nie była jeszcze
+wydana: nie wydajesz jej w tej naprawie, tylko zapisujesz w mapie, które
+rozdziały zmieni pierwsze wydanie, i zmieniasz ich źródła (punkt „Instrukcja
+redaktora” w kroku 2).
+
+Przy wydaniu zmieniasz teraz, razem z dokumentacją z tego kroku, tylko
+źródła instrukcji: tekst rozdziałów, definicje zrzutów, dane przykładowe
+i nową sekcję `ZMIANY.md` z nagłówkiem `## <nowy numer X.Y.Z>` bez daty
+na górze (numer = `wersja.json` podbity o wybrany poziom) i punktami
+`Nowe:`, `Zmienione:`, `Poprawione:`, `Usunięte:` językiem redaktorki.
+Resztę robisz sam, w tej kolejności: przygotowanie lokalnej kopii (zdanie
+niżej), `npm run dane` (zawsze, bez `--rozdzial`: `-NowaBaza` zaczyna od pustej
+bazy, a rozdziały wskazują zawody z `00-zawody.yaml`), `npm run zrzuty -- --rozdzial
+NN-nazwa` dla każdego zmienionego rozdziału albo `npm run zrzuty` bez
+`--rozdzial`, gdy `wplyw` kazał sprawdzić wszystkie, `npm run pdf -- --robocza`
+i obejrzenie zmienionych stron, recenzja językowa przez `worker-run.ps1`
+(skill `external-workers`, `-Access read`) modelem z innej rodziny niż autor tekstu (każdy
+poziom wydania; przy `Z` tylko zmienione strony) z pytaniem „Co jest niejasne
+dla osoby bez doświadczenia z komputerem?”, poprawki, podbicie wersji FE (punkt „Wersja FE przy wydaniu instrukcji”
+w kroku 7 robisz już teraz, bo `wydaj` zapisuje w `wersja.json` instrukcji
+bieżącą wersję FE), a na końcu `npm run wydaj
+-- --poziom X|Y|Z --fe D:\projects\DTCode\MPLRT_FE` i odbiór PDF. Wersja jest
+podbijana dopiero przez `wydaj`, więc poprawki po recenzji nie wymagają drugiego
+numeru. Naprawa, która zmienia opisane zachowanie bez nowego wydania instrukcji,
+nie jest skończona.
+
+Przygotowanie kopii (szczegóły w `README.md` instrukcji
+`d:\projects\DTCode\Dokumentacja\MPLRT\instrukcja-redaktora\README.md`):
+kopia uruchamia FE z `D:\projects\DTCode\MPLRT_FE` i BE z
+`D:\projects\DTCode\MPLRT_BE` (backend istnieje i działa lokalnie, mimo
+uwag o pustym `MPLRTBE` wyżej), więc zwolnij porty 4201 i 5194 (zatrzymaj
+serwer deweloperski z wcześniejszych kroków), uruchom
+`powershell -NoProfile -File D:\projects\DTCode\Dokumentacja\MPLRT\instrukcja-redaktora\narzedzia\srodowisko.ps1 -NowaBaza`,
+ustaw `INSTRUKCJA_EMAIL` i `INSTRUKCJA_HASLO` z konta demo z README BE (bez
+wypisywania) oraz `LANGUAGETOOL_DIR`, a po pracy to samo polecenie
+z `-Zatrzymaj`.
+
 ### 7. Commit + push -- zrób to tylko jeżeli wprost ci powiem, że masz pushować
 
 > ⚠️ **Pułapka:** `npm run lint:fix` i `npm run format` potrafią zmodyfikować
@@ -301,6 +371,14 @@ Werdykty: `zgodne` · `dokument nieaktualny` · `kod odbiega` · `brak w dokumen
 > które świadomie zmieniłeś dla tego buga** (`git add <konkretne pliki>`), nigdy `git add -A`.
 > Niepowiązane zmiany zostaw nietknięte i zgłoś je użytkownikowi.
 
+- **Wersja FE przy wydaniu instrukcji:** gdy ta naprawa wydaje instrukcję,
+  przed `npm run wydaj` w kroku 6b podbij wersję FE co najmniej o poprawkę (`patch`) —
+  także gdy fix nie miał innych zmian w FE — bo PDF w `public/instrukcja/`
+  zmienia artefakt FE, a link w panelu dokleja `?v=<wersja FE>`. Podbicie
+  według reguły wersji FE ze skilla `implement-ado-feature-mplrt`: podgląd
+  `python "D:\projects\DTCode\Claude_Skills\Implement ADO Feature – MPLRT\scripts\release_version.py"
+  --repo D:\projects\DTCode\MPLRT_FE --work-item <idBuga> --bump patch`,
+  potem to samo z `--write`. Pliki wersji wchodzą do commita fixa.
 - Pokaż `git diff --stat` zestage'owanych plików i **proponowaną treść commita** do
   akceptacji.
 - Commit (stopka obowiązkowa):
@@ -319,6 +397,12 @@ Co-Authored-By: Claude <noreply@anthropic.com>
   w kroku 6b, wiadomość `docs(<scope>): #<idBuga> <krótki opis po polsku>` z tą samą stopką,
   push razem z kodem. Rewizja dokumentu `zatwierdzony` wchodzi do commita tylko po zgodzie
   użytkownika z kroku 6b.
+- **Wydanie instrukcji w tym samym kroku:** przy wydaniu PDF
+  `public/instrukcja/instrukcja-panelu-redaktora.pdf` wchodzi do commita
+  fixa, a na commicie instrukcji w repo `Dokumentacja` stawiasz znacznik
+  `git tag mplrt-instrukcja-v<wersja>` (np. `mplrt-instrukcja-v1.2.0`)
+  i wysyłasz go osobno (`git push origin mplrt-instrukcja-v<wersja>`),
+  bo sam push gałęzi znaczników nie wysyła.
 - (Jeśli użytkownik woli PR: utwórz branch `fix/<idBuga>-<slug>`, push, PR z linkiem do
   work itema — zapytaj, gdy nie jest jasne.)
 
@@ -396,7 +480,8 @@ informację o pominięciu deployu (brak środowiska pre-prod), nowe statusy (#Fi
 Wskaż screenshoty „przed/po" i zgodność ze specyfikacją interfejsów / Figmą. Punkt **„Dokumentacja"**: mapa
 z kroku 2, macierz z kroku 6b (każda rozbieżność z rozstrzygnięciem), zmienione pliki
 dokumentacji i hash commita w repo `Dokumentacja`, rewizje czekające na zgodę — albo
-„bez zmian" z uzasadnieniem.
+„bez zmian" z uzasadnieniem. Punkt **„Instrukcja redaktora"**: decyzja z mapy, wynik
+`wplyw`, numer wydania, recenzja językowa, odbiór PDF — albo „bez wydania" z powodem.
 
 ## Testowanie w Playwright (MCP)
 

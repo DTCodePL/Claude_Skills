@@ -278,6 +278,21 @@ Zanim zlecisz jakikolwiek kod, wejdź w Plan Mode i ustal:
   prawdy, nigdy pomijana”. Tabela „etap → fala → brief → linia” ma briefy
   dokumentacji przypięte do decyzji, od których zależą, i brief przeglądu
   zgodności z Fazy 4c.
+- **Instrukcja redaktora** — punkt obowiązkowy planu: decyzja „bez
+  wydania” z powodem albo „wydanie X, Y lub Z” z listą rozdziałów.
+  Wydanie jest potrzebne, gdy zmiana dotyka czegoś, co redaktor widzi
+  albo robi w panelu, lub miejsca na stronie publicznej opisanego
+  w instrukcji (`DEC-INSTRUKCJA-REDAKTORA`). Poziom: `Y`, gdy dochodzi
+  działanie albo zmienia się sposób jego wykonania; `X`, gdy stare
+  wydanie wprowadza w błąd w wielu rozdziałach; `Z` w pozostałych
+  przypadkach (tekst, zrzuty, te same kroki). Gdy `wersja.json`
+  instrukcji ma puste `data`, instrukcja nie była jeszcze wydana:
+  zadanie jej nie wydaje (pierwsze wydanie 1.0.0 robi PBI linku
+  „Instrukcja” z `npm run wydaj -- --pierwsze
+  --fe D:\projects\DTCode\MPLRT_FE`), tylko zapisuje w planie, które
+  rozdziały zmieni pierwsze wydanie, i zmienia ich źródła. Wynik
+  `npm run wplyw` dopisujesz do tego punktu w Fazie 4c, bo dopiero tam
+  istnieje diff zadania — na czystym drzewie narzędzie nie ma czego czytać.
 - **Makiety z Figmy (warunkowo — plik MPLRT, fileKey `4wlzvrRUg5fr89LjGDS5Bd`,
   jest na start pusty; biblioteka `Primeng Design system (MPLRT)` to kopia
   Zebrani w trakcie dostosowania, a jej kolory i fonty Zebrani nie są
@@ -971,7 +986,7 @@ gwarancjami co test:
 
 ## SemVer — niezależne wersje FE/BE (od 5.12, korekta 5.13)
 
-Każde zmienione repo aplikacji (`MPLRT_FE`, `MPLRT_BE`) dostaje w tym zadaniu niezależny bump SemVer. Poziom wybierasz Ty na podstawie faktycznego diffa, nigdy wyłącznie po typie work itemu w ADO: `major` — breaking contract / usunięte publiczne zachowanie; `minor` — kompatybilna nowa funkcja; `patch` — fix, security, performance, refaktor/build zmieniający artefakt; `none` — sama dokumentacja/testy bez zmian artefaktu. Z całej zmiany bierzesz najwyższy poziom. Uzasadnienie (poziom + które zmiany go wymuszają) wpisujesz do planu (Faza 1) i raportu bramy (Faza 5); o decyzję pytasz tylko przy rzeczywiście niejasnej kompatybilności — nigdy rutynowo o numer.
+Każde zmienione repo aplikacji (`MPLRT_FE`, `MPLRT_BE`) dostaje w tym zadaniu niezależny bump SemVer. Poziom wybierasz Ty na podstawie faktycznego diffa, nigdy wyłącznie po typie work itemu w ADO: `major` — breaking contract / usunięte publiczne zachowanie; `minor` — kompatybilna nowa funkcja; `patch` — fix, security, performance, refaktor/build zmieniający artefakt; `none` — sama dokumentacja/testy bez zmian artefaktu. Z całej zmiany bierzesz najwyższy poziom. Zadanie, które wydaje instrukcję redaktora, podbija wersję FE co najmniej o `patch` — także gdy FE nie miało innych zmian — bo PDF w `public/instrukcja/` zmienia artefakt FE, a link w panelu dokleja `?v=<wersja FE>`. Uzasadnienie (poziom + które zmiany go wymuszają) wpisujesz do planu (Faza 1) i raportu bramy (Faza 5); o decyzję pytasz tylko przy rzeczywiście niejasnej kompatybilności — nigdy rutynowo o numer.
 
 Arytmetykę liczy deterministyczny skrypt stdlib (kwalifikacja semantyczna jest Twoja — skrypt nie wykrywa breaking change z diffa): `scripts/release_version.py` — pełna lokalna ścieżka Windows: `D:\projects\DTCode\Claude_Skills\Implement ADO Feature – MPLRT\scripts\release_version.py` (w briefach i wywołaniach podawaj zawsze pełną, żeby uruchomienie z cwd repo aplikacji nie było niejednoznaczne) — `--repo` absolutny katalog `--work-item` numer `--bump major|minor|patch|none` [`--initial X.Y.Z`] [`--write`]; bez `--write` tylko podgląd, nic nie zmienia.
 
@@ -1253,10 +1268,73 @@ widać, że każda sekcja mapy została sprawdzona. Każdy werdykt inny niż
    `kwestie-otwarte/` (§13).
 4. Fałszywy alarm → jedno zdanie dlaczego.
 
+**Instrukcja redaktora** — weryfikacja decyzji z planu na difie zadania.
+W katalogu narzędzi instrukcji uruchamiasz (Ty — polecenie czyta lokalne
+repozytoria git):
+
+```powershell
+cd D:\projects\DTCode\Dokumentacja\MPLRT\instrukcja-redaktora\narzedzia
+npm run wplyw -- --fe D:\projects\DTCode\MPLRT_FE --dokumentacja D:\projects\DTCode\Dokumentacja
+```
+
+Narzędzie czyta niezatwierdzone zmiany obu repozytoriów i wskazuje
+rozdziały do sprawdzenia po identyfikatorach dokumentów interfejsów,
+ścieżkach FE i kluczach tłumaczeń (`opisuje` w nagłówku rozdziału);
+przy zmianie pliku współdzielonego każe sprawdzić wszystkie rozdziały.
+`wplyw` porównuje tylko zmiany w `MPLRT_FE` i w `interfejsy/` — zmiana
+w `MPLRT_BE`, `reguly-biznesowe/` albo `procesy-biznesowe/` wymaga
+ręcznego porównania z krokami i częściami „Dobrze wiedzieć” rozdziałów.
+Wynik dopisujesz do punktu „Instrukcja redaktora” w planie. Gdy wynik
+nie zgadza się z decyzją z Fazy 1 (narzędzie wskazuje rozdział, który
+plan pominął, albo nic nie wskazuje mimo zmiany opisanego zachowania),
+rozstrzygasz na korzyść wydania: brak rozdziału na liście nie zwalnia
+z wydania, gdy zmiana dotyka opisanego zachowania.
+
+Gdy `wersja.json` instrukcji ma puste `data`, instrukcja nie była jeszcze
+wydana: zadanie jej nie wydaje, tylko zapisuje w planie, które rozdziały
+zmieni pierwsze wydanie, i zmienia ich źródła (punkt „Instrukcja redaktora”
+w Fazie 1). Wyjątkiem jest PBI linku „Instrukcja”, które robi pierwsze
+wydanie: zostawia w `ZMIANY.md` gotową sekcję `## 1.0.0` i kończy
+poleceniem `npm run wydaj -- --pierwsze --fe D:\projects\DTCode\MPLRT_FE`
+zamiast `--poziom`.
+
+Przy wydaniu brief dokumentacji zmienia tylko źródła instrukcji: tekst
+rozdziałów, definicje zrzutów, dane przykładowe i nową sekcję `ZMIANY.md`
+z nagłówkiem `## <nowy numer X.Y.Z>` bez daty na górze (numer =
+`wersja.json` podbity o wybrany poziom) i punktami `Nowe:`, `Zmienione:`,
+`Poprawione:`, `Usunięte:` językiem redaktorki. Resztę robisz Ty, w tej
+kolejności: przygotowanie lokalnej kopii (zdanie niżej), `npm run dane`
+(zawsze, bez `--rozdzial`: `-NowaBaza` zaczyna od pustej bazy, a rozdziały
+wskazują zawody z `00-zawody.yaml`), `npm run zrzuty -- --rozdzial NN-nazwa` dla
+każdego zmienionego rozdziału albo `npm run zrzuty` bez `--rozdzial`,
+gdy `wplyw` kazał sprawdzić wszystkie, `npm run pdf -- --robocza`
+i obejrzenie zmienionych stron, recenzja językowa modelem z innej rodziny
+niż autor tekstu (każdy poziom wydania; przy `Z` tylko zmienione strony)
+z pytaniem „Co jest niejasne dla osoby bez doświadczenia z komputerem?”,
+poprawki, zapisane podbicie wersji FE (sekcja „SemVer”, co najmniej
+`patch`; gdy plan przyjął „bez wydania” i FE nie ma jeszcze podbicia w tym
+zadaniu, zlecasz je teraz, bo `wydaj` zapisuje w `wersja.json` instrukcji
+bieżącą wersję FE), a na końcu `npm run wydaj -- --poziom X|Y|Z
+--fe D:\projects\DTCode\MPLRT_FE` i odbiór PDF. Wersja jest podbijana
+dopiero przez `wydaj`, więc poprawki po recenzji nie wymagają drugiego
+numeru. Zadanie, które zmienia opisane zachowanie bez nowego wydania
+instrukcji, nie jest skończone.
+
+Przygotowanie kopii (szczegóły w `README.md` instrukcji
+`d:\projects\DTCode\Dokumentacja\MPLRT\instrukcja-redaktora\README.md`):
+kopia uruchamia FE z `D:\projects\DTCode\MPLRT_FE` i BE z
+`D:\projects\DTCode\MPLRT_BE`, więc zwolnij porty 4201 i 5194 (zatrzymaj
+serwer deweloperski z wcześniejszych faz), uruchom
+`powershell -NoProfile -File D:\projects\DTCode\Dokumentacja\MPLRT\instrukcja-redaktora\narzedzia\srodowisko.ps1 -NowaBaza`,
+ustaw `INSTRUKCJA_EMAIL` i `INSTRUKCJA_HASLO` z konta demo z README BE (bez
+wypisywania) oraz `LANGUAGETOOL_DIR`, a po pracy to samo polecenie
+z `-Zatrzymaj`.
+
 **Odbiór fazy:** każdy wiersz rozbieżności rozstrzygnięty; w dzienniku
 zostają co najwyżej wpisy `czeka na właściciela`; diff repo `Dokumentacja`
 przeczytany przez Ciebie (`git diff` i `git status --porcelain` — w tym repo
-też bywa cudza praca w toku, więc odbierasz wyłącznie pliki tego zadania);
+też bywa cudza praca w toku, więc odbierasz wyłącznie pliki tego zadania,
+w tym pliki instrukcji redaktora z tego kroku);
 raport zmian dokumentacji w formacie §17 instrukcji repo (zmieniono,
 sprawdzono, wpływ, nierozstrzygnięte, decyzje człowieka). Poprawka kodu
 z tej fazy, która zmienia zachowanie, wraca do przeglądu — na swojej delcie,
@@ -1281,6 +1359,11 @@ Raport bramy zawiera punkt **„Dokumentacja”**:
 - otwarte pytania produktowe i nowe `kwestie-otwarte/`;
 - potwierdzenie, że w dzienniku rozbieżności nie ma wpisu `otwarty` ani
   `w toku`.
+
+Oraz punkt **„Instrukcja redaktora”**: decyzja z planu („bez wydania”
+z powodem albo „wydanie X, Y lub Z” z listą rozdziałów), wynik
+`npm run wplyw`, numer wydania, recenzja językowa (model z innej rodziny
+niż autor tekstu) i odbiór PDF.
 
 Oraz punkt **„SemVer”**: bump z uzasadnieniem i pary stare→nowe per
 zmienione repo (z podglądu/zapisu skryptu). Gdy commit/push nie jest autoryzowany, raport
@@ -1315,6 +1398,12 @@ Wykonaj w tej kolejności:
    `version.json` oraz manifesty zmienionych repo (FE: `package.json`
    i `package-lock.json`; BE: `MPLRTBE/MPLRTBE.csproj`) — jak reszta
    plików zadania.
+   Przy wydaniu instrukcji redaktora do commita FE wchodzi też
+   `public/instrukcja/instrukcja-panelu-redaktora.pdf` razem z wersją
+   FE, a na commicie instrukcji w repo `Dokumentacja` stawiasz znacznik
+   `git tag mplrt-instrukcja-v<wersja>` (np. `mplrt-instrukcja-v1.2.0`)
+   i wysyłasz go osobno (`git push origin mplrt-instrukcja-v<wersja>`),
+   bo sam push gałęzi znaczników nie wysyła.
    `git add` **jawnie, tylko pliki z briefów
    tego zadania** — w drzewie bywa cudza praca w toku z równoległej sesji,
    nigdy `git add -A`.
