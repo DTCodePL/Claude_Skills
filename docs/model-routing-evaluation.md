@@ -18733,3 +18733,40 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak; `qas.py verify` 47 pozycji bez różnic.
 - Wymagane testy i dowody: `qas.py lint` bez błędów, porównanie zdanie po zdaniu, pełne `verify`.
 - Uwagi do pakietu: zakres zbiorczej zmiany szukaj po kilku wariantach zdania, a nie po jednej nazwie; pierwsze wyszukiwanie pominęło 10 z 47 przypadków.
+
+
+### Zebrani #2493, #2820, #2837, #2886, #2889 — pięć Bugów P3: podświetlenie menu, błąd pod polem 12/16 i waga odnośników, tekst API, szkielety przy ograniczonym ruchu, jedna reguła retencji (T-FE, T-BE, M, P-FE-1, P-FE-2, P-BE, R, 4c) — 2026-12-10
+- Archetyp: Bug test-first FE i BE, zmiana wartości w stylach (SCSS), zamiana operatora w 27 plikach SQL, pomiar stylów w przeglądarce.
+- Stawka: niska i średnia (wspólne style wszystkich formularzy, widoczność programów po terminie); bez high-stakes.
+- Niepewność: niska; średnia dla #2820 (trzy znane kopie stylu, w kodzie było ich więcej).
+- Wykonawca (linia / model / native effort): T-FE i T-BE czerwone testy — `tester` Haiku 5.5 `xhigh`; M skrypt pomiaru Playwright i uzupełnienie ekranów — Muse / Spark 1.3 contributor `high` (633 s i 512 s); P-FE-1 (#2493, #2886) i P-FE-2 (#2820) — `wykonawca` Sonnet 5.5 `high`; P-BE (#2837, #2889) — `mechanik` Haiku 5.5 `low`.
+- Recenzent (linia / model / native effort): R cały diff FE i BE — Muse / Spark 1.3 contributor `max` (640 s); audyt SCSS — Spark 1.3 contributor `max` (275 s); 4c zgodność dokumentacji z kodem — Spark 1.3 contributor `max` (495 s).
+- Dopuszczone alternatywy: R — Gemini 4 Hydrogen `high` na koncie B (pierwszy wybór, 429 po 147 s); P-FE — Spark 1.3 `max` (wtedy recenzent spoza Muse).
+- Powód wyboru: małe łatki z gotową specyfikacją, Claude z dużym zapasem tygodnia; recenzent spoza rodziny Claude.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook, 5–7 % tygodnia), Codex ostrzegawczy (86–89 %), Muse nieznany, Gemini A zablokowane, B zablokowane od 21:54; 21:25–23:30.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: T-FE, T-BE, P-FE-1 i P-BE przyjęte; P-FE-2 przyjęte z jedną luką (błąd PIN-u na logowaniu personelu został szary 14 px).
+- Rundy korekt: 0 do autorów; lukę i komentarze poprawił architekt (reguła 11).
+- Czas do akceptacji: ok. 1,5 h od zatwierdzenia planu do bramy.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P0/P1 brak; P2 2/0 (obie bez zmiany w tym zadaniu: jedna zgodna z dokumentacją, druga zastana i zgłoszona jako #3463); P3 2/2. Audyt SCSS: 23/23 pliki bez zarzutów. Zgodność dokumentacji: 2/0.
+- Defekty po odbiorze: brak do chwili wpisu. Przy okazji zgłoszone zastane: #3462 (P2), #3463, #3464 i #3473 (P3).
+- Wymagane testy i dowody: czerwień przed łatką z powodu błędu, te same testy zielone po niej; `fala-odbior --pelny` FE 9268 i BE 14 050 testów; ten sam skrypt pomiaru przed i po: strony publiczne 148/148, panel 32/32, szkielety 30/30, powtórzony na PRE.
+- Uwagi do pakietu: lukę P-FE-2 znalazł pomiar w przeglądarce, a nie recenzja diffu ani audyt stylów, bo pominięty plik nie był w diffie. Przy zmianie „wszędzie tak samo” pomiar ekranów jest właściwym oracle, a lista miejsc z samego grepa nazw mixinów nie wystarcza.
+
+### Zebrani #2493, #2820, #2886 — QA Sphere: przegląd 213 przypadków, 6 nowych i 2 aktualizacje (generator, recenzja, K1) — 2026-12-10
+- Archetyp: QA Sphere (plik podglądu wg `qasphere-test-generator`).
+- Stawka: niska.
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 contributor `max` (827 s).
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high`, tylko odczyt (351 s).
+- Dopuszczone alternatywy: recenzja — Gemini 4 Neon `medium` po 12.12.
+- Powód wyboru: stała linia autora dla QA Sphere; oba konta Gemini zablokowane, a tydzień Codexa wystarczał na jeden krótki przebieg.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse nieznany, Codex ostrzegawczy (89 %), Gemini A i B zablokowane; 23:07–23:36.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: wymagane korekty.
+- Rundy korekt: 1 (K1 na Spark 1.3 `max`, 419 s).
+- Czas do akceptacji: ok. 30 min od startu generatora do podglądu dla właściciela.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P0/P1 brak; P2 5/0; P3 2/0.
+- Defekty po odbiorze: brak.
+- Wymagane testy i dowody: `qas.py lint` bez błędów, pełne `verify` 8 pozycji bez różnic.
+- Uwagi do pakietu: brak.
