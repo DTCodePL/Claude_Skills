@@ -18609,6 +18609,24 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Wymagane testy i dowody: `qas.py lint` bez błędów, przed wysyłką ponowny odczyt folderu (żaden z 37 przypadków nie zmienił wersji od przeglądu), pełne `verify`.
 - Uwagi do pakietu: architekt przepisał obaloną uwagę P3 do briefu korekty bez sprawdzenia w kodzie, a autor słusznie jej nie wykonał i podał dowód — uwagi P3 też sprawdzasz jednym poleceniem, zanim trafią do korekty; przed wysyłką przypadków porównuj wersje z kontekstem przeglądu, bo tester pracuje w tym samym folderze.
 
+### MPLRT #3440 i #3442 — kolumna treści layoutu publicznego (FE) i samotne znaki w tekście PDF (BE), dwa błędy — 2026-12-10
+- Archetyp: naprawa błędu, test przed łatką (BE) i pomiar w przeglądarce przed i po (FE).
+- Stawka: niska.
+- Niepewność: FE niska, BE średnia (ten sam odczyt PDF zasila spisy protokołów).
+- Wykonawca (linia / model / native effort): łatki — architekt, Claude / Opus 5.5 `xhigh` (reguła 11: FE 4 pliki stylów, BE jedna klasa, a wybór reguły wymagał pomiarów na archiwum); testy — `tester`, Claude / Haiku 5.5 `xhigh`; krok przypadku QA Sphere — Muse / Spark 1.3 contributor `high`, 99 s.
+- Recenzent (linia / model / native effort): Gemini / Hydrogen `high` na koncie B (`-Access read`), jeden przebieg na oba błędy, 238 s.
+- Dopuszczone alternatywy: recenzent — Codex Sol 6.2 `high` (tydzień 85 %).
+- Powód wyboru: recenzja innej rodziny bez naruszania końcówki tygodnia Codexa.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook, 3 % tygodnia), Codex ostrzegawczy (85 %), Muse nieznany, Gemini A zablokowane do 12.12, Gemini B dostępne; 17:20.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wymagana jedna korekta BE.
+- Rundy korekt: 1.
+- Czas do akceptacji: ok. 1,5 h od przyjęcia do bramy, 2 h do sprawdzenia na PRE.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P0/P1 brak; P2 1/0 (najbliższe słowo liczone od lewej krawędzi, więc kreska po długim słowie szła do dalszego krótkiego); P3 2/1.
+- Defekty po odbiorze: brak do chwili wpisu.
+- Wymagane testy i dowody: 6 nowych testów xunit (każdy najpierw czerwony albo sprawdzony mutacją), 158 testów PDF, 49 plików archiwum przed i po (25 tekstów odzyskało znaki, kolejność słów bez zmian, 1 spis zmieniony na lepszy), 150 pomiarów układu, 4319 testów FE i build na odizolowanej kopii, CI, sześć kombinacji i próbny PDF na PRE, `qas.py verify` bez różnic.
+- Uwagi do pakietu: dwie sesje w jednym drzewie — swoją poprawkę sprawdzaj na kopii z samym `main` i własnymi plikami, bo cudze zmiany zaczerwieniły testy i zafałszowały zrzuty „przed”; zmiana szerokości elementu wymaga przeszukania pełnej treści przypadków QA Sphere, nie tylko tytułów (jeden przypadek mierzył ją w DevTools i dałby fałszywy błąd).
+
 ### MPLRT #3374, #3438, #3441, #3443, #3444, #3446–#3449 — rozmiary pól i przycisków, pole hasła, kalendarz z klawiatury, drobne poprawki wyglądu, film (W1, W2, R, J) — 2026-12-10
 
 - Archetyp: dziewięć błędów wyglądu i dostępności FE; tokeny motywu i drobne poprawki u architekta, dwa briefy wykonawcze z makietą.
