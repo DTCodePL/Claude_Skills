@@ -18536,3 +18536,39 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak; `qas.py verify` 13 pozycji bez różnic (nowe seq 863–871, aktualizacje 170, 176, 581, 681).
 - Wymagane testy i dowody: `qas.py lint` bez błędów, pełne `verify`.
 - Uwagi do pakietu: gdy przypadek szuka tekstu w źródle strony, brief podaje zapis skopiowany z prawdziwej odpowiedzi serwera, nie z ekranu.
+
+### MPLRT #3389 — treść PDF jako tekst na stronie Regulaminu i Harmonogramu: BE, FE, Figma, dokumentacja, recenzje, audyt SCSS, korekta, 4c, SemVer (B1, F1, G1, D1, B2, A1, V1, K1, Z1) — 2026-12-10
+- Archetyp: BE (odczyt tekstu z PDF, kolumny, handlery, usługa uzupełniająca) + FE bez Figmy (komponent, dwie strony) + makieta w Figmie + dokumentacja; fala 1 równoległa na rozłącznych repo.
+- Stawka: niska do średniej (lista high-stakes MPLRT pusta; baza dostaje tylko kolumny `NULL`, ale kod odczytu jest wspólny ze spisem Wyników).
+- Niepewność: średnia w odczycie PDF (obroty, kadr, czcionki), niska w reszcie.
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 contributor (`-Access write`, host Windows) — B1 `max` 21 min, F1 `max` 12 min, D1 `max` 8 min, B2 `max` 27 min, A1 audyt SCSS `max` 3 min, K1 `high` 2,5 min, V1 `low` 24 s; Claude / `wykonawca` Sonnet 5.5 `high` — G1 makieta w Figmie.
+- Recenzent (linia / model / native effort): Codex / Sol 6.2 `high` — B1, 6 min; Gemini / Hydrogen na koncie B — D1 `medium`, F1 `high`, B2 `high`, Z1 zgodność dokumentacji i ocena progu `high` (3–5 min każda). Deltę K1 sprawdził tylko architekt.
+- Dopuszczone alternatywy: wykonawca `wykonawca` Sonnet `high` (BE), Codex Sol `medium` w porcjach (FE, dokumentacja); recenzent Codex Sol `high`.
+- Powód wyboru: tempo tygodnia Claude'a +27 pp przy planowaniu, konto B dla odczytu, Gemini A zablokowane; B1 dostał mocniejszego recenzenta, bo zmienia bazę i wspólny odczyt.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude ostrzegawczy (tydzień 89 %, hook 10.12 ok. 12:50); Codex znany (5 h 7 %, tydzień 82 %); Muse nieznany (bez 429); Gemini A zablokowany do 12.12 22:51, B znany (`[pule]`).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wszystkie briefy zgodne z treścią; testy i build zielone.
+- Rundy korekt: BE 2 (poprawki B1 w briefie B2, potem K1) oraz jedna poprawka architekta; FE 0 (trzy drobne poprawki architekta); Figma i dokumentacja 0 (drobne poprawki architekta).
+- Czas do akceptacji: ok. 1 h 20 min od startu fali 1 do zamknięcia recenzji Z1; brama właściciela po tym czasie.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): Sol B1 — P1 1/0 (obrócone i przycięte strony gubiły słowa, potwierdzone sondą 224 z 242 i 138 z 242), P2 2/5, P3 2/1; Hydrogen F1 — P3 2/0; Hydrogen B2 — P0/P1 0/0, uwagi do testów i komentarzy przyjęte, dwie uwagi do kodu obalone; Hydrogen D1 i Z1 — P0/P1 0/0, nieścisłości w tekście poprawione.
+- Defekty po odbiorze: przed bramą architekt znalazł na zrzutach zgubioną pauzę w dużym tytule; nie zgłosiła jej żadna recenzja ani test.
+- Wymagane testy i dowody: BE 2307 testów, FE 4303 testy, spis protokołów 63 plików identyczny z HEAD, 7 prawdziwych PDF bez brakujących liter i cyfr w źródle strony, `browser-check` 24/24, skrypt zachowania (mysz, klawiatura, zakładki, strona bez JavaScriptu).
+- Uwagi do pakietu: porównanie „brakuje 0 liter i cyfr” nie wykrywa zgubionej interpunkcji, więc przy odczycie tekstu porównuj też znaki pisarskie; brief podawał interlinię 1,6 zamiast 1,5 z dokumentu, więc wartości wyglądu kopiuj z dokumentacji, nie z makiety HTML.
+
+### MPLRT #3389 — przypadki QA Sphere dla wersji tekstowej dokumentów (QAS, QAS-K1) — 2026-12-10
+- Archetyp: plik podglądu QA Sphere z przeglądem istniejących (67 przypadków w trzech folderach strony publicznej).
+- Stawka: niska.
+- Niepewność: niska; trudność w dowodzie z źródła strony, bo ten sam tekst stoi w treści strony i w danych serwera.
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 contributor / `max` (`-Access write`, host Windows), generator 635 s, korekta 480 s.
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high` (`-Access read`), 453 s. Deltę korekty sprawdził tylko architekt.
+- Dopuszczone alternatywy: autor — Gemini 4 Neon (konto A zablokowane do 12.12); recenzent — Neon (zablokowany), więc Sol `high` według macierzy QA Sphere.
+- Powód wyboru: macierz QA Sphere, recenzja innej rodziny przy blokadzie Gemini A.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Codex znany (5 h 9 %, tydzień 85 %, `[pule]` 10.12 ok. 15:00); Muse nieznany (bez 429); Gemini A zablokowany do 12.12 22:51.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: 66 `keep`, 1 `update`, 14 nowych; brakowało podmiany, usunięcia i skanu w Harmonogramie.
+- Rundy korekt: 1 (15 punktów z recenzji i od architekta, w tym dwa nowe przypadki).
+- Czas do akceptacji: ok. 30 min od startu generatora do `verify`, razem z bramą właściciela.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 3/1 (wspólna nazwa pozycji w dwóch przypadkach, zaliczenie tekstu obecnego tylko w danych serwera, luka w Harmonogramie; obalone „kasowanie całego Harmonogramu”, bo dane preprodu wolno czyścić); P2 i P3 przyjęte do większości nowych przypadków, odrzucone zmiany w czterech istniejących, nagłówek sprawdzany wprost na hoście API i osobny przypadek 404.
+- Defekty po odbiorze: brak; `qas.py verify` 17 pozycji bez różnic (nowe seq 872–887, aktualizacja 333).
+- Wymagane testy i dowody: `qas.py lint` bez błędów, pełne `verify`; kroki oparte na odczycie z preprodu i sześciu plikach testowych podpiętych do PBI.
+- Uwagi do pakietu: gdy strona jest renderowana na serwerze, szukany fragment źródła musi zawierać znacznik z treści strony (tu ` </p>`), inaczej przypadek zaliczy tekst obecny tylko w danych serwera; brief od razu żąda podmiany, usunięcia i stanu pustego dla każdej strony, której dotyczy zmiana, nie tylko dla pierwszej.
