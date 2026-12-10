@@ -18679,3 +18679,57 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak; `qas.py verify` 16 pozycji bez różnic (nowe seq 902–915, aktualizacje 764 i 870).
 - Wymagane testy i dowody: `qas.py lint` bez błędów, szukane fragmenty i nagłówki policzone skryptem w źródle działających stron, pełne `verify`.
 - Uwagi do pakietu: brief generatora ma podawać, że poniżej 992 px motyw zmienia się przez „Menu”; przypadek szukający tekstu w źródle strony wymaga znacznika albo atrybutu, bo ten sam tekst stoi też w danych dla skryptu.
+
+### MPLRT #3431–#3434 i #3437 — pięć błędów P2: kod 404 w panelu, limit czasu mapy, nowszy link w tej samej karcie, kliknięcie w trakcie przejścia strony, plik danych na PRE (T, D, F, R, 4c) — 2026-12-10
+- Archetyp: Bug test-first FE (cztery poprawki w jednym briefie) i trzy zmiany dokumentacji.
+- Stawka: niska i średnia (kliknięcie na całej stronie publicznej, linki do konta); bez high-stakes.
+- Niepewność: niska po diagnozie w przeglądarce przed planem.
+- Wykonawca (linia / model / native effort): T czerwone testy — `tester` Haiku 5.5 `xhigh` (434 s); D dokumentacja z gotową treścią — `mechanik` Haiku 5.5 `low` (49 s); F łatki czterech błędów, 7 plików — `wykonawca` Sonnet 5.5 `high` (186 s).
+- Recenzent (linia / model / native effort): R cały diff — Muse / Spark 1.3 contributor `max` (762 s); 4c zgodność dokumentacji z kodem — Muse / Spark 1.3 contributor `max` (419 s).
+- Dopuszczone alternatywy: F — Spark 1.3 `max` (wtedy recenzent spoza Muse); R — Gemini 4 Hydrogen `high`.
+- Powód wyboru: małe łatki w jednej warstwie w jednym briefie; recenzent spoza rodziny Claude, a konto B Gemini zablokowało się przed recenzją.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook, 5–6 % tygodnia), Codex ostrzegawczy (86 %), Muse nieznany, Gemini A i B zablokowane; 21:20–22:15.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: F przyjęte bez korekt; T przyjęte, architekt dopisał 4 testy i przestawił pomocnik; D przyjęte, jedno zdanie poprawił architekt.
+- Rundy korekt: 0 do autorów.
+- Czas do akceptacji: ok. 1 h od zatwierdzenia planu do bramy.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P0–P2 brak; P3 2/2. Zgodność dokumentacji: 0/2.
+- Defekty po odbiorze: brak do chwili wpisu; przy okazji zgłoszony starszy błąd #3459 (P4).
+- Wymagane testy i dowody: czerwień przed łatką z powodu błędu, te same testy zielone po niej, `fala-odbior --pelny` (4369 testów), sześć skryptów Playwrighta czerwonych na PRE 0.28.0 i zielonych na PRE 0.28.1, klik i mapy także w Firefoksie i WebKicie.
+- Uwagi do pakietu: testowy WebKit na Windows pada przy przejściach widoku mniej więcej raz na 12 prób, także bez poprawki, więc awarię karty trzeba powtórzyć z wyłączoną zmianą, zanim uzna się ją za defekt; test dwóch nakładających się przejść wymaga mutacji kodu jako dowodu, że coś łapie.
+
+### MPLRT #3431, #3433–#3435 i #3437 — QA Sphere: przegląd 66 przypadków i 7 nowych dla pięciu błędów P2 (generator, recenzja, K1, K2) — 2026-12-10
+- Archetyp: QA Sphere — plik podglądu (przegląd istniejących przypadków i nowe).
+- Stawka: niska.
+- Niepewność: średnia (kroki zależne od DevTools aktualnego Chrome).
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 contributor — generator `max` (775 s), K1 `max` (320 s), K2 z gotową treścią `high` (54 s).
+- Recenzent (linia / model / native effort): Codex / Sol 6.2 `high` (tylko odczyt, 466 s). Deltę K2 sprawdził architekt.
+- Dopuszczone alternatywy: recenzent — Gemini 4 Neon `medium` po 12.12.
+- Powód wyboru: macierz QA Sphere dla autora; oba konta Gemini zablokowane, więc recenzent z Codexa.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Codex ostrzegawczy (86 % tygodnia przed recenzją, 88 % po), Muse nieznany, Gemini A i B zablokowane; 22:15–23:15.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: 65 `keep`, 1 `update`, 7 nowych, 0 `[Removed]`; lint bez błędów, ale dwa nowe przypadki nie sprawdzały tego, co miały (wykrył architekt, wykonując kroki w przeglądarce).
+- Rundy korekt: 2.
+- Czas do akceptacji: ok. 55 min od startu generatora do gotowego podglądu.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 0/1 (nazwa ramki z makiety wzięta za opis zachowania serwera); P2 3/2 (dwa przyjęte w części); P3 1/1.
+- Defekty po odbiorze: brak; `qas.py verify` 11 pozycji bez różnic (nowe seq 916–922, aktualizacje 541, 127, 128, 146).
+- Wymagane testy i dowody: `qas.py lint`, kroki z DevTools odtworzone przez CDP na PRE, pełne `verify`.
+- Uwagi do pakietu: kroków z DevTools nie bierz ze starszych przypadków bez sprawdzenia w aktualnym Chrome: panel blokowania nazywa się „Request conditions”, wzorzec musi mieć postać `*://*:*/…`, a zablokowana ramka `iframe` zgłasza `load`. Stan bugów w ADO odczytaj tuż przed zapisem: tester zamknął trzy z nich w czasie bramy QA Sphere.
+
+### MPLRT #3431 — QA Sphere: aktualizacja opisu blokowania żądań w 47 przypadkach (generator) — 2026-12-10
+- Archetyp: QA Sphere — zbiorcza zmiana powtarzalnych zdań w istniejących przypadkach.
+- Stawka: niska.
+- Niepewność: niska (nazwy i kolejność kroków odczytane wcześniej z Chrome 158).
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 contributor `max` (735 s).
+- Recenzent (linia / model / native effort): bez osobnego przebiegu; architekt porównał skryptem każde zdanie z treścią na serwerze.
+- Dopuszczone alternatywy: Gemini 4 Neon `medium` po 12.12.
+- Powód wyboru: ta sama linia pisała wzorzec z przypadków 127, 128 i 146; oba konta Gemini zablokowane.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse nieznany, Codex ostrzegawczy (88 %), Gemini A i B zablokowane; 23:18.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: przyjęte; 47 aktualizacji, żadnych zmian poza zdaniami o blokowaniu.
+- Rundy korekt: 0.
+- Czas do akceptacji: ok. 15 min od startu generatora.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): nie dotyczy.
+- Defekty po odbiorze: brak; `qas.py verify` 47 pozycji bez różnic.
+- Wymagane testy i dowody: `qas.py lint` bez błędów, porównanie zdanie po zdaniu, pełne `verify`.
+- Uwagi do pakietu: zakres zbiorczej zmiany szukaj po kilku wariantach zdania, a nie po jednej nazwie; pierwsze wyszukiwanie pominęło 10 z 47 przypadków.
