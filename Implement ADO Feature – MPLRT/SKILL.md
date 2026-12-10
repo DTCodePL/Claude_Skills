@@ -653,13 +653,12 @@ i recenzenta na podstawie lokalnych wyników podobnych briefów z
 liczby/kosztu korekt, czasu do akceptacji i wiarygodnego sygnału dostępności.
 Złożoność, niepewność/nowość briefu oraz jego zależności wpływają też na
 dobór natywnego effortu.
-**Brief bez Figmy i bez niezmiennika — najpierw poza pulą Claude'a** (od
-2026-11-01, reguła 3): kwalifikujesz go najpierw do Sparka `max`, Gemini 4 Neon
-(`medium`, złożony `high`) albo krótkiego briefu Codexa (≤ 5 plików);
-`wykonawca` (Sonnet) dostaje go tylko z powodem zapisanym w briefie —
-potrzebny kontekst sesji, linia Muse/Gemini/Codex niedostępna albo bez
-zapasu, lokalny wynik archetypu przemawia za Sonnetem. Recenzja innej
-rodziny i odbiór architekta bez zmian. **Pracę pomocniczą też rozkładasz**
+**Brief bez Figmy i bez niezmiennika — Sonnet na równi z innymi liniami**
+(właściciel, 2026-12-10, reguła 3): kwalifikujesz go do `wykonawca` (Sonnet),
+Sparka `max`, Gemini 4 Neon (`medium`, złożony `high`) albo krótkiego briefu
+Codexa (≤ 5 plików) według lokalnych wyników archetypu, czasu do akceptacji
+i zapasu pul; żadna linia nie ma pierwszeństwa. Recenzja innej rodziny
+i odbiór architekta bez zmian. **Pracę pomocniczą też rozkładasz**
 (właściciel, 2026-11-24: używać także innych silników, nie przenosić całej
 pracy z Claude'a): testy według wzorca — `tester`, Spark `max` albo Neon
 `low`/`medium` (czerwony test Buga zostaje u `tester`); fakty z repo —
@@ -744,7 +743,7 @@ plan dzielisz drobniej.
 | --- | --- | --- |
 | sesja główna — Claude Opus `xhigh` | plan, decyzje, briefy, WCAG/tokeny, walidacja dowodów, triaż, domknięcie ADO | architekt; nie pisze kodu ani testów poza wyjątkami reguły 11 (zmiana jednolinijkowa, drobna korekta potwierdzonego znaleziska w plikach bez niezmiennika — Faza 2, krok 4b) |
 | `wykonawca-opus` — Opus `xhigh` | pliki niosące niezmiennik high-stakes; briefy za trudne dla Sonneta | nie wolumen, ekran, szablon, styl ani i18n bez niezmiennika; obowiązuje hook; rodzina Claude — nie recenzuje Claude'a |
-| `wykonawca` — Sonnet 5.5 `high` | Figma MCP, kontekst sesji, repo FE/BE, implementacja; inne narzędzia po potwierdzeniu | jedna warstwa; wymagany faktyczny dostęp; nie przejmuje niezmienników wymagających Opusa; brief bez Figmy tylko z powodem (krok 2); rodzina Claude — nie recenzuje Claude'a |
+| `wykonawca` — Sonnet 5.5 `high` | Figma MCP, kontekst sesji, repo FE/BE, implementacja; inne narzędzia po potwierdzeniu | jedna warstwa; wymagany faktyczny dostęp; nie przejmuje niezmienników wymagających Opusa; brief bez Figmy na równi z innymi liniami (krok 2); rodzina Claude — nie recenzuje Claude'a |
 | `wykonawca-sonnet-xhigh` — Sonnet 5.5 `xhigh` (próba C2 od 2026-11-01) | pliki niosące niezmiennik high-stakes wyłącznie jako ramię próby, naprzemiennie z `wykonawca-opus` | poza próbą nie dostaje briefów; ta sama para recenzenta co Opus, bramka Sol `max` bez zmian; rodzina Claude — nie recenzuje Claude'a |
 | `koordynator-fali` — Sonnet 5.5 `high` (pilotaż D od 2026-11-01) | wykonanie pakietu fali napisanego przez architekta: uruchomienie briefów, walidacja diffu i cichych sprawdzeń, recenzje, obalanie P0/P1, korekty, raport | bez kodu, bez zmiany decyzji, bez fal z plikami niezmiennika; odbiór fali (pełne lint/test/build) zostaje u architekta; rodzina Claude |
 | Muse (`-Engine spark`) — para per archetyp briefu od 2026-10-25 (reguła 8 globalnego `CLAUDE.md`; dwa szczeble kosztu: Spark contributor ~0,045 % tygodnia na przebieg `max`, Wonder ~3,2 % (≈ 70 Sparków) — tryb contributor go nie obejmuje): `muse-wonder-full-1.0-contributor` `max` tylko wyjątek CZERWONEGO i recenzja fali plików niezmiennika, w limicie Wondera egzekwowanym przez wrapper (10 przebiegów w tygodniu, 3 w dniu; obejście tylko `-WonderPowod` dla krytycznego briefu, z meldunkiem dla użytkownika); `muse-wonder-1.0-contributor` bez archetypu (liczy się do limitu jak Full); `muse-spark-1.3-contributor` `max` — pozostała implementacja, złożony brief bez niezmiennika, testy, dokumentacja, audyt SCSS, QA Sphere (także w funkcji high-stakes), korekty, recenzja niskiej i średniej stawki; Spark `high` — przeglądarka `pwcli`, PRE; para wyższa tylko z powodem w briefie; limit tygodniowy (reset pon. 00:00 UTC) — odczyt `muse usage --json` w `[pule]` (`minimal|low|medium|high|xhigh|max`; `none` i `ultra` wrapper odrzuca — `ultra` ma zamkniętą bramkę i biegnie jako `xhigh`); Wonder i Spark to jedna rodzina | natywnie na Windows (`-MuseHost windows`, zawsze `--no-foreign-personal-context`; WSL — tryb awaryjny); `-Access write`: Node/dotnet, pętla własnych testów, przeglądarka przez `pwcli`; `-Access read`: audyt i recenzja | bez MCP na stałe (właściciel, 2026-11-26): brief wymagający MCP (ADO, Figma, Playwright MCP, QA Sphere, Mikrus) kwalifikujesz do innej linii; high-stakes tylko w zachowanym wyjątku blokady hooka; bez gita i `npm install`; bez limitu slotów, ale rozłączne cele |

@@ -1235,6 +1235,25 @@ Rano 2.12 konta B i C uznano za utracone; użytkowników `gemini2` i `gemini3` u
 
 **MCP na B — nie teraz.** Od 2.11 rekordy wrappera: 444 odczyty na B i 85 na C, 23 odczyty na A z `-GeminiHost windows`; powód „MCP” tylko 2 razy (zmienne w Figmie). Bez Node w WSL zostają serwery zdalne (Figma OAuth, QA Sphere z kluczem API); lokalne (Angular, ADO, Playwright) wymagałyby Node w Linuksie, a interop z Windows uruchamiałby je jako użytkownik Windows, poza izolacją `gemini2`. Strażnik B przepuszcza tylko narzędzia odczytu, więc każde narzędzie MCP trzeba by dopisać po nazwie z sondy na żywo. Wraca do oceny, gdy odczytów z powodem „MCP” przybędzie.
 
+## Claude: plan Ultra zamiast Max 5× — 2026-12-10
+
+Właściciel zmienił plan na najwyższy. Ultra to od 30.10 nowa nazwa Max 20× (200 $/mies.). Konto potwierdza to w `/api/oauth/profile`: `plan_display_name = Ultra`, `rate_limit_tier = default_claude_max_20x`.
+
+**Limity według Anthropic** ([artykuł o Ultra](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan), [cennik](https://claude.com/pricing)):
+- tydzień: 10× Pro wobec 5× Pro na Max, czyli dwa razy więcej; „20×” dotyczyło dawnego okna 5 h, nie tygodnia;
+- brak okna 5 h dla kont zweryfikowanych; weryfikacja jest automatyczna, a do tego czasu działa limit tymczasowy o niepodanej wielkości;
+- Fable ma osobny limit: 50 % tygodnia.
+
+Pomiar zewnętrzny ([mulletiq](https://mulletiq.com/blog/claude-max-20x-vs-5x), jedno konto, przed 30.10): tydzień 2,00× (przedział 1,72–2,42).
+
+**Stan 10.12, ok. 13:50.** Licznik tygodnia spadł po zmianie z 91 % do 0 %, a reset został w niedzielę 04:00. Endpoint `/usage` nadal podaje aktywne okno sesji (`kind: session`, 0 %), więc konto prawdopodobnie nie jest jeszcze zweryfikowane.
+
+**Kalibracja.** Stawka 24,4 $/pp to 2 × 12,2 $, a nie pomiar. Pewność średnia: tydzień 06–10.12 dał w starej stawce 99 pp wobec 91 % w hooku tuż przed zmianą, czyli ok. 13,3 $/pp na Max. Sprawdzenie po pierwszym pełnym tygodniu Ultra (13–20.12). Wszystkie tygodnie liczymy teraz nową stawką: 22–29.11 to 51 pp, 29.11–06.12 to 50,6 pp.
+
+**Zmienione:** wiersz Claude'a i stawka w globalnym `CLAUDE.md`, `pula-tygodnie.py`, `pomiar-tygodnia-hook.mjs` (baza w nowej stawce), `limity-hook.mjs` (przy braku okna pokazuje „bez limitu”). Progi ŻÓŁTY i CZERWONY bez zmian; próg okna 5 h działa, dopóki endpoint podaje okno. Kopia: `~/.claude/kopie/2026-12-10/przed-ultra/`.
+
+**Decyzja właściciela (10.12): Sonnet na równi w briefach bez Figmy.** Od 1.11 brief bez Figmy i bez niezmiennika szedł najpierw poza pulę Claude'a, a `wykonawca` dostawał go tylko z powodem w briefie (od 2.12 pilnował tego `brief-hook.mjs` znacznikiem `[powód: …]`). Powodem był brak puli na Max 5×. Na Ultra ostatnie tygodnie zajęłyby ok. 50 % limitu, a 10.12 Codex miał zużyte 83 % tygodnia i konto Gemini A było zablokowane do 12.12. Teraz żadna linia nie ma pierwszeństwa. Hamulec zostaje w regule 2: przy wyprzedzeniu tempa powyżej +10 pp takie briefy znów idą poza Claude'a. Hook pilnuje już tylko briefów Opusa i ramienia C2. Przegląd po tygodniu 13–20.12 razem ze sprawdzeniem stawki.
+
 ---
 
 ## Część 3 — globalny CLAUDE.md z 2026-11-05 sprzed drugiej diety (dosłownie)
