@@ -18303,6 +18303,114 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Wymagane testy i dowody: raport pomiaru z liczbami i zrzutami, raport audytu per plik, macierz zgodności, odczyt wersji z trzech plików.
 - Uwagi do pakietu: brief pomiaru ruchu musi podawać, które dane istnieją lokalnie (albumy, harmonogram, kilka lat wyników), i czy nawigacja czeka na API; inaczej część punktów jest niewykonalna.
 
+### MPLRT bez PBI — instrukcja redaktora: makiety wyglądu (W3) i oznaczenia miejsca (M2), sprawdzenie projektu (M-W3, M-W3-K, M-MIEJSCE, M-MIEJSCE-K, BC) — 2026-12-09
+- Archetyp: makieta HTML z wariantami do wyboru właściciela (wygląd stron PDF i oznaczenie miejsca na kartce) oraz sprawdzenie projektu przez wykonawcę („builder check”).
+- Stawka: niska; bez plików niezmiennika, pliki w `_robocze`.
+- Niepewność: średnia (pierwsza makieta wydruku A4 w projekcie, zrzuty z prawdziwego panelu).
+- Wykonawca (linia / model / native effort): makiety — Codex / `gpt-6.2-sol` / `high` (korekta miejsca `medium`); BC — Gemini / 4 Hydrogen / `high`, konto B, `-Access read`.
+- Recenzent (linia / model / native effort): brak osobnej recenzji; odbiór architekta na zrzutach i wydruku do PDF, wybór Damiana (W3, potem M2).
+- Dopuszczone alternatywy: Spark `max` (makiety bez Figmy), Gemini A zablokowany do 12.12.
+- Powód wyboru: brief bez Figmy poza pulą Claude'a (tempo tygodnia +28…+29 pp); Codex z zapasem okna (5 h 25–48 %).
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude ostrzegawczy (ŻÓŁTY, hook 2026-12-09 12:00–15:00); Codex znany; Gemini A zablokowany, B znany; Muse nieznany.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: W3 — pierwszy przebieg zatrzymał się po 76 s na 4 trafnych nieścisłościach briefu (wybór pliku nie publikuje, zawody nie zawsze przypisane, spis nie zawsze powstaje, wiersz otwiera stronę wyniku); po poprawie briefu wykonanie 627 s. Miejsce — 4 warianty w 643 s, zgodne z briefem.
+- Rundy korekt: W3 1 (zatrzymanie 46 s na trafnej uwadze o jednym pasku zamiast dwóch, potem 475 s); miejsce 1 (zatrzymanie 54 s: zakaz czerwieni oznaczeń miejsca wzięty za zakaz czerwieni na całej kartce, brief doprecyzowany, potem 270 s).
+- Czas do akceptacji: W3 ok. 1 h 15 min od startu do wyboru Damiana; M2 ok. 40 min.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): BC (97 s) — pytania do projektu rozstrzygnięte przed planem; bez P0/P1.
+- Defekty po odbiorze: brak znanych.
+- Wymagane testy i dowody: zrzuty PNG kartek 12 i 13 każdego wariantu, wydruk do PDF dwóch stron A4, brak „—” i strzałek-znaków, konsola bez błędów.
+- Uwagi do pakietu: Codex Sol `high` zatrzymuje się na każdej niejasności briefu makiety zgodnie z klauzulą „ZATRZYMAJ SIĘ”; trzy z trzech zatrzymań były trafne, ale kosztowały po jednym starcie. Brief makiety wymienia od razu, do których elementów kartki odnosi się zakaz albo kolor.
+
+### MPLRT bez PBI — instrukcja redaktora, etap 1: narzędzia (rozdziały na HTML, PDF, zrzuty z oznaczeniami, lokalna kopia i dane, wersje i wpływ, sprawdzenie tekstu, oznaczenie miejsca), recenzje, korekty (T1–T6, R-CX, K-CX, R-MU, K-T2, K-T3, K-T4, T2b, K-T2b, R-T2b, NUM, SIER, K-N2, OBEJ, SKŁ, OK-SPIS, R-N2, K-R2) — 2026-12-09
+- Archetyp: narzędzia Node (ESM, `node --test`, Playwright, pdf.js, LanguageTool) w repo dokumentacji, 6 rozłącznych briefów w jednej fali.
+- Stawka: niska–średnia; bez plików niezmiennika; skrypt `srodowisko.ps1` usuwa bazę i zatrzymuje procesy (ryzyko szkody poza zakresem).
+- Niepewność: średnia (nowe narzędzia; zachowanie Chrome przy druku stron nazwanych i zakładek PDF).
+- Wykonawca (linia / model / native effort): T1, T5, T6 — Codex / `gpt-6.2-sol` / `high`; K-CX — Codex / Sol / `medium`; T2, T3, T4, K-T2, K-T3, K-T4, T2b, K-T2b, NUM, SIER, K-N2, OBEJ, SKŁ, OK-SPIS, K-R2 — Muse / Spark 1.3 contributor / `max` (`-MuseHost windows -Access write`).
+- Recenzent (linia / model / native effort): R-CX (diff Codexa) — Muse / Spark 1.3 / `max`, `-Access read`; R-MU (diff Muse) — Codex / Sol / `high`, `-Mode review`; R-T2b (zakładka M2) — Codex / Sol / `high`, `-Mode review`; R-N2 (zmiany Muse po T2b) — Gemini / 4 Hydrogen / `high`, konto B, `-Access read`.
+- Dopuszczone alternatywy: Gemini 4 Neon (konto A zablokowane do 12.12), Hydrogen na B tylko do odczytu; `wykonawca` Sonnet bez powodu (tempo tygodnia +28…+29 pp).
+- Powód wyboru: briefy bez Figmy i bez niezmiennika najpierw poza pulą Claude'a; podział rodzin tak, żeby każda recenzowała drugą.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude ostrzegawczy (ŻÓŁTY, tydzień 78–79 %, hook 13:00–16:00); Codex znany (5 h 25–48 %, tydzień 71–74 %); Gemini A zablokowany, B znany; Muse znany (Power Usage).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: T1 418 s, T5 471 s, T6 380 s, T3 449 s, T4 996 s, T2 1134 s; wszystkie z zielonymi testami własnymi. T6 zostawiał serwer LanguageTool w tle (`java` przez pośrednik `javapath`), poprawione przez architekta (`taskkill /T /F`).
+- Rundy korekt: 1 na rodzinę. K-CX 309 s (46/46); K-T3 1786 s (22/22), K-T2 1469 s (20/20), K-T4 710 s (23/23). T2b (zakładka M2) 61/61, K-T2b 63/63 (strona zakładki według makiety, pas przez całą wysokość); NUM 29/29, SIER 45/45, K-N2 136/136, OBEJ 27/27, SKŁ 55/55 bez rund korekt; OK-SPIS 1123 s (151/151) po obejrzeniu wersji roboczej; K-R2 941 s (163/163) po R-N2.
+- Czas do akceptacji: etap 1 zacommitowany tego samego dnia wieczorem (`0741122b`), po fali i korektach równoległych z rozdziałem wzorcowym; bez dokładnego pomiaru czasu aktywnego.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R-CX (667 s) — 2 P1 potwierdzone (słowo „uploadowanie” przechodziło przez listę zakazanych; obrazek z pustym adresem dawał odnośnik do pliku `.md`), kilka P2/P3 przyjętych, 1 P3 odrzucone (puste katalogi po nieudanym wydaniu). R-MU (464 s) — 3 P1 potwierdzone (opcje okna i skali na `newPage` ignorowane, skrypt kopii kasował wspólny katalog poczty innych projektów, zatrzymanie mogło zabić obcy proces po ponownym przydziale PID), 1 P2 potwierdzone (literówka w zmiennej błędu dawała `ReferenceError`), 1 P2 odrzucone (blokada równoległego importu). Architekt dołożył 1 P1: `srodowisko.ps1 -NowaBaza` z potokiem wisiał, bo FE i BE dziedziczyły uchwyty wyjścia. R-T2b — pierwszy przebieg zatrzymany na niejasnościach planu (trafnie), drugi 11 znalezisk P2/P3, 10 przyjętych, 0 P0/P1. R-N2 (294 s) — 0 P0/P1, 3 P2 i 3 P3 potwierdzone (łamanie po wstępie z własnym miejscem, twarda spacja przed złamaniem wiersza w Markdownie, martwy argument, zaokrąglenia kadru o 1 px, `wysokosc: null`, powtórzona obsługa celu) i 3 luki w testach.
+- Defekty po odbiorze: znalezione przez architekta na żywych zrzutach i wersji roboczej PDF: `decidedAt` zgody cookies zapisywane jako liczba (baner na zrzutach; poprawka architekta), stopka bez kroju (szeryfowa; poprawka architekta), okładka z oznaczonym i uciętym zrzutem, zrzut przewinięty po kliknięciu, nagłówek części oddzielony od zrzutu (OK-SPIS).
+- Wymagane testy i dowody: `npm test` w `narzedzia/` (163/163 przy commicie), `node --check`, PDF próbny obejrzany po rasteryzacji, uruchomienie kopii i import danych na żywo (`srodowisko.ps1 -NowaBaza`, `npm run dane`, API publiczne zwraca oba wyniki).
+- Uwagi do pakietu: Spark `max` na narzędziach z przeglądarką i procesami potrzebował jednej rundy korekt na brief, Sol `high` na czystych modułach także jednej; obie recenzje krzyżowe dały wyłącznie trafne P1. Brief narzędzia uruchamiającego procesy (FE, BE, serwer LanguageTool) wymienia od razu sprawdzenie, że polecenie kończy się w potoku i nie zostawia procesów.
+
+### MPLRT bez PBI — instrukcja redaktora, etap 2: rozdział wzorcowy „Wyniki” (T7, K-T7, R-T7, K-T7-TEKST, K-T7-WYC) — 2026-12-09
+- Archetyp: rozdział instrukcji dla nietechnicznej redaktorki: tekst Markdown, definicje zrzutów YAML z ramkami i wycinkami, dane przykładowe, zrzuty z lokalnej kopii aplikacji.
+- Stawka: niska; bez plików niezmiennika.
+- Niepewność: średnia (pierwszy rozdział na nowych narzędziach, wzór dla pozostałych).
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 contributor / `max` (`-MuseHost windows -Access write`), hasło konta demo tylko w zmiennych środowiskowych.
+- Recenzent (linia / model / native effort): R-T7 (zrozumiałość i zgodność z aplikacją) — Gemini / 4 Hydrogen / `high`, konto B, `-Access read`.
+- Dopuszczone alternatywy: Codex Sol `high` (pula Plus bez zapasu na długie przebiegi z przeglądarką); `wykonawca` Sonnet odrzucony przez tempo tygodnia.
+- Powód wyboru: brief bez Figmy i bez niezmiennika, z pętlą zrzutów w przeglądarce, więc poza pulą Claude'a; Spark `max` miał już narzędzia z etapu 1 w ręku tej samej rodziny.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude ostrzegawczy (ŻÓŁTY, tempo +28 pp); Muse znany; Gemini A zablokowany, B znany; Codex znany.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: T7 2266 s; rozdział, 9 definicji zrzutów i dane `07-wyniki` działały, ale wycinki ucinały napisy, a tekst miał kroki niezgodne z aplikacją.
+- Rundy korekt: 3 (K-T7 1286 s po obejrzeniu PDF przez architekta; K-T7-TEKST 776 s po R-T7; K-T7-WYC 728 s, wycinki bez uciętych napisów).
+- Czas do akceptacji: ok. 2 h 30 min od startu T7 do akceptacji wyglądu przez właściciela („jest ok, lec dalej”); commit `16b61ecc`.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R-T7 (163 s) — kilka P1/P2 zrozumiałości i zgodności z aplikacją przyjętych, 0 obalonych P0/P1.
+- Defekty po odbiorze: brak.
+- Wymagane testy i dowody: `node --test` narzędzi, `npm run sprawdz` (LanguageTool i lista zakazanych słów), PDF roboczy obejrzany po rasteryzacji stron.
+- Uwagi do pakietu: rozdział wzorcowy z akceptacją właściciela przed resztą rozdziałów oszczędził rund w etapie 3; brief rozdziału powinien od razu żądać sprawdzenia każdej etykiety w `pl.json` i kodzie komponentu.
+
+### MPLRT bez PBI — instrukcja redaktora, etapy 3–4: rodzaje danych (D0, D0b, D0-K), krok w skillach (Z8, Z8-K), rozdziały 00–12 (R1–R6), recenzje (R-D0, R-Z8, R-Z8-K, R-A, R-B, R-C, R-NARZ), korekty (K1–K7) — 2026-12-09
+- Archetyp: moduły Node rodzajów danych przykładowych (API panelu), tekst skilli, rozdziały instrukcji z zrzutami; fale równoległe do 6 briefów Muse.
+- Stawka: niska–średnia; bez plików niezmiennika; `--zastap` usuwa treści lokalnej kopii (ryzyko szkody w danych tylko na lokalnej bazie).
+- Niepewność: średnia (12 rozdziałów naraz na wspólnej lokalnej kopii, zależność od zawodów jako pierwszego rodzaju).
+- Wykonawca (linia / model / native effort): wszystkie briefy wykonawcze i korekty — Muse / Spark 1.3 contributor / `max` (`-MuseHost windows -Access write`).
+- Recenzent (linia / model / native effort): wszystkie recenzje — Gemini / 4 Hydrogen / `high`, konto B, `-Access read` (rodzina inna niż Muse).
+- Dopuszczone alternatywy: Gemini 4 Neon (konto A zablokowane do 12.12), Codex Sol `high` jako recenzent (tydzień Plus 80 %, oszczędzany); `wykonawca` Sonnet odrzucony (tempo tygodnia Claude'a +29…+30 pp).
+- Powód wyboru: briefy bez Figmy i bez niezmiennika poza pulą Claude'a; Hydrogen `high` na B jako tani odczyt, żeby pula A i Codex zostały na inne prace.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude ostrzegawczy (ŻÓŁTY, tydzień 83–84 %, tempo +29…+30 pp, hook 19:00–22:50); Muse znany (Power Usage); Gemini A zablokowany do 12.12 22:51, B znany; Codex znany (tydzień 80 %).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: D0 346 s, D0b 479 s, Z8 438 s; R1 3062 s, R2 2474 s, R3 1133 s, R4 2583 s, R5 2749 s, R6 2005 s — wszystkie rozdziały z zielonymi testami i zrzutami, ale z krokami niezgodnymi z aplikacją (przyciski, których nie ma, ikony opisane jak przyciski z napisem, ucięte cytaty komunikatów, brak ramek). R6 wpisał do modułu ustawień i testu prawdziwe dane organizatora z danych startowych BE.
+- Rundy korekt: 1 na brief. D0-K 430 s (48/48), Z8-K 542 s plus poprawki architekta po R-Z8-K; K1 828 s, K2 1364 s, K3 858 s, K4 687 s, K5 955 s, K6 1357 s (każda P1 najpierw sprawdzona przez autora w kodzie aplikacji); K7 713 s (kod narzędzi po R-NARZ, 305/305).
+- Czas do akceptacji: od startu D0 (18:49) do pełnej wersji roboczej PDF (131 stron) ok. 3 h 35 min; czeka na ocenę właściciela.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R-D0 (194 s) — 2 P1 potwierdzone (`sprawdzDzien` i kolejność dat; `--zastap` kasował przed sprawdzeniem zawodów). R-Z8 / R-Z8-K (204 s / 235 s) — P1 potwierdzone (dane po `-NowaBaza`, podbicie FE przed `wydaj`, wyjątek pierwszego wydania). R-A, R-B, R-C (262 s, 328 s, 252 s) — kilkanaście P1 w rozdziałach potwierdzonych, 0 obalonych; R-A pominęła rozdział 05, R-B pomyliła nagłówki 10/12 (stąd R-C). R-NARZ (408 s) — 4 P1 potwierdzone (`--zastap` w galerii i u redaktorów usuwał przed sprawdzeniem, galeria bez kolejności dat, ciemny motyw tylko w panelu), ok. 10 P2/P3 przyjętych, 1 P3 odrzucone (Przelewy24 to operator nazwany w tekstach aplikacji, nie wymyślona firma).
+- Defekty po odbiorze: sprawdzanie tekstu blokowało PDF na 5 dosłownych komunikatach aplikacji (poprawka architekta: lista `cytaty-z-aplikacji.txt`); ścieżki obrazów w rozdziale 08 bez katalogu (poprawka architekta).
+- Wymagane testy i dowody: `node --test` (305/305), `npm run sprawdz` kod 0, dwie pełne przebudowy od zera (`srodowisko.ps1 -NowaBaza`, `npm run dane`, `npm run zrzuty`; ok. 3,5 min każda), PDF roboczy obejrzany na stykówkach.
+- Uwagi do pakietu: Spark `max` pisał rozdziały szybko, ale bez sprawdzenia etykiet w kodzie; brief rozdziału musi wymagać cytatu `pl.json` dla każdej nazwy przycisku i komunikatu oraz zakazu danych z `Script900000`. Recenzja kilku rozdziałów w jednym przebiegu Hydrogena gubiła rozdziały: najwyżej 3–4 rozdziały na recenzję i lista rozdziałów do odhaczenia w raporcie. Pełna przebudowa trwała 3,5 min, a nie szacowane 18 min, więc nie warto jej odkładać na koniec.
+
+### MPLRT bez PBI — instrukcja redaktora: akcja „wpisz” w zrzutach i wypełnione formularze (T8, W1–W3) — 2026-12-09/10
+- Archetyp: mała funkcja narzędzia Node z testami (T8) i trzy równoległe briefy definicji zrzutów YAML z regeneracją zrzutów (W1–W3).
+- Stawka: niska; bez plików niezmiennika.
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 contributor / `max` (`-MuseHost windows -Access write`).
+- Recenzent (linia / model / native effort): brak osobnej recenzji; odbiór architekta (podgląd zrzutów, pełna przebudowa od zera, testy) i akceptacja PDF przez właściciela.
+- Dopuszczone alternatywy: Gemini Hydrogen `high` (B) do recenzji kodu T8; nie użyta, bo zmiana ma 5 testów z próbą czerwonych i jest objęta pełną przebudową.
+- Powód wyboru: brief bez Figmy i bez niezmiennika poza pulą Claude'a (tempo +29 pp).
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude ostrzegawczy (ŻÓŁTY, tydzień 84 %); Muse znany; Gemini A zablokowany, B znany.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: T8 636 s (310/310, 5 nowych testów czerwonych bez zmiany); W1 290 s, W2 451 s, W3 224 s. Jeden zrzut (W1, nowe hasło) nie powstał, bo link z e-maila wygasł po godzinie; naprawiła go pełna przebudowa.
+- Rundy korekt: 0.
+- Czas do akceptacji: ok. 1 h 15 min od decyzji właściciela („4x tak”) do akceptacji PDF („PDF jest spoko”); commit `14dd6be5`.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): brak recenzji; wykonawcy W słusznie zgłosili, że brief przesadził („formularze są puste”) i nie nadpisali pól z danymi przykładowymi ani zrzutu błędu pustego pola.
+- Defekty po odbiorze: brak.
+- Wymagane testy i dowody: `node --test` 310/310, pełna przebudowa od zera (dane, zrzuty, `sprawdz` kod 0), podgląd trzech zrzutów z wpisanym tekstem, PDF 131 stron.
+- Uwagi do pakietu: brief zrzutów zależnych od linku z e-maila musi pozwolić na `npm run dane` dla tego rozdziału albo kończyć się pełną przebudową, bo link wygasa po godzinie.
+
+### MPLRT bez PBI — instrukcja redaktora: recenzja całości i korekta rozdziałów 00–12 (R-CA, R-CB, R-CC, K8–K13) — 2026-12-10
+- Archetyp: recenzja dokumentu dla nietechnicznego czytelnika (trzy części, tylko odczyt) i sześć równoległych korekt tekstu z regeneracją zrzutów.
+- Stawka: niska; bez plików niezmiennika.
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 contributor / `max` (`-MuseHost windows -Access write`), autor rozdziałów.
+- Recenzent (linia / model / native effort): Gemini B / Hydrogen `high` (`-Access read`), trzy przebiegi 196–254 s.
+- Dopuszczone alternatywy: recenzja Codex `high` (nie użyta, pula tygodnia 80 %); korekty Codex ≤ 5 plików (za dużo zrzutów na brief).
+- Powód wyboru: tani odczyt wszystkich `.md` na koncie B; korekty bez Figmy poza pulą Claude'a (tempo +30 pp).
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude ostrzegawczy (ŻÓŁTY, tydzień 85 %); Muse nieznany (brak `allowance`, przebiegi bez 429); Gemini A zablokowany, B znany.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: recenzja 14 × P1 (A 5, B 1, C 8), wszystkie P1 potwierdzone przez architekta w `pl.json` i tekście przed korektą. Korekty 505–888 s; każda sprawdziła znaleziska w kodzie FE i odrzuciła z dowodem m.in. przycisk **Edytuj** (na liście jest tylko ikona) i dopisywanie szczegółów bez wpływu na zadanie.
+- Rundy korekt: 0 po korektach.
+- Czas do akceptacji: ok. 1 h 25 min od startu recenzji do czystej przebudowy (310/310, `sprawdz` 0, PDF 134 strony); commit `dda7b696`.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 14/0; P2/P3 w większości przyjęte, kilka odrzuconych przez wykonawców z dowodem w kodzie albo z reguły „instrukcja ma zostać krótka”.
+- Defekty po odbiorze: brak w przebudowie i stykówce.
+- Wymagane testy i dowody: pełna przebudowa od czystej bazy, `node --test`, `npm run sprawdz`, stykówka 134 stron.
+- Uwagi do pakietu: reguła „Kliknij **X**.” z nazwą przycisku-czasownika łamie `ZDANIA_ZLOZONE` w LanguageTool; wykonawcy piszą „Kliknij przycisk **X**”. Następny brief korekty powinien to mówić wprost i dopuszczać dopisanie cytatu do `cytaty-z-aplikacji.txt` przez architekta.
+
 ### MPLRT #3367 — QA Sphere: przegląd 98 przypadków i 18 nowych dla ruchu strony publicznej (generator, recenzja, korekta) — 2026-12-09
 - Archetyp: QA Sphere — plik podglądu (przegląd istniejących w trzech folderach i nowe przypadki).
 - Stawka: niska (feature bez niezmiennika; przypadki dla testera).
@@ -18320,3 +18428,75 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak; `qas.py verify` zgłosił 2 różnice „1.” → „01.” w listach z 10 pozycjami (artefakt zapisu Markdown, HTML z jedną poprawną listą).
 - Wymagane testy i dowody: `qas.py lint` 0/0 po korekcie, `verify` 20 przypadków (seq 836–853, aktualizacje 166 i 719), odczyt HTML seq 852.
 - Uwagi do pakietu: przy zachowaniu ruchu recenzja wyłapała trzy przypadki, które przeszłyby przy błędnym kodzie — brief generatora powinien żądać próby, która odróżnia poprawne zachowanie od błędnego. Brief podaje trasy z resolverami i pozwala pisać przygotowanie danych z dokumentacji panelu. `qas.py verify` nie zna artefaktu numeracji „01.”.
+
+### MPLRT #3377 — makieta HTML: miejsce i wygląd sekcji „Instrukcja”, nagłówki grup, wysokości kart — 2026-12-09/10
+- Archetyp: makieta HTML z wariantami do wyboru przez właściciela (przed planem PBI).
+- Stawka: niska.
+- Niepewność: średnia (miejsce linku do wyboru, potem dwie dodatkowe kwestie wyglądu zgłoszone przez właściciela na makiecie).
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 contributor / `max` (`-Access write`, host Windows) — trzy warianty miejsca linku, 1095 s; trzy przeróbki po uwagach właściciela (wariant C jako sekcja pod Ustawieniami, trzy warianty nagłówków grup, równe wysokości kart przez `subgrid`) zrobił architekt sam w pliku makiety jako drobne edycje.
+- Recenzent (linia / model / native effort): brak — makieta jest materiałem do decyzji; odbiór architekta zrzutami Playwright w trzech rozmiarach i obu motywach, decyzja właściciela.
+- Dopuszczone alternatywy: Gemini 4 Neon `high` (konto A zablokowane do 12.12), Codex Sol `medium`.
+- Powód wyboru: reguła 3 (brief bez Figmy najpierw poza Claude'em), lokalne wyniki makiet instrukcji (M-W3, M-MIEJSCE) na Sparku.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse nieznany (bez 429); Claude ostrzegawczy (ŻÓŁTY, tempo +28 pp); Gemini A zablokowany (`[pule]` 9.12 ok. 23:30).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: trzy warianty działające na telefonie, tablecie i komputerze w obu motywach; właściciel wybrał C z własną zmianą (sekcja pod Ustawieniami zamiast osobnej karty).
+- Rundy korekt: 0 u wykonawcy; 3 przeróbki architekta po uwagach właściciela (każda z nową rundą zrzutów).
+- Czas do akceptacji: ok. 1 h 30 min od startu makiety do trzeciej decyzji właściciela (wysokości kart).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): nie dotyczy.
+- Defekty po odbiorze: brak; makieta posłużyła jako wzorzec briefu B1 i Figmy F1.
+- Wymagane testy i dowody: zrzuty `kontrola/zrzuty.js` (Playwright) każdego wariantu, wybór właściciela w AskUserQuestion.
+- Uwagi do pakietu: właściciel przy oglądaniu jednej zmiany zgłasza sąsiednie niespójności (nagłówek tylko jednej grupy, różne wysokości kart) — makieta całego ekranu, a nie samego elementu, wyłapuje je przed planem i oszczędza rundę po implementacji.
+
+### MPLRT #3377 — fala 1: FE sekcji „Instrukcja” i grup bez nagłówków, narzędzia PDF (JPEG), dokumentacja — 2026-12-10
+- Archetyp: implementacja FE bez Figmy (wzorcem makieta HTML) + narzędzia Node + dokumentacja, briefy równoległe na rozłącznych plikach.
+- Stawka: niska–średnia (UI panelu, plik publiczny bez danych; lista high-stakes MPLRT pusta).
+- Niepewność: niska (decyzje właściciela na makiecie HTML przed falą).
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 contributor / `max` (`-Access write`, host Windows) — B1 FE 544 s, B0 narzędzia 552 s, B2 dokumentacja 416 s; Figma F1: `wykonawca` Sonnet 5.5 `high` (decyzja właściciela „teraz przez Claude'a”, Gemini A zablokowane).
+- Recenzent (linia / model / native effort): Gemini / Hydrogen `high` na koncie B (`-Access read`) — R1 FE 111 s, R0 narzędzia 138 s, R0b 35 s (`medium`); R2 dokumentacja Hydrogen `medium` 53 s; Figma — odbiór architekta zrzutami.
+- Dopuszczone alternatywy: B1 `wykonawca` Sonnet z powodem, Codex Sol `high` w porcjach ≤ 5 plików; B0/B2 Codex Sol `medium`; recenzja Sol `high` (tydzień Codexa 80 %).
+- Powód wyboru: reguła 3 (brief bez Figmy najpierw poza Claude'em, tempo tygodnia Claude'a +30 pp), konto B dla odczytu, Gemini A zablokowane.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude ostrzegawczy (ŻÓŁTY, tydzień 85–87 %, hook 00:55); Muse nieznany (`allowance` brak, bez 429); Codex znany (5 h 0–10 %, tydzień 80 %); Gemini A zablokowany do 12.12 22:51, B znany (`[pule]` 00:28).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: B1 i B2 zgodne z kontraktem; B0 nie osiągnął celu 15 MB (28 MB przy pełnych zrzutach) — architekt dał właścicielowi trzy warianty na makiecie, wybrany 1920 px (≈ 20 MB).
+- Rundy korekt: FE 1 (K1 178 s), narzędzia 1 (K0 342 s); dokumentacja 0; plus drobna korekta architekta (test strażnika równych kart, komentarz SCSS).
+- Czas do akceptacji: ok. 1 h 45 min od startu fali do odbioru (z decyzją o rozmiarze PDF).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R1 — P1 1/0 (PDF bez noindex przy innej pisowni ścieżki, potwierdzony na serwerze), P2/P3 przyjęte; R0 — P1 1/1 (wyciek katalogu tymczasowego potwierdzony jako P2, regex obalony); R2 0; audyt SCSS — P1 0/1 (ryzyko utajone, zabezpieczone testem).
+- Defekty po odbiorze: 1 stary w narzędziu `wydaj` (blokada wzajemnego importu z await na najwyższym poziomie modułu; testy podstawiały budowę PDF zaślepką) — wyszedł przy pierwszym prawdziwym wydaniu, poprawka architekta w 1 pliku.
+- Wymagane testy i dowody: `fala-odbior --pelny` FE OK (25 plików), 319/319 testów narzędzi, `curl -I` na SSR (także z `SITE_INDEXING=allow`) i na PRE, browser-check 12/12, przebudowa instrukcji od czystej bazy, stykówka 135 stron.
+- Uwagi do pakietu: brief narzędzia z celem liczbowym (≤ 15 MB) powinien z góry mówić, co zrobić przy niespełnieniu (zatrzymać się z pomiarem trzech wariantów); przy narzędziu z wejściem CLI brief powinien żądać testu uruchomienia jako procesu, nie tylko funkcji z zaślepką.
+
+### MPLRT #3377 — fala 2: rozdział 02 instrukcji, recenzje, zgodność dokumentacji — 2026-12-10
+- Archetyp: dokumentacja użytkownika (rozdział z zrzutami) + audyt SCSS + przegląd zgodności dokumentacji (Faza 4c) + weryfikacja planu.
+- Stawka: niska.
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 contributor / `max` — B3 423 s.
+- Recenzent (linia / model / native effort): Gemini / Hydrogen na koncie B — R3 `high` 82 s, audyt SCSS `high` 135 s, Faza 4c `medium` 52 s, weryfikacja planu `high` 122 s.
+- Dopuszczone alternatywy: recenzje Sol `medium`/`high` (tydzień Codexa 80 %).
+- Powód wyboru: autor rozdziałów K8–K13 (Spark), odczyt bez MCP na koncie B.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): jak fala 1; Gemini B znany (`[pule]` 01:48–01:59).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: B3 zgodny, `sprawdz` 0; R3 zatrzymał się na błędnym założeniu briefu architekta (zasady stylu przypisane README), ale zgłosił 4 trafne uwagi (P1 1, P2 2, P3 1) — poprawione przez architekta jako drobna korekta.
+- Rundy korekt: 0 u wykonawcy.
+- Czas do akceptacji: ok. 40 min.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R3 4/0; Faza 4c 1 brak w dokumencie (wymaganie o wyszukiwarkach) — dopisany; weryfikacja planu — trafne „nie” dla statusu `zrealizowany` (etap 5 w toku), plan zostaje `do-przegladu`.
+- Defekty po odbiorze: brak.
+- Wymagane testy i dowody: `npm run sprawdz` 0, `node --test` 319/319, stykówka rozdziału 02.
+- Uwagi do pakietu: briefy recenzji dla konta B (bez listowania) muszą wymieniać komplet ścieżek; weryfikacja planu „plik po pliku” dopiero, gdy wszystkie etapy planu są zamknięte.
+
+### MPLRT #3377 — QA Sphere: przegląd 50 przypadków i 9 nowych dla sekcji „Instrukcja” i grup bez nagłówków — 2026-12-10
+- Archetyp: QA Sphere — plik podglądu (przegląd trzech folderów i nowe przypadki).
+- Stawka: niska.
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 contributor / `max` (`-Access write`, host Windows) — generator 770 s, korekta 514 s; korekta wersji okładki Spark `high` 128 s.
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high` (`-Access read`), 296 s.
+- Dopuszczone alternatywy: autor — Gemini 4 Neon `medium` (konto A zablokowane do 12.12); recenzent — Neon (zablokowany), więc Sol `high` według macierzy QA Sphere.
+- Powód wyboru: macierz QA Sphere, recenzja innej rodziny przy blokadzie Gemini A.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse nieznany (bez 429); Codex znany (5 h 0–7 %, tydzień 80–81 %, `[pule]` 01:13–01:30); Gemini A zablokowany.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: lint 0/0; 47 `keep`, 3 `update`, 8 nowych. Spark trafnie wskazał przypadek seq 73 pominięty w briefie architekta.
+- Rundy korekt: 2 (9 punktów recenzji; potem jedna fraza utrzymaniowa architekta — przypadki nie mogą cytować numeru wydania instrukcji).
+- Czas do akceptacji: ok. 45 min od startu generatora do `verify`.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 1/0 (na PRE `SITE_INDEXING=disallow` maskuje regułę noindex przypisaną do PDF; potwierdzone na SSR z `SITE_INDEXING=allow`), P2 5/0 (m.in. nieaktualny tekst Galerii w seq 90, aktywność mylona z najechaniem i fokusem, pole klikalne), P3 2/1 (odrzucone pominięcie `module`/`page` — wszystkie przypadki folderów je mają).
+- Defekty po odbiorze: brak; `qas.py verify` 14 pozycji bez różnic (nowe seq 854–862, aktualizacje 71, 72, 73, 88, 90).
+- Wymagane testy i dowody: `qas.py lint` 0/0, `push --limit 1` + `verify --only`, pełne `verify`.
+- Uwagi do pakietu: brief generatora przy funkcji zależnej od trybu środowiska (indeksowanie, flagi) powinien od razu mówić, w którym trybie test odróżnia poprawny kod od błędnego; przypadki o dokumencie z wersjami nie cytują numeru wydania.
