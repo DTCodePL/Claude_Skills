@@ -18572,3 +18572,39 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak; `qas.py verify` 17 pozycji bez różnic (nowe seq 872–887, aktualizacja 333).
 - Wymagane testy i dowody: `qas.py lint` bez błędów, pełne `verify`; kroki oparte na odczycie z preprodu i sześciu plikach testowych podpiętych do PBI.
 - Uwagi do pakietu: gdy strona jest renderowana na serwerze, szukany fragment źródła musi zawierać znacznik z treści strony (tu ` </p>`), inaczej przypadek zaliczy tekst obecny tylko w danych serwera; brief od razu żąda podmiany, usunięcia i stanu pustego dla każdej strony, której dotyczy zmiana, nie tylko dla pierwszej.
+
+### MPLRT #3388 — sekcja „O zawodach” i nowa kolejność strony głównej: FE, dokumentacja, Figma, audyt SCSS, recenzje, korekta, 4c (A, B, C, A1, R-A, R-B, A-K1, Z1) — 2026-12-10
+- Archetyp: ekran publiczny z wybranej makiety HTML (komponent, style, i18n, testy) + dokumentacja + makieta w Figmie, trzy briefy równoległe na rozłącznych celach.
+- Stawka: niska (strona publiczna, bez danych osobowych i plików niezmiennika).
+- Niepewność: niska w kodzie; fakty z 2026 roku czekają na potwierdzenie organizatora.
+- Wykonawca (linia / model / native effort): A FE i A-K1 — Claude `wykonawca` / Sonnet 5.5 `high`, ok. 18 min razem z korektą; B dokumentacja — Muse / Spark 1.3 contributor `max` (`-Access write`, host Windows), 537 s; C Figma — Claude `wykonawca` / Sonnet 5.5 `high`, ok. 16 min; A1 audyt SCSS — Spark `max` (`-Access read`), 227 s.
+- Recenzent (linia / model / native effort): Gemini / Hydrogen na koncie B (`-Access read`) — R-A FE `high` 191 s, R-B dokumentacja `medium` 75 s, Z1 zgodność i język instrukcji `high` 139 s. Makietę sprawdził tylko architekt na zrzutach.
+- Dopuszczone alternatywy: wykonanie FE — Spark `max`; dokumentacja — `wykonawca`; Figma — Codex Sol `medium`; recenzja — Codex Sol `high`.
+- Powód wyboru: duży zapas Claude'a po resecie i ekran porównywany z makietą na zrzutach; Figma wymaga MCP, a Gemini A był zablokowany; Spark robił dokumentację w #3392 i #3389 bez rund korekt; odczyt na koncie B.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (tydzień 1–2 %, hook 10.12); Muse znany (tydzień 23 %, `[pule]`), potem nieznany bez 429; Codex ostrzegawczy (tydzień 83–85 %); Gemini A zablokowany do 12.12 22:51, B znany.
+- Pewność decyzji: średnia dla wykonawców, niska dla Hydrogena.
+- Wynik pierwszego podejścia: A i B zgodne z briefem; w C brakowało ramek w sekcjach Najechanie i Fokus.
+- Rundy korekt: FE 1 (A-K1), dokumentacja 0 z recenzji (drobne poprawki po Z1 naniósł architekt), Figma 2 dosłania.
+- Czas do akceptacji: ok. 1 h od startu fali do bramy (z instrukcją redaktora i generatorem QA Sphere), wdrożenie na PRE tego samego dnia.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R-A P0/P1 0/0, P2 3/0, P3 1/0; R-B 0 znalezisk; Z1 39 zgodnych, 2 rozbieżności i uwagi językowe, wszystkie potwierdzone.
+- Defekty po odbiorze: 1 przeoczony przez architekta i recenzenta — na komputerze sekcja ma 1120 px zamiast 1200 px z makiety. Przyczyną jest wcześniejszy wspólny błąd layoutu, zgłoszony tego dnia przez testera jako osobny Bug, nie kod tego zadania.
+- Wymagane testy i dowody: `fala-odbior --pelny` FE OK (4319 testów w 408 plikach), CI zielone, lokalnie sezon i przerwa w trzech rozmiarach i dwóch motywach z AXE, na PRE stan zastany (sezon bez dat) w trzech rozmiarach i dwóch motywach.
+- Uwagi do pakietu: porównanie z makietą na zrzutach nie łapie różnicy szerokości, więc sprawdzenie ma mierzyć szerokość i `x` sekcji i porównać je z liczbą z Figmy; skrypt z motywem ciemnym musi potwierdzić klasę motywu i kolor tła, bo samo `colorScheme` przeglądarki zostawiło stronę w motywie jasnym i pierwszy wynik „ciemny” był fałszywie zielony.
+
+### MPLRT #3388 — QA Sphere: przegląd 37 przypadków i 14 nowych dla sekcji „O zawodach” (generator, recenzja, K1) — 2026-12-10
+- Archetyp: QA Sphere — plik podglądu (przegląd istniejących przypadków i nowe).
+- Stawka: niska.
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 contributor `max` (`-Access write`, host Windows) — generator (restart edytora przerwał przebieg po zapisaniu kompletnego pliku, bez raportu), korekta K1 388 s.
+- Recenzent (linia / model / native effort): Gemini / Hydrogen `high` na koncie B (`-Access read`), 193 s. Deltę korekty sprawdził architekt.
+- Dopuszczone alternatywy: recenzent — Gemini 4 Neon (konto A zablokowane do 12.12) albo Codex Sol `high` (tydzień 85 %).
+- Powód wyboru: macierz QA Sphere dla autora; Hydrogen zamiast Neona i Sola, żeby oszczędzić końcówkę tygodnia Codexa.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): jak wyżej.
+- Pewność decyzji: średnia dla autora, niska dla Hydrogena w tej roli.
+- Wynik pierwszego podejścia: 32 `keep`, 5 `update`, 14 nowych, 0 `[Removed]`; lint bez błędów.
+- Rundy korekt: 1.
+- Czas do akceptacji: ok. 30 min od startu generatora do gotowego podglądu; wysyłka po bramie i wdrożeniu na PRE.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 2/0 (dwa przypadki bez przejścia na stronę główną); P2 3/0 (pola dat ukryte w stanie „Przerwa”, jedna aktualizacja, warunek ruchu); P3 2/1 (obalona nazwa wiersza menu z motywem).
+- Defekty po odbiorze: brak; `qas.py verify` 19 pozycji bez różnic (nowe seq 888–901, aktualizacje 187, 190, 194, 527, 584).
+- Wymagane testy i dowody: `qas.py lint` bez błędów, przed wysyłką ponowny odczyt folderu (żaden z 37 przypadków nie zmienił wersji od przeglądu), pełne `verify`.
+- Uwagi do pakietu: architekt przepisał obaloną uwagę P3 do briefu korekty bez sprawdzenia w kodzie, a autor słusznie jej nie wykonał i podał dowód — uwagi P3 też sprawdzasz jednym poleceniem, zanim trafią do korekty; przed wysyłką przypadków porównuj wersje z kontekstem przeglądu, bo tester pracuje w tym samym folderze.
