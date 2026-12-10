@@ -18608,3 +18608,20 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak; `qas.py verify` 19 pozycji bez różnic (nowe seq 888–901, aktualizacje 187, 190, 194, 527, 584).
 - Wymagane testy i dowody: `qas.py lint` bez błędów, przed wysyłką ponowny odczyt folderu (żaden z 37 przypadków nie zmienił wersji od przeglądu), pełne `verify`.
 - Uwagi do pakietu: architekt przepisał obaloną uwagę P3 do briefu korekty bez sprawdzenia w kodzie, a autor słusznie jej nie wykonał i podał dowód — uwagi P3 też sprawdzasz jednym poleceniem, zanim trafią do korekty; przed wysyłką przypadków porównuj wersje z kontekstem przeglądu, bo tester pracuje w tym samym folderze.
+
+### MPLRT #3374, #3438, #3441, #3443, #3444, #3446–#3449 — rozmiary pól i przycisków, pole hasła, kalendarz z klawiatury, drobne poprawki wyglądu, film (W1, W2, R, J) — 2026-12-10
+
+- Archetyp: dziewięć błędów wyglądu i dostępności FE; tokeny motywu i drobne poprawki u architekta, dwa briefy wykonawcze z makietą.
+- Wykonawca (linia / model / native effort): Claude / `wykonawca` Sonnet 5.5 `high`, dwa briefy równolegle (W1: 109 wywołań, 315 tys. tokenów, 22 min; W2: 66 wywołań, 187 tys., 9 min).
+- Recenzent (linia / model / native effort): Gemini / Hydrogen `high` na koncie B (`-Access read`), jeden przebieg na całą falę, 776 s; język instrukcji: Hydrogen `medium`, 25 s.
+- Dopuszczone alternatywy: wykonawca — Codex Sol (Figma, tydzień 85 %), Neon (konto A zablokowane); recenzent — Spark `max`.
+- Powód wyboru: briefy wymagały Figma MCP; recenzja innej rodziny bez naruszania końcówki tygodnia Codexa.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook, 3 % tygodnia), Codex ostrzegawczy (85 %), Muse nieznany, Gemini A zablokowane do 12.12, Gemini B dostępne; 17:20.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: oba briefy przyjęte bez rundy do autora; trzy drobne korekty architekta po pomiarze (oko hasła 36 × 39 px, tekst opcji list 14 px, opcje 29 px na telefonie).
+- Rundy korekt: 0 do autorów, 2 drobne u architekta (pomiar, recenzja).
+- Czas do akceptacji: ok. 2 h od przyjęcia do gotowości do wypchnięcia.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P0/P1 brak; P2 2/0 (reguła na klasie `.p-select-option` wbrew zasadzie projektu, dopisana przez architekta; test zamykania kalendarza bez sprawdzenia panelu); P3 1/0; uwaga poboczna trafna (pozycje menu 29 px na telefonie).
+- Defekty po odbiorze: brak do chwili wpisu.
+- Wymagane testy i dowody: 4342 testy, lint, format, build; pomiar 12 ekranów panelu i 4 publicznych na macierzy 3×2 przed i po; test menu czerwony bez poprawki; 896 przypadków QA Sphere przejrzanych pod kątem rozmiarów bez zmian; instrukcja redaktora 1.0.3.
+- Uwagi do pakietu: pełny zestaw testów uruchamiaj także po własnych drobnych poprawkach (przeniesienie menu do `body` zaczerwieniło 15 testów strony, a plik komponentu nie miał własnego testu); raport W2 podał rozmiar oka 36 × 36, a pomiar dał 36 × 39.
