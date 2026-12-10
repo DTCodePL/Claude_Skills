@@ -18643,3 +18643,39 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak do chwili wpisu.
 - Wymagane testy i dowody: 4342 testy, lint, format, build; pomiar 12 ekranów panelu i 4 publicznych na macierzy 3×2 przed i po; test menu czerwony bez poprawki; 896 przypadków QA Sphere przejrzanych pod kątem rozmiarów bez zmian; instrukcja redaktora 1.0.3.
 - Uwagi do pakietu: pełny zestaw testów uruchamiaj także po własnych drobnych poprawkach (przeniesienie menu do `body` zaczerwieniło 15 testów strony, a plik komponentu nie miał własnego testu); raport W2 podał rozmiar oka 36 × 36, a pomiar dał 36 × 39.
+
+### MPLRT #3390 — treści czterech stron ze stopki i karta ze znakami płatności: dokumentacja, FE, audyt SCSS, recenzje, instrukcja 1.0.4 (A, A-K1, D, R-A, R-D, S, J) — 2026-12-10
+- Archetyp: dokumentacja z tekstami prawnymi; mały komponent FE według makiety; sprawdzenie Polityki prywatności z kodem.
+- Stawka: średnia (teksty prawne), FE niska.
+- Niepewność: średnia do odpowiedzi właściciela, potem niska.
+- Wykonawca (linia / model / native effort): dokumentacja — Muse / Spark 1.3 contributor `max` (A i K1); FE — Claude / `wykonawca` Sonnet 5.5 `high` (16 wywołań, 115 tys. tokenów); teksty stron, makieta i wpis na preprod — architekt, Claude / Opus 5.5 `xhigh`; fakty o danych osobowych — `zwiadowca` Haiku 5.5 `low` (62 użycia narzędzi, 384 s).
+- Recenzent (linia / model / native effort): dokumentacja i FE — Gemini / Hydrogen `high` na koncie B, osobne przebiegi; audyt SCSS — Muse / Spark 1.3 contributor `max`; język instrukcji — Hydrogen `medium`.
+- Dopuszczone alternatywy: wykonawca dokumentacji — Sonnet 5.5 `high`; wykonawca FE — Spark `max`; recenzent — Codex Sol 6.2 `high` (tydzień 85 %).
+- Powód wyboru: Spark robił dokumentację w trzech poprzednich zadaniach; znaki kart porównywane z makietą na zrzutach, a Claude miał największy zapas.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook, 4 % tygodnia), Codex ostrzegawczy (85 %), Muse nieznany, Gemini A zablokowane do 12.12, Gemini B dostępne; 18:52.
+- Pewność decyzji: średnia dla wykonawców, niska dla Hydrogena.
+- Wynik pierwszego podejścia: FE przyjęte bez rundy do autora; dokumentacja wymagała jednej korekty.
+- Rundy korekt: dokumentacja 1 do autora i 4 zdania u architekta; FE 0 do autora, 4 drobne u architekta (dwa testy, dwa style).
+- Czas do akceptacji: ok. 50 min od zatwierdzenia planu do bramy, ok. 65 min do sprawdzenia na PRE.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): dokumentacja P0 1/0 (stary zapis o koncie wyglądał na obowiązujący), P1 4/0 (jedno potwierdzone częściowo w kodzie) i dwa zamknięte wyborem wariantu, P2 1/4; FE P0–P2 brak, P3 2/0; audyt SCSS P3 2/0.
+- Defekty po odbiorze: brak do chwili wpisu.
+- Wymagane testy i dowody: `fala-odbior --pelny`, cztery strony na trzech ekranach w obu motywach z AXE na buildzie produkcyjnym i na PRE, porównanie 113 fragmentów tekstów z dokumentacją, CI, wdrożenie 0.28.0.
+- Uwagi do pakietu: makiety wysłanej jako plik HTML właściciel nie zobaczył, więc wybór wyglądu wysyłaj od razu jako obrazki; bazę `fala-odbior` zapisuj przed falą; lokalny SSR ze starym `dist` pokazuje surowe klucze tłumaczeń, więc źródło strony sprawdzaj na świeżym buildzie; recenzja tekstu polityki przez model nie wykryła braków, które dało dopiero porównanie z kodem i prawdziwymi plikami wyników (klub i sędziowie, autor zdjęcia).
+
+### MPLRT #3390 — QA Sphere: przegląd 15 przypadków i 14 nowych dla stron ze stopki (generator, recenzja, K1, K2) — 2026-12-10
+- Archetyp: QA Sphere — plik podglądu (przegląd istniejących przypadków i nowe).
+- Stawka: niska.
+- Niepewność: średnia (miejsce znaków kart wybrane dopiero po pierwszej wersji przypadków).
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 contributor `max` (`-Access write`, host Windows) — generator, korekta K1 po wyborze wariantu i korekta K2 po recenzji (553 s).
+- Recenzent (linia / model / native effort): Codex / Sol 6.2 `high` (tylko odczyt). Deltę K2 sprawdził architekt.
+- Dopuszczone alternatywy: recenzent — Gemini 4 Neon `medium` po 12.12.
+- Powód wyboru: macierz QA Sphere dla autora; konto B recenzowało w tym czasie dokumentację i FE.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): jak wyżej.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: 13 `keep`, 2 `update`, 13 nowych, 0 `[Removed]`; lint bez błędów.
+- Rundy korekt: 2 (jedna z powodu zmiany zakresu, jedna po recenzji).
+- Czas do akceptacji: ok. 45 min od startu generatora do gotowego podglądu; wysyłka po bramie.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 1/0 (na telefonie i tablecie nie ma ikony motywu w nagłówku); P2 9/2.
+- Defekty po odbiorze: brak; `qas.py verify` 16 pozycji bez różnic (nowe seq 902–915, aktualizacje 764 i 870).
+- Wymagane testy i dowody: `qas.py lint` bez błędów, szukane fragmenty i nagłówki policzone skryptem w źródle działających stron, pełne `verify`.
+- Uwagi do pakietu: brief generatora ma podawać, że poniżej 992 px motyw zmienia się przez „Menu”; przypadek szukający tekstu w źródle strony wymaga znacznika albo atrybutu, bo ten sam tekst stoi też w danych dla skryptu.
