@@ -18500,3 +18500,39 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak; `qas.py verify` 14 pozycji bez różnic (nowe seq 854–862, aktualizacje 71, 72, 73, 88, 90).
 - Wymagane testy i dowody: `qas.py lint` 0/0, `push --limit 1` + `verify --only`, pełne `verify`.
 - Uwagi do pakietu: brief generatora przy funkcji zależnej od trybu środowiska (indeksowanie, flagi) powinien od razu mówić, w którym trybie test odróżnia poprawny kod od błędnego; przypadki o dokumencie z wersjami nie cytują numeru wydania.
+
+### MPLRT #3392 i #3391 — fala 1: własne opisy podstron, czytelny e-mail organizatora, dokumentacja — 2026-12-10
+- Archetyp: implementacja FE bez Figmy (resolvery tras, i18n, testy; bez wyglądu i SCSS) + dokumentacja, dwa briefy równoległe na rozłącznych repo.
+- Stawka: niska (strona publiczna, bez danych i plików niezmiennika).
+- Niepewność: niska w kodzie; średnia dla zachowania Cloudflare przed hostingiem (do sprawdzenia dopiero po wdrożeniu na PRE).
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 contributor (`-Access write`, host Windows) — A FE `max` 544 s, B dokumentacja `max` 224 s, A-K1 `max` 212 s, A-K2 `high` 255 s.
+- Recenzent (linia / model / native effort): Gemini / Hydrogen `high` na koncie B (`-Access read`) — jeden przebieg na A i B, 208 s. Delty A-K2 inna rodzina nie czytała: sprawdził ją architekt, powiedziane właścicielowi na bramie.
+- Dopuszczone alternatywy: wykonawca Codex Sol `medium` albo `wykonawca` Sonnet z powodem; recenzent Codex Sol `high` (tydzień Codexa 81–82 %).
+- Powód wyboru: reguła 3 (brief bez Figmy najpierw poza Claude'em, tempo tygodnia Claude'a +27 pp), konto B dla odczytu, Gemini A zablokowane.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude ostrzegawczy (ŻÓŁTY, tydzień 88–89 %, hook 10.12); Muse nieznany (bez odczytu procentów, bez 429); Codex znany (5 h 7 %, tydzień 82 %); Gemini A zablokowany do 12.12 22:51, B znany (`[pule]`).
+- Pewność decyzji: średnia dla wykonawcy, niska dla Hydrogena.
+- Wynik pierwszego podejścia: A i B zgodne z briefem; lint, testy i build zielone.
+- Rundy korekt: FE 2 (A-K1 po recenzji; A-K2 po przejściu przeglądarką), dokumentacja 0.
+- Czas do akceptacji: ok. 37 min od startu fali do commita (z bramą właściciela).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P0/P1 0/0; P2 1/0 (opis zakładki nie wracał po „Spróbuj ponownie”); P3 1/0 (test znaczników `email_off`).
+- Defekty po odbiorze: brak nowych. Przejście przeglądarką wykryło usterkę sprzed zadania (pusta strona Harmonogramu po kliknięciu w menu na innej podstronie, obecna w 0.24.1): czerwony test, potem poprawka w A-K2. Recenzja jej nie zgłosiła.
+- Wymagane testy i dowody: `fala-odbior --pelny` FE OK (4284 testy w 406 plikach, 21 plików zmiany), CI zielone, SSR lokalnie i na PRE (12 stron z mapy strony: opis, `og:description`, pełny `mailto:`, zero `email-protection`), przejście 11 podstron kliknięciami z 0 błędów.
+- Uwagi do pakietu: testy tras wchodzące na stronę wprost nie wykrywają błędów przejścia z innej podstrony (router tworzy komponent, zanim uzupełni `snapshot` tras potomnych) — brief zmieniający trasy powinien żądać testu przejścia między podstronami; zachowanie zależne od Cloudflare potwierdzasz dopiero na PRE, więc plan ma mieć gotowy wariant awaryjny.
+
+### MPLRT #3392 i #3391 — QA Sphere: przegląd 25 przypadków i 9 nowych dla opisów podstron i e-maila w źródle strony — 2026-12-10
+- Archetyp: QA Sphere — plik podglądu (przegląd istniejących przypadków i nowe).
+- Stawka: niska.
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 contributor (`-Access write`, host Windows) — generator `max` 812 s, korekta 1 `max` 544 s, korekta 2 `high` 25 s.
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high` (`-Access read`), 296 s.
+- Dopuszczone alternatywy: autor — Gemini 4 Neon (konto A zablokowane do 12.12); recenzent — Neon (zablokowany), więc Sol `high` według macierzy QA Sphere.
+- Powód wyboru: macierz QA Sphere, recenzja innej rodziny przy blokadzie Gemini A.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): jak fala 1.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: 21 `keep`, 4 `update`, 9 nowych; dwa przypadki wymagały poprawy kroków, żeby dały się wykonać.
+- Rundy korekt: 2 (12 punktów z recenzji i od architekta; potem dwie frazy).
+- Czas do akceptacji: ok. 45 min od startu generatora do `verify`.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 2/0, w tym jedno częściowo (aktywna zakładka nie ma odnośnika; sprzątanie po przypadku z e-mailem — ryzyko pozostawienia akapitu obalone, adres zamieniany w odnośnik i data zmiany potwierdzone); P2 przyjęte warunki stanowiska, stan początkowy i kotwica w adresie, odrzucone przypadki awarii SSR oraz pustej listy i przekierowań (powód w `coverage`). Architekt dołożył 2 własne (przypadek A4 pomijał opis po ponowieniu; szukany zapis ukrytego adresu nie trafiał, bo Cloudflare wstawia encję `&#160;`).
+- Defekty po odbiorze: brak; `qas.py verify` 13 pozycji bez różnic (nowe seq 863–871, aktualizacje 170, 176, 581, 681).
+- Wymagane testy i dowody: `qas.py lint` bez błędów, pełne `verify`.
+- Uwagi do pakietu: gdy przypadek szuka tekstu w źródle strony, brief podaje zapis skopiowany z prawdziwej odpowiedzi serwera, nie z ekranu.
