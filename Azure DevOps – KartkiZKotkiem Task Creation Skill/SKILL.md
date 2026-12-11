@@ -7,7 +7,7 @@ description: >
   Wymusza weryfikację hierarchii Epic→Feature przed utworzeniem PBI,
   pilnuje przypisań i sprintów, treści pisze po polsku, czerpie opisy
   z zatwierdzonej dokumentacji produktowej i linkuje do dokumentacji interfejsów lub Figmy.
-version: '1.0'
+version: '1.1'
 language: pl
 project: KartkiZKotkiem
 organization: DTCode
@@ -74,7 +74,8 @@ cp /tmp/skill_remote.md <ścieżka_do_lokalnego_SKILL.md>
 | Sprint 1 (URL)    | `https://dev.azure.com/DTCode/KartkiZKotkiem/_sprints/taskboard/KartkiZKotkiem%20Team/KartkiZKotkiem/Sprint%201` |
 | Dokumentacja      | `d:\projects\DTCode\Dokumentacja\KartkiZKotkiem` (po polsku, ze `status` we front matter)       |
 | QA Sphere         | projekt `KAR` (`https://dtcode.eu1.qasphere.com/project/KAR/overview`)                          |
-| Repo FE i BE      | jeszcze nie istnieją (stan na 2026-12-11)                                                       |
+| Obecny sklep      | `https://kartkizkotkiem.pl` — działa; przenosimy go do DTCode                                   |
+| Repo FE i BE      | jeszcze nie istnieją; powstaną w DTCode podczas migracji (właściciel, 2026-12-11)               |
 | Figma             | projekt na razie nie ma Figmy (właściciel, 2026-12-11)                                          |
 
 W dalszej części **„iteracja domyślna”** oznacza wartość z tej tabeli.
@@ -84,8 +85,8 @@ W dalszej części **„iteracja domyślna”** oznacza wartość z tej tabeli.
 | Rola        | Konto                      | Osoba          | Stan w API (2026-12-11) |
 | ----------- | -------------------------- | -------------- | ----------------------- |
 | Programista | `kontakt@DTCode.pl`        | Damian D       | administrator teamu `KartkiZKotkiem Team` |
-| Programista | `Patryk.Kuszmar@DTCode.pl` | Patryk Kuszmar | nie jest członkiem teamu; dostęp do projektu niepotwierdzony |
-| Tester      | `Piotr.Tunski@DTCode.pl`   | Piotr Tuński   | nie jest członkiem teamu; dostęp do projektu niepotwierdzony |
+| Programista | `Patryk.Kuszmar@DTCode.pl` | Patryk Kuszmar | administrator teamu `KartkiZKotkiem Team` |
+| Tester      | `Piotr.Tunski@DTCode.pl`   | Piotr Tuński   | administrator teamu `KartkiZKotkiem Team` |
 
 Dostępne typy: `Epic`, `Feature`, `Product Backlog Item`, `Task`, `Bug` oraz `Bug standalone`.
 **Używaj zwykłego `Bug`**, chyba że użytkownik wprost poprosi o `Bug standalone`.
