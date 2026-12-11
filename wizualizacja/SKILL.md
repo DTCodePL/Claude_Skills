@@ -9,7 +9,7 @@ description: >
   zobaczyć nowy wygląd — nawet jeśli nie padnie słowo „skill”. Nie dotyczy
   ekranów własnych aplikacji DTCode (Zebrani, MPLRT, TachoPing).
 argument-hint: '<firma, adres strony, wszystko, co wiesz o kliencie>'
-version: '1.0'
+version: '1.1'
 language: pl
 organization: DTCode
 remote:
@@ -36,8 +36,10 @@ Przeczytaj w całości cztery pliki z `Wizualizacje\Instrukcje\`:
 
 1. `Tworzenie-wizualizacji.md` — przebieg krok po kroku, obowiązuje dosłownie;
 2. `AI-Slop.md` — czego nie wolno;
-3. `UI-UX-2026.md` — kierunki, kroje, kolory, ruch;
+3. `UI-UX-2026.md` — wzorzec bazowy, kierunki, kroje, kolory, ruch;
 4. `Polszczyzna.md` — kontrola tekstów.
+
+Obejrzyj też obrazy z `Instrukcje\wzory\`. To podglądy, które właściciel uznał za dobre.
 
 - `pull` się nie udał, ale pliki są: pracuj na nich i powiedz o tym jednym zdaniem.
 - Plików nie ma: zatrzymaj się i zgłoś to. Nie odtwarzaj zasad z pamięci.
@@ -51,6 +53,7 @@ Wszystko, co właściciel napisał po `/wizualizacja`, to dane klienta.
 | Nazwa firmy albo adres jej strony lub profilu | Zaczynasz od razu. Resztę znajdujesz sam: strona, profile, opinie |
 | Ani nazwy, ani adresu | Jedna wiadomość z jednym pytaniem: „Jak nazywa się firma albo jaki ma adres strony?” |
 | Folder klienta w `Wizualizacje\` już istnieje | Czytasz jego `README.md` i idziesz od miejsca, w którym praca stanęła |
+| Obrazy albo adresy stron, które podobają się właścicielowi | Są wiążącym wzorem: odtwarzasz układ, proporcje i nastrój, a teksty i fakty bierzesz od klienta |
 | Wklejony wybór kierunków | Przechodzisz do etapu B |
 
 **Czego nie wiesz, o to nie pytasz.** Godziny, adres, zakres oferty, podstrony,
@@ -60,7 +63,8 @@ rodzaj oferty) nie ma na stronie — zamiast niego dajesz treść, którą może
 
 - Dane od właściciela są ważniejsze niż strona klienta. Różnicę zapisujesz w „Założeniach”.
 - Życzenia klienta, np. „bez różu” albo „prosto i czysto”, obowiązują we wszystkich 5 kierunkach.
-  Kierunki nadal różnią się pomysłem i układem.
+  Kierunki nadal różnią się zdjęciem, nastrojem, krojem i kształtem kart. „Prosto” znaczy przejrzyście,
+  a nie pusto: strona nadal ma zdjęcia, ikony i dopracowane detale.
 - Telefon i e-mail bierzesz tylko od właściciela albo z oficjalnej strony lub profilu firmy.
 - Strona się nie otwiera: szukasz firmy po nazwie. Gdy nic nie znajdziesz, robisz podgląd
   z danych od właściciela i piszesz o tym w wiadomości po etapie A.
@@ -68,8 +72,10 @@ rodzaj oferty) nie ma na stronie — zamiast niego dajesz treść, którą może
 - **Zdjęcia** w podglądzie wczytujesz z adresów na oficjalnej stronie firmy (`<img src="https://…">`),
   bez zapisywania na dysk. Na dysk pobierasz je dopiero za zgodą właściciela, np. „zdjęcia weź
   ze strony”. Gdy zgody nie ma, pytasz o nią w wiadomości po etapie A.
-- **Zdjęcia się nie wczytują** (częste na Facebooku i Instagramie) albo ich nie ma: pierwszy ekran
-  budujesz na typografii, a miejsce na zdjęcie podpisujesz, co ma na nim być. Zdjęć stockowych nie używasz.
+- **Zdjęcia się nie wczytują** (częste na Facebooku i Instagramie), są słabe albo ich nie ma: generujesz
+  własne w Figmie (`generate_image`, konto DTCode, zużywa kredyty AI) według kroku 3 z `Tworzenie-wizualizacji.md`.
+  Strony z samego tekstu ani pustych ramek „miejsce na zdjęcie” nie pokazujesz. Wygenerowanych zdjęć nie
+  podpisujesz jako zdjęć firmy, a ich listę do podmiany zapisujesz w `README.md` klienta.
 - **Folder klienta** to nazwa firmy bez spacji i polskich znaków, np. `KwiaciarniaPodLipa`.
   Ta sama nazwa trafi do adresu strony.
 
@@ -77,9 +83,9 @@ rodzaj oferty) nie ma na stronie — zamiast niego dajesz treść, którą może
 
 | Etap | Kroki z `Tworzenie-wizualizacji.md` | Kiedy się kończy |
 | --- | --- | --- |
-| A. Podgląd | 1–5 | Porównanie 5 kierunków działa i jest pokazane. **Tu czekasz na wybór** |
-| B. Gotowa strona | 6–7 | Cała lista odbioru zaliczona, gotowa strona pokazana |
-| C. Na polecenie | 8, oferta, e-mail, commit i push | Tylko to, o co właściciel poprosił |
+| A. Podgląd | 1–6 | Porównanie 5 kierunków działa i jest pokazane. **Tu czekasz na wybór** |
+| B. Gotowa strona | 7–8 | Cała lista odbioru zaliczona, gotowa strona pokazana |
+| C. Na polecenie | 9, oferta, e-mail, commit i push | Tylko to, o co właściciel poprosił |
 
 Na koniec każdego etapu wpisujesz w `README.md` klienta linię „Stan: …”. Po niej następna
 sesja poznaje, od czego zacząć.
@@ -88,11 +94,11 @@ Etap A robisz w jednej turze, bez przystanków. Mało czasu nie zmienia liczby k
 gdy właściciel ma mniej niż 3 godziny, robisz 4 sekcje zamiast pełnej strony. Zostaje
 5 kierunków i kontrola polszczyzny.
 
-**Podział pracy.** Pomysł, pierwszy ekran i teksty każdego kierunku wymyśla sesja główna,
+**Podział pracy.** Zdjęcia, pierwszy ekran i teksty każdego kierunku przygotowuje sesja główna,
 bo od tego zależy, czy strona sprzedaje. Kodowanie możesz zlecić: każdy kierunek to osobny
 folder, więc zlecenia idą równolegle. Wykonawców i recenzenta dobierasz według globalnego
-`~/.claude/CLAUDE.md`. Zlecenie zawiera gotowe teksty, opis pierwszego ekranu i ścieżki do czterech
-plików z zasadami.
+`~/.claude/CLAUDE.md`. Zlecenie zawiera gotowe teksty, zdjęcia, obraz wzoru, opis każdej sekcji i ścieżki do czterech
+plików z zasadami. Wykonawca porównuje swój zrzut ze wzorem obok siebie i poprawia go, aż nie wygląda gorzej.
 
 ## 4. Wiadomości do właściciela
 
@@ -102,7 +108,8 @@ plików z zasadami.
 2. prośba: „Przy każdej sekcji kliknij kierunek, który lepiej sprzeda. Potem »Kopiuj wybór« i wklej tutaj.”;
 3. najwyżej 3 założenia do sprawdzenia z klientem, każde jako zdanie o tym, co jest teraz na
    stronie, np. „Na stronie jest: <treść> (źródło: <adres>)”;
-4. pytanie o pobranie zdjęć ze strony klienta, jeśli nie ma jeszcze zgody.
+4. skąd są zdjęcia: pytanie o zgodę na pobranie ze strony klienta albo informacja, że są wygenerowane,
+   zużyły kredyty AI Figmy i są do podmiany.
 
 Kierunków nie opisujesz i żadnego nie polecasz. Właściciel wybiera oczami.
 
@@ -125,6 +132,8 @@ Wróć do pracy, jeśli prawdziwe jest którekolwiek zdanie:
 
 - wiadomość pyta o styl, kolory, układ, technologię albo liczbę podstron;
 - są mniej niż 5 kierunków albo dwa różnią się głównie kolorem;
+- pierwszy ekran nie ma dużego zdjęcia albo obok obrazu z `Instrukcje\wzory\` wygląda gorzej;
+- eksperyment albo efekt 3D zasłania ofertę firmy;
 - opisujesz wygląd, zamiast dać link;
 - pliki leżą poza `Dokumentacja\Wizualizacje\<Klient>\`;
 - `npm run build` nie przeszedł albo nikt nie obejrzał wyniku;

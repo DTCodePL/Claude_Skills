@@ -18860,3 +18860,39 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak do chwili wpisu.
 - Wymagane testy i dowody: `qas.py lint` bez błędów, wzorce blokad sprawdzone w Node (`URLPattern`), polskie znaki sprawdzone osobno.
 - Uwagi do pakietu: wzorzec blokady zaczynający się od samej gwiazdki Chrome odrzuca, więc brief ma żądać pełnych adresów.
+
+### Wizualizacje: strona firmy usługowej — pięć kierunków strony klienta na wzór podglądów właściciela (A, B, C, D, E, R) — 2026-12-11
+- Archetyp: makieta strony klienta w Angular i PrimeNG, jeden kierunek wyglądu na brief, wzór jako obraz.
+- Stawka: niska (makieta sprzedażowa bez danych i backendu).
+- Niepewność: wysoka, bo wynik ocenia właściciel na oko. Dwie wcześniejsze piątki odrzucił.
+- Wykonawca (linia / model / native effort): A, B, C, D, E — `wykonawca` Sonnet 5.5 `high`, pięć równoległych kopii aplikacji; scalenie i drobne korekty architekt.
+- Recenzent (linia / model / native effort): R teksty i kod pięciu kierunków w jednym przebiegu — Muse / Spark 1.3 contributor `max` (314 s).
+- Dopuszczone alternatywy: wykonawca Gemini 4 Neon `high` (zablokowany); recenzent Sol 6.2 `high` (tydzień na końcu).
+- Powód wyboru: ocena obrazu wzoru i pętla zrzutów w sesji, zapas Claude'a.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook, 15 % tygodnia), Codex ostrzegawczy (92 %), Muse dostępny, Gemini A i B zablokowane; ok. 14:20.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wszystkie kierunki działały; architekt poprawił kompozycję A, C, D i E po porównaniu ze wzorem oraz łamanie na 1200-1366 px.
+- Rundy korekt: 0 zwrotów do wykonawców, jedna runda drobnych korekt architekta po recenzji.
+- Czas do akceptacji: czeka na wybór właściciela.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P0 i P1 brak; P2 3/0 (zielony komunikat o braku poradnika, nagłówek w `span`, drugie kliknięcie odnośnika do kontaktu); P3 1/0; teksty 8/5 (cztery nagłówki pochodzą z podglądów właściciela, jeden opis zostawiony).
+- Defekty po odbiorze: brak do chwili wpisu.
+- Wymagane testy i dowody: LanguageTool 192 teksty i 0 błędów, build, klikanie pięciu kierunków, axe-core bez naruszeń, zrzuty od 1920 do 320 px.
+- Uwagi do pakietu: dwie odrzucone piątki wynikły z zasad (zakaz zdjęć, kart z ikonami i dwóch przycisków), nie z wykonawcy. Brief kierunku ma wskazywać obraz wzoru i szerokości 1366 i 1200 px.
+
+### Wizualizacje: strona firmy usługowej — trzy pełne wersje strony z animacjami w jednym pliku (W1, W2, W3, R) — 2026-12-11
+- Archetyp: animacje i złożenie gotowej strony w Angular, jedna wersja na brief.
+- Stawka: niska (makieta sprzedażowa bez danych i backendu).
+- Niepewność: średnia, wygląd wybrany, ruch ocenia właściciel na oko.
+- Wykonawca (linia / model / native effort): W1 ruch, W2 ruch, W3 złożenie z pięciu kierunków i ruch — `wykonawca` Sonnet 5.5 `high`, trzy równoległe kopie aplikacji. Przełącznik, plik z wbudowanymi mediami, scalenie i korekty: architekt.
+- Recenzent (linia / model / native effort): R kod trzech wersji w jednym przebiegu — Muse / Spark 1.3 contributor `max` (495 s).
+- Dopuszczone alternatywy: wykonawca Gemini 4 Neon `high` (zablokowany); recenzent Sol 6.2 `high` (tydzień na końcu).
+- Powód wyboru: ocena klatek w sesji i zapas Claude'a.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook, 16 % tygodnia), Codex ostrzegawczy (92 %), Muse dostępny, Gemini A i B zablokowane; ok. 16:00.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: W1 i W2 odebrane bez zwrotu; W3 przerwał strażnik kontekstu, dokończył świeży agent. Brief W3 był za duży: złożenie i ruch powinny być osobno.
+- Rundy korekt: 0 zwrotów, jedna runda korekt architekta po odbiorze i recenzji.
+- Czas do akceptacji: czeka na odbiór właściciela.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P0 brak; P1 4/0 (wydruk bez treści, wyścig przejść, utrata fokusu, fokus pod paskami); P2 2/5; P3 4/3.
+- Defekty znalezione poza recenzją przy odbiorze: ukryte ikony kart i linia przez całą sekcję w W1; ucięte logo w zwiniętym nagłówku w silniku Safari we wszystkich wersjach.
+- Wymagane testy i dowody: LanguageTool 197 tekstów i 0 błędów, dwa buildy, klikanie trzech wersji, axe-core, szukanie ukrytej treści na 45 widokach, silniki Safari i Firefoksa, klawiatura, wydruk, wyłączony ruch.
+- Uwagi do pakietu: skrypty odbioru wykonawców nie łapały treści ukrytej po przewinięciu. Brief z animacjami ma wymagać takiego sprawdzenia i próby w silniku Safari.
