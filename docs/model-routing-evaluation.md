@@ -18770,3 +18770,39 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak.
 - Wymagane testy i dowody: `qas.py lint` bez błędów, pełne `verify` 8 pozycji bez różnic.
 - Uwagi do pakietu: brak.
+
+### MPLRT #3436, #3451, #3452 i #3459 — cztery Bugi P4: rozmiar ikon w przyciskach, ikony paska mediów, ten sam link w tej samej karcie, krój etykiet (T, T2, D, F, F2, R, 4c) — 2026-12-11
+- Archetyp: Bugi test-first FE, wspólna reguła stylów dla wszystkich przycisków, pomiar ikon w przeglądarce, uzupełnienie dokumentacji.
+- Stawka: niska; bez high-stakes.
+- Niepewność: niska dla ikon; średnia dla #3459 (kolejność zdarzeń adresu w różnych przeglądarkach).
+- Wykonawca (linia / model / native effort): T i T2 czerwone testy — `tester` Haiku 5.5 `xhigh`; D dokumentacja i wersja — `mechanik` Haiku 5.5 `low`; F (ikony i link v1) i F2 (link v2) — `wykonawca` Sonnet 5.5 `high`.
+- Recenzent (linia / model / native effort): R cały diff z audytem SCSS — Muse / Spark 1.3 contributor `max` (594 s); 4c zgodność dokumentacji — Muse / Spark 1.3 contributor `max` (445 s).
+- Dopuszczone alternatywy: F — Spark 1.3 `max` (wtedy recenzent spoza Muse); R — Gemini 4 Neon `medium` po 12.12.
+- Powód wyboru: małe łatki w jednej warstwie i duży zapas Claude'a; recenzent spoza rodziny Claude, a reguła ikon dotyka wielu ekranów.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook, 7–9 % tygodnia), Codex ostrzegawczy (89–90 %), Muse nieznany, Gemini A i B zablokowane; 10.12 23:36 – 11.12 02:17.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: ikony przyjęte; link v1 odrzucony, bo rozwiązanie podane w planie nie działało w przeglądarce. F2 według nowej specyfikacji przyjęty bez korekt.
+- Rundy korekt: 1 (link, z winy specyfikacji); atrapę adresu w T2 poprawił architekt.
+- Czas do akceptacji: ok. 2 h od zatwierdzenia planu do bramy.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P0/P1 brak; P2 1/0 (przyjęte bez zmiany, rzadki przypadek z przyciskiem Wstecz); P3 2/1. Zgodność dokumentacji: 3/0.
+- Defekty po odbiorze: brak; tester zamknął trzy Bugi z QA-PASS na PRE ok. 6 godzin po wdrożeniu.
+- Wymagane testy i dowody: czerwień przed łatką z powodu błędu, te same testy zielone po niej, pełny zestaw 4378 testów; scenariusze linku 30/30 w Chrome, Firefoksie i WebKicie, powtórzone na PRE; pomiar ikon na 70 widokach przed i po.
+- Uwagi do pakietu: zachowanie routera i historii przeglądarki sprawdź krótkim skryptem przed wpisaniem rozwiązania do planu; tu kosztowało to drugą łatkę i drugi zestaw testów.
+
+### MPLRT #3451, #3452 i #3459 — QA Sphere: przegląd 42 przypadków, 4 nowe i 3 aktualizacje (generator, K1, recenzja, K2) — 2026-12-11
+- Archetyp: QA Sphere (plik podglądu wg `qasphere-test-generator`).
+- Stawka: niska.
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 contributor `max` (741 s).
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high`, tylko odczyt (400 s).
+- Dopuszczone alternatywy: recenzja — Gemini 4 Neon `medium` po 12.12.
+- Powód wyboru: stała linia autora dla QA Sphere; oba konta Gemini zablokowane, a tydzień Codexa wystarczał na jeden krótki przebieg.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse nieznany, Codex ostrzegawczy (90 %), Gemini A i B zablokowane; 01:33–02:17.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: wymagane korekty; 103 pola zapisane w złym kodowaniu (zepsute polskie znaki), naprawione skryptem.
+- Rundy korekt: 2 (K1 po odbiorze architekta, 311 s; K2 po recenzji, 278 s), obie na Spark 1.3 `max`.
+- Czas do akceptacji: ok. 45 min od startu generatora do gotowego podglądu.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 0/1 (skrypt czyści lokalną bazę testera, tak samo jak w 12 istniejących przypadkach); P2 5/3; P3 0/1.
+- Defekty po odbiorze: brak; pełne `verify` 7 pozycji bez różnic.
+- Wymagane testy i dowody: `qas.py lint` bez błędów, sprawdzenie zepsutych znaków osobnym skryptem, pełne `verify`.
+- Uwagi do pakietu: `qas.py lint` nie wykrywa zepsutego kodowania. W briefie Muse na Windows zakaż zapisu pliku przez PowerShell i przed recenzją szukaj w pliku ciągów „Ĺ”, „Ä” i „Ă”.
