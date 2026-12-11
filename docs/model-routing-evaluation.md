@@ -18806,3 +18806,57 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak; pełne `verify` 7 pozycji bez różnic.
 - Wymagane testy i dowody: `qas.py lint` bez błędów, sprawdzenie zepsutych znaków osobnym skryptem, pełne `verify`.
 - Uwagi do pakietu: `qas.py lint` nie wykrywa zepsutego kodowania. W briefie Muse na Windows zakaż zapisu pliku przez PowerShell i przed recenzją szukaj w pliku ciągów „Ĺ”, „Ä” i „Ă”.
+
+### MPLRT #3453–#3458, #3471 i #3472 — osiem Bugów P2 i P3: listy z Worda, fokus i cele dotyku na Zawodnikach, lupa, szkielety, wzorzec dla dostawcy, skok stopki, pasek czytnika PDF (T1, T2, F1, F2, F3, M, R, 4c) — 2026-12-11
+- Archetyp: Bugi test-first FE, trzy rozłączne łatki w jednej fali.
+- Stawka: niska i średnia (dane stron publicznych pobierane przed pokazaniem strony); bez high-stakes.
+- Niepewność: niska po pomiarach w przeglądarce przed planem; średnia dla #3471.
+- Wykonawca (linia / model / native effort): T1, T2 czerwone testy — `tester` Haiku 5.5 `xhigh`; F1 (#3471), F2 (#3454–#3457), F3 (#3453, #3458, #3472) — `wykonawca` Sonnet 5.5 `high`; M własna klasa ikony i wersja — `mechanik` Haiku 5.5 `low` (45 s).
+- Recenzent (linia / model / native effort): R cały diff z audytem SCSS — Muse / Spark 1.3 contributor `max` (1355 s); 4c zgodność dokumentacji — Muse / Spark 1.3 contributor `max` (763 s).
+- Dopuszczone alternatywy: F1–F3 — Spark 1.3 `max` (wtedy recenzent spoza Muse); R i 4c — Sol 6.2 `high`.
+- Powód wyboru: duży zapas Claude'a, oba konta Gemini zablokowane, tydzień Codexa na końcu; recenzent spoza rodziny Claude.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook, 7–9 % tygodnia), Codex ostrzegawczy (89–90 %), Muse nieznany, Gemini A i B zablokowane; 00:30–02:45.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: T1 wymagał korekty (test oczekiwał pracy, którą robi schemat edytora); T2 przyjęty, potem rozszerzony o sześć testów; F1 przyjęty, jedno miejsce poprawił architekt z winy briefu; F2 i F3 przyjęte, architekt poprawił 1 px wcięcia po pomiarze.
+- Rundy korekt: 1 (T1), do autorów łatek 0.
+- Czas do akceptacji: ok. 2 h od zatwierdzenia planu do bramy.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P0 brak; P1 0/1; P2 1/0; P3 2/1, jedno przyjęte bez zmiany. Zgodność dokumentacji: 1/1.
+- Defekty po odbiorze: brak do chwili wpisu.
+- Wymagane testy i dowody: czerwień przed łatką z powodu błędu, te same testy zielone po niej, `fala-odbior --pelny` (4414 testów), skrypt przeglądarkowy 71 odchyleń na PRE 0.28.1, 0 na lokalnym buildzie i na PRE 0.28.3.
+- Uwagi do pakietu: P1 recenzenta powstało z samego czytania kodu (zasięg `[dt]` w liście dołączanej do `body`) i obalił je gotowy pomiar, więc skrypt przeglądarkowy puszczony przed recenzją skraca triaż; regułę na klasie PrimeNG wpisał sam brief, mimo zakazu w `AGENTS.md`.
+
+### MPLRT #3476 — fokus po „Spróbuj ponownie” na stronach publicznych i sekcja z kotwicy pod nagłówkiem (T4, F4, T5, F5, R1, R2) — 2026-12-11
+- Archetyp: Bug test-first FE, jedna funkcja pomocnicza użyta w ośmiu komponentach.
+- Stawka: niska i średnia (dostępność), bez high-stakes.
+- Niepewność: średnia, bo zachowanie zależy od animacji znikania komponentu PrimeNG.
+- Wykonawca (linia / model / native effort): T4 i T5 czerwone testy — `tester` Haiku 5.5 `xhigh`; F4 i F5 łatka z korektą — `wykonawca` Sonnet 5.5 `high`, ten sam agent.
+- Recenzent (linia / model / native effort): R1 wersja F4 i R2 wersja po F5 — Muse / Spark 1.3 contributor `max` (R2: 817 s).
+- Dopuszczone alternatywy: F4, F5 — Spark 1.3 `max` (wtedy recenzent spoza Muse); R — Sol 6.2 `high`.
+- Powód wyboru: zapas Claude'a, oba konta Gemini zablokowane, tydzień Codexa na końcu.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook, 10 % tygodnia), Codex ostrzegawczy (91–92 %), Muse dostępny, Gemini A i B zablokowane; 09:20–10:45.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: F4 zielony w testach, ale w Chrome 32 z 44 odchyleń zostało, bo stary przycisk zostaje w DOM ok. 0,15 s i trzyma fokus; F5 przyjęty bez poprawek.
+- Rundy korekt: 1 (T5 i F5), z winy briefu F4, który nie opisał animacji znikania.
+- Czas do akceptacji: ok. 1 h 25 min od zgłoszenia do pushu.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P0 brak; P1 1/0 (kotwica: fokus na h1, widok na sekcji); P2 1/0; P3 3/0.
+- Defekty po odbiorze: brak do chwili wpisu.
+- Wymagane testy i dowody: czerwień na fokusie (T4: 15, T5: 16), te same testy zielone, `fala-odbior --pelny` (4473 testy), skrypt przeglądarkowy 44 odchylenia na PRE 0.28.2, 0 z 68 na lokalnym buildzie i na PRE 0.28.3.
+- Uwagi do pakietu: dla zmian fokusu brief musi opisać, co w prawdziwej przeglądarce zostaje w DOM po zmianie stanu (animacje `leave` PrimeNG), a test ma to opóźnienie odtwarzać. Regresję kotwicy z #3471 (Router pomija `scroll-padding`) znalazł pomiar, nie recenzja ani testy.
+
+### MPLRT #3453–#3458, #3471, #3472 i #3476 — przypadki QA Sphere: 10 nowych, 20 aktualizacji — 2026-12-11
+- Archetyp: QA Sphere, regresje Bugów i przegląd 54 przypadków.
+- Stawka: niska.
+- Niepewność: średnia (dwa miejsca zmieniały się w trakcie razem z łatką #3476).
+- Wykonawca (linia / model / native effort): generator i korekta — Muse / Spark 1.3 contributor `max` (korekta 401 s).
+- Recenzent (linia / model / native effort): Codex / Sol 6.2 `high`.
+- Dopuszczone alternatywy: recenzja Gemini 4 Neon `medium` (zablokowana).
+- Powód wyboru: Muse jest linią autora QA Sphere, recenzent spoza rodziny Muse.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse dostępny, Codex ostrzegawczy (91 %), Gemini A i B zablokowane; 09:34–10:13.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: lint bez błędów, ale dwa P1 w wykonalności kroków.
+- Rundy korekt: 1, potem drobna redakcja architekta.
+- Czas do akceptacji: ok. 40 min do gotowego podglądu.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P0 brak; P1 2/0; P2 5/0; P3 1/0. Trzy z nich powstały z błędów briefu architekta.
+- Defekty po odbiorze: brak do chwili wpisu.
+- Wymagane testy i dowody: `qas.py lint` bez błędów, wzorce blokad sprawdzone w Node (`URLPattern`), polskie znaki sprawdzone osobno.
+- Uwagi do pakietu: wzorzec blokady zaczynający się od samej gwiazdki Chrome odrzuca, więc brief ma żądać pełnych adresów.
