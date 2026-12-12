@@ -19274,3 +19274,39 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: po wdrożeniu — identyfikatory GHSA renderowane z „×” zamiast „x” (Inter `calt`), znalezione na zrzutach, poprawione `46ae2fc`; kontrast przycisków `secondary` w jasnym motywie 2,98–3,11:1 — wada globalna presetu (92 przyciski panelu), zgłoszona właścicielowi.
 - Wymagane testy i dowody: BE 2107/2107 (0 pominiętych), unittest skryptu 45 OK, FE 1814/1814, lint, build; po wdrożeniu: migracja Script00019, `/health` 200, ingest bez klucza i ze złym kluczem 401, 24 zrzuty z atrapą API (6 szerokości × 2 motywy × 2 strony), 0 przewijania w poziomie, 0 błędów konsoli.
 - Uwagi do pakietu: równoległe wdrożenie FE i BE na runnerach `local` tego samego PC kończy się wyścigiem o poświadczenia `ghcr.io` — wdrażać po kolei. AXE w testach ma wyłączony kontrast, więc kontrast mierzyć na wdrożonej stronie.
+
+### Zebrani Bugi #3540 i #3541 — log żądań podaje 500 zamiast 400/429; README skryptów (T1, P1, R1, T1-K1) — 2026-12-12
+- Archetyp: Backend — kolejność potoku middleware + test xunit z ujściem logów w pamięci; dokumentacja repozytorium (2 wiersze tabeli).
+- Stawka: niska (logowanie i README; poza listą niezmienników Zebrani). Bez bramki Sol i bez Carbona.
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): T1 (czerwony test) i T1-K1 (korekty testów po recenzji) — Claude / `tester` Haiku 5.5 / `xhigh`; P1 (przeniesienie `UseSerilogRequestLogging` przed `UseExceptionHandler`, wiersze README, poprawki 2×P2 i trzecia kopia helpera) — architekt (reguła 11).
+- Recenzent (linia / model / native effort): Muse / Spark 1.3 / `max`, `-Access read`.
+- Dopuszczone alternatywy: Sol `high` (okno 5 h wyczerpane do 20:49), Gemini Neon `medium` (A i B 429).
+- Powód wyboru: czerwony test Buga u `tester`; łatka i README mniejsze od briefu; recenzent innej rodziny dostępny od ręki. Właściciel: „nie czekaj na spark, idź dalej” — brama ruszyła po pełnym zestawie, recenzja doszła przed nią.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude `znany` (ZIELONY, tydzień 45 %, hook 12.12 ok. 19:10); Codex `zablokowany` do 20:49 ([pule]); Gemini A `zablokowany` do 22:51, B do 15.12 (wrapper); Muse `nieznany` (`allowance: null`).
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: T1 czerwony z właściwego powodu (`StatusCode` 500 w logu przy odpowiedziach 400 i 429); tester słusznie poprawił błędny kod błędu w briefie (`PHONE_VERIFICATION_RESEND_TOO_SOON`). Po P1 ten sam test zielony 2/2, skrót pliku testu bez zmian.
+- Rundy korekt: 1 (2×P2 README i komentarz u architekta; 3×P3 testów u `tester` + architekt).
+- Czas do akceptacji: ok. 35 min od otwarcia do bramy właściciela (pełny zestaw BE ok. 17 min w tym).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): 2×P2 potwierdzone (wiersz 000036: zły PBI i zła lista miejsc zapisu kolumny); 3×P3 przyjęte (czas teraźniejszy w opisie testu, helper loggera skopiowany w 3 klasach, brak wzmianki o 307); uwaga o błędnym uzasadnieniu D2 (logi Serilog nie trafiają do Sentry) przyjęta — decyzja bez zmian. 0 obalonych.
+- Defekty po odbiorze: brak do chwili wpisu.
+- Wymagane testy i dowody: pełny BE 14285/0/2 (SQLEXPRESS); po korektach build `-warnaserror` 0/0 i `Common.Logging` 188/188; deploy PRE i wpis „responded 400” w logu kontenera.
+- Uwagi do pakietu: `fala-odbior.py --pelny` wymaga `--baza` i `--pakiet` także dla fali bez pakietu — przy fali architekta pełny zestaw szedł `dotnet test` wprost.
+
+### Zebrani PBI #3556 — osobny runner do wdrożeń pre-prod (instalacja runnerów, workflow, dokumentacja, R1) — 2026-12-12
+- Archetyp: infrastruktura CI/CD (rejestracja runnerów self-hosted w WSL, jedna linia `runs-on` w dwóch workflow, instrukcja wdrożeniowa).
+- Stawka: niska–średnia (wdrożenie pre-prod i poświadczenia `GITHUB_TOKEN` do ghcr.io; poza listą niezmienników Zebrani).
+- Niepewność: średnia (wspólny `~/.docker` z `credsStore: desktop.exe`, buildx jako dowiązanie do Docker Desktop — wyszło dopiero przy rozpoznaniu).
+- Wykonawca (linia / model / native effort): architekt (operacje na komputerze dewelopera, 2 linie YAML i dokumentacja; reguła 11 — brief droższy od pracy, polecenie właściciela „zrób od razu”).
+- Recenzent (linia / model / native effort): Muse / Spark 1.3 / `max`, `-Access read`.
+- Dopuszczone alternatywy: Sol `high` (okno 5 h wyczerpane do 20:49), Gemini (A i B 429).
+- Powód wyboru: recenzent innej rodziny dostępny od ręki; recenzja nie blokowała testu na żywo (polecenie właściciela, by nie czekać).
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): jak we wpisie #3540/#3541 wyżej (12.12 ok. 20:00).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: runnery i workflow działały od razu — wdrożenia FE i BE z `local` ruszyły w 5 s równolegle z CI, oba zielone. Recenzja: poprawny (0,8).
+- Rundy korekt: 1 (po recenzji: buildx z oficjalnego wydania z sumą kontrolną zamiast dowiązania o nieznanym pochodzeniu, `chmod 700/600`, 4 poprawki tekstu instrukcji i komentarza YAML).
+- Czas do akceptacji: ok. 25 min od „zrób od razu” do zamknięcia.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): 1×P2 i 5×P3 potwierdzone i poprawione; 0 obalonych.
+- Defekty po odbiorze: brak do chwili wpisu.
+- Wymagane testy i dowody: `gh api …/runners` (4 runnery online, rozłączne etykiety), log „Set up job” z nazwą runnera, dwa zielone wdrożenia równoległe z CI, `/api/version` FE i BE z docelowym SHA, `DOCKER_CONFIG=… docker buildx version`.
+- Uwagi do pakietu: wszystkie runnery na tym PC (9 katalogów, 5 projektów) dzielą `~/.docker` z magazynem Docker Desktop — źródło wyścigu logowania do ghcr.io także w innych projektach (DTCode #3535); runnery innych projektów nie zostały zmienione.
