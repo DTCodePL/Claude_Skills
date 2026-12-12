@@ -19347,6 +19347,24 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Wymagane testy i dowody: `qas.py lint --strict` 0/0, kontrola BOM i zepsutych znaków, rozmiary plików logo i logotypów sprawdzone na PRE przed zaostrzeniem limitów (19 806 B i 28 942 B), `verify --only A1`, pełne `verify`.
 - Uwagi do pakietu: brief generatora ma podawać reguły wczytywania od razu per sekcja (album z „Wybranymi kadrami” i bez nich), nie ogólne „obrazy spod pierwszego ekranu”; limity plików zawsze w bajtach; unikać `~` w treści przypadków (Markdown serwera).
 
+### MPLRT Bugi #3533, #3537, #3532, #3534, #3536 — czerwone testy, czytnik PDF w siedmiu rundach, arkusz galerii, okna potwierdzenia, komunikaty, pomiary, sześć recenzji (T1, T1b, B1a–c, P1–P1b-7, P4, P5, A1a–c, R1–R6, C1, S1, instrukcja 1.0.6) — 2026-12-12
+- Archetyp: paczka 5 Bugów FE bez niezmiennika (#3538 i #3539 przejęła równoległa sesja): czerwone testy Buga (T1, T1b), łatka czytnika PDF z modelem geometrii i zdarzeniami PDF.js (P1, korekty P1b–P1b-7), arkusz z Figmy (P4), wygląd z Figmy dla komunikatów, okien potwierdzenia i ekranu hasła (P5), pomiary BEFORE/AFTER w przeglądarce (B1a–c, A1a–A1a-5, A1b, A1b-2, A1c), recenzje (R1–R6), przegląd zgodności dokumentacji (C1), SemVer i wydanie instrukcji redaktora 1.0.6 (architekt, narzędzia).
+- Stawka: niska do średniej (lista high-stakes MPLRT pusta; czytnik to logika przekrojowa z cichym błędem położenia).
+- Niepewność: wysoka dla czytnika (kolejność nasłuchów PDF.js, `textlayerrendered` przed/po `updatetextlayermatches`, liczenie dopasowań strona po stronie, przeskalowanie chowa warstwę), niska dla reszty.
+- Wykonawca (linia / model / native effort): T1, T1b — `tester` Haiku 5.5 `xhigh`; P1, P1b–P1b-7, P4, P5 — `wykonawca` Sonnet 5.5 `high` (P4, P5 z Figma MCP; korekty P1b-4…7 przez SendMessage do tego samego agenta, kontekst do ok. 280 tys.); B1a–c, A1a–c — Muse Spark 1.3 contributor `high`, `pwcli` w WSL; C1 — Spark `max` `-Access read`; drobne korekty po R1, R6 i odbiorze — architekt (reguła 11).
+- Recenzent (linia / model / native effort): R1, R2, R3, R5 — Codex `gpt-6.2-sol` `high` (`-Mode review`); R4, R6 — Muse Spark 1.3 contributor `max` `-Access read` (R6 na hoście windows zwrócił pusty raport przy exit 0, ponowiony na wsl).
+- Dopuszczone alternatywy: łatki — Spark `max`, Codex Sol `high` ≤ 5 plików; pomiary — Codex Sol `medium` z Playwright MCP; recenzje — Gemini 4 Neon `high` (A i B zablokowane przez większość dnia).
+- Powód wyboru: czerwony test u `tester`; ekrany z Figmy u `wykonawca`; czytnik oceniony w planie jako „algorytm rozpisany” — za nisko (patrz uwagi); recenzje naprzemiennie Codex i Muse dla niezależnych spojrzeń na kolejne rundy.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook, ZIELONY, tydzień 46 → 53 %); Codex znany (5 h do 71 %, tydzień 47 → 58 %); Muse znany (tydzień 63 %); Gemini A zablokowane do 22:51, B do 15.12; 12.12, 19:00–23:30.
+- Pewność decyzji: średnia (czytnik: niska po fakcie).
+- Wynik pierwszego podejścia: T1/T1b czerwone z powodu błędu; P4, P5 odebrane z drobnymi korektami architekta; P1 wymagał siedmiu rund (P1b: trafienie obejmujące cel; P1b-3: wyścig `textlayerrendered`; P1b-4: gotowość warstwy; P1b-5: regresja powiększenia; P1b-6: dopasowania strony celu; P1b-7: wznowienie po powiększeniu i nieaktualna próba); A1a-5 FAIL (`scrollY` 0 → 367) obalony jako przewinięcie Playwrighta przed kliknięciem.
+- Rundy korekt: czytnik 7 (bez kontynuacji po progu, jeden agent blisko progu miękkiego), P4/P5 1 (drobne korekty architekta), R6 1 linia architekta.
+- Czas do akceptacji: plan ok. 19:40, brama ok. 23:25 (ok. 3,7 h).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R1 — P0/P1 0, P2 4/0, P3 2/0; R2 — P1 1/0, P2 przyjęte do P1b-3 (jedno później odrzucone jako sprzeczne z modelem T1); R3 — P1 1/0, P2 i P3 potwierdzone, obrót 270° odrzucony; R4 — P1 1/0, P2 1/0, P3 komentarze; R5 — P0/P1 0, P2 3/0, P3 2/0, dwa przyjęte jako ograniczenia; R6 — P1 1/0. C1 — macierz zgodna, 1 „brak w dokumencie” odrzucony. Pomiary: A1a-3 (`.selected` bez osobnego wyglądu) i A1b (dwa błędy briefu) odrzucone.
+- Defekty po odbiorze: brak do bramy.
+- Wymagane testy i dowody: `fala-odbior --pelny` po P1b-7 — lint/stylelint/prettier czyste, 432 pliki, 4660 testów, build OK; po R6 `ng test` czytnika i Wyników 45 plików / 460 testów; sumy kontrolne speców T1/T1b bez zmian po każdej rundzie; A1a-5 powiększenie po trafieniu 16,2–17,0 px na 1280 i 768; wdrożenie FE 0.28.9 na PRE (`version.json`).
+- Uwagi do pakietu: logika czytnika zależna od zdarzeń PDF.js to brief `[za trudny dla Sonneta: …]` albo przynajmniej brief z modelem zdarzeń od `zwiadowca` (kolejność nasłuchów, kiedy liczą się dopasowania, co chowa przeskalowanie) i testem na prawdziwym `pdf_viewer`, nie na atrapie — każda runda odkrywała następną ścieżkę zdarzeń; Spark `-Access read` na hoście windows potrafi skończyć bez raportu — ponawiać na wsl; narzędzia instrukcji z worktree dokumentacji wymagają `-BeKatalog/-FeKatalog` i `MPLRT_BE`.
+
 ### Zebrani paczka 11 Bugów (#3488, #3492, #3510, #3543, #3490, #3509, #3493 FE, #3491) — FE: czerwone testy, łatka niezmiennika, łatki fali, style kart, recenzje, Carbon i bramka Sol (T1–T3, M1, P1, P2, P3, P8, P4, K-FE, R1, R-FE, audyt SCSS, Carbon FE, bramka FE) — 2026-12-12
 - Archetyp: Frontend (domknięcie powłoki po SSR, ścieżka zapytania o stan płatności, serwis potwierdzeń, formularze kreatora i korekty pieczątek, linia stanu w Ustawieniach, porządek stylów kart) + testy Vitest.
 - Stawka: wysoka dla #3488 (dostęp) i #3492 (płatność Stripe); pliki niezmiennika / pliki briefu: 4 / 4 w P1 (`logged-layout.ts`, `is-administrator.guard.ts`, `purchase.ts`, `purchase-return.ts`); reszta średnia albo niska.
@@ -19417,3 +19435,21 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 4/0 (kolejność znacznika czasu w dwóch przypadkach, seq 293 i 312 do wycofania zamiast przepisania celu), P2 3/0, P3 1/0.
 - Defekty po odbiorze: brak; pełne `verify` 37/37, 0 różnic.
 - Wymagane testy i dowody: `qas.py lint` 0 błędów; `folders` → `push --limit 1` → `verify --only` → `push` → `update` → `retire` → pełne `verify`; nowe seq 2772–2788, [Removed] 293 i 312.
+
+### MPLRT Bugi #3533, #3537, #3532, #3534, #3536 — QA Sphere: przegląd 247 przypadków, 13 nowych, 8 aktualizacji (generator ×2, recenzja Neon, korekta) — 2026-12-12
+- Archetyp: Testy manualne / QA Sphere.
+- Stawka: średnia (czytnik PDF strony publicznej, wygląd panelu; bez high-stakes).
+- Niepewność: średnia.
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 / `max` (dwa pliki równolegle, host windows; korekta obu plików jednym przebiegiem, 7,8 min).
+- Recenzent (linia / model / native effort): Gemini / 4 Neon / `medium` (konto A, odczyt, 5,4 min, oba pliki naraz).
+- Dopuszczone alternatywy: Sol `high` `-Access read`.
+- Powód wyboru: linia autora i recenzenta QA Sphere według skilla; konto A odblokowane po 23:03.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Gemini A znany („A ok”, `[pule]`, 23:24), B zablokowane do 15.12; Muse nieznany (`allowance` bez danych), bez 429.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wymagane korekty w obu plikach. W pliku publicznym generator przepisał 5 istniejących przypadków (`updates[]`) zamiast dopisać sprawdzenie i wymyślił niewykonalne kroki (kafel, zakładka, przyciski stron, których nie ma).
+- Rundy korekt: 1 (6 punktów; kroki aktualizacji odbudowane dosłownie z `existing[]` + dopiski, sprawdzone skryptem architekta).
+- Czas do akceptacji: ok. 1 h od recenzji do pełnego `verify` (z akceptacją właściciela).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P0 5/0 (3 przepisane aktualizacje, selektor `.selected` w warstwie Wyników, wymiary komunikatu z zamknięciem), P1 6/0 (etykiety Dojazdu, dwie aktualizacje, odświeżenie kasujące stan ekranu skrzynki, kolejność dodawania wyników), P2 2/0.
+- Defekty po odbiorze: brak; pełne `verify` 12/12 i 9/9, 0 różnic.
+- Wymagane testy i dowody: `qas.py lint --strict` 0 błędów; `folders` → `push --limit 1` → `verify --only` → `push` → `update` → pełne `verify`; nowe seq 995–1007, aktualizacje 262, 320, 382, 387, 389, 66, 145, 671.
+- Uwagi do pakietu: brief generatora musi mówić wprost, że `updates[].args.steps` to kroki oryginału z dopiskiem, nie nowy przypadek; w warstwie Wyników `.highlight.selected` nie wskazuje bieżącego trafienia (pomiar przez listę odległości podświetleń); brief recenzji powinien wymieniać wyjątek komunikatu z zamknięciem.
