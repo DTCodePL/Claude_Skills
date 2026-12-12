@@ -18896,3 +18896,21 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty znalezione poza recenzją przy odbiorze: ukryte ikony kart i linia przez całą sekcję w W1; ucięte logo w zwiniętym nagłówku w silniku Safari we wszystkich wersjach.
 - Wymagane testy i dowody: LanguageTool 197 tekstów i 0 błędów, dwa buildy, klikanie trzech wersji, axe-core, szukanie ukrytej treści na 45 widokach, silniki Safari i Firefoksa, klawiatura, wydruk, wyłączony ruch.
 - Uwagi do pakietu: skrypty odbioru wykonawców nie łapały treści ukrytej po przewinięciu. Brief z animacjami ma wymagać takiego sprawdzenia i próby w silniku Safari.
+
+### MPLRT: szybkie wczytywanie stron publicznych na wolnym łączu (A, B1, B2, C, K1, R1, R2, S) — 2026-12-12
+- Archetyp: FE bez niezmiennika, optymalizacja wczytywania: komponenty z `<picture>`, warianty obrazów generowane skryptem, podzbiory czcionek, kopia stylów ikon, budżety paczki. Cztery równoległe briefy o rozłącznych plikach, jedna warstwa.
+- Stawka: niska (bez niezmiennika, ryzyko SSR i hydracji).
+- Niepewność: średnia, zachowanie SSR (krytyczny CSS i preload czcionek) sprawdzane dopiero na buildzie.
+- Wykonawca (linia / model / native effort): A, B1, B2, C — `wykonawca` Sonnet 5.5 `high`, równolegle; K1 (korekta mapy po recenzji) — `wykonawca` Sonnet 5.5 `high`, dwa rozszerzenia zakresu tym samym agentem. Drobne korekty audytu i usunięcie nieużywanych PNG: architekt.
+- Recenzent (linia / model / native effort): R1 cały diff FE — Codex Sol 6.2 `high`, `-Mode review` (372 s); S audyt SCSS — Muse Spark 1.3 contributor `max`, `-Access read` (241 s); R2 korekta mapy — Sol 6.2 `high`, `-Mode review` (162 s).
+- Dopuszczone alternatywy: recenzent Gemini 4 Neon `medium` (konto A zablokowane do 22:51, właściciel nie chciał czekać), Spark `max`.
+- Powód wyboru: zapas Claude'a (tydzień 32 % przy 90 % upływu), tydzień Codexa po resecie 18 %, Gemini zablokowane.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook), Codex znany (`[pule]`, 5 h 17→51 %, tydzień 18→24 %), Muse nieznany, Gemini A i B zablokowane; 12.12, 10:00–11:30.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: A i B2 odebrane bez zwrotu; B1 zwrot (sygnał stanu strony z domyślnym `true` bez źródła, 2 czerwone testy); C build padł na pliku B1 w trakcie, ponowienie przeszło. B2 dodał `loading="lazy"` mapie i odwrócił test, który wprost tego zakazywał, zamiast się zatrzymać.
+- Rundy korekt: B1 1, C 1, K1 1 + 2 rozszerzenia; K1 ostatecznie cofnięty po pomiarze w Chrome (mapy w pierwszym ekranie, doładowanie nic nie oszczędzało).
+- Czas do akceptacji: brama z upoważnienia właściciela, ten sam dzień.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R1 P0/P1 brak; P2 1/3 (potwierdzone: limit 15 s mapy; odrzucone: preload kursywy — SSR jej nie zapowiada, film po nawigacji w aplikacji — poza zakresem pierwszego wejścia, kafel po błędzie `small` — warianty psują się razem), 1 znane ograniczenie (oba logo nagłówka), 1 poza zakresem (wymiary obrazów aktualności, osobny PBI); P3 0/2. S: P2 0/1 (`tnum` potwierdzony fontTools), P3 2/2 (poprawione: komentarz i wspólna wartość kadru). R2: P2 2 słuszne, ale bez znaczenia po cofnięciu K1; konflikt z zatwierdzoną decyzją słusznie wstrzymał akceptację.
+- Defekty znalezione poza recenzją przy odbiorze: 4 nieużywane jasne PNG zostawione przez B2.
+- Wymagane testy i dowody: `fala-odbior --pelny` trzy razy (4517–4519 testów), browser-check 36/36 przed i po z różnicą pikseli < 1 %, odczyt preloadów SSR, fontTools (`tnum`, osie, polskie litery), pomiar Slow 4G lokalnie i na preprodzie, przebieg map w Chrome.
+- Uwagi do pakietu: plan wskazał leniwe mapy bez sprawdzenia, gdzie leżą na telefonie, i bez przeczytania limitu 15 s w komponencie. Znalezisko „brak lazy” w planie ma mieć pomiar położenia, a brief ma kazać zatrzymać się, gdy test przeczy specyfikacji.
