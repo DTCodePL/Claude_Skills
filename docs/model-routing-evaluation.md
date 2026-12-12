@@ -18914,3 +18914,183 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty znalezione poza recenzją przy odbiorze: 4 nieużywane jasne PNG zostawione przez B2.
 - Wymagane testy i dowody: `fala-odbior --pelny` trzy razy (4517–4519 testów), browser-check 36/36 przed i po z różnicą pikseli < 1 %, odczyt preloadów SSR, fontTools (`tnum`, osie, polskie litery), pomiar Slow 4G lokalnie i na preprodzie, przebieg map w Chrome.
 - Uwagi do pakietu: plan wskazał leniwe mapy bez sprawdzenia, gdzie leżą na telefonie, i bez przeczytania limitu 15 s w komponencie. Znalezisko „brak lazy” w planie ma mieć pomiar położenia, a brief ma kazać zatrzymać się, gdy test przeczy specyfikacji.
+
+### Zebrani #3462 — FE bez niezmiennika (K, 3137, K10, K11, F1) — 2026-12-12
+- Archetyp: Frontend bez plików niezmiennika: ekrany, style, dostępność; praca test-first. Klastry K1, K1b, K3, K4a, K4b, K5, K6a, K6b, K7, K8, K9, poprawki K7k, K9b, K89k, K4ak, K4u, K6a-k, FE1k, zadanie 3137, K10, K11, K11b oraz F1 (ramki Figmy).
+- Stawka: niska do średniej; bez high-stakes. Ostrożność dla powłoki i nawigacji (pliki wspólne K/O dzielone przy bramce, dziennik l. 141).
+- Niepewność: niska do średniej; briefy ze specyfikacją decyzji, oracle: czerwone testy i pomiary PRZED/PO.
+- Wykonawca (linia / model / native effort): `wykonawca` Sonnet 5.5 high — dziennik wprost dla K1, K4a, K4b, K1b, K6b, K7, K7k, K8K9, K9b, K4ak, 3137, K10, K11, F1; dla K3, K5, K6a, FE1k, K89k, K6a-k, K11b dziennik nie podaje wykonawcy — brak danych. Poprawki architekta (reguła 11): test K3, komentarze fali 2, P2/P3 K10, 3×P3 K11b, K4u, wariant karty 2326, z-index 2658.
+- Recenzent (linia / model / native effort): Muse Spark 1.3 max, tylko odczyt (fale FE-1–FE-5, K10, K11+K6a-k, K11b; szczegóły w osobnym wpisie o recenzjach fal). F1: recenzja Neon high z Figma MCP po 22:51 — niewykonana do chwili wpisu.
+- Dopuszczone alternatywy: recenzent — Sol high (limit tygodnia Codexa) albo Neon po 22:51 (dziennik l. 7, l. 91); dla wykonawcy brak danych o rozważanych alternatywach.
+- Powód wyboru: równoległe łatki w jednej warstwie z gotową specyfikacją i czerwonymi testami; recenzent spoza rodziny Claude (decyzja: fale K i B do Sparka, dziennik l. 7).
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Gemini A zablokowane do 12.12 22:51 (dziennik l. 7); Codex tydzień 0%, reset 19.12 (l. 131), po 2 recenzjach 5 h 11% i tydzień 2% (l. 134); Muse: sonda low OK (krok 2); Claude: brak danych (dziennik bez odczytu hooka).
+- Pewność decyzji: średnia (standardowy routing fal; większość łatek wymagała korekty po recenzji lub pomiarze).
+- Wynik pierwszego podejścia: mieszany: K1, K4a, K4b, K5, K6b, K7 przyjęte z korektami po recenzji (FE1k, K7k); K3 przyjęty (test poprawił architekt); K8K9 częściowo (2484 niezrobione + 4 czerwone testy lustra → K9b); 3137 przyjęty (3471 testów zielonych); K10, K11, K11b przyjęte (poprawki architekta po recenzji); F1 w dwóch transzach (przyczyna podziału: brak danych).
+- Rundy korekt: 1 runda po recenzji fali dla FE-1 (FE1k), FE-3 (K7k) i FE-4 (K89k); K4ak po pomiarze BA1b; K6a-k po pomiarze BA2; K4u (architekt) po fali 5; K9b po odbiorze. Kontynuacje po progu kontekstu: brak danych (dziennik nie odnotowuje).
+- Czas do akceptacji: czeka na recenzję dodatkową Carbon i bramkę Sol max (push po bramce, dziennik l. 141; Carbon o 22:51, l. 218; bramka Sol po 14.12, l. 111). F1 czeka na recenzję Neon high (l. 106).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): w osobnym wpisie o recenzjach fal (FE-1–FE-5, K10, K11+K6a-k, K11b); dla F1 brak (recenzja przed nami).
+- Defekty po odbiorze: #2658 REGRESJA: lista kategorii nad kreatorem po przeniesieniu do body (poniżej kreatora; 0/25 trafień na 1280 i 360); wykrył rec3 QAS (B-5), potwierdził pomiar BA5; naprawa architekta, pomiar BA5b zgodny 6/6 (dziennik l. 227–229). Recenzja fali 2 jej nie wykryła (l. 229).
+- Wymagane testy i dowody: czerwone przed / zielone po per brief (sumy SHA); pełny odbiór FE: 9574/9575 (jeden czerwony: parytet kopii DS, naprawiony), 9605/9605, efektywnie 9606/9606; pomiary BA1a–BA5b; dowody.tsv (105 wierszy: 68 naprawiony, 16 rejected, 12 done-NR, 4 naprawiony-wcześniej, 2 czeka-na-decyzję, 1 bez-zmian, 1 odłożony, 1 removed).
+
+### Zebrani #3462 — pliki niezmiennika FE/BE (O, OB) — 2026-12-12
+- Archetyp: pliki niezmiennika wysokiej stawki FE (O1–O5) i BE (OB1, OB2, OB3, OB5) + korekty (O13k, O2k, O5k, O5k2, O5k3, OB1k, OB2k, OB5k, kolejki OPUS FE/BE).
+- Stawka: wysoka (uwierzytelnianie i strażniki, limity prób, zakup i płatności, SMS).
+- Niepewność: średnia (gotowe specyfikacje, subtelne kontrakty brzegowe: kształty 404, format GUID a trasa BE).
+- Wykonawca (linia / model / native effort): `wykonawca-opus` Opus xhigh (dziennik: O1/O3, O2/O4, O5, O13k, O2k, OB1, OB2, OB3, OB5, OB1k, O5k, OB5k, OB2k, O5k2, O5k3, kolejki OPUS). Testy czerwone do korekt pisał tester (red-O24, red-O5k, red-OB1k, red-OB3k, test-O5k3); wyjątek O2k: testy własne wykonawcy (brief fix-O2k).
+- Recenzent (linia / model / native effort): trzy linie, wszystkie tylko odczyt: Wonder Full max (O1O3 1241 s, O2O4 614 s, OB1 1252 s; 3/3 limitu dziennego); Sol high (OB5 200 s, OB3 206 s, O5 130 s, OB2 201 s, O5k2+OBk 110 s, O5k3 190 s); Spark 1.3 max, ponowne recenzje (O2k 317 s, O13k 373 s, OB1k 334 s, O5k 189 s, OB5k 176 s, OB2k 221 s). Czasy z rekordów worker-status.
+- Dopuszczone alternatywy: recenzje niezmienników — Neon xhigh po 22:51 albo Wonder po północy (dziennik l. 91, l. 100); po resecie tygodnia Codexa użyty Sol high (l. 131).
+- Powód wyboru: najwyższa stawka w paczce — najmocniejszy dostępny wykonawca i recenzent per brief spoza rodziny wykonawcy; limit 3 recenzji Wonder dziennie wymusił podział na Wonder, Sol i Spark.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Gemini A zablokowane do 12.12 22:51 (dziennik l. 7); Codex tydzień 0%, reset 19.12 (l. 131), po 2 recenzjach 5 h 11% i tydzień 2% (l. 134); Wonder 3/3 recenzji dziś (l. 91); Muse: sonda low OK; Claude: brak danych.
+- Pewność decyzji: wysoka (stawka uzasadnia najmocniejsze pary; recenzje potwierdziły realne defekty P1/P2).
+- Wynik pierwszego podejścia: 8/8 pierwszych podejść wymagało korekty po recenzji: O1O3→O13k, O2O4→O2k, O5→O5k→O5k2→O5k3, OB1→OB1k, OB2→OB2k (+kolejka OBk), OB3→kontynuacja zakresowa + ekstrakcja, OB5→wariant (a) + OB5k.
+- Rundy korekt: O1O3: 1; O2O4: 1; O5: 3; OB1: 1; OB2: 2; OB3: 2 (zakresowe); OB5: 2. Kontynuacje po progu kontekstu: brak danych.
+- Czas do akceptacji: ten sam dzień, po bramkach Sol max FE i BE oraz poprawkach GO i GBO (wpis bramek); recenzja dodatkowa Carbon pominięta decyzją właściciela. Triaż O5k3: brak danych.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): Wonder O1O3: potwierdzone 2×P1 (trasa SSR bez strażników) + P2 + P3; odrzucone: brak danych. Wonder O2O4: potwierdzone P1 + P2 + P3; odrzucone 1 (normalizacja NFC). Wonder OB1: potwierdzone P2 + 2×P3; 1×P3 do DOC-2; odrzucone: brak danych. Sol OB5: P1 jako ryzyko resztkowe (rewizja + raport) + P2 + P3 do OB5k; odrzucone: brak danych (raport .out niezachowany). Sol OB3: 2×P2 + 3×P3 do testów (zad. 2 i 3 zatrzymane słusznie); odrzucone: brak danych (raport .out niezachowany). Sol O5: P2 + P3 do O5k; odrzucone: brak danych. Sol OB2: P1 zastane (nowy Bug 3489) + P2 + P3 do OB2k; odrzucone: brak danych. Sol O5k2+OBk: FE P2 (GUID bez łączników) do O5k3; BE poprawny 0,94. Sol O5k3: 2×P2 + P3, niepoprawny 0,99; triaż: brak danych. Spark (ponowne): O2k P3 (reguła 11); O13k P1 zastane (nowy Bug 3488) + P3 do raportu; OB1k P2 (architekt), 0,85; O5k 2×P3 do kolejki, 0,85; OB5k 1×P3, 0,95 (triaż: brak danych); OB2k 3×P3 do kolejki (poprawione), 0,85. Odrzucone w ponownych: brak danych.
+- Defekty po odbiorze: bramka FE — P2 odpowiedź 303 bez ścieżki przy odsyłaniu POST-a sprzed hydratacji (plik O1, poprawka GO); bramka BE — 2×P2 w plikach OB (bramka atrapy Stripe na innym odczycie konfiguracji niż rejestracja; e-mail o udanej płatności po fakturze na 0 zł; poprawka GBO).
+- Wymagane testy i dowody: czerwone→zielone per korekta; O13k 371/371; O5k2 35/35; O5k3 52/52 + fuzz; OB3 728→838; OB5 261→391→405; OB2 3305→822; pełny BE na be-int 14253 zdane / 0 / 2 pominięte; sumy SHA per brief.
+
+### Zebrani #3462 — BE bez niezmiennika (B1, B2, B3) — 2026-12-12
+- Archetyp: Backend bez plików niezmiennika: B1 (szablony e-maili), B2 (wiadomości programowe i odnowienie), B3 (maskowanie adresów, bramka gotowości); z recenzjami per brief (patrz Uwagi o podziale).
+- Stawka: średnia (maile transakcyjne i rozliczeniowe; B3: stabilność testu i gotowość PRE).
+- Niepewność: średnia (ponad 20 szablonów z odmianą i EN; migawki i wyścigi w B2).
+- Wykonawca (linia / model / native effort): pierwsze podejścia B1/B2/B3: brak danych (dziennik nie podaje autora); korekty: `wykonawca` Sonnet 5.5 high (B1k, B1k3, B1k4, B2k, B2k4); korekta B3 i poprawka P2 B2k4: brak danych o wykonawcy.
+- Recenzent (linia / model / native effort): Muse Spark 1.3 max, tylko odczyt: B3 570 s, B1 454 s, B2 1209 s, B1k+B2k 853 s, B1k3+B2k4 475 s, delta B12k5 121 s.
+- Dopuszczone alternatywy: recenzent — Sol high albo Neon po 22:51 (nieużyte dla B); dla wykonawcy brak danych.
+- Powód wyboru: ta sama decyzja co fale FE (fale K i B do Sparka, dziennik l. 7); korekty w linii wykonawcy fal.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Gemini A zablokowane do 12.12 22:51 (dziennik l. 7); Codex tydzień 0%, reset 19.12 (l. 131), po 2 recenzjach 5 h 11% i tydzień 2% (l. 134); Muse: sonda low OK; Claude: brak danych.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: B3 przyjęty + korekta (3 pozycje); B1: 4 czerwone zielone, 29 starych czerwonych → aktualizacja testów + wznowienie autora (l. 74); B2: 19 starych zielonych + 5 czerwonych odmiany → wznowienie autora (l. 86). Wszystkie trzy wymagały kolejnych rund po recenzjach.
+- Rundy korekt: B1: 4 rundy recenzji (red-B1k → fix → red-B1k2 → fix-B1k → recenzja → red-B12k4 → fix-B1k3 → recenzja → red-B12k5 → fix-B1k4 → recenzja czysta); B2: 3 rundy; B3: 1 korekta. Kontynuacje po progu kontekstu: brak danych.
+- Czas do akceptacji: B1/B2 wypchnięte na main BE 12.12 z pieczęciami ADO (l. 163); czas od startu: brak danych (autor bez rekordu). B3: odbiór odnotowany, push nie odnotowany — brak danych; formalnie pakiet czeka na Carbon i bramkę Sol max.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): B3: korekta 3 pozycje; liczby P: brak danych (raport .out niezachowany). B1: potwierdzone 2×P1 (stare wiersze bez liczby godzin; SVG→PNG) + 2×P2 + 4×P3; obalone 1×P1 (EN bez rewizji). B2: potwierdzone P0 (fixture bez pieczątek) + 2×P2 (wyścig odnowienia; kandydat bez adresata) + P3 (testy, komentarze, magiczne liczby, ProviderSubscriptionId); 1×P2 do DOC-2. B1k+B2k: B1: P1 separatory POTW, P1 stare RunningLow POTW, P1 AppBaseUrl OBALONE (zastane), P1 systemowy MessageWording sprzed paczki (nowy Bug 3487), P2 PNG OBALONE (plik istnieje), 3×P2 do raportu; B2: P1→P2 TOCTOU POTW, P2 predykaty POTW (ProviderCustomerId — przywrócenie niesłusznie usuniętego testu), P2 stare 201 OBALONE, P3 rewizja OBALONE, P3 + 3 zielone do red. B1k3+B2k4: B1k3 P1 POTW (parser); B2k4 P2 POTW (pusty ProviderCustomerId); 3×P3. Delta B12k5: czysto, poprawny 0,95.
+- Defekty po odbiorze: konflikt semantyczny B1×B2 na be-int (CopyLink × test 3 bloków) — be-b2 przestawione na B1 (l. 117); obserwacja: 3 testy EN z polskimi rzeczownikami w parametrach (l. 109).
+- Wymagane testy i dowody: B1 filtr 1587/1587; B2 995 zielonych; obszary B2k4 4044/4044; be-int: 14225 (1 konflikt) → 14243/14245 (2 pominięte) → 14253/0/2; pełny dotnet test B3 w toku przy odbiorze.
+
+### Zebrani #3462 — czerwone testy (red-*, test-*) — 2026-12-12
+- Archetyp: czerwone testy FE i BE: dowód buga przed łatką, strażnik po niej (ok. 30 briefów red-*/test-*).
+- Stawka: niska (testy nie zmieniają produkcji; błąd testu to fałszywy dowód).
+- Niepewność: niska do średniej (jsdom a przeglądarka: 2683; lustra DS; testy EN z odmianą).
+- Wykonawca (linia / model / native effort): `tester` Haiku 5.5 xhigh — dziennik wprost dla O24, K3b, K6b, K7, BE-A, BE-B, B1k, B2k, B1k2, OB1k, 3137, B2k3, K89k, B12k4, K4u, OB3k, BEk5, O5k, B12k5, specu 2658; briefy fix potwierdzają testera dla K10, O5k, O5k2, O5k3, B1k3, OB1k; dla K1, K4, O13 (krok 5), K3K6a, K5, K1b, K8K9O5: brak danych wprost.
+- Recenzent (linia / model / native effort): brak modelu-recenzenta (odbiór: architekt + reguła czerwone→zielone; mutacje kontrolne grepem).
+- Dopuszczone alternatywy: brak danych.
+- Powód wyboru: niezależność dowodu od autora łatki (testy nietykalne dla wykonawcy; konwencja red-*).
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Gemini A zablokowane do 12.12 22:51 (dziennik l. 7); Codex tydzień 0%, reset 19.12 (l. 131); Muse: sonda low OK; Claude (linia testera): brak danych.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: przyjęte w większości bez zwrotu; korekty architekta (reguła 11): test K3, 2 klucze AssertPayload B2k, rozluźnienie CopyLink + usunięcie 1 przypadku B1k2 (tester miał rację co do „zostały”), notacja tokenów K89k; błędy: pkt 7 BEk5 źle odczytany przez testera (ponowny red); test ProviderCustomerId usunięty przez architekta bez podstawy, potem przywrócony (błąd architekta, l. 125); OB3k zad. 2–3 zatrzymane słusznie; 2683 bez testu jsdom (dowód w przeglądarce); 2611 → Rejected na dowodzie z red-O24.
+- Rundy korekt: 0 do testera poza pkt 7 BEk5 (1 ponowienie). Kontynuacje po progu kontekstu: brak danych (bez rekordów).
+- Czas do akceptacji: brak danych (subagent bez rekordów).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): nie dotyczy (brak recenzenta); korekty odbiorowe architekta w polu Wynik.
+- Defekty po odbiorze: 3 testy EN z polskimi rzeczownikami w parametrach (l. 109); wynik 8c (porównanie wyklucza spacje) ukształtował łatkę (bez LTRIM, l. 139).
+- Wymagane testy i dowody: liczby czerwonych: K1 14, K4 7, O1 10, O3 2 (l. 26); K89k 9 (l. 130); 3137 9 (l. 104); B1k2 6 + wzmacniające (l. 102); B12k4 10 + 3 (l. 139); O5k3 4 (l. 172); 2658 4/4 (l. 228); K4u 3 (l. 131); sumy SHA per brief.
+
+### Zebrani #3462 — pomiary w przeglądarce (W, BA) — 2026-12-12
+- Archetyp: pomiary w przeglądarce przez pwcli: weryfikacje W1/W2/W3a i pomiary PRZED/PO BA1a/BA1b/BA2/BA3/BA4/BA5/BA5b (briefy pw-*).
+- Stawka: średnia (oracle decyzji fix/Rejected i odbioru łatek).
+- Niepewność: średnia (konta demo, seedy, artefakty automatyzacji: klik lokalizatora zeruje scroll, l. 113).
+- Wykonawca (linia / model / native effort): Muse Spark 1.3 high, zapis (10 przebiegów, wszystkie done, exit 0: W1 1547 s, W2 1224 s, W3a 2353 s, BA1a 2992 s, BA1b 2525 s, BA2 3844 s, BA3 626 s, BA4 682 s, BA5 935 s, BA5b 411 s) + sonda Spark 1.3 low 13 s (krok 2).
+- Recenzent (linia / model / native effort): brak (triaż wyników: architekt).
+- Dopuszczone alternatywy: brak danych (pwcli jedyną ścieżką pomiaru w źródłach).
+- Powód wyboru: ten sam skrypt PRZED/PO jako oracle; pomiary niezależne od autora łatki.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Gemini A zablokowane do 12.12 22:51 (dziennik l. 7); Codex tydzień 0%, reset 19.12 (l. 131); Muse: sonda low OK; Claude: brak danych.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: W1 → Rejected 3128, 3155, 3161; W2 → wkład do Rejected 2483/2599/2361 (l. 24); W3a → Rejected 2196, 2355 (l. 67); BA1a → wszystkie pozycje K1 zgodne PO + 2611 → Rejected (l. 86); BA1b → 8 zgodnych, 3 niezgodne (2433, 3146, 2674) + 3149 Enter + 2649 do ponownej oceny (l. 84); BA2 → 3104 szerokość OK, przewijanie 37 px w stanie nagrody → K6a-k; 2680 i 2683 OK; 3137 niesprawdzalne → BA4 (l. 173); BA3 → 2326 PRZED niezgodny, PO zgodny (8 wariantów + kontrola 1280); BA4 → 3137 zgodny (l. 185); BA5 → REGRESJA 2658 potwierdzona, 0/25 trafień (l. 227); BA5b → PO zgodny 6/6 (l. 229). K4ak: pomiar prawdziwą myszą dowiódł, że K4a jest potrzebne, a zerowanie przy otwarciu to artefakt kliknięcia lokalizatora (l. 113).
+- Rundy korekt: 0 (przebiegi jednoprzejściowe; BA4 i BA5b to nowe pomiary, nie korekty).
+- Czas do akceptacji: 16 139 s sumy przebiegów (~4,5 h); rozpiętość 01:33–07:43 UTC (W1/W2/W3a i BA1a/BA1b równolegle).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): nie dotyczy (brak recenzenta; wykryte niezgodności w polu Wynik).
+- Defekty po odbiorze: nie dotyczy (pomiar jest dowodem, nie zmianą).
+- Wymagane testy i dowody: raporty pw-BA2/BA3/BA4/BA5/BA5b.out w logi/; dla W1/W2/W3a/BA1a/BA1b raporty .out niezachowane (wyniki tylko w dzienniku); luka: katalog dowody/2196 pusty (dowody.tsv).
+
+### Zebrani #3462 — recenzje fal FE i audyt SCSS — 2026-12-12
+- Archetyp: recenzje wsadowe (per fala) kodu FE bez niezmiennika + audyt SCSS paczki.
+- Stawka: średnia (bramka jakości przed scaleniem fal).
+- Niepewność: niska (diff + kontekst, bez uruchamiania).
+- Wykonawca (linia / model / native effort): Muse Spark 1.3 max, tylko odczyt (autor recenzji): fale FE-1 930 s, FE-2 792 s, FE-3 502 s, FE-4 705 s, FE-5 560 s, K10 268 s, K11+K6a-k 338 s, K11b 228 s, audyt SCSS 485 s.
+- Recenzent (linia / model / native effort): brak modelu-recenzenta (triaż: architekt, reguła 11).
+- Dopuszczone alternatywy: Sol high albo Neon po 22:51 (nieużyte dla fal; Sol poszedł w niezmienniki i QAS).
+- Powód wyboru: recenzent spoza rodziny wykonawcy (decyzja l. 7); jeden przebieg na falę.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Gemini A zablokowane do 12.12 22:51 (dziennik l. 7); Codex tydzień 0%, reset 19.12 (l. 131), po 2 recenzjach 5 h 11% i tydzień 2% (l. 134); Muse: sonda low OK; Claude: brak danych.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: FE-1 → FE1k (7 pozycji + 3149 Enter); FE-2 → P1 na pomiar BA2 + poprawki architekta; FE-3 → K7k; FE-4 → red-K89k → K89k; FE-5 → red-K4u + poprawka architekta; K10 → poprawki architekta + 1 Czeka-na-decyzję; K11+K6a-k → triaż: brak danych; K11b → poprawki architekta; audyt → oba znaleziska obalone.
+- Rundy korekt: 0 do recenzenta (jednoprzejściowe); korekty kodu we wpisie FE.
+- Czas do akceptacji: od startu recenzji do triażu: brak danych per fala (triaż w dzienniku bez znaczników); same przebiegi 228–930 s.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): FE-1: liczby P: brak danych (raport .out niezachowany); korekta FE1k 7 pozycji + 3149 Enter. FE-2: P1 (QR fluid 360×640) → pomiar BA2 (szerokość OK; wykryto przewijanie 37 px → K6a-k); P3 komentarze (architekt); P3 węzły Figmy #2680 (do korekty K6a). FE-3: 2×P2 + 2×P3 → K7k (pkt 7 obalony przez wykonawcę: Done nieosiągalne, przyjęte). FE-4: P0 POTW (seatCount spoza zakresu); P2: 3 przyjęte + 1 obalone (venue-mark, w planie K7); P3: 4 przyjęte + licznik chipów pominięty. FE-5: P2 POTW (modyfikatory + klik nawigują kartę). K10: P2 + 2×P3, niepoprawny 0,8 (P2 i komentarz: architekt; 8 dp: Czeka-na-decyzję). K11+K6a-k: P2 + 3×P3, niepoprawny 0,8; triaż: brak danych. K11b: 3×P3 (architekt), poprawny 0,85. Audyt SCSS: P1 obalone (font-size przycisku; Aura), P2 obalone (~21 px strzałek; wyjątek WCAG).
+- Defekty po odbiorze (przeoczenia recenzji): #2658 (fala 2 nie wykryła; l. 229); #3464 bez błędu logo i klawiatura 4 menu dopisane dopiero przy K7k (l. 89); nieskuteczność K4a sygnalizował BA1b, rozstrzygnął pomiar K4ak (l. 84, l. 113).
+- Wymagane testy i dowody: werdykty 0,8–0,85 (K10/K11 niepoprawne, K11b poprawny); raporty .out tylko dla K10/K11/K11b; fale 1–5 i audyt: tylko triaż w dzienniku.
+
+### Zebrani #3462 — dokumentacja (DOC-*, 4c) — 2026-12-12
+- Archetyp: dokumentacja: rewizje D5 (krok 4), DOC-2/3/4/5 oraz Faza 4c (macierze zgodności A–D + delta) i recenzje DOC-4/DOC-5.
+- Stawka: niska do średniej (dokumenty zatwierdzone; 4c bramką przed bramą).
+- Niepewność: niska (porównanie zdań z kodem).
+- Wykonawca (linia / model / native effort): rewizje D5: brak danych (dziennik: „zrobione bez recenzji”, bez wykonawcy); DOC-2, DOC-3, DOC-4: `wykonawca` Sonnet 5.5 high; DOC-5: brak danych; 4c A–D i delta: Muse Spark 1.3 max, tylko odczyt (1599/1222/552/442/481 s); recenzje DOC-4 (590 s) i DOC-5 (288 s): Spark 1.3 max, tylko odczyt.
+- Recenzent (linia / model / native effort): 4c: brak osobnego recenzenta (macierz + krytyk wewnętrzny 4c-A/B); DOC-4/DOC-5: Spark 1.3 max, tylko odczyt (spoza rodziny autora DOC).
+- Dopuszczone alternatywy: brak danych.
+- Powód wyboru: 4c PRZED bramkami (Gemini zablokowane; odstępstwo l. 153); recenzent dokumentów spoza rodziny autora.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Gemini A zablokowane do 12.12 22:51 (dziennik l. 7); Codex tydzień 0%, reset 19.12 (l. 131); Muse: sonda low OK; Claude: brak danych.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: D5: 3 rewizje bez recenzji (D8 zbędna); DOC-2: 7 plików; DOC-3: 10 plików; DOC-4: odebrany, recenzja „wymaga korekty”; DOC-5: odebrany, P3 poprawione przez architekta; 4c-A: 47 zgodnych + 4 rozbieżności (kod×2: 2326, reset zwinięcia; dokument×1: fokus; brak w dokumencie×1: 3161); 4c-B: 30 zgodnych + 8 brak-w-dokumencie; 4c-C: 68 + 2 dokument-nieaktualny (kup 2484); 4c-D: 135 + 3 brak-w-dokumencie (zapowiedź CopyLink); delta: 87 + 0 (pewność 0,9).
+- Rundy korekt: DOC-2→3→4→5 to kolejne zakresy, nie korekty; 4c→DOC-4 (wprost dla C i D, l. 157–158; dla A i B: brak danych wprost); delta po DOC-5 czysta. Kontynuacje po progu kontekstu: brak danych.
+- Czas do akceptacji: przebiegi 4c 442–1599 s; DOC-2–5: brak danych (bez rekordów); akceptacja: delta 0 rozbieżności; DOC-4 czeka na triaż recenzji („wymaga korekty”); bramka dla DOC: brak danych.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): 4c: 280 zgodnych / 17 rozbieżności (A 4, B 8, C 2, D 3) → DOC-4; recenzja DOC-4: 2×P2 + 2×P3, „wymaga korekty” 0,9 (triaż: brak danych); recenzja DOC-5: P3 kontakty (poprawione przez architekta).
+- Defekty po odbiorze: brak (delta 0); odnotowane: 2653/3473 fałszywy alarm 4c-D (B3 w main przed bazą diffa); insertLadderLevel zostawia koszty (do 4c); AT/logowanie wymienia 3 formularze, kod ma 10 z method=post (l. 114).
+- Wymagane testy i dowody: macierze z cytatami dokument↔kod; statusy „zatwierdzony” uszanowane (4c-C); metoda: 4c-A agenci równolegli + krytyk, 4c-B 7 agentów + krytyk (z raportów).
+
+### Zebrani #3462 — QA Sphere (6 obszarów) — 2026-12-12
+- Archetyp: QA Sphere: pliki podglądu per obszar (przegląd istniejących + nowe + aktualizacje), rundy recenzja→korekta.
+- Stawka: niska (przypadki manualne; lint bramką).
+- Niepewność: średnia (kroki zależne od PRE/seedów; 5/6 pierwszych recenzji zatrzymanych na przesłankach).
+- Wykonawca (linia / model / native effort): Muse Spark 1.3 max, zapis: generatory 976/875/586/915/1115/1704 s (onboarding/powłoka/sprzedawca/karty/logowanie/wiadomości); korekty kor 164–1336 s, kor2 722–1573 s, kor3 364–864 s (wszystkie done, exit 0).
+- Recenzent (linia / model / native effort): Sol high, tylko odczyt (runda 1: 6 obszarów, 95–636 s; runda 2: karty 535 s, onboarding 474 s, sprzedawca 660 s) oraz Claude Sonnet 5.5, tylko odczyt (definicja agenta `wykonawca`): runda 2 powłoki (pełna), logowania (10 znalezisk) i wiadomości (9 znalezisk) + runda 3 pięciu obszarów.
+- Dopuszczone alternatywy: recenzent — Neon po 22:51 (konta zablokowane, l. 111); dla autora brak danych.
+- Powód wyboru: stała linia autora QA Sphere; recenzenci spoza rodziny Muse (Sol, po limitach Codexa Sonnet/Claude read-only).
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Gemini A zablokowane do 12.12 22:51 (dziennik l. 7); Codex tydzień 0%, reset 19.12 (l. 131), po 2 recenzjach 5 h 11% i tydzień 2% (l. 134), reset 5 h 10:16 (l. 187); Muse: sonda low OK; Claude: brak danych.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: generatory 6/6 lint 0 błędów; rec1: 4× stop na przesłance P1 (karty #2326, logowanie #2825, powłoka #2313, sprzedawca #2639) + onboarding stop na 3×P2 + wiadomości pełna (5×P1 + 10×P2). Końcowe: 6/6 GOTOWE z akceptacją D10 (karty 4/20/34; wiadomości 14/29/92; sprzedawca 7/25/53; powłoka 22/1/82; logowanie 17/48/retire 1/83; onboarding 13/53/retire 2/138; lint 0).
+- Rundy korekt: onboarding 3 (kor, kor2, kor3); karty 3; sprzedawca 4 (kor, kor(2), kor2, kor3); logowanie 3; wiadomości 3; powłoka 1 (kor). Recenzje per obszar: onboarding/karty/sprzedawca Sol×2 + Sonnet×1; logowanie/wiadomości Sol×1 + Claude×2; powłoka Sol×1 + Sonnet×1.
+- Czas do akceptacji: od startu generatora do akceptacji (z rekordów, UTC): karty ~1 h 46 m, wiadomości ~1 h 50 m, sprzedawca ~1 h 55 m, powłoka ~1 h 59 m, logowanie ~2 h 16 m, onboarding ~2 h 20 m.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): rec1 Sol: karty P1 (przesłanka, stop); logowanie P1 (przesłanka, stop); powłoka P1 (przesłanka, stop); sprzedawca P1 (przesłanka, stop); onboarding 3×P2 (stop); wiadomości 5×P1 + 10×P2 (pełna). Odrzucone w rec1: brak danych (korekty przyjęły kierunek). rec2: Sol: karty P1 + 13×P2 + 4×P3; onboarding 9×P1 + 12×P2 + 2×P3; sprzedawca 4×P1 + 11×P2 + P3. Claude: powłoka 2×P1 + 4×P2 + 5×P3; logowanie 2×P1 + 7×P2 + P3; wiadomości P1 + 4×P2 + 4×P3. Obalenia przy kor2: sprzedawca 3 zasadne (zapis 1000, podwójny zapis, konto kopii); karty: obalenia zasadne (B2671 częściowo); wiadomości: 1 zasadne (2870); pozostałe obszary: brak danych o obaleniach. rec3 Sonnet: karty 2×P2 + 6×P3; wiadomości 2×P2 + 4×P3; sprzedawca P1 + 4×P2 + 5×P3; onboarding B-0..B-9 (P1×2, P2×4, P3×4); logowanie 4×P2 + 6×P3. Wszystkie potwierdzone i naniesione w kor3 (logowanie l. 225; onboarding l. 226; P1 ZEB-1280 zamknięte l. 217; B-1/B-2 karty l. 210). B-5 (P2/ryzyko z-index) wykrył realną regresję #2658 w kodzie (l. 227).
+- Defekty po odbiorze: brak w plikach (lint 0, akceptacja D10 6/6). Publikacja `qas.py` po wdrożeniu na PRE: 77 nowych (ZEB 2683–2759), 176 aktualizacji, 3 oznaczone [Removed] (224, 243, 169). `verify --only` pierwszego przypadku logowania wykrył adresy zapisane jako `<https://…>` (lint ich nie łapie, serwer zapisuje goły adres): 32 zamiany na adres w kodzie w 17 przypadkach, seq 2729 poprawiony jednym `update_test_case`. Pełne `verify`: 256 sprawdzonych, 5 różnic — wszystkie to artefakty odczytu (`~` → `\~`; eksport Markdown gubi akapit po bloku kodu, a HTML go ma).
+- Wymagane testy i dowody: qas.py lint 0 błędów (6/6); sprawdzenia wyrywkowe (B-1/B-2 karty, 2515-1, ZEB-1375); skrypt sprzątający po Sparku do usunięcia (l. 226).
+
+### Zebrani #3462 — zwiad i mechanika (zw-*, np-W3b, 3463) — 2026-12-12
+- Archetyp: zwiad (fakty do decyzji fix/Rejected) i mechanika (drobne naprawy i domknięcia).
+- Stawka: niska.
+- Niepewność: średnia (odtwarzalność zgłoszeń).
+- Wykonawca (linia / model / native effort): `zwiadowca` Haiku 5.5 low (2147 diagnoza; fakty 2457, 2677, 3116; fakty 3137; fakty 7 nowych bugów); `mechanik` Haiku 5.5 low (#3463 color-mix); briefy np-W1/W2/W3a/W3b i fakty 0c: brak danych o wykonawcy (dziennik nie podaje; brak rekordu).
+- Recenzent (linia / model / native effort): brak (odbiór: architekt; decyzje Rejected z dowodem w ADO).
+- Dopuszczone alternatywy: brak danych.
+- Powód wyboru: drobne zadania faktograficzne — najlżejsi agenci (low).
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Gemini A zablokowane do 12.12 22:51 (dziennik l. 7); Codex tydzień 0%, reset 19.12 (l. 131); Muse: sonda low OK; Claude: brak danych.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: 2147 zdiagnozowany z logów PRE (komentarz; l. 97); 3116 → Rejected po rewizji D5; 3137 fakty → 5 decyzji architekta (l. 104); 7 zgłoszeń → bugi 3487–3493 (l. 213); 2483 i 2611 → Rejected (l. 24, l. 86); 3463 naprawione (color-mix).
+- Rundy korekt: 0. Kontynuacje po progu kontekstu: brak danych.
+- Czas do akceptacji: brak danych (bez rekordów).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): nie dotyczy.
+- Defekty po odbiorze: brak.
+- Wymagane testy i dowody: dowody Rejected (2611: żądanie idzie, błąd obecnego hasła, l. 86; 2147: logi PRE); 3463: brak danych o teście.
+
+## Wnioski do przeglądu routingu
+
+1. Recenzje niezmienników (Wonder Full max, Sol high) miały najwyższą gęstość realnych defektów: Wonder 2×P1 (O1O3) + P1/P2/P3 (O2O4) + P2/P3 (OB1), wszystko potwierdzone (1 odrzucenie NFC); Sol domknął łańcuch O5→O5k3 (GUID bez łączników) i P1 OB5 jako ryzyko resztkowe z rewizją. Dowód: dziennik l. 75, 81, 96, 132, 137, 172.
+2. Recenzje fal Spark max łapały realne P0 (seatCount fala-4, fixture B2) obok obalonych P1/P2 (B1 EN-fallback, B1 PNG, B2 stare 201, venue-mark, audyt SCSS 2/2 obalone). Dowód: dziennik l. 95, 105, 112, 123–127, 145.
+3. Pomiary wygrywały z czytaniem diffa tam, gdzie liczy się przeglądarka: #2658 (rec3 QAS → BA5; fala 2 ślepa), K4ak (artefakt kliknięcia a realna potrzeba), 3104 (P1 recenzji → pomiar → K6a-k). Dowód: dziennik l. 84, 113, 173, 227–229.
+4. Pierwsze recenzje QAS (Sol) zatrzymały się na przesłankach briefu w 5/6 obszarów (4×P1 + 3×P2 onboarding), co wymusiło rundy kor2 i przejęcie rec2 w 3 obszarach przez Claude read-only (logowanie, wiadomości, powłoka). Dowód: rec-*.out, dziennik l. 168, 177, 195.
+5. Czerwone testy testera łapały niezrobione (2484, lustra) przy niskim koszcie poprawek (reguła 11); jedyny ponowny red to pkt 7 BEk5, a usunięcie testu ProviderCustomerId było błędem architekta, nie testera (przywrócone po recenzji). Dowód: dziennik l. 94, 102, 108, 125, 139.
+6. Trzecia runda QAS (Sonnet read-only, spoza rodziny autora) znalazła realną regresję kodu (B-5 → #2658) po dwóch rundach Sol/Claude — potwierdza wartość niezależnej rundy innym modelem. Dowód: dziennik l. 206, 226–229; rec3-onboarding.out.
+
+### Zebrani #3462 — bramki końcowe Sol max FE i BE oraz poprawki po bramkach (GK, GO, GBK, GBO, BA6) — 2026-12-12
+- Archetyp: bramka końcowa funkcji wysokiej stawki (cały diff FE i cały diff BE osobno) i briefy poprawek po bramce: FE bez niezmiennika (GK), FE plik niezmiennika (GO — odsyłanie POST-a sprzed hydratacji), BE plik niezmiennika (GBO — bramka atrapy Stripe, e-mail o udanej płatności), BE bez niezmiennika (GBK — przypomnienie o odnowieniu, język e-maila, Sentry); pomiar w przeglądarce P1 (BA6).
+- Stawka: wysoka (sesja, płatności, limity prób).
+- Niepewność: średnia (duże diffy: FE 284 pliki, BE 10 commitów nad `origin/main`).
+- Wykonawca (linia / model / native effort): GK — `wykonawca` Sonnet 5.5 `high`; GO i GBO — `wykonawca-opus` Opus `xhigh`; GBK — `wykonawca` Sonnet 5.5 `high` (korekta wznowionym agentem); BA6 — Muse Spark 1.3 contributor `high`, `pwcli` w WSL (998 s). Kwotę w teście GBO poprawił architekt (reguła 11).
+- Recenzent (linia / model / native effort): bramki — Codex Sol 6.2 `max`, `-Mode review`, sekwencyjnie: FE 1118 s; BE pierwszy przebieg 85 s (bramka słusznie zatrzymała się na błędnej bazie diffu w briefie), BE drugi 1039 s. Ponowne recenzje: GK+GO — Spark 1.3 contributor `max`, `-Access read` (262 s); GBO+GBK — Sol 6.2 `high`, `-Mode review` (202 s). Recenzja dodatkowa Gemini 4 Carbon `high` pominięta decyzją właściciela („nie czekaj na gemini”).
+- Dopuszczone alternatywy: bramka — brak (para stała, reguła 6); ponowna recenzja plików BE — Wonder Full `max` (limit 3/3 dziś), Neon `xhigh` (Gemini A zablokowane); Carbon — brak, czekanie do 22:51 albo pominięcie decyzją właściciela.
+- Powód wyboru: reguła 6 (Sol `max`, FE i BE osobno, sekwencyjnie przy dużym diffie); poprawki plików niezmiennika do Opusa, reszta do Sonneta (zgoda właściciela na pełne użycie limitu Claude'a).
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Codex znany (`[pule]`, okno 5 h 0 → 64 %, tydzień 26 % po bramkach), Claude znany (hook, tydzień 33 %, ZIELONY), Gemini A i B zablokowane, Muse nieznany, Wonder 3/3; 12.12, 09:48–12:40.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: GK, GO i GBO odebrane bez zwrotu (GBO słusznie obalił przesłankę: istniejący test „paid” miał kwotę 0); GBK 5/6 punktów — punkt 3 (token anulowania w zapytaniach Dappera) słusznie obalony, bo `IDapperWrapper` nie ma przeciążeń z tokenem, a zmiana całego repo to decyzja architektoniczna poza paczką.
+- Rundy korekt: GK 0, GO 0, GBO 0 (+ poprawka testu przez architekta), GBK 1 (granica hosta w Sentry po ponownej recenzji).
+- Czas do akceptacji: ten sam dzień; od startu bramki FE (09:48) do wdrożenia FE 1.28.0 i BE 1.29.0 na PRE ok. 2,5 h; brama z upoważnienia właściciela (D10).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): bramka FE — P1 1/1 potwierdzone (arkusz potwierdzenia pod kreatorem na telefonie; po poprawce BA6 ZGODNY w 360×530 i 1280×720), P2 5/5 potwierdzone, P3 1 naprawione + 2 do nowych Bugów #3509 i #3510, odrzucone 0. Bramka BE — P0/P1 0; P2 4/4 przyjęte; P3 5/6 przyjęte, 1 odrzucone (zegar monotoniczny w sondzie wdrożenia). Ponowna GK+GO — 7/7 zamknięte, 0 nowych, werdykt poprawne 0,85. Ponowna GBO+GBK — 6 zamkniętych, 2 częściowo; P2 przypomnienie na atrapie odrzucone (atrapa zwraca losową migawkę okresu, ścieżkę sprawdza PRE z testowym Stripe), P3 kwota w teście przyjęte, P3 test stopki EN odrzucone (stopki EN nie ma), P3 ta sama obca domena w Sentry przyjęte; ryzyko rezydualne: wyścig migawki subskrypcji z podglądem faktury w jednym odczycie operatora.
+- Defekty znalezione poza recenzją przy odbiorze: regresję #2658 (lista kategorii pod kreatorem) wykryła recenzja przypadków QA Sphere, nie recenzje fal; poprawiona przed bramką FE.
+- Wymagane testy i dowody: FE `fala-odbior --pelny` OK (284 pliki, 828 plików testów, build OK); BE pełny zestaw 14268 zdanych / 0 / 2 pominięte; po korektach BE build bez ostrzeżeń i `--filter` 91/91; GBO 501/501 i 812/812; GBK 136/136 i 1301/1301; BA6 dwa scenariusze ZGODNE; PRE `/version.json` 1.28.0 `48370f47`, `/api/version` 1.29.0 `32f3d26`.
+- Uwagi do pakietu: brief bramki BE z błędną bazą kosztował przebieg — bazę diffu bramki brać z `git merge-base` sprawdzonego tuż przed startem; podgląd diffu FE w briefie bramki był obcięty (bramka doczytała pliki sama). Pominięcie Carbon odbiera tej funkcji porównanie z Solem (reguła 13, ocena po 3 funkcjach).
