@@ -19346,3 +19346,74 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak; pełne `verify` 26 pozycji, 0 różnic.
 - Wymagane testy i dowody: `qas.py lint --strict` 0/0, kontrola BOM i zepsutych znaków, rozmiary plików logo i logotypów sprawdzone na PRE przed zaostrzeniem limitów (19 806 B i 28 942 B), `verify --only A1`, pełne `verify`.
 - Uwagi do pakietu: brief generatora ma podawać reguły wczytywania od razu per sekcja (album z „Wybranymi kadrami” i bez nich), nie ogólne „obrazy spod pierwszego ekranu”; limity plików zawsze w bajtach; unikać `~` w treści przypadków (Markdown serwera).
+
+### Zebrani paczka 11 Bugów (#3488, #3492, #3510, #3543, #3490, #3509, #3493 FE, #3491) — FE: czerwone testy, łatka niezmiennika, łatki fali, style kart, recenzje, Carbon i bramka Sol (T1–T3, M1, P1, P2, P3, P8, P4, K-FE, R1, R-FE, audyt SCSS, Carbon FE, bramka FE) — 2026-12-12
+- Archetyp: Frontend (domknięcie powłoki po SSR, ścieżka zapytania o stan płatności, serwis potwierdzeń, formularze kreatora i korekty pieczątek, linia stanu w Ustawieniach, porządek stylów kart) + testy Vitest.
+- Stawka: wysoka dla #3488 (dostęp) i #3492 (płatność Stripe); pliki niezmiennika / pliki briefu: 4 / 4 w P1 (`logged-layout.ts`, `is-administrator.guard.ts`, `purchase.ts`, `purchase-return.ts`); reszta średnia albo niska.
+- Niepewność: średnia (#3510 przełączanie otwartego potwierdzenia, #3491 cięcie arkuszy bez zmiany wyglądu).
+- Wykonawca (linia / model / native effort): T1, T2, T3 — Claude / `tester` Haiku 5.5 / `xhigh`; M1 i SemVer — Claude / `mechanik` Haiku 5.5 / `low`; P1 — Claude / `wykonawca-opus` Opus 5.5 / `xhigh` (dwa małe niezmienniki w jednym briefie); P2, P3, P8, P4, K-FE — Claude / `wykonawca` Sonnet 5.5 / `high`; drobne korekty (krok „−” z 1001 do 1000, zdanie w specu) — architekt (reguła 11).
+- Recenzent (linia / model / native effort): R1 (P1 + T1) — Codex / `gpt-6.2-sol` / `high` (odczyt, alternatywa z planu zamiast Wonder Full `max`); R-FE i audyt SCSS z recenzją P4 — Muse / Spark 1.3 / `max` (odczyt); dodatkowy — Gemini / 4 Carbon / `high` (odczyt, po bramce, bo konto A było zablokowane do 22:51); bramka — Codex / `gpt-6.2-sol` / `max` (`-Mode review`).
+- Dopuszczone alternatywy: R1 — Wonder Full `max`, Gemini 4 Neon `xhigh` (G4, zablokowany); R-FE — Sol `high`, Neon `high` (zablokowany).
+- Powód wyboru: pliki niezmiennika wyłącznie u Opusa; czerwony test Buga u `tester`; FE bez niezmiennika i > 5 plików, więc Sonnet zamiast Codexa; Claude miał zapas tygodnia na 7 h przed resetem; recenzje spoza rodziny Claude.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude `znany` (hook, ZIELONY, tydzień 48 → 53 %); Codex `znany` (`[pule]`, 5 h 100 → 71 %, tydzień 47 → 58 %); Muse `nieznany` (`allowance: null`); Gemini A `zablokowany` do 22:51, potem `znany`, B `zablokowany` do 15.12; 12.12, 20:40–23:30.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: T1–T3 czerwone z właściwych powodów (sumy kontrolne 13 speców bez zmian do zieleni); P1 zielony na niezmienionych testach; P4 zszedł pod 4 kB w 5 arkuszach, ale przeniósł ok. 12 kB do `styles.scss`, co dało nowe ostrzeżenie budżetu `initial` (959 kB; właściciel: podnieść próg do 975 kB); P3, P8 przyjęte po korektach.
+- Rundy korekt: P1 1 (po R1); P3 1 (drobna korekta architekta po R-FE); P3 i P8 1 (K-FE: wygląd przycisków −/+ jak `p-inputnumber`, karta bez daty w linii ostrzeżenia); P4 1 (komentarze partiali przez `mechanik`).
+- Czas do akceptacji: plan ok. 20:45, brama właściciela 23:20, push 23:30 (ok. 2,8 h dla całej paczki).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R1 — P2 1 (sprawdzanie GUID-a przed odpytywaniem), P3 2; R-FE — P2 1/0 (krok „−” z 1001 dawał 999); audyt SCSS + P4 — P2 1 (`overflow: hidden` przycina falę nagrody), P3 2; Carbon FE — P3 1/0 (zdanie w specu); bramka FE — P2 1 potwierdzone dowodem browser-check PRZED (strażnik `isAdministratorGuard` przekierowywał już przed łatką, gałąź w powłoce to druga warstwa — właściciel: zostawić), P3 2 (1 poprawione, 1 nieaktualne).
+- Defekty po odbiorze: brak do chwili wpisu.
+- Wymagane testy i dowody: FE pełny 9698 testów, 9695 zielonych (2 × lustro DS czerwone na main od 2c3873b9 → Bug #3561, 1 × AXE `qr-codes` niestabilny pod obciążeniem, osobno 33/33); lint, format, build OK; `anyComponentStyle` 5 → 0 ostrzeżeń; browser-check PRZED/PO 360/1280 × jasny/ciemny.
+- Uwagi do pakietu: Bug z przeglądu kodu o przekierowaniu (#3488) odtwarzać w browser-check PRZED zatwierdzeniem planu — scenariusz PRZED pokazał, że zachowanie już działa, a decyzja zapadła dopiero po bramce. Brief cięcia stylów komponentów musi podawać oba budżety (`anyComponentStyle` i `initial`), bo przeniesienie do arkusza globalnego tylko przesuwa koszt.
+
+### Zebrani paczka 11 Bugów (#3487, #3489, #3493 BE) — BE: czerwone testy, łatka niezmiennika lustra Stripe w czterech rundach, szablony, nowy cykl wiadomości 202, recenzje, Carbon i bramka Sol (T4, T4-K, T5, T6, P5, P5-K, K2, K3, P6, P7a, P7b, R5, R-BE, Carbon BE, bramka BE) — 2026-12-12
+- Archetyp: Backend (lustro subskrypcji Stripe, wypełnianie szablonów wiadomości, cykl okresowy z SQL) + testy xunit i `[SqlServerFact]`.
+- Stawka: wysoka dla #3489; pliki niezmiennika / pliki briefu: P5 1 / 1 (`SubscriptionStateMirror.cs`), korekty dołożyły `PaymentProviderCalls.cs`, `StripeSubscriptionMirrorCalls.cs`, `ISubscriptionStateMirror.cs`; #3487 i #3493 średnia.
+- Niepewność: średnia (#3489 — co lustro robi, gdy faktury zaległości nie da się odczytać; #3493 — nowa funkcja według wzorca cyklu przypomnień z #2878).
+- Wykonawca (linia / model / native effort): T4, T4-K, T5, T6 — Claude / `tester` Haiku 5.5 / `xhigh`; P5, P5-K, K2, K3 — Claude / `wykonawca-opus` Opus 5.5 / `xhigh`; P6, P7a, P7b — Claude / `wykonawca` Sonnet 5.5 / `high`; SemVer — `mechanik` Haiku 5.5 / `low`.
+- Recenzent (linia / model / native effort): R5 — Codex / `gpt-6.2-sol` / `high` (odczyt, alternatywa z planu zamiast Wonder Full `max`); R-BE — Muse / Spark 1.3 / `max` (odczyt); dodatkowy — Gemini / 4 Carbon / `high` (po bramce, konto A zablokowane do 22:51); bramka — Codex / `gpt-6.2-sol` / `max`.
+- Dopuszczone alternatywy: R5 — Wonder Full `max`, Neon `xhigh` (G4, zablokowany); R-BE — Sol `high`.
+- Powód wyboru: plik niezmiennika wyłącznie u Opusa; jeden wykonawca BE z `dotnet build/test` naraz (P6 bez buildu obok P5); szkielet P7a przed czerwonym testem nowej funkcji, żeby test był czerwony z powodu braku wiadomości, nie kompilacji.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): jak we wpisie FE wyżej.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: T4 czerwony z właściwych powodów (6 z 145: 2 × #3487, 1 × #3489, 3 × #3493); P5 zielony na teście, ale R5 potwierdziło dwa P1 logiki (pełny zwrot bez rozliczenia pominiętej faktury, rozliczenie po zamknięciu subskrypcji); P6 i P7b przyjęte, P7b po korekcie testów.
+- Rundy korekt: #3489 3 (P5-K po R5, K2 po bramce — kod i status Stripe w logu, K3 po Carbonie — przekroczenie czasu logowane jako zła odpowiedź), każda poprzedzona czerwonym testem (T4-K, T5, T6); #3493 1 (T4-K po R-BE); #3487 0.
+- Czas do akceptacji: T4 ok. 21:00, pełny odbiór BE 23:28 (ok. 2,5 h).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R5 — P1 2/0, P2 2/0, P3 3; R-BE — P0 0/1 (mapowanie `tinyint` na `int` w DAO obalone: testy SQL na prawdziwych wierszach zielone), P2 1/0 (próżny test pustego e-maila), P3 4; Carbon BE — P2 1/0 (klasyfikacja przekroczenia czasu), P3 1/0; bramka BE — P2 1/0 (kod i status Stripe gubione przy owinięciu wyjątku), P3 6 (testy → T5, dokument INT → rewizja architekta).
+- Defekty po odbiorze: brak do chwili wpisu.
+- Wymagane testy i dowody: BE pełny 14320/0/2 (SQLEXPRESS, 17 min 28 s), build 0/0; sumy kontrolne plików testów bez zmian między czerwienią a zielenią (T4, T5, T6).
+- Uwagi do pakietu: recenzja per brief pliku niezmiennika (R5) znalazła dwa P1 logiki, których testy briefu nie łapały — warto przy każdej zmianie zachowania lustra. Carbon po bramce dorzucił jeszcze jedno P2 — kolejność z reguły 13 (Carbon przed bramką) daje jedną rundę mniej.
+
+### Zebrani paczka 11 Bugów — rewizje 11 dokumentów i przegląd zgodności (D1, D1-K, Faza 4c ×2) — 2026-12-12
+- Archetyp: Dokumentacja produktowa (rewizje dokumentów `zatwierdzony`).
+- Stawka: średnia (źródło prawdy dla e-maila 202, lustra Stripe, dostępu bez roli i formularzy).
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): D1 i D1-K — Muse / Spark 1.3 / `max` (`-Access write`, 10,7 i 9,7 min); dopisek INT o fakturze zaległości i zdania zatwierdzenia — architekt (reguła 11).
+- Recenzent (linia / model / native effort): Faza 4c — Claude / `wykonawca` Sonnet 5.5 / `high` ×2 (grupa rozliczeń i grupa ekranów FE, tylko odczyt).
+- Dopuszczone alternatywy: Gemini 4 Neon `medium` (konto A zablokowane do 22:51), Sol `high` (okno Codexa na bramki).
+- Powód wyboru: archetyp dokumentacji (reguła 8); recenzja innej rodziny niż Muse dostępna od ręki.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): jak we wpisie FE wyżej.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: D1 przyjęty z 4 uwagami do briefu (m.in. odsyłacz §14 zamiast §4); Faza 4c — rozbieżności w kilku dokumentach → D1-K (punkty A–I w 10 plikach).
+- Rundy korekt: 1 (D1-K).
+- Czas do akceptacji: ok. 3 h (z bramą właściciela).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): Faza 4c — rozbieżności potwierdzone i poprawione w D1-K, dziennik bez wpisów „otwarty”.
+- Defekty po odbiorze: brak.
+- Wymagane testy i dowody: rewizje zatwierdzone przez właściciela na bramie; push przez worktree od `origin/main` — 13 konfliktów z rewizjami innych sesji z tego dnia (10 scalonych automatycznie jako dwie rewizje, 3 ręcznie).
+- Uwagi do pakietu: dokumentację tego dnia zmieniało kilka sesji — rewizje pisać od razu w worktree od świeżego `origin/main`, nie w drzewie głównym, żeby nie scalać 13 plików przed pushem.
+
+### Zebrani paczka 11 Bugów — QA Sphere: przegląd 402 przypadków, 17 nowych, 18 aktualizacji, 2 wycofane (generator ×2, recenzja Neon, korekta) — 2026-12-12
+- Archetyp: Testy manualne / QA Sphere.
+- Stawka: wysoka (obszary płatności i dostępu).
+- Niepewność: średnia.
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 / `max` (dwa pliki równolegle: 19,8 i 10,4 min; korekta).
+- Recenzent (linia / model / native effort): Gemini / 4 Neon / `medium` (konto A, odczyt, 3,1 min).
+- Dopuszczone alternatywy: Sol `high` (okno Codexa na bramki).
+- Powód wyboru: linia autora i recenzenta QA Sphere według skilla; Neon dostępny po resecie konta A o 22:51.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): jak we wpisie FE wyżej.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wymagane korekty (P1 w obu plikach).
+- Rundy korekt: 1 (7 punktów).
+- Czas do akceptacji: ok. 1,5 h do pełnego `verify` (z akceptacją właściciela).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 4/0 (kolejność znacznika czasu w dwóch przypadkach, seq 293 i 312 do wycofania zamiast przepisania celu), P2 3/0, P3 1/0.
+- Defekty po odbiorze: brak; pełne `verify` 37/37, 0 różnic.
+- Wymagane testy i dowody: `qas.py lint` 0 błędów; `folders` → `push --limit 1` → `verify --only` → `push` → `update` → `retire` → pełne `verify`; nowe seq 2772–2788, [Removed] 293 i 312.
