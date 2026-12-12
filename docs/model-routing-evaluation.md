@@ -19184,3 +19184,56 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak; pełne `verify` ×4 (3, 4, 10 i 4 pozycje), 0 różnic.
 - Wymagane testy i dowody: `qas.py lint`, kontrola zepsutych znaków, `push --limit 1` z `verify --only N1`, potem reszta, `update`, `retire` (nic) i pełne `verify` każdego pliku.
 - Uwagi do pakietu: przypadek zależny od czasu (celownik przejścia) wymaga w briefie generatora stałych czasowych z kodu (`PAGE_LOADING_SHOW_DELAY_MS`, `PAGE_LOADING_MIN_VISIBLE_MS`) i profilu opóźnienia API — bez nich kroki przechodzą także na wersji z błędem. Cztery równoległe recenzje Sola `high` przy oknie 5 h ostrzegawczym wyczerpały okno; przy takim sygnale puszczać je sekwencyjnie albo od razu dzielić między linie. Sonnet `high` tylko do odczytu po raz drugi tego dnia rzetelny w recenzji QA Sphere (3 realne P1, 0 obalonych).
+
+### Zebrani Bugi #2825 i #2639 — czerwony test BE, łatka niezmiennika, FE, testy, recenzje i bramki Sol (T1, F1, B1, K1, B2, T2, K2-FE, bramki) — 2026-12-12
+- Archetyp: Backend API (jednorazowy uchwyt ponownej wysyłki kodu, limity prób, migracja dodająca kolumny) + Frontend (stan kroku formularza) + testy xunit/Vitest.
+- Stawka: wysoka (jednorazowe kody i limity prób; pliki niezmiennika: dyspozytor wysyłki, SQL repozytorium, handlery trzech komend, migracja).
+- Niepewność: średnia (wzorzec uchwytu istniał w odzyskiwaniu hasła; nowa była współbieżność z blokadą numeru i odmowy bramki SMS).
+- Wykonawca (linia / model / native effort): T1, B2, T2 — Claude / `tester` Haiku 5.5 / `xhigh`; B1 i K1 — Claude / `wykonawca-opus` Opus 5.5 / `xhigh`; F1 i K2-FE — Claude / `wykonawca` Sonnet 5.5 / `high`; SemVer — Claude / `mechanik` Haiku 5.5 / `low`; drobne korekty (pole kodu tylko do odczytu, 3×P3 testów BE, `DbDiagram.dbml`) — architekt (reguła 11).
+- Recenzent (linia / model / native effort): B1 — Muse / Wonder Full 1.0 / `max` (`-WonderPowod`, polecenie właściciela, by nie czekać na reset); K1, F1, K2-FE, T2 — Muse / Spark 1.3 / `max` (odczyt); bramki — Codex / `gpt-6.2-sol` / `max` (`-Mode review`), FE i BE równolegle. Carbon pominięty poleceniem właściciela (Gemini A i B zablokowane).
+- Dopuszczone alternatywy: recenzja B1 — Sol `high` (planowany start po resecie okna, anulowany poleceniem właściciela); recenzje Sparka — Sol `high` (okno Codexa ostrzegawcze); Gemini wykluczony limitem.
+- Powód wyboru: pliki niezmiennika wyłącznie u Opusa; czerwony test Buga u `tester`; FE bez niezmiennika (bezpieczeństwo egzekwuje BE) i > 5 plików, więc Sonnet zamiast Codexa; recenzje spoza rodziny Claude.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude `znany` (ZIELONY, hook, 12.12 13:00–17:00); Codex 5 h `znany` → `ostrzegawczy` → `zablokowany` (98–100 % po bramkach, `[pule]`, reset 20:49); Muse `nieznany` (`allowance: null`); Gemini A i B `zablokowany` (wrapper, do 22:51 i 15.12).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: T1 czerwony z właściwego powodu (202 zamiast 400; brak `resendHandle`); B1 zielony na niezmienionym teście, ale recenzja Wondera potwierdziła wyścig łamiący jednorazowość uchwytu (P2, uchwyt zapisywany poza transakcją zgłoszenia); F1 przyjęty po 1 rundzie Sparka; bramka FE: nie do wypchnięcia.
+- Rundy korekt: B1 1 (K1 Opus: uchwyt w transakcji zgłoszenia); F1 2 (po Sparku i po bramce Sol); testy BE 2 (T2 po bramce BE, 3×P3 po recenzji T2 u architekta).
+- Czas do akceptacji: ok. 4 h od T1 do pełnego odbioru obu stosów (12.12 ok. 13:00–17:00), w tym bramki Sol ok. 10 i 23 min.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): Wonder B1 — 1×P2 potwierdzone (wyścig). Sol FE — P1 potwierdzone (TS2741 w dwóch specach, `tsc -p tsconfig.spec.json`), 2×P2 potwierdzone (spóźniona odpowiedź po wyjściu z kroku, zatwierdzenie w trakcie wysyłki), 2×P3 przyjęte. Sol BE — bez P0/P1; 2×P2 rozstrzygnięte bez zmiany (double fault przy czyszczeniu uchwytu = fail-closed; brak `CancellationToken` to wzorzec całego repo), P3: 1 poprawione (`dbml`), 4 testowe → T2, 1 bez zmiany. Spark K2-FE — nowe P2 potwierdzone (kod wklejony w trakcie nieudanej wysyłki blokował samoczynne zatwierdzenie) → pole kodu tylko do odczytu; P3 bez zmiany. Spark T2 — poprawny, 3×P3 przyjęte i poprawione. Spark K1 — poprawny, P3 bez zmiany.
+- Defekty po odbiorze: brak do chwili wpisu.
+- Wymagane testy i dowody: BE pełny 14283/0/2 (SQLEXPRESS), po P3 build `-warnaserror` 0/0 i filtr 222/222; FE lint, format, build OK, testy 9653/9654 (1 niestabilny spec spoza zmiany, osobno 4/4 → Bug #3543); test równoległy na wstrzymanej bramce SMS, bez zależności od czasu.
+- Uwagi do pakietu: bramka Sol FE złapała błąd kompilacji speców (`tsc -p tsconfig.spec.json`), którego nie wykrył `ng test --include` wykonawcy — w briefie FE dopisywać to polecenie do sprawdzeń. Recenzja delty po bramce (Spark) znalazła kolejny realny przypadek brzegowy UI — ponowna recenzja poprawek bramki się opłaca.
+
+### Zebrani Bugi #2825 i #2639 — rewizje dokumentacji i przegląd zgodności (DOC, DOC-K1, Faza 4c) — 2026-12-12
+- Archetyp: Dokumentacja produktowa (rewizje 6 dokumentów `zatwierdzony`).
+- Stawka: średnia (źródło prawdy dla kontraktu uchwytu i zachowania ekranu).
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 / `max` (`-Access write`, worktree dokumentacji od `origin/main`); zdania dopisane po bramie i po korekcie FE — architekt (reguła 11).
+- Recenzent (linia / model / native effort): Claude / `wykonawca` Sonnet 5.5 / `high`, tylko odczyt (Faza 4c: macierz zgodności kodu z dokumentacją).
+- Dopuszczone alternatywy: Codex Sol `high` (okno ostrzegawcze).
+- Powód wyboru: archetyp dokumentacji (reguła 8); recenzja innej rodziny niż Muse.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): jak we wpisie kodu wyżej.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: DOC przyjęty; Faza 4c: kod zgodny, 5 rozbieżności dokumentu (zdanie o ryzyku resztkowym za mocne, brak kolejności kontroli, brak skutku wdrożenia, brak nieaktywnego przycisku, glif latarki).
+- Rundy korekt: 1 (DOC-K1; pierwszy przebieg Spark słusznie zatrzymał się na błędnej przesłance briefu o kolejności kontroli, ponowienie po poprawce briefu).
+- Czas do akceptacji: ok. 2 h (z oczekiwaniem na bramę właściciela).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): Faza 4c — 5 potwierdzonych, 1 fałszywy alarm (double fault przy czyszczeniu), 1 poza zakresem (warunek widoczności latarki → Bug #3542).
+- Defekty po odbiorze: brak.
+- Wymagane testy i dowody: grep zdań w 6 plikach, diff dokumentacji zaakceptowany przez właściciela na bramie, fast-forward na `main` po rebase na cudze commity MPLRT.
+
+### Zebrani Bugi #2825 i #2639 — QA Sphere: przegląd 72 przypadków, 12 nowych i 4 aktualizacje (generator, recenzja, Q1, Q2) — 2026-12-12
+- Archetyp: Testy manualne / QA Sphere.
+- Stawka: wysoka (obszar kodów jednorazowych).
+- Niepewność: średnia.
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 / `max` (podgląd, Q1); Q2 (tekst z gotową treścią) — Spark 1.3 / `high`.
+- Recenzent (linia / model / native effort): Claude / `wykonawca` Sonnet 5.5 / `high`, tylko odczyt.
+- Dopuszczone alternatywy: Gemini 4 Neon `medium` (zablokowany), Sol `high` (okno Codexa zajęte bramkami).
+- Powód wyboru: linia autora QA Sphere wg skilla; recenzent innej rodziny dostępny od ręki (Gemini i Codex zablokowane).
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): jak we wpisie kodu wyżej.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wymagane korekty.
+- Rundy korekt: 2 (Q1 — 11 punktów i nowy A12; Q2 — A11 po zmianie FE na pole tylko do odczytu).
+- Czas do akceptacji: ok. 1,5 h do pełnego `verify`.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 potwierdzone (A8 i A9 niewykonalne przez odstęp 60 s w kroku 1, dowód ZEB/2068), 2×P2 i 7×P3 przyjęte; 0 obalonych.
+- Defekty po odbiorze: brak; pełne `verify` 16/16, 0 różnic.
+- Wymagane testy i dowody: `qas.py lint` 0/0, `folders` → `push --limit 1` → `verify --only A1` → `push` → `update` → pełne `verify`.
+- Uwagi do pakietu: zmiana kodu po podglądzie (drobna korekta architekta) wymaga sprawdzenia przypadków, które ją opisują, przed publikacją — tu A11.
