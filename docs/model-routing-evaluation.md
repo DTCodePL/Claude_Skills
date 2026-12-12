@@ -19167,7 +19167,7 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Wymagane testy i dowody: `qas.py lint` 0 błędów, kontrola BOM i zepsutych znaków skryptem, porównanie strukturalne z kopią sprzed K1, `verify --only S1`, pełne `verify`.
 - Uwagi do pakietu: worktree dokumentacji usuwać dopiero po recenzji pliku QA Sphere (albo od razu dawać briefom kopię z `origin/main` w `_robocze`). Generator powtórzył z PBI nieaktualne „Network request blocking” — opis PBI i brief generatora mają podawać Request conditions i wzorzec w stylu URLPattern. Sonnet `high` jako recenzent tylko do odczytu QA Sphere: rzetelny (2 realne P1, 0 obalonych), 312 tys. tokenów.
 
-### MPLRT Bugi #3437, #3476, #3515, #3508, #3517, #3516, #3486 — QA Sphere: 4 obszary, przegląd 300 przypadków, 10 nowych i 11 aktualizacji (Q1 ×4, Q2 ×4, korekty) — 2026-12-12
+### MPLRT Bugi #3437, #3476, #3515, #3508, #3517, #3516, #3486 — QA Sphere: 4 obszary, przegląd 311 przypadków, 10 nowych i 11 aktualizacji (Q1 ×4, Q2 ×4, korekty) — 2026-12-12
 - Archetyp: QA Sphere (plik podglądu wg `qasphere-test-generator`) w czterech równoległych grupach: g1 nawigacja i fokus (#3437, #3476), g2 galeria i wyniki (#3515, #3508), g3 układ panelu (#3517, #3516), g4 listy z Worda (#3486). Kroki zależne od czasu (celownik przejścia, płynne przewijanie) i pomiary w DevTools.
 - Stawka: niska.
 - Niepewność: średnia (okno błędu #3437 zależy od czasu odpowiedzi API i opóźnień celownika; g4 opisuje zachowanie Worda przy restarcie numeracji).
