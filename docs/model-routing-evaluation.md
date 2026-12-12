@@ -18915,6 +18915,24 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Wymagane testy i dowody: `fala-odbior --pelny` trzy razy (4517–4519 testów), browser-check 36/36 przed i po z różnicą pikseli < 1 %, odczyt preloadów SSR, fontTools (`tnum`, osie, polskie litery), pomiar Slow 4G lokalnie i na preprodzie, przebieg map w Chrome.
 - Uwagi do pakietu: plan wskazał leniwe mapy bez sprawdzenia, gdzie leżą na telefonie, i bez przeczytania limitu 15 s w komponencie. Znalezisko „brak lazy” w planie ma mieć pomiar położenia, a brief ma kazać zatrzymać się, gdy test przeczy specyfikacji.
 
+### MPLRT #3479 — QA Sphere: przegląd 91 przypadków, 19 nowych i 3 aktualizacje (generator, recenzja, K1, K2) — 2026-12-12
+- Archetyp: QA Sphere (plik podglądu wg `qasphere-test-generator`), wymaganie przekrojowe z pomiarami w karcie Network.
+- Stawka: niska.
+- Niepewność: średnia (przypadki opisują zachowanie Chrome: ograniczanie łącza, dystans leniwego wczytywania, linie `load` w Waterfall).
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 contributor `max`, `-Access write`, host Windows (generator 830 s, K1 865 s, K2 krótka).
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high`, `-Access read` (1309 s).
+- Dopuszczone alternatywy: recenzja — Gemini 4 Neon `medium` (konto A zablokowane do 22:51, B do 15.12; właściciel nie chciał czekać).
+- Powód wyboru: stała linia autora dla QA Sphere; recenzent innej rodziny z dostępnych, tydzień Codexa 24–28 % przy zapasie.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse nieznany (`[pule]` bez allowance), Codex znany (5 h 77 %, tydzień 28 %), Gemini A i B zablokowane; 12.12, 10:48–12:45.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: wymagane korekty; kodowanie poprawne (UTF-8 bez BOM, bez zepsutych znaków).
+- Rundy korekt: 2 (K1 po recenzji: 19 znalezisk i nowy przypadek W19; K2: warunek wstępny 192 zmieniał wspólne dane preprodu bez przywrócenia — wykonawca sam to zgłosił w sekcji „Co uważasz za błędne”).
+- Czas do akceptacji: ok. 2 h od startu generatora do pełnego `verify`.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P0 0; P1 5/0 (zamknięcie DevTools gasi Slow 4G, kolejność pobrań w 557, brak żądania API przy wejściu z SSR, niebieska zamiast czerwonej linii `load`, zły selektor karty albumu w panelu); P2 9/0; P3 5/0. Jedno poboczne zdanie recenzji (filtr `home-` ukrywa `home-hero.webp`) wykonawca słusznie obalił.
+- Defekty po odbiorze: brak; pełne `verify` 22 pozycje, 3 różnice kosmetyczne (`~` zapisane przez serwer jako `\~` w Markdownie).
+- Wymagane testy i dowody: `qas.py lint` bez błędów, kontrola BOM i zepsutych znaków skryptem, `verify --only W1`, pełne `verify`.
+- Uwagi do pakietu: brief generatora przypadków z pomiarem w Network ma od razu narzucać: DevTools otwarte przez cały pomiar, start pobrań względem czerwonej linii `load`, krok „bez pobrania przed przewinięciem” bez ograniczania łącza i z obrazem > 1250 px pod widokiem. Album w panelu MPLRT nie powstaje bez wgrania zdjęć, więc przypadki z długą listą albumów wymagają danych przygotowanych wcześniej. `qas.py verify` warto nauczyć traktować `\~` jak `~`.
+
 ### Zebrani #3462 — FE bez niezmiennika (K, 3137, K10, K11, F1) — 2026-12-12
 - Archetyp: Frontend bez plików niezmiennika: ekrany, style, dostępność; praca test-first. Klastry K1, K1b, K3, K4a, K4b, K5, K6a, K6b, K7, K8, K9, poprawki K7k, K9b, K89k, K4ak, K4u, K6a-k, FE1k, zadanie 3137, K10, K11, K11b oraz F1 (ramki Figmy).
 - Stawka: niska do średniej; bez high-stakes. Ostrożność dla powłoki i nawigacji (pliki wspólne K/O dzielone przy bramce, dziennik l. 141).
