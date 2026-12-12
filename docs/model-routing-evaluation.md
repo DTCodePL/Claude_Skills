@@ -19237,3 +19237,40 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak; pełne `verify` 16/16, 0 różnic.
 - Wymagane testy i dowody: `qas.py lint` 0/0, `folders` → `push --limit 1` → `verify --only A1` → `push` → `update` → pełne `verify`.
 - Uwagi do pakietu: zmiana kodu po podglądzie (drobna korekta architekta) wymaga sprawdzenia przypadków, które ją opisują, przed publikacją — tu A11.
+
+### DTCode #3535 — skanowanie Trivy i zakładka Bezpieczeństwo: fale 1–3 (Z1 BE, Z2 FE, Z3 skrypt, Z4 e-mail, Z5 przyjmowanie raportów) — 2026-12-12
+- Archetyp: BE CRUD + migracja (Z1), ekran FE bez Figmy (Z2), skrypt CI z tokenami (Z3), logika „każda krytyczna raz” + wysyłka (Z4), uwierzytelnianie przyjmowania raportów (Z5).
+- Stawka: wysoka dla Z3–Z5 (poświadczenia, kontrola dostępu, cichy błąd alertów), średnia dla Z1–Z2.
+- Niepewność: średnia (nowy podsystem, format raportu Trivy).
+- Pliki niezmiennika / pliki briefu: Z3 skrypt + workflow, Z4 handlery alertów i nadawca, Z5 filtr klucza i walidatory — Opus; Z1 (schemat, repozytoria, API panelu) i Z2 (cała zakładka) osobno.
+- Wykonawca (linia / model / native effort): Z1, Z2 — Claude `wykonawca` Sonnet 5.5 `high`; Z3, Z4, Z5 — `wykonawca-opus` Opus `xhigh`.
+- Recenzent (linia / model / native effort): Z1+Z2 — Muse Spark 1.3 `max` (read); Z3 — Muse Wonder Full `max`; Z4, Z5 — Muse Spark 1.3 `max` (read, bez powłoki — diff w `_robocze`).
+- Dopuszczone alternatywy: Sol `high` (okno Codexa wyczerpane do 15:50, właściciel: „nie czekaj na codexa”), Gemini 4 Neon `high`/`xhigh` (konta A i B zablokowane 429).
+- Powód wyboru: Figma nieaktualna, więc Z2 bez MCP; pliki z tokenami i kontrolą dostępu u Opusa; recenzent innej rodziny dostępny od ręki.
+- Sygnał dostępności: Codex `zablokowany` (okno 5 h, [pule] 12.12 ok. 15:00), Gemini A i B `zablokowane` ([pule]), Muse `znany`.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wymagane korekty (Z4+Z5 → korekta `ec4e570`); Z1–Z3 przyjęte z drobnymi poprawkami architekta.
+- Rundy korekt: 1 przed bramkami.
+- Czas do akceptacji: fale 1–3 ok. 4 h.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): Z4/Z5 — kilka P2/P3 potwierdzonych (powtórzona nazwa repo → 500, brak walidacji adresu runu, porównanie adresu po prefiksie, brak pola „zarchiwizowane”, nieprzycinany klucz); uwaga wykonawcy o treści 401 przyjęta jako zmiana planu.
+- Defekty po odbiorze: patrz wpis bramek.
+- Wymagane testy i dowody: `dotnet test` z `DTCODE_TEST_SQLSERVER` (bez zmiennej testy SQL cicho się pomijają — zawsze żądać liczby pominiętych), unittest skryptu, `ng test`, lint.
+- Uwagi do pakietu: wykonawca BE musi raportować „zaliczone / pominięte”, inaczej zielony wynik bez bazy jest fałszywy.
+
+### DTCode #3535 — bramki końcowe, zastępstwa i poprawki po bramkach (Sol max FE/BE, Wonder Full zamiast Sola, Opus zamiast Carbona, BA, BB, K3, K4, FE-K3) — 2026-12-12
+- Archetyp: bramka high-stakes i korekty po niej.
+- Stawka: wysoka.
+- Niepewność: średnia.
+- Wykonawca (linia / model / native effort): poprawki BA, BB, K3, K4 — `wykonawca-opus` Opus `xhigh`; FE-K3 — `wykonawca` Sonnet 5.5 `high`; drobne korekty architekta (docstring, doc, `d564484`, `46ae2fc`).
+- Recenzent (linia / model / native effort): pierwsza bramka — Codex `gpt-6.2-sol` `max` (FE i BE); po poleceniu właściciela „nie czekaj na codex i gemini, … nawet tej samej rodziny” — bramki zastępcze Muse Wonder Full `max` (FE i BE, `-WonderPowod`, dzień 5/3, tydzień 8/10), recenzent dodatkowy zamiast Carbona — Claude `audytor-a11y` Opus `high` (FE) i `wykonawca-opus` tylko do odczytu (BE); recenzje poprawek — Muse Spark 1.3 `max`.
+- Dopuszczone alternatywy: brak niezależnych (Codex okno, Gemini 429); jednorazowe odstępstwo właściciela dla tej funkcji, nie reguła.
+- Powód wyboru: polecenie właściciela, by nie czekać na reset Codexa i Gemini.
+- Sygnał dostępności: Codex `zablokowany` do 20:49, Gemini A do 22:51, B do 15.12 ([pule] 12.12 ok. 16:40).
+- Pewność decyzji: niska co do równoważności zastępstw (Opus zamiast Carbona to ta sama rodzina co autor plików niezmiennika).
+- Wynik pierwszego podejścia: Sol FE 4×P1, BE P1 potwierdzone; P0 BE (sekrety w `docker run`) obalone — istniejący wzorzec, kandydat na osobne PBI.
+- Rundy korekt: 4 (BA+BB, K3, K4, FE-K3) + drobna korekta architekta.
+- Czas do akceptacji: ok. 3 h od pierwszej bramki do ostatniej recenzji (K4: poprawny, 0,9).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): Spark na BB — P1 potwierdzone (walidator przepuszczał puste elementy raportu → ciche zamknięcie podatności); Spark na BA — 2×P2 obalone, 3×P3 przyjęte; Wonder FE — 3×P2 potwierdzone; Opus (zamiast Carbona) BE — P2 potwierdzone (spóźniony raport obrazu otwierał podatności i drugi e-mail), Opus a11y FE — P1 obalone (już naprawione w BE), P2 potwierdzone; Spark na FE-K3 — P1 potwierdzone (rzadki wyścig statusu), 2×P2 przyjęte.
+- Defekty po odbiorze: po wdrożeniu — identyfikatory GHSA renderowane z „×” zamiast „x” (Inter `calt`), znalezione na zrzutach, poprawione `46ae2fc`; kontrast przycisków `secondary` w jasnym motywie 2,98–3,11:1 — wada globalna presetu (92 przyciski panelu), zgłoszona właścicielowi.
+- Wymagane testy i dowody: BE 2107/2107 (0 pominiętych), unittest skryptu 45 OK, FE 1814/1814, lint, build; po wdrożeniu: migracja Script00019, `/health` 200, ingest bez klucza i ze złym kluczem 401, 24 zrzuty z atrapą API (6 szerokości × 2 motywy × 2 strony), 0 przewijania w poziomie, 0 błędów konsoli.
+- Uwagi do pakietu: równoległe wdrożenie FE i BE na runnerach `local` tego samego PC kończy się wyścigiem o poświadczenia `ghcr.io` — wdrażać po kolei. AXE w testach ma wyłączony kontrast, więc kontrast mierzyć na wdrożonej stronie.
