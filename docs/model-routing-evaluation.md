@@ -19310,3 +19310,39 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak do chwili wpisu.
 - Wymagane testy i dowody: `gh api …/runners` (4 runnery online, rozłączne etykiety), log „Set up job” z nazwą runnera, dwa zielone wdrożenia równoległe z CI, `/api/version` FE i BE z docelowym SHA, `DOCKER_CONFIG=… docker buildx version`.
 - Uwagi do pakietu: wszystkie runnery na tym PC (9 katalogów, 5 projektów) dzielą `~/.docker` z magazynem Docker Desktop — źródło wyścigu logowania do ghcr.io także w innych projektach (DTCode #3535); runnery innych projektów nie zostały zmienione.
+
+### MPLRT Bugi #3538 i #3539 — czerwone testy, obrazy spod pierwszego ekranu przez `@defer`, nagłówek `<picture>`, korekta paczki, recenzja z audytem SCSS (T, F1–F3, K-paczka, R1) — 2026-12-12
+- Archetyp: paczka 2 Bugów FE bez niezmiennika (QA-FAIL do PBI #3479): czerwony test Buga (T: T1, T1b, T2, T3 i wydzielony fałszywy IntersectionObserver), trzy rozłączne briefy łatki według wzorca `@defer (on viewport)` (F1 kafel galerii, F2 nagłówek i stopka, F3 siedem pozostałych komponentów), korekta paczki po odbiorze (K-paczka: zwykłe `<img>` w `@defer`), recenzja fali z audytem SCSS i zgodnością dokumentacji (R1). Dokumentacja (2 pliki) i drobne korekty po recenzji architekta (reguła 11). #3539 bez zmiany kodu — przyczyną była metoda testu z „Disable cache”.
+- Stawka: niska do średniej (lista high-stakes MPLRT pusta; ryzyko cichej regresji układu i paczki `main`).
+- Niepewność: średnia (SSR, hydracja i `@defer` w Vitest; wpływ odroczonych zależności na paczkę wyszedł dopiero przy buildzie).
+- Wykonawca (linia / model / native effort): T — `tester` Haiku 5.5 `xhigh`; F1, F2, F3, K-paczka — `wykonawca` Sonnet 5.5 `high` (trzy równolegle, rozłączne pliki).
+- Recenzent (linia / model / native effort): R1 — Muse Spark 1.3 contributor `max`, `-Access read`, host Windows, cały diff rodziny Claude (FE i dokumentacja) w jednym przebiegu.
+- Dopuszczone alternatywy: F1–F3 — Spark `max` (zapis); R1 — Codex Sol `high` `-Mode review` po resecie okna 5 h; Gemini wykluczone (A zablokowane do 22:51, B do 15.12).
+- Powód wyboru: czerwony test Buga zostaje u `tester`; łatki według jednego wzorca, jedna warstwa, Claude z dużym zapasem tygodnia przed resetem 13.12; recenzent spoza rodziny Claude.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (hook, ZIELONY, tydzień ok. 46 %, reset 13.12 04:00); Codex zablokowany oknem 5 h do 20:49; Muse znany (okno 0 %, tydzień 62 %); Gemini A i B zablokowane; 12.12, 19:20.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: T — 3 czerwone z właściwego powodu, T1b zielony (3 failed / 88 passed na 5 specach). F1 zatrzymał się słusznie na 3 starszych asercjach `loading` w specu kafla i za zgodą architekta zamienił je na asercje adresu. F1–F3 odebrane, ale odbiór fali wykrył +64,7 kB w `main`: `NgOptimizedImage` użyty tylko wewnątrz `@defer` kompilator zamienia na zależność odroczoną `import('@angular/common')`, która zatrzymuje w `main` cały `@angular/common`. K-paczka (zwykłe `img` z `decoding="async"` w 3 komponentach) — `main` +3,8 kB; reguła dopisana do `AGENTS.md`.
+- Rundy korekt: 1 (K-paczka) plus 4 drobne korekty architekta po R1; bez kontynuacji po progu kontekstu.
+- Czas do akceptacji: plan zatwierdzony 19:23, wdrożenie PRE 0.28.8 o 20:53 (ok. 1,5 h), pomiar PRE 21:05.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R1 — P0/P1/P2 0; P3 4/4 potwierdzone i poprawione przez architekta (próg Dojazdu 688,9 → 688,8, zdanie o logo stopki, test AXE stopki po wczytaniu logotypów, nieaktualny komentarz w specu nagłówka); 0 odrzuconych; werdykt poprawny, pewność 0,85.
+- Defekty po odbiorze: brak do przekazania testerowi.
+- Wymagane testy i dowody: `fala-odbior --pelny` — testy 429 plików, 4629/4629, build OK (lint/format: błędy wyłącznie w plikach równoległej sesji); lokalny SSR 360 × 560 — żaden obraz spod ekranu nie pobiera się bez przewijania, po przewinięciu wszystkie się wczytują (7 stron); `browser-check` 47/48 zrzutów Light i Dark; pomiar PRE po wdrożeniu — wszystkie 6 stron w progach (strona główna 751, Galeria 735, album 743, Sponsorzy 676, Dojazd 628, Wyniki 628 KB), LCP 1,8–2,0 s i 0,7–0,8 s, podgląd zdjęcia 0,05–0,26 s.
+- Uwagi do pakietu: brief z `@defer` musi mówić wprost, że `ngSrc` tylko wewnątrz `@defer` ciągnie `@angular/common` do `main` (teraz w `AGENTS.md`); budżet paczki sprawdzać w odbiorze fali buildem i `browser-stats.json`, nie tylko testami. Pomiar transferu robić w nowym kontekście bez „Disable cache” — ta opcja tworzyła oba zgłoszone objawy.
+
+### MPLRT Bugi #3538 i #3539 — QA Sphere: przegląd 21 przypadków, 5 nowych i 21 aktualizacji (generator, recenzja, K1) — 2026-12-12
+- Archetyp: QA Sphere (plik podglądu wg `qasphere-test-generator`); pomiary transferu, LCP i dociągania obrazów w DevTools, metoda bez „Disable cache”.
+- Stawka: niska.
+- Niepewność: średnia (kroki opisują zachowanie Chrome: zatrzymanie nagrywania Network, klatki „Capture screenshots”, Live metrics).
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 contributor `max`, `-Access write`, host Windows (generator 654 s, K1 733 s).
+- Recenzent (linia / model / native effort): Codex Sol 6.2 `high`, `-Access read` (428 s).
+- Dopuszczone alternatywy: Gemini 4 Neon `medium` (A zablokowane do 22:51, B do 15.12); `wykonawca` Sonnet tylko do odczytu.
+- Powód wyboru: stała linia autora QA Sphere; recenzent wg macierzy przy blokadzie Gemini, Codex z zapasem okna 5 h.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse znany; Codex znany (5 h 9 → 30 %, tydzień 48 → 52 %); Gemini A i B zablokowane; 12.12, 20:54–21:35.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wymagane korekty; lint 0 błędów, kodowanie poprawne.
+- Rundy korekt: 1 (K1, 17 decyzji) plus jedna zmiana architekta (`~` → „około” w MPL-944, bo serwer zapisuje `\~` i `verify` widział różnicę).
+- Czas do akceptacji: ok. 1 h 40 min od startu generatora do pełnego `verify`.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P0 0; P1 2/0 (A2 brał album z 8 zdjęciami, który wczytuje od razu pierwsze 6 kafli — przypadek padałby na poprawnej stronie; A1 odczytywał film później niż sumę, więc mógł zaliczyć stronę ponad limitem); P2 13/0 (m.in. brak LCP, brak grup obrazów poza galerią, granica 767/768 px, limity plików w KiB zamiast 1000 B, filtr ukrywający faviconę, blokada `/files/medium` po pobraniu z pamięci, `keep` ze starym adresem PRE); P3 1/1 (ścieżka „Capture screenshots” przyjęta; „dane logowania od Damiana” odrzucone — hasła nie trafiają do QA Sphere). Uwagi Codexa o ścieżce `pl.json` w briefie trafne.
+- Defekty po odbiorze: brak; pełne `verify` 26 pozycji, 0 różnic.
+- Wymagane testy i dowody: `qas.py lint --strict` 0/0, kontrola BOM i zepsutych znaków, rozmiary plików logo i logotypów sprawdzone na PRE przed zaostrzeniem limitów (19 806 B i 28 942 B), `verify --only A1`, pełne `verify`.
+- Uwagi do pakietu: brief generatora ma podawać reguły wczytywania od razu per sekcja (album z „Wybranymi kadrami” i bez nich), nie ogólne „obrazy spod pierwszego ekranu”; limity plików zawsze w bajtach; unikać `~` w treści przypadków (Markdown serwera).
