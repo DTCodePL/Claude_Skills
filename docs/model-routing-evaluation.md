@@ -19453,3 +19453,74 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak; pełne `verify` 12/12 i 9/9, 0 różnic.
 - Wymagane testy i dowody: `qas.py lint --strict` 0 błędów; `folders` → `push --limit 1` → `verify --only` → `push` → `update` → pełne `verify`; nowe seq 995–1007, aktualizacje 262, 320, 382, 387, 389, 66, 145, 671.
 - Uwagi do pakietu: brief generatora musi mówić wprost, że `updates[].args.steps` to kroki oryginału z dopiskiem, nie nowy przypadek; w warstwie Wyników `.highlight.selected` nie wskazuje bieżącego trafienia (pomiar przez listę odległości podświetleń); brief recenzji powinien wymieniać wyjątek komunikatu z zamknięciem.
+
+### Zebrani Bug #3559 — BE: trwale nieczytelna faktura zaległości daje alarm krytyczny (T1, T1-K, T1-K2, P1, P1-K, P1-K2, R1, bramka BE, Carbon BE) — 2026-12-13
+- Archetyp: Backend (lustro subskrypcji Stripe, klasyfikacja błędu odczytu) + testy xunit.
+- Stawka: wysoka; pliki niezmiennika / pliki briefu: P1 2 / 2 (`ArrearsInvoiceReadException.cs`, `SubscriptionStateMirror.cs`).
+- Niepewność: niska (decyzja właściciela (a) z góry w planie).
+- Wykonawca (linia / model / native effort): T1, T1-K, T1-K2 — Claude / `tester` Haiku 5.5 / `xhigh`; P1, P1-K, P1-K2 — Claude / `wykonawca-opus` Opus 5.5 / `xhigh`; SemVer — `mechanik` Haiku 5.5 / `low`.
+- Recenzent (linia / model / native effort): R1 — Muse / Wonder Full 1.0 / `max` (odczyt; plan: Neon `xhigh` w próbie G4, konto A zablokowane do 03:52); bramka — Codex / `gpt-6.2-sol` / `max`; dodatkowy — Gemini / 4 Carbon / `high` (po pushu, decyzja właściciela na bramie: „Teraz, bez czekania”).
+- Dopuszczone alternatywy: R1 — Sol `high`; Carbon — brak.
+- Powód wyboru: plik niezmiennika wyłącznie u Opusa; czerwony test Buga u testera; Wonder jako druga para recenzji plików niezmiennika przy zablokowanym Gemini A.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany (ZIELONY, tydzień 54–56 %, hook, 00:20–02:25); Codex znany (5 h 71 % → reset 01:52 → 0–26 %, tydzień 58–67 %, `[pule]`); Gemini A zablokowane do 03:52, B do 15.12 (wrapper); Muse znany.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: T1 czerwony z właściwego powodu (3 przypadki: Error zamiast Critical); P1 zielony na teście; R1 i bramka znalazły tylko P2/P3.
+- Rundy korekt: 2 (P1-K + T1-K po R1; P1-K2 treść alarmu + T1-K2 testy po bramce), testy przed łatką bez zmian między czerwienią a zielenią (sumy kontrolne).
+- Czas do akceptacji: od planu ok. 00:20 do pushu ok. 02:20 (z dwiema rundami korekt i pełnym zestawem BE dwa razy).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R1 — P2 2/0, P3 2/0; bramka — P2 1/2 (potwierdzone: 404 ceny pozycji faktury w instrukcji alarmu; obalone: surowy wyjątek w alarmie = wzorzec sprzed zmiany, dwa alarmy przy `subscription.deleted` = przyczyna i skutek), P3 2/1 (fałszywy: czytał stare drzewo Dokumentacji); Carbon (po pushu, 469 s, werdykt „poprawny” 0,95) — P0–P2 0, P3 2/0 (testy nie sprawdzały wyjątku i identyfikatora faktury w dzienniku; brak przypadku `StripeException` bez treści błędu) → drobna korekta architekta (reguła 11, 1 plik testów, +15/−1), BE `71acabc`; uwaga do briefu fałszywa (czytał drzewo główne Dokumentacji sprzed pushu, worktree już usunięty).
+- Defekty po odbiorze: brak (Carbon po wdrożeniu: tylko luki w testach, kod bez zmian).
+- Wymagane testy i dowody: filtr lustra 199/199; BE pełny 14330/0/2 (SQLEXPRESS, 18 min 33 s), build 0/0.
+- Uwagi do pakietu: przegląd zgodności (4c) znalazł w konfiguracji to, czego nie widziały recenzje kodu — Serilog bez `writeToProviders` nie przekazuje `LogCritical` do Sentry; trafiło do PBI #3571.
+
+### Zebrani Bug #3560 — FE: karta bez daty ważności bez „ważna do null/null” (M1, T2, P2, R-FE, browser-check) — 2026-12-13
+- Archetyp: Frontend (mapowanie widoku, dwa szablony, i18n) + specy Vitest.
+- Stawka: niska.
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): M1 — Claude / `mechanik` Haiku 5.5 / `low`; T2 — Claude / `tester` Haiku 5.5 / `xhigh`; P2 — Claude / `wykonawca` Sonnet 5.5 / `high`.
+- Recenzent (linia / model / native effort): R-FE — Muse / Spark 1.3 / `max` (odczyt; plan: Neon `medium`, konto A zablokowane).
+- Dopuszczone alternatywy: Sol `high` (okno Codexa na bramkę).
+- Powód wyboru: briefy przed resetem tygodnia Claude'a przy zapasie (tydzień 54 %, upływ 99 %).
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): jak we wpisie #3559.
+- Pewność decyzji: wysoka.
+- Wynik pierwszego podejścia: T2 czerwony z właściwego powodu (6 przypadków); P2 zielony 29/29; R-FE 0 znalezisk.
+- Rundy korekt: 0 (drobna korekta architekta: nazwa `describe` bez numeru Buga).
+- Czas do akceptacji: ok. 1 h do odbioru fali.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): brak.
+- Defekty po odbiorze: brak do chwili wpisu.
+- Wymagane testy i dowody: FE pełny — eslint, prettier, lint, build kod 0; `npm test` 9703/9706 (lustro DS = środowisko #3561; `logged-nav-drawer-leftover-mask` i AXE `qr-codes` niestabilne pod obciążeniem równoległym z pełnym BE, osobno 34/34); browser-check 4/4.
+
+### Zebrani Bugi #3559, #3560, #3562 — rewizje 5 dokumentów i przegląd zgodności (D1, D1-K, Faza 4c ×4) — 2026-12-13
+- Archetyp: Dokumentacja produktowa (rewizje dokumentów `zatwierdzony`; #3562 sam dokument).
+- Stawka: średnia.
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): D1 i D1-K — Muse / Spark 1.3 / `max` (`-Access write`, worktree od `origin/main`); poprawki INT, zmiany abonamentu i zdania zatwierdzenia — architekt (reguła 11).
+- Recenzent (linia / model / native effort): Faza 4c — Codex / `gpt-6.2-sol` / `high` (odczyt; plan: Neon `medium`, konto A zablokowane).
+- Dopuszczone alternatywy: `wykonawca` Sonnet `high`.
+- Powód wyboru: archetyp dokumentacji (reguła 8); Codex po bramce miał wolne okno 5 h.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): jak we wpisie #3559; przebieg 4c nr 2 padł na limicie okna 5 h Codexa przed resetem 01:52.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: D1 przyjęty z drobnymi korektami architekta; 4c zatrzymał się dwa razy słusznie (brief bez dwóch wyjątków zapisu; patch BE sprzed korekty testów) — brief mówi teraz, że rozstrzyga drzewo, nie patch.
+- Rundy korekt: 1 (D1-K dla `/kup`), plus poprawki architekta w INT po bramce i po 4c.
+- Czas do akceptacji: ok. 2,5 h (z bramą właściciela).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): 4c — 31 wierszy: 12 zgodnych, 19 rozbieżności potwierdzonych (#3559 6, #3560 1, #3562 12), 0 odrzuconych; jedna rozbieżność dotyczyła konfiguracji (Sentry) → PBI #3571.
+- Defekty po odbiorze: brak.
+- Wymagane testy i dowody: rewizje zatwierdzone na bramie 13.12; odnośniki `/kup` 47/47; `git diff --check` czysty; push przez worktree bez konfliktów (`origin/main` bez zmian od rana).
+- Uwagi do pakietu: brief 4c musi mówić, że patche są kopią, a rozstrzyga bieżące drzewo — inaczej każda korekta między przygotowaniem patcha a startem kończy się STOP-em.
+
+### Zebrani Bug #3560 — QA Sphere: 2 nowe przypadki i aktualizacja seq 2783 (Q1, Q1-K, Q1-K2, R-Q1, R-Q1 delta) — 2026-12-13
+- Archetyp: Testy manualne / QA Sphere (zmiana planu: plan zakładał brak przypadków, ale kartę bez daty da się ustawić SQL-em jak w seq 2782).
+- Stawka: niska.
+- Niepewność: średnia.
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 / `max` (host windows; dwie korekty).
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high` (odczyt ×2; Gemini A zablokowane).
+- Dopuszczone alternatywy: Neon `medium` po 03:52.
+- Powód wyboru: linia autora QA Sphere według skilla; recenzent innej rodziny dostępny od ręki.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): jak we wpisie #3559.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wymagane korekty (P1: kreator wraca po każdym przeładowaniu; data odnowienia na ekranie pochodzi od operatora, nie z bazy — także w istniejącym seq 2783).
+- Rundy korekt: 2 (Q1-K: 6 punktów; Q1-K2: 6 punktów po recenzji delty).
+- Czas do akceptacji: ok. 2 h do pełnego `verify` (z zatwierdzeniem właściciela).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R-Q1 — P1 2/0, P2 5/0, P3 0/1; delta — P2 4/0 (grupa „Następna płatność”, warunek danych operatora, kolizja numerów telefonu, powód pominięcia nakładki), P3 1/0.
+- Defekty po odbiorze: brak; pełne `verify` 3/3, 0 różnic.
+- Wymagane testy i dowody: `qas.py lint --strict` 0/0; `folders` → `push --limit 1` → `verify --only A1` → `push` → `update` → pełne `verify`; nowe seq 2789–2790, aktualizacja 2783.
+- Uwagi do pakietu: przypadki z kartą ustawianą SQL-em potrzebują jawnej kontroli dodatniej (najpierw ostrzeżenie widoczne), bo inaczej brak ostrzeżenia nic nie dowodzi.

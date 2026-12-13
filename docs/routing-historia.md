@@ -1223,6 +1223,12 @@ Odrzucone: Figma → Codex (pula Plus: jeden 8-minutowy research zjadł ok. 3 % 
 
 Plan pomiaru: co tydzień automatycznie hook SessionStart `~/.claude/bin/pomiar-tygodnia-hook.mjs` uruchamia `~/.claude/bin/pula-tygodnie.py` (pp per grupa: architekt, Sonnet bez Figmy, Sonnet z Figmą, Opus; tabele w `~/.claude/limity/pomiar-tygodnia/`; kod: Spark 1.3 `max`, `spark-20261202-121056-43084`, odbiór architekt) i rundy korekt per archetyp w rejestrze; porównanie z tygodniem 22–29.11 (102 pp: architekt 61, Sonnet bez Figmy 13, z Figmą 5, Opus 19).
 
+**Pomiar tygodnia 06–13.12 (13.12, `pula-tygodnie.py`, stawka Ultra 24,4 $/pp).** Razem 107,6 pp wobec 51 pp w bazie 22–29.11 i 50,6 pp w tygodniu 29.11–06.12:
+- architekt 77,3 pp (baza 30,5); głównie dwie paczki Bugów Zebrani prowadzone w jednej sesji (11 Bugów 3487–3543 i 4 Bugi 3559–3562; raporty tokenów: architekt 145 i 84,5 mln);
+- `wykonawca` bez Figmy 9,1 pp (131 przebiegów; baza 6,4), z Figmą 5,1 pp (57; baza 2,6), `wykonawca-opus` 10,2 pp (61; baza 9,6), `tester` 0,4 pp (74), `zwiadowca` 0,2 pp (90).
+
+Rundy korekt w rejestrze (wpisy z liczbą rund, linia pierwszego wykonawcy; 65 wpisów bez liczby pominiętych): 22.11–01.12 n = 98, średnio 0,54, pierwsze przejście 60/98; 02–13.12 n = 85, średnio 1,00, pierwsze przejście 25/85. Wzrost skupia się w Sparku `max` (0,53 → 1,06, 38 → 54 wpisy), który po regule `[powód]` z 2.12 przejął briefy bez Figmy od Sonneta (34 → 6 wpisów, 0,35 → 0,50). Opus 0,14 → 1,50 przy 7 i 4 wpisach, Neon 1,56 → 1,00 przy 9 i 3 wpisach. Pewność niska: po 2.12 przeważały paczki wysokiej stawki z bramką Sol `max`, która dokłada rundy, a liczba rund to pole tekstowe. Regułę `[powód]` dla Sonneta bez Figmy właściciel cofnął 10.12, więc pierwszy tydzień do porównania Sparka i Sonneta w briefach bez Figmy to 13–20.12.
+
 ## Konto Gemini B wraca — 2026-12-02
 
 Rano 2.12 konta B i C uznano za utracone; użytkowników `gemini2` i `gemini3` usunięto, wrapper zszedł do jednego konta. Po południu właściciel: „nie potrzebnie usunęliśmy”. Adres dawnego konta C wrócił jako **B** (WSL `gemini2`, tylko odczyt, bez MCP, `agy` 1.5.22); konto C nie istnieje. Właściciel widział na jednym z kont Hydrogen i Neon, ale `agy models` na B po zalogowaniu pokazał wyłącznie Hydrogen (`low`–`xhigh`).
