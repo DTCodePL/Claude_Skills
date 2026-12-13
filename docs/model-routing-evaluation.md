@@ -19596,3 +19596,39 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak; `verify` 72/72, 0 różnic.
 - Wymagane testy i dowody: `qas.py lint` 0 błędów; `folders` → `push --limit 1` → `verify --only A1` → `push` → `update` 0 → `retire` 0 → pełne `verify`; seq 2791–2862.
 - Uwagi do pakietu: pierwszy przebieg R-Q1b urwał się po 106 s bez raportu — brief recenzji musi wymagać raportu przed zakończeniem; brief R-Q1b miał niespójny licznik (62 w „Kontekście”, 72 w pliku) — liczby w briefie brać z pliku w chwili startu.
+
+### Zebrani Bug #3596 — cień kart po bezpośrednim wejściu (T1, F1, R-F1) — 2026-12-13
+- Archetyp: Bug FE test-first (style i tokeny presetu, bez niezmiennika).
+- Stawka: niska.
+- Niepewność: niska (przyczyna znana z recenzji #1726).
+- Wykonawca (linia / model / native effort): T1 — `tester` / Haiku 5.5 / `xhigh`; F1 — `mechanik` / Haiku 5.5 / `low` (gotowa treść, 9 plików); korekta testu po recenzji — architekt (reguła 11).
+- Recenzent (linia / model / native effort): Gemini / Neon / `medium` (konto A, odczyt).
+- Dopuszczone alternatywy: Spark `max` (wykonawca), Sol `high` (recenzja).
+- Powód wyboru: edycja z gotową treścią → mechanik; recenzja niskiej stawki innej rodziny na tanim stopniu Gemini.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany, ZIELONY 3 %; Gemini A znany (ok); Muse nieznany (`server_sent_no_usage`); hook 2026-12-13 ok. 13:00.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: F1 zatrzymał się na fałszywej przesłance (twierdził, że `{zebrani.card.shadow}` nie wskaże klucza `cardShadow`); obalona przykładem `{zebrani.readable.primary.color}` i wznowiona bez zmiany briefu.
+- Rundy korekt: 1 (wznowienie F1) + drobna korekta testu przez architekta.
+- Czas do akceptacji: ok. 45 min od czerwieni do pushu.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P2 1/0 (dwuprzebiegowy filtr komentarzy w teście), P3 2/0 (numer Buga i nieaktualne zdanie w komentarzach testu); kod produkcyjny i dokumentacja bez defektów.
+- Defekty po odbiorze: brak; PRE 1.30.1 — `box-shadow` karty logowania z `none` na wartość tokenu w Light i Dark.
+- Wymagane testy i dowody: SHA-256 testu przy czerwieni = przy zieleni; pełne FE (lint, prettier, build zielone; testy 10 055/10 057 — rozjazd CRLF w kopii skilla DS naprawiony, znany niestabilny test menu); pomiar przed/po na PRE i lokalnie, strona z `p-card` bez zmiany.
+- Uwagi do pakietu: tester czerwonego testu zostawił w komentarzach numer Buga i zdanie prawdziwe tylko przed łatką — brief testu musi zakazywać komentarzy opisujących stan sprzed poprawki; kopia skilla `zebrani-design` dostała CRLF w jednym pliku podczas #1726 (wartownik `design-system-mirror.spec.ts` to złapał).
+
+### Zebrani Bug #3596 — QA Sphere: 4 nowe przypadki (Q1, Q1-K, R-Q1) — 2026-12-13
+- Archetyp: Testy manualne / QA Sphere (publikacja bez podglądu — zgoda z góry).
+- Stawka: niska.
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 / `max` (Q1, Q1-K; host Windows).
+- Recenzent (linia / model / native effort): Gemini / Neon / `medium` (konto A, odczyt).
+- Dopuszczone alternatywy: Neon `medium` jako autor i Sol `high` jako recenzent przy limicie Muse.
+- Powód wyboru: linia autora QA Sphere według reguły 8; recenzent innej rodziny.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse nieznany przy starcie, potem odczyt `mint` bez limitu; Gemini A ok.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wymagane korekty (R-Q1: P1 1/0 — panel DevTools z boku zwęża stronę poniżej 992 px i chowa przełącznik motywu; P2 1/0 — `/kup/platnosc` osiągalna bez `ref`; P3 1/0 — ciemny motyw zostaje na wspólnym koncie demo).
+- Rundy korekt: 1 (Q1-K), poprawki sprawdzone wyrywkowo przez architekta bez ponownej recenzji.
+- Czas do akceptacji: ok. 25 min.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 1/0, P2 1/0, P3 1/0.
+- Defekty po odbiorze: brak; `verify` 4/4, 0 różnic; seq 2863–2866, folder 336; przegląd folderu 113: 6 × `keep`.
+- Wymagane testy i dowody: `qas.py lint` 0; `folders` → `push --limit 1` → `verify --only A1` → `push` → `update` 0 → `retire` 0 → pełne `verify`.
+- Uwagi do pakietu: brief generatora podał złą ścieżkę `pl.json` (`public/i18n` zamiast `src/assets/i18n`) i ślepą alternatywę „kreator” — Spark słusznie wybrał Pulpit; brief przypadków wizualnych z DevTools ma z góry wymagać dokowania panelu na dole.
