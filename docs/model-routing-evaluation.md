@@ -19524,3 +19524,75 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak; pełne `verify` 3/3, 0 różnic.
 - Wymagane testy i dowody: `qas.py lint --strict` 0/0; `folders` → `push --limit 1` → `verify --only A1` → `push` → `update` → pełne `verify`; nowe seq 2789–2790, aktualizacja 2783.
 - Uwagi do pakietu: przypadki z kartą ustawianą SQL-em potrzebują jawnej kontroli dodatniej (najpierw ostrzeżenie widoczne), bo inaczej brak ostrzeżenia nic nie dowodzi.
+
+### Zebrani Feature #1726 (PBI #1727–#1730, Bug #2304) — FE: Pulpit administratora, trzy pasma, pasek krytyczny, wykresy Chart.js (F1, I1, F2a, F2b, F3, F4, FE-K1–K5b, M1, R-FE1, R-FE2, R-FE3, audyt SCSS, R-K) — 2026-12-13
+- Archetyp: Ekran z Figmy bez niezmiennika (FE, nowy obszar z wykresami); stawka feature'a średnia (odczyty dla administratora), bez Carbona i bramki Sol.
+- Stawka: średnia.
+- Niepewność: średnia (pierwsza biblioteka wykresów w projekcie, SSR + motywy).
+- Wykonawca (linia / model / native effort): `wykonawca` / Sonnet 5.5 / `high` — F1, I1, F2a, F2b, F3, F4 i korekty FE-K1–K5b; `mechanik` / Haiku 5.5 / `low` — M1 (przemianowania); drobne korekty — architekt (reguła 11).
+- Recenzent (linia / model / native effort): R-FE1 — Muse / Spark 1.3 / `max` (plan: Neon `medium`, Gemini A zablokowane do 03:52); R-FE2 i R-K — Gemini / Neon / `high` (konto A, odczyt); R-FE3 i audyt SCSS — Muse / Spark 1.3 / `max` (odczyt).
+- Dopuszczone alternatywy: Neon `high` (wykonawca po potwierdzeniu Figmy), Sol `high` (recenzja).
+- Powód wyboru: pula Claude'a pewna po resecie tygodnia 04:00, Figma MCP w sesji; recenzje w innych rodzinach według dostępności z `[pule]`.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany ZIELONY (hook, 02:55); Codex znany 5 h 28 % / tydzień 67 %; Muse nieznany; Gemini A zablokowane do 03:52, B do 15.12.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wymagane korekty — p-chart w PrimeNG 22.1 okazał się `@deprecated` (F3 słusznie wstrzymał, dalej własny `AdminChart` na Chart.js 4.6.3); F3 oddany z przekazaniem po progu kontekstu (322 tys.); wykresy nie rysowały się w przeglądarce (zrzut w trakcie animacji wejścia → `animation: false`); `vi.mock('chart.js')` niestabilny przy `isolate: false` → fabryka wykresu przez DI.
+- Rundy korekt: 3 (FE-K1/K2 po R-FE2; FE-K3/K4 po odbiorze i audycie SCSS; FE-K5a/K5b po browser-check i 4c).
+- Czas do akceptacji: ok. 2,5 h od F1 do zielonego pełnego odbioru FE i browser-check bc2.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R-FE1 — P1 1/0, P2 3/1 (scenariusz A fragmentu obalony), P3 1/1; R-FE2 — P1 3/0, P2 3/0, P3 3/0; R-FE3 — 17/18 poprawek potwierdzonych, P2 0/1, P3 2/0; audyt SCSS — 21/21 plików, wszystkie uwagi przyjęte (FE-K4); R-K (FE+BE) — P2 1/0 (`--p-card-shadow` poza `p-card`, potwierdzone w przeglądarce), P3 3/0.
+- Defekty po odbiorze: brak do chwili wpisu; zastany defekt poza zadaniem (`--p-card-shadow` poza `p-card` w 7 plikach) zgłoszony jako propozycja Buga.
+- Wymagane testy i dowody: pełny odbiór FE `--pelny` (295 plików, 373 s) zielony; build 959,33 kB bez ostrzeżeń budżetu; browser-check 28/28 + 4/4 (macierz 2×2, console 0, net 0); kontrast wykresów i miernika odczytany w przeglądarce.
+- Uwagi do pakietu: zrzut wykresu Chart.js trzeba robić po animacji wejścia albo z wyłączoną animacją; przy `isolate: false` nie mockować modułów zewnętrznych w specach, tylko wstrzykiwać fabrykę; przed planem sprawdzić `@deprecated` komponentu biblioteki w zainstalowanej wersji.
+
+### Zebrani Feature #1726 (PBI #1727–#1730, Bug #2304) — BE: kalkulator salda SMS, dzienne liczby Pulpitu, 4 endpointy, 10 sygnałów (T1, B1, B1-K, B3, B3-K, B2, B2-C1, B2-C2, B2-K, BE-K, R-B1, R-B3, R-B2) — 2026-12-13
+- Archetyp: BE slice bez niezmiennika (odczyty, cykl w tle, nowe tabele bez przekształcania danych) + czerwony test Buga.
+- Stawka: średnia.
+- Niepewność: średnia (strefa czasowa operatora, DST, doładowania w serii odczytów).
+- Wykonawca (linia / model / native effort): T1 — `tester` / Haiku 5.5 / `xhigh`; B1, B3, B2 i korekty — `wykonawca` / Sonnet 5.5 / `high` (jeden BE z dotnet naraz: T1 → B1 → B3 → B2).
+- Recenzent (linia / model / native effort): R-B1, R-B3, R-B2 — Codex / `gpt-6.2-sol` / `high` (odczyt, migawki plików w `_robocze`); delta korekt w R-K — Gemini / Neon / `high`.
+- Dopuszczone alternatywy: Spark `max` (wykonawca), Neon `high` (recenzja przy ostrzeżeniu `[pule]`).
+- Powód wyboru: pula Claude'a pewna; Sol bez bramki w tym feature'ze miał zapas tygodnia.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): jak we wpisie FE; Codex po ostatnim przebiegu 5 h 75 % / tydzień 74 %.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: T1 czerwony z braku typów (16 błędów kompilacji), po B1 zielony bez zmian pliku (SHA bez zmian); B3 i B2 oddane z przekazaniem po progu kontekstu (B2 316 tys.) → B3-K, B2-C1, B2-C2 — błąd podziału: B2 łączył 10 zapytań sygnałów, pigułki, endpoint i fixture; BE-K słusznie zatrzymał się (kolumna „ostatniej zmiany” zaległości nie istnieje) → decyzja architekta.
+- Rundy korekt: 3 (B1-K po R-B1; korekty R-B3 w B2-C1; B2-K po R-B2) plus BE-K po 4c (pigułka Poczty, `since` zaległości).
+- Czas do akceptacji: ok. 2,5 h od T1 do pełnego zestawu BE przed bramą.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R-B1 — P1 6/2 (obalone: token do Dappera — luka wrappera projektu; odczyt świeższy niż `now`), P2 1/0 (poprawka architekta), P3 1/0; R-B3 — 4/8 (obalone m.in. MRR po końcu okresu, wyścig dwóch instancji, N+1 w cyklu godzinowym, `RunCycleAsync` bez async — wzorzec projektu); R-B2 — 4/4 (obalone: zmiana stanu o północy, seria > 30 dób, górna granica okien, RECOMPILE).
+- Defekty po odbiorze: brak do chwili wpisu.
+- Wymagane testy i dowody: pełny zestaw BE z SQL przed bramą 14571/0/2 (912 s); `EndpointAuthorizationTests`, 401/403 endpointów; PRE `/api/version` = 1.31.0 i SHA commitu.
+- Uwagi do pakietu: brief z kilkoma zapytaniami SQL i fixture dzielić na dwa (logika + testy SQL/API) od razu w planie; pełny zestaw BE uruchomiony raz po B2 zamiast po każdej fali — świadome odstępstwo, żeby nie blokować jedynego dotnet; Sol obala dużo P1 opartych na „obronie przed stanem niemożliwym” — brief recenzenta powinien cytować zasadę „kod dla człowieka”.
+
+### Zebrani Feature #1726 — dokumentacja: rewizje 8 dokumentów, nowy AT-PULPIT, przegląd zgodności (D1, D1-K, D2, D3, 4c A+B, 4c-delta) — 2026-12-13
+- Archetyp: Dokumentacja produktowa (rewizje `zatwierdzony` zatwierdzone z góry w planie).
+- Stawka: średnia.
+- Niepewność: średnia.
+- Wykonawca (linia / model / native effort): D1 i D1-K — `wykonawca` / Sonnet 5.5 / `high` (plan: Neon `high`, Gemini A zablokowane przy starcie fali); D2 i D3 — Gemini / Neon / `high` (konto A, zapis); poprawki po 4c — architekt.
+- Recenzent (linia / model / native effort): R-D1 i 4c grupa A — Codex / `gpt-6.2-sol` / `high`; 4c grupa B i 4c-delta — Muse / Spark 1.3 / `max` (4c-delta zamiast Sola: okno 5 h Codexa 77 %).
+- Dopuszczone alternatywy: Spark `max` (wykonawca), Neon `medium` (4c).
+- Powód wyboru: dostępność w chwili startu; recenzent zawsze innej rodziny niż autor danej części.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): jak we wpisie FE.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wymagane korekty — dwie przesłanki planu błędne i słusznie zgłoszone (KO ponawiania Stripe zbędna, bo INT-PLATNOSCI-CYKLICZNE ma politykę; `p-chart` przestarzały); 4c grupa A raz zatrzymała się słusznie (brak danych w briefie) i ruszyła ponownie.
+- Rundy korekt: 3 (D1-K po R-D1, D2 domknięcie dziennika, D3 po 4c) plus jeden wiersz po 4c-delta.
+- Czas do akceptacji: ok. 2,5 h (tor poboczny przez wszystkie fale).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R-D1 — P1 6/0, P2 8/0; 4c-delta — 49/50 zgodnych, 1 rozbieżność poprawiona; dziennik rozbieżności zamknięty.
+- Defekty po odbiorze: brak.
+- Wymagane testy i dowody: push Dokumentacji z rebase (konflikt w jednym pliku rozwiązany: obie rewizje z 13.12 zostały); lustro DS i kopia skilla zsynchronizowane, `ds:zip` drugi przebieg 0.
+- Uwagi do pakietu: nowy dokument AT dostaje status `do-weryfikacji` mimo zgody na rewizje — zgoda z góry obejmuje rewizje istniejących, nie nowe dokumenty.
+
+### Zebrani Feature #1726 — QA Sphere: 72 nowe przypadki w 5 folderach (Q1, Q1-K, Q1-K2, R-Q1, R-Q1b ×2) — 2026-12-13
+- Archetyp: Testy manualne / QA Sphere (publikacja bez podglądu — zgoda z góry).
+- Stawka: średnia.
+- Niepewność: średnia (stany danych wymagające przygotowania przez zespół).
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 / `max` (Q1, Q1-K); Spark 1.3 / `high` (Q1-K2, korekta z gotową treścią).
+- Recenzent (linia / model / native effort): Gemini / Neon / `medium` (konto A, odczyt; R-Q1, R-Q1b ×2).
+- Dopuszczone alternatywy: Sol `high` (recenzja przy blokadzie A).
+- Powód wyboru: linia autora QA Sphere według reguły 8; recenzent innej rodziny.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse bez limitu w przebiegach; Gemini A po 03:52 bez 429.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wymagane korekty (R-Q1: 2×P0, 2×P1, 3×P2 + 9 luk pokrycia).
+- Rundy korekt: 2 (Q1-K: 62 → 72 przypadki; Q1-K2: A26 i A34).
+- Czas do akceptacji: ok. 1,5 h do pełnego `verify`.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R-Q1 — P0 2/0, P1 2/0, P2 3/0; R-Q1b(2) — P1 2/0; uwaga autora o średniej zużycia obalona względem kodu.
+- Defekty po odbiorze: brak; `verify` 72/72, 0 różnic.
+- Wymagane testy i dowody: `qas.py lint` 0 błędów; `folders` → `push --limit 1` → `verify --only A1` → `push` → `update` 0 → `retire` 0 → pełne `verify`; seq 2791–2862.
+- Uwagi do pakietu: pierwszy przebieg R-Q1b urwał się po 106 s bez raportu — brief recenzji musi wymagać raportu przed zakończeniem; brief R-Q1b miał niespójny licznik (62 w „Kontekście”, 72 w pliku) — liczby w briefie brać z pliku w chwili startu.
