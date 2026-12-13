@@ -19632,3 +19632,39 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak; `verify` 4/4, 0 różnic; seq 2863–2866, folder 336; przegląd folderu 113: 6 × `keep`.
 - Wymagane testy i dowody: `qas.py lint` 0; `folders` → `push --limit 1` → `verify --only A1` → `push` → `update` 0 → `retire` 0 → pełne `verify`.
 - Uwagi do pakietu: brief generatora podał złą ścieżkę `pl.json` (`public/i18n` zamiast `src/assets/i18n`) i ślepą alternatywę „kreator” — Spark słusznie wybrał Pulpit; brief przypadków wizualnych z DevTools ma z góry wymagać dokowania panelu na dole.
+
+### Zebrani PBI #3599 — BE: sygnał życia cyklu wystawiania faktur i pigułka Fakturowni, rewizje 3 dokumentów (B1, B1-K, R1, D) — 2026-12-13
+- Archetyp: BE — mała zmiana przekrojowa (cykl w tle + zapytanie Pulpitu + DBML) obok pliku niezmiennika „wystawienie dokładnie raz” z wąską granicą edycji (konstruktor i zapis po przebiegu); dokumentacja architekta.
+- Stawka: średnia (granica w pliku niezmiennika pilnowana diffem i recenzją; logika wystawiania nietknięta).
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): Claude / `wykonawca` Sonnet 5.5 / `high` (B1, B1-K wznowieniem tego samego agenta); dokumentacja — architekt (reguła 11).
+- Recenzent (linia / model / native effort): Codex / `gpt-6.2-sol` / `high` (`-Mode exec -Access read`, kod + zgodność dokumentacji w jednym przebiegu).
+- Dopuszczone alternatywy: Spark 1.3 `max` lub Neon `medium` jako wykonawca; Neon `high` jako recenzent.
+- Powód wyboru: briefy BE #1726 przyjęte na tej linii; recenzent innej rodziny z zapasem okna 5 h.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany ZIELONY 4 % tygodnia (hook, 14:20); Codex znany 5 h 0 %, tydzień 75 % (`[pule]`, 14:20).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wymagane korekty (R1: 0 P0/P1; P2 kod 2/1 — wyłączona integracja zostawiała „Działa” do 15 min, przyjęte; brak `CancellationToken` w Dapperze, odrzucone jako istniejące ograniczenie warstwy; P3 kod 4/0; P2 dok. 2/0; P3 dok. 3/1).
+- Rundy korekt: 1 (B1-K: sprawdzanie `Enabled`, test regresji położenia zapisu, stabilna asercja zegara, komentarze testów, nota DBML); dokumentacja poprawiona przez architekta; bez ponownej recenzji (poprawki w miejscach wskazanych).
+- Czas do akceptacji: ok. 75 min od startu B1 do pełnego zestawu po korekcie.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P2 4/1, P3 7/1.
+- Defekty po odbiorze: brak; pełny `dotnet test` 14 587/14 589 (2 pominięte), werdykt `fala-odbior` OK; BE 1.32.0 (`63c9fa2`), Dokumentacja `e2a09889`.
+- Wymagane testy i dowody: `git diff` granicy `InvoiceIssuingCycle.cs` (konstruktor, stała, komentarz klasy, zapis po przebiegu); 16 kluczy DBML = `HeartbeatKeys`; filtr klas briefu 224 → 99 po korekcie; pełny zestaw raz po korekcie.
+- Uwagi do pakietu: brief zakładał `ZEBRANI_TEST_SQLSERVER` w środowisku wykonawcy — nie było jej, wykonawca ustawił ją sam; brief korekty nie przewidział, że host testów API ma `Fakturownia:Enabled = false` (zmiana oczekiwań w całej klasie API); pierwszy `fala-odbior` padł na braku `--pakiet` (BE wymaga pliku pakietu tak jak FE).
+
+### Zebrani PBI #3599 — QA Sphere: 4 nowe przypadki, 4 aktualizacje w folderze 331 (Q1, Q1-K, R-Q1) — 2026-12-13
+- Archetyp: Testy manualne / QA Sphere (publikacja bez podglądu — zgoda z góry).
+- Stawka: niska.
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 / `max` (Q1, Q1-K; host Windows).
+- Recenzent (linia / model / native effort): Gemini / Neon / `medium` (konto A, odczyt).
+- Dopuszczone alternatywy: Neon `medium` jako autor i Sol `high` jako recenzent.
+- Powód wyboru: linia autora QA Sphere według reguły 8; recenzent innej rodziny.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse znany 66 % tygodnia (`[pule]`, 14:20); Gemini A ok, B zablokowane do 15.12.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wymagane korekty (R-Q1: P1 1/0 — przy pustej kolejce cykl nie woła Fakturowni, więc „odmowa uwierzytelnienia” nie daje „Brak danych”; P2 1/0 — wszystkie nowe `low`; P3 2/0).
+- Rundy korekt: 1 (Q1-K, razem ze zmianą zachowania „wyłączona integracja = brak danych od razu” z recenzji kodu); F1 i F3 sprawdzone wyrywkowo przez architekta.
+- Czas do akceptacji: ok. 30 min.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P1 1/0, P2 1/0, P3 2/0.
+- Defekty po odbiorze: brak; `verify` 8/8, 0 różnic; seq 2867–2870 (folder 337), aktualizacje 2799, 2800, 2803, 2818; przegląd folderu 331: 33 × `keep`.
+- Wymagane testy i dowody: `qas.py lint` 0; `folders` → `push --limit 1` → `verify --only F1` → `push` → `update` → pełne `verify`.
+- Uwagi do pakietu: brief generatora sugerował mechanizm „wystawianie wstrzymane”, którego na pre-prod nie da się przygotować — brief przypadków stanów cyklu w tle ma podawać osiągalny mechanizm (token, kolejka, flaga i ponowne wdrożenie); generator ruszył przed zakończeniem BE i przyjął specyfikację z briefu — zgodną z kodem.
