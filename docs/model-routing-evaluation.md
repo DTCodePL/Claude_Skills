@@ -19668,3 +19668,76 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak; `verify` 8/8, 0 różnic; seq 2867–2870 (folder 337), aktualizacje 2799, 2800, 2803, 2818; przegląd folderu 331: 33 × `keep`.
 - Wymagane testy i dowody: `qas.py lint` 0; `folders` → `push --limit 1` → `verify --only F1` → `push` → `update` → pełne `verify`.
 - Uwagi do pakietu: brief generatora sugerował mechanizm „wystawianie wstrzymane”, którego na pre-prod nie da się przygotować — brief przypadków stanów cyklu w tle ma podawać osiągalny mechanizm (token, kolejka, flaga i ponowne wdrożenie); generator ruszył przed zakończeniem BE i przyjął specyfikację z briefu — zgodną z kodem.
+
+### Zebrani PBI #3581 — BE+DB: alarmy e-mail salda bramki SMS, tabela stanu alarmu, 3 szablony (S1, S1-K, R-S1, D-S) — 2026-12-13
+- Archetyp: BE slice bez niezmiennika (cykl w tle + szablony + skrypt DbUp) w osobnym worktree, równolegle z torem wysokiej stawki #3580.
+- Stawka: średnia.
+- Niepewność: niska (zatwierdzone brzmienia WP, reguła RB; decyzja właściciela o wstrzymaniu przy braku danych zebrana w planie).
+- Wykonawca (linia / model / native effort): Claude / `wykonawca` Sonnet 5.5 / `high` (S1, S1-K).
+- Recenzent (linia / model / native effort): Gemini / Neon / `high` (konto A, odczyt; kod + dokumentacja + Faza 4c).
+- Dopuszczone alternatywy: Spark 1.3 `max` (Windows, zapis), Neon `high` jako wykonawca; recenzent Spark `max`.
+- Powód wyboru: przyjęte briefy BE Sonneta w #1726 i #3599; Codex zarezerwowany na bramkę #3580.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany ZIELONY 4 % (hook, 15:40); Gemini A ok, B zablokowane do 15.12.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wymagane korekty (R-S1: 3 × P2 + 3 × P3 potwierdzone, 0 × P0/P1).
+- Rundy korekt: 1 (S1-K u autora); P3 dokumentacji poprawione przez architekta.
+- Czas do akceptacji: ok. 2 h (w tym pełny zestaw BE ok. 16 min przed bramą).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P2 3/0, P3 3/0.
+- Defekty po odbiorze: brak; pełny zestaw przed bramą zielony; BE `addd9b4` + `99f9fef` (1.33.0), PRE potwierdzone `/api/version`.
+- Wymagane testy i dowody: build 0/0, filtr klas briefu 1431/1431, `fala-odbior --pelny` z `ZEBRANI_TEST_SQLSERVER`.
+- Uwagi do pakietu: worktree BE pozwolił prowadzić dwa tory BE naraz bez kolizji buildów; `fala-odbior` wymaga `export ZEBRANI_TEST_SQLSERVER` w tym samym poleceniu.
+
+### Zebrani PBI #3581 — QA Sphere: 18 nowych przypadków w folderze 338 (Q-S, Q-S-K ×2, R-Q-S) — 2026-12-13
+- Archetyp: Testy manualne / QA Sphere (publikacja bez podglądu — zgoda z góry).
+- Stawka: niska.
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): Muse / Spark 1.3 / `max` (host Windows).
+- Recenzent (linia / model / native effort): Gemini / Neon / `medium` (konto A, odczyt).
+- Dopuszczone alternatywy: Neon `medium` jako autor i Sol `high` jako recenzent.
+- Powód wyboru: linia autora QA Sphere według reguły 8; recenzent innej rodziny.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse znany (`[pule]`, 17:10); Gemini A ok.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wymagane korekty (R-Q-S: 0 × P0/P1, 3 × P2 + 2 × P3 przyjęte).
+- Rundy korekt: 2 (recenzja Neona; warunki pre-prod — `SMS_FIXED_VERIFICATION_CODE`).
+- Czas do akceptacji: ok. 45 min.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): P2 3/0, P3 2/0.
+- Defekty po odbiorze: brak; ZEB-2871–2890, `verify` 20/20 bez różnic.
+- Wymagane testy i dowody: `qas.py lint` 0; `folders` → `push --limit 1` → `verify --only` → `push` → pełne `verify`.
+- Uwagi do pakietu: brief przypadków stanów zależnych od bramki SMS ma podawać mechanizm osiągalny na pre-prod (próg w `AppConfig`, token, stała kodu weryfikacji).
+
+### Zebrani PBI #3580 — BE: ponawianie zdarzeń Stripe, stan „wyczerpane ponowienia”, Script000042 (O1, O1-K, O2, O2-K, C-K, G-K-A, G-K-B, G-K-C, G-K-D, R-O1, R-O2, R-C, bramka Sol, R-GK) — 2026-12-13
+- Archetyp: pliki niezmiennika płatności Stripe (repozytorium zdarzeń, cykl ponawiania, handler webhooka, procesory zdarzeń, skrypt danych); wysoka stawka.
+- Stawka: wysoka.
+- Niepewność: średnia (procesory niezaprojektowane pod ponowne przekazanie; tabela bezpieczeństwa procesorów jako pierwszy krok O1).
+- Wykonawca (linia / model / native effort): Claude / `wykonawca-opus` Opus 5.5 / `xhigh` (wszystkie briefy; C2 nierozstrzygnięte, ramię Opusa).
+- Recenzent (linia / model / native effort): R-O1 Gemini Neon `xhigh` (G4); R-O2 Gemini Neon `xhigh` (G4, przekwalifikowane z Wonder Full `max` — limit Wondera 10/10 do 14.12); recenzent dodatkowy Gemini Carbon `high`; bramka Codex `gpt-6.2-sol` `max`; recenzja poprawek po bramce Codex Sol `high` (`-Mode review`).
+- Dopuszczone alternatywy: wykonawca brak; R-O2 Wonder Full `max` (zablokowany limitem); bramka bez alternatywy (czekanie).
+- Powód wyboru: twarda bramka płatności; G4 naprzemiennie (ostatnia recenzja plików niezmiennika była Wondera, więc R-O1 Neon; R-O2 miał być Wonderem).
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany ZIELONY 4–9 % (hook, 15:40–21:30); Codex znany okno 7–16 %, tydzień 76–81 % (`[pule]`); Muse Wonder zablokowany limitem wrappera (19:00); Gemini A ok.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: wymagane korekty w każdej recenzji (R-O1: 1 × P1 + kilka P2/P3; R-O2: 1 × P1 + 2 × P2 + 3 × P3; Carbon i bramka — znaleziska poprawione w C-K i G-K-A/B/C).
+- Rundy korekt: O1-K, O2-K, C-K, G-K-A, G-K-B, G-K-C, G-K-D (7 przebiegów korekt po 2 przebiegach implementacji); G-K-D z kontynuacją przez `SendMessage` (jedna zmiana tekstu alarmu).
+- Czas do akceptacji: ok. 5,5 h od startu O1 do pushu (15:45–21:45).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): bramka Sol `max`: G1a, G1b, G6, G7, G9, G10 potwierdzone; G2, G3, G4 jako znane ograniczenia w dokumentacji; G5 i G8 obalone (G8 przez RB zwrotów, rew. 2026-10-22 pkt 1). R-GK: 0 × P0/P1, 2 × P2 (1 poprawione w dokumentacji, 1 znane ograniczenie), 4 × P3 (3 do G-K-D, 1 w dokumentacji); P2 o `PaymentProviderCalls.LogFailure` — istniejący wzorzec, poza zakresem.
+- Defekty po odbiorze: brak; pełny zestaw po poprawkach bramki 14 782/14 784 (2 pominięte), po G-K-D filtr dotkniętych klas 1341/1341; BE `54b6dbb` + `fe21e1d` + `9c2e4f6` (1.34.0); PRE: pigułka Stripe „Awaria” i karta z 4 zdarzeniami oznaczonymi przez Script000042.
+- Wymagane testy i dowody: build `-warnaserror`; filtry klas briefu; mutacje w każdym briefie (przywrócenie pliku bajt w bajt); `fala-odbior --pelny` po O2, O2-K, rebase i poprawkach bramki; odczyt Pulpitu PRE przez browser-check.
+- Uwagi do pakietu: (1) wykonawca G-K-B pracował w worktree, a diff przeniesiono przez `git diff --cached --binary` + `git apply`; (2) mutacja z `Copy-Item` zachowuje znacznik czasu pliku, więc build przyrostowy po przywróceniu zostawia zmutowane binaria — po mutacjach `dotnet build --no-incremental`; (3) recenzja poprawek po bramce zatrzymała się na błędnej liczbie plików w briefie — brief recenzji ma liczyć pliki z `git status`, nie z pamięci; (4) luka sprzed PBI: zwrot dopłaty sprawdza tylko procesor zdarzenia, nie cykl uzgadniający ani ręczne domknięcia — rekomendacja osobnego Buga.
+
+### Zebrani PBI #3580 — dokumentacja i QA Sphere: rewizje INT, UI-DASHBOARD, AT-PULPIT; 11 nowych przypadków w folderze 339 (D-P, R-DP + 4c, Q-P, Q-P-K, R-Q-P, R-Q-P-2) — 2026-12-13
+- Archetyp: dokumentacja (architekt, reguła 11) i Testy manualne / QA Sphere.
+- Stawka: średnia (dokumentacja zachowania płatności) / niska (QA Sphere).
+- Niepewność: niska.
+- Wykonawca (linia / model / native effort): dokumentacja — architekt Opus `xhigh`; QA Sphere — Muse / Spark 1.3 / `max` (Windows).
+- Recenzent (linia / model / native effort): Gemini / Neon / `medium` (konto A, odczyt) — R-DP z Fazą 4c, R-Q-P i ponowna R-Q-P-2.
+- Dopuszczone alternatywy: Spark `max` jako recenzent dokumentacji; Neon `medium` autor + Sol `high` recenzent QA Sphere.
+- Powód wyboru: recenzent innej rodziny niż autor; Codex zarezerwowany na bramkę.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Gemini A ok (21:09–21:26), B zablokowane; Muse znany (`[pule]`).
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: dokumentacja — R-DP: P1 1/0, P2 potwierdzone; QA Sphere — R-Q-P „do poprawy”: P1 1/0 (zdarzenie syntetyczne nie pojawia się w panelu Stripe), P2 2/0, P3 3/0.
+- Rundy korekt: dokumentacja — 1 + delty po Carbonie, bramce i R-GK (architekt); QA Sphere — 1 (Spark) + 1 drobna (architekt, P3 z R-Q-P-2).
+- Czas do akceptacji: QA Sphere ok. 25 min od korekty do publikacji.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R-Q-P: P1 1/0, P2 2/0, P3 3/0; R-Q-P-2: P3 1/0, werdykt poprawny 0,95.
+- Defekty po odbiorze: brak; Dokumentacja `9b2c935e`; ZEB-2891–2901 + aktualizacja ZEB-2802, `verify` 12/12 bez różnic.
+- Wymagane testy i dowody: `qas.py lint` 0; pełna sekwencja `folders` → `push --limit 1` → `verify --only R1` → `push` → `update` → `verify`.
+- Uwagi do pakietu: domyślny `stripe trigger checkout.session.completed` tworzy sesję jednorazową bez subskrypcji — przypadki zakupu wymagają prawdziwej opłaconej sesji w trybie subskrypcji; zdarzenie syntetyczne podpisane sekretem webhooka nie istnieje w panelu Stripe.
+- Koszt obu PBI (wspólny marker, `token-report.py`): 328 mln tokenów — Claude 252 mln (Opus 233 mln: sesja architekta i `wykonawca-opus`; Sonnet 18,5 mln), Gemini 33,7 mln (Carbon `high` 13,2 mln, Neon `xhigh` 10,2 mln, `medium` 7,5 mln, `high` 2,8 mln), Muse Spark 30,1 mln, Codex Sol 12,6 mln.
