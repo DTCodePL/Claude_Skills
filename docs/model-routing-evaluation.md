@@ -19741,3 +19741,39 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Wymagane testy i dowody: `qas.py lint` 0; pełna sekwencja `folders` → `push --limit 1` → `verify --only R1` → `push` → `update` → `verify`.
 - Uwagi do pakietu: domyślny `stripe trigger checkout.session.completed` tworzy sesję jednorazową bez subskrypcji — przypadki zakupu wymagają prawdziwej opłaconej sesji w trybie subskrypcji; zdarzenie syntetyczne podpisane sekretem webhooka nie istnieje w panelu Stripe.
 - Koszt obu PBI (wspólny marker, `token-report.py`): 328 mln tokenów — Claude 252 mln (Opus 233 mln: sesja architekta i `wykonawca-opus`; Sonnet 18,5 mln), Gemini 33,7 mln (Carbon `high` 13,2 mln, Neon `xhigh` 10,2 mln, `medium` 7,5 mln, `high` 2,8 mln), Muse Spark 30,1 mln, Codex Sol 12,6 mln.
+
+### MPLRT Bugi #3578, #3579, #3594, #3595 — FE: galeria publiczna i panel, fokus okien, układ arkusza na telefonie (T1, B1, D1, P1, P1-K, A1, W, P2, P2-K, A2, R1, R2, Z1) — 2026-12-14
+- Archetyp: paczka 4 Bugów FE bez niezmiennika: czerwone testy (T1), pomiary BEFORE/AFTER w przeglądarce (B1, A1, A2), warianty wyglądu na żywej aplikacji (W), dokumentacja (D1), łatka (P1) i układ arkusza po decyzji właściciela (P2), recenzje (R1, R2), przegląd zgodności dokumentacji (Z1).
+- Stawka: niska (lista high-stakes MPLRT pusta; bez bramki Sol i Carbon).
+- Niepewność: średnia (#3594 zależał od wewnętrznej budowy pułapki fokusu PrimeNG; #3595 okazał się nadmiarem 66 px, nie 4 px).
+- Wykonawca (linia / model / native effort): T1 — `tester` / Haiku 5.5 / `xhigh`; P1, P2 i korekty — `wykonawca` / Sonnet 5.5 / `high`; B1, A1, A2, W — Muse / Spark 1.3 contributor / `high` (`pwcli`, WSL); D1 — Muse / Spark 1.3 contributor / `max`; drobne korekty (scalenie importów, zdanie UI-GALERIA, wariant 1 w rewizji) — architekt (reguła 11).
+- Recenzent (linia / model / native effort): R1, R2, Z1 — Gemini / Neon / `medium` (konto A, odczyt; B zablokowane do 15.12).
+- Dopuszczone alternatywy: Neon `medium` lub Spark `max` (wykonawca); Spark `max` `-Access read` (recenzja); Codex odpadł (tydzień 82 %, porcje > 5 plików).
+- Powód wyboru: briefy bez Figmy i bez niezmiennika na równi; Sonnet wybrany z kontekstem sesji przy analizie PrimeNG; przeglądarka przez `pwcli` tylko w linii Muse; recenzja niskiej stawki na tanim stopniu Gemini innej rodziny niż Claude i Muse.
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Claude znany, ZIELONY 9–11 %; Muse nieznany (`server_sent_no_usage`); Gemini A znany (ok), B zablokowany (429 do 15.12 10:20); Codex ostrzegawczy (tydzień 82 %); hook 13.12 23:20 – 14.12 00:45.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: T1 czerwone z właściwego powodu (2 failed); B1 FAIL 4/4 i 4/4 z wartościami; P1 zielone za pierwszym razem, ale plan kazał dać `tabindex` na kontener okna — analiza PrimeNG przeniosła go na sekcje (Shift+Tab wychodził przed okno); pomiar B1 obalił założenie planu dla #3595 (lista 2,75 rem nie wystarczała) i wymusił decyzję właściciela o układzie.
+- Rundy korekt: P1 — 1 (dwie P3 z R1: stałe w jednym pliku, test warunku błędu; korekta przerwana `TaskStop`, bo zmieniała pliki aplikacji w trakcie pomiarów A1/W, wznowiona po nich); P2 — 1 (P3 z R2: zbędny nowy mixin zamiast istniejącego `editor-delete-dialog-actions`); A1 — 1 przejście powtórzone przez przeładowanie strony.
+- Czas do akceptacji: ok. 2,5 h od otwarcia do bramy, w tym ok. 15 min czekania na wybór wariantu.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R1 P3 2/0; R2 P3 1/0 + 1 zastane poza zakresem (surowa typografia w `gallery-target-picker.scss`); Z1 1 `brak w dokumencie` potwierdzony (inny kadr tego samego albumu), reszta `zgodne`.
+- Defekty po odbiorze: (do uzupełnienia po retestach Piotra).
+- Wymagane testy i dowody: SHA-256 speców T1 przy czerwieni = przy zieleni; próba mutacji warunku błędu (1 failed); `fala-odbior --pelny` (eslint, stylelint, prettier, `ng test`, build; ostrzeżenia budżetu 4 kB w 9 plikach SCSS spoza paczki); S1 i S2 BEFORE FAIL → AFTER PASS na niezmienionym scenariuszu (SHA-256), zrzuty obejrzane; `browser-check /galeria` 6/6.
+- Uwagi do pakietu: (1) zmiana pliku aplikacji przeładowuje lokalny serwer i przerywa pomiary `pwcli` — korekty kodu dopiero po zakończeniu workerów przeglądarkowych, a specy można zmieniać równolegle; (2) przed decyzją „lista X rem” mierzyć wysokości w BEFORE, zamiast wnioskować z różnicy 4 px w zgłoszeniu; (3) brief wykonawcy SCSS ma wymagać wyszukania istniejącego mixinu przed dodaniem nowego.
+
+### MPLRT Bugi #3578, #3579, #3594, #3595 — QA Sphere (Q1, Q1-K, Q1-K2, R-Q1, RQ2) — 2026-12-14
+- Archetyp: przegląd 140 istniejących przypadków galerii i regresja per Bug (plik podglądu `qasphere-test-generator`), zapis `qas.py` przez architekta.
+- Stawka: niska (galeria bez niezmiennika).
+- Niepewność: średnia (przypadki zależą od zastanych danych PRE: liczba albumów, kandydat do „Zamień”, wpis bez zdjęć nie tworzy albumu).
+- Wykonawca (linia / model / native effort): Q1, Q1-K, Q1-K2 — Muse / Spark 1.3 contributor / `max` (WSL, `-Access write`, bez MCP).
+- Recenzent (linia / model / native effort): R-Q1, RQ2 — Gemini / Neon / `medium` (konto A, odczyt; B zablokowane do 15.12).
+- Dopuszczone alternatywy: autor Gemini 4 Neon (gdy Muse zajęty); recenzent Sol `high` odczyt (odpadł: tydzień Codexa 82 %).
+- Powód wyboru: para z tabeli QA Sphere (Spark `max` autor, Neon recenzent innej rodziny).
+- Sygnał dostępności (znany/ostrzegawczy/zablokowany/nieznany, źródło, czas): Muse nieznany (`server_sent_no_usage`); Gemini A znany (ok), B zablokowany; Codex ostrzegawczy (tydzień 82 %); hook 14.12 00:40–01:15.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: Q1 — 4 nowe, 0 aktualizacji, 0 `[Removed]`, lint 0 błędów; R-Q1: 4× P1 (3 potwierdzone, 1 przyjęte), 3× P2 przyjęte (w tym `keep` → `update` dla seq 1003), 2× P3.
+- Rundy korekt: 2 (Q1-K: 9 poprawek po R-Q1; Q1-K2: 1× P1 i 1× P3 z RQ2 — wpis „Runda T” bez zdjęć nie tworzy albumu wg `albumy-galerii.md`, próg „Zamień” 6 zdjęć zamiast 5).
+- Czas do akceptacji: ok. 50 min od Q1 do bramy właściciela.
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R-Q1 P1 4/0, P2 3/0, P3 2/0; RQ2 P1 1/0, P3 1/0 (wszystkie 9 z R-Q1 potwierdzone jako usunięte).
+- Defekty po odbiorze: (do uzupełnienia po retestach Piotra).
+- Wymagane testy i dowody: `qas.py lint` 0 błędów po każdej rundzie, kontrola UTF-8 bez BOM i mojibake, brak haseł i adresów e-mail; po zapisie `verify --only` pierwszego i pełne `verify` 5/5 bez różnic (nowe seq 1008–1011, aktualizacja 1003).
+- Uwagi do pakietu: (1) Spark za pierwszym razem nie sprawdził reguły biznesowej o albumach (wpis bez zdjęć ≠ album) — w briefie generatora dla galerii warto wskazać `reguly-biznesowe/albumy-galerii.md` wprost; (2) RQ2 jako ponowna recenzja tylko zmian była tania (155 s) i znalazła realny P1 — przy przypadkach ze stanem danych PRE warto ją zostawić.
