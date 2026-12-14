@@ -491,6 +491,9 @@ Główny wątek nigdy nie jest wykonawcą tego, co da się zlecić:
    a briefy dokumentacji dla nowych wpisów wysyłasz z kolejną porcją pracy.
 4. **Zlecasz recenzję od razu po odbiorze jej jednostki** (od 2026-11-16,
    reguła 13; Faza 4b) niezależnemu recenzentowi z innej rodziny niż autor.
+   Gdy każda inna rodzina jest zablokowana rzeczywistym limitem, pracę Claude'a
+   recenzuje zastępczo agent Claude'a z innym modelem niż autor, tylko do
+   odczytu (właściciel, 2026-12-15; reguła 13); bramki Sol to nie dotyczy.
    Jednostki recenzji:
    - **brief z plikami niezmiennika** — recenzja per brief (Wonder Full
      `max`);
