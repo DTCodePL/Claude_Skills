@@ -19777,3 +19777,40 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: (do uzupełnienia po retestach Piotra).
 - Wymagane testy i dowody: `qas.py lint` 0 błędów po każdej rundzie, kontrola UTF-8 bez BOM i mojibake, brak haseł i adresów e-mail; po zapisie `verify --only` pierwszego i pełne `verify` 5/5 bez różnic (nowe seq 1008–1011, aktualizacja 1003).
 - Uwagi do pakietu: (1) Spark za pierwszym razem nie sprawdził reguły biznesowej o albumach (wpis bez zdjęć ≠ album) — w briefie generatora dla galerii warto wskazać `reguly-biznesowe/albumy-galerii.md` wprost; (2) RQ2 jako ponowna recenzja tylko zmian była tania (155 s) i znalazła realny P1 — przy przypadkach ze stanem danych PRE warto ją zostawić.
+
+### Zebrani Bug #3612 — BE: sprawdzenie zwrotu przed każdym rozliczeniem dopłaty za miejsca (T, T2, T3, O, O2, O3, R-O, R-D, R-C, bramka Sol, R-delta, Z-4c) — 2026-12-14
+- Archetyp: Bug wysokiej stawki test-first — wspólne rozliczenie płatności (plik niezmiennika) z sześcioma wołającymi, czerwone testy integracyjne na SQL i testy API ścieżek właściciela.
+- Stawka: wysoka (płatności Stripe, przyznawanie miejsc i faktura).
+- Niepewność: średnia (sześć dróg rozliczenia, każda z inną reakcją na nowy wynik).
+- Pliki niezmiennika / pliki briefu: 6 / 6 + pliki wspierające testów (harness, testy procesora).
+- Wykonawca (linia / model / native effort): O, O2, O3 — Claude / Opus 5.5 / `xhigh` (`wykonawca-opus`; C2 3:3 bez rozstrzygnięcia, więc bez ramienia Sonneta); T, T2, T3 — Claude / Haiku 5.5 / `xhigh` (`tester`).
+- Recenzent (linia / model / native effort): R-O — Muse / Wonder Full 1.0 / `max` (G4: kolejka Wondera); R-D — Gemini / Neon / `medium` (konto A, dokumentacja); R-C — Muse / Wonder Full 1.0 / `max` zamiast Gemini Carbon `high` (429 konta A do 19.12); bramka — Codex / Sol 6.2 / `max`; R-delta i Z-4c — Muse / Spark 1.3 contributor / `max`.
+- Dopuszczone alternatywy: R-O Neon `xhigh` (konto A); R-C Carbon `high` (odpadł: 429); bramka bez alternatywy.
+- Powód wyboru: twarda bramka płatności (Opus); recenzja plików niezmiennika i bramka wg reguł 6 i 13; Wonder w limicie dnia (3/3 po R-C).
+- Sygnał dostępności: Claude znany (ZIELONY, tydzień 10–17 %); Codex ostrzegawczy (tydzień 82 → 88 %); Muse znany; Gemini A zablokowany od R-C, B zablokowany do 15.12; hook 14.12 00:20–01:45.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: T czerwony z asercji stanu (`Expected: AwaitingPayment, Actual: Paid`), T2 strażnik zielony; O zielony za pierwszym razem, pełny zestaw 14 798/0/2, skróty plików czerwonych testów bez zmian.
+- Rundy korekt: 3 (O2 po R-D i R-C: nierozpoznany stan zwrotu blokuje; O3 komentarze po bramce; T3 testy API ścieżek właściciela po bramce + jedna kontynuacja po R-delta).
+- Czas do akceptacji: ok. 2 h 10 min od zatwierdzenia planu do pushu i wdrożenia PRE (1.34.1).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R-O P3 3/0; R-D dokumentacja niezgodna → poprawiona; R-C P2 1/0, P3 3/0; bramka P2 2/1 (surowy wyjątek w dzienniku → PBI #3615, poza zakresem), P3 2/0; R-delta P3 2/0; Z-4c zgodna 0,95 (62/0).
+- Defekty po odbiorze: (do uzupełnienia po retestach Piotra).
+- Wymagane testy i dowody: czerwony → zielony na niezmienionych plikach testów (`git hash-object`); `fala-odbior --pelny` 14 813/0/2, build bez ostrzeżeń; testy API 85/85; `/api/version` na PRE = `c7bb65e`. CI BE dwa razy przerwane limitem 40 min przy 0 niepowodzeniach (13 438 i 13 794 zaliczonych; PC obciążony równoległymi sesjami).
+- Uwagi do pakietu: (1) bramka znalazła brak testów API ścieżek właściciela — w planie Buga przekrojowego warto od razu zlecić testy API dla każdej drogi, nie tylko testy rozliczenia; (2) Carbon i Neon padły na 429 konta A w środku zadania — recenzja dodatkowa poszła do Wondera, co zjadło dzienny limit 3.
+
+### Zebrani Bug #3612 — QA Sphere: 11 nowych przypadków, 16 aktualizacji w folderze 164 (Q, K1–K5, R1–R5) — 2026-12-14
+- Archetyp: przypadki manualne płatności Stripe na PRE (odcięty webhook, zwrot w panelu, blokada adresu powrotu w DevTools) + przegląd 25 istniejących przypadków folderu.
+- Stawka: średnia (przypadki do Retestu Buga wysokiej stawki; bez kodu).
+- Niepewność: wysoka (przygotowanie stanu u operatora, cykl życia konta testowego, sprzątanie po zleceniu).
+- Wykonawca (linia / model / native effort): Q, K1–K5 — Muse / Spark 1.3 contributor / `max` (Windows, `-Access write`).
+- Recenzent (linia / model / native effort): R1–R5 — Codex / Sol 6.2 / `high` (odczyt), zamiast Gemini Neon `medium` (konto A 429 do 19.12, B do 15.12).
+- Dopuszczone alternatywy: Neon `medium` (zablokowany); brak innej linii z tabeli QA Sphere.
+- Powód wyboru: para z tabeli QA Sphere z alternatywą przy blokadzie Gemini.
+- Sygnał dostępności: Codex ostrzegawczy (tydzień 82 → 92 %, głównie przez 5 recenzji); Muse znany; Gemini zablokowany; hook 14.12 01:00–04:00.
+- Pewność decyzji: średnia.
+- Wynik pierwszego podejścia: Q — 7 nowych, 25 `keep`, lint 0; R1 i R2 zatrzymały się na błędnych założeniach briefu (wspólne konto z seeda, zamykanie karty, wzorzec `URLPattern`).
+- Rundy korekt: 5 (K1 świeże konto z `/kup`; K2 panel Request conditions; K3 po R3: 3× P1 + 9× P2, 5 nowych przypadków, 16 `update`; K4 po R4: A3, A5 i 7 aktualizacji, które K3 przepisała ze zmianą celu; K5 po R5: 6× P2, odebrana przez architekta bez ponownej recenzji — zmiany punktowe, sprawdzone odczytem i porównaniem).
+- Czas do akceptacji: ok. 2 h 15 min od Q do publikacji (`verify` 27/27).
+- Znaleziska recenzji (potwierdzone/odrzucone, priorytet): R3 P1 3/0, P2 9/0 (1 odrzucone częściowo: kontrola końcowa w A5), P3 2/0; R4 P1 9/0 (w tym 7 regresji z K3), P2 6/0, P3 3/0; R5 P2 6/0.
+- Defekty po odbiorze: (do uzupełnienia po retestach Piotra).
+- Wymagane testy i dowody: `qas.py lint` 0 po każdej rundzie; porównanie `difflib` aktualizacji z oryginałami z `context.json` (lista A: tylko zdania o wykonawcy skryptów); `verify --only A1`, potem pełne `verify` 27/27; nowe ZEB-2902–2912, A7 (`canceled`) usunięty jako niewykonalny na karcie testowej i pokryty testem BE.
+- Uwagi do pakietu: (1) brief aktualizacji istniejących przypadków musi kazać zacząć od oryginału i zmienić tylko wskazane zdania — K3 przy zleceniu „skrypty wykonuje deweloper” przepisała kroki 7 przypadków i zgubiła ich cel; architekt łapie to skryptem `difflib` przed recenzją; (2) przypadki płatności z odciętym webhookiem wymagają w briefie generatora od razu: kolejności zakup → odcięcie, procedury sprzątania (zamknięcie zlecenia przed ponownym włączeniem endpointu, bez Resend) i weryfikacji, czy stan operatora (np. zwrot `canceled`) da się przygotować na karcie testowej; (3) pięć recenzji Sola `high` po ~9–11 min kosztowało ok. 10 pp tygodnia Codexa — przy przypadkach płatności lepiej dać recenzentowi jedno pełne przejście po porządnym briefie generatora niż kolejne rundy.
