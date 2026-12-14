@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Etykiety z polami wyboru</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { padding: 16px; }
+    label, button { display: flex; margin: 0 0 8px; padding: 0; border: 0; }
+    button { display: block; }
+    input { margin: 0; width: 16px; height: 16px; }
+    #etykieta-duza { width: 160px; height: 48px; align-items: center; gap: 8px; }
+    #etykieta-43 { width: 43px; height: 43px; align-items: center; justify-content: center; }
+    #przycisk-43 { width: 43px; height: 43px; }
+    #etykieta-mala { width: 30px; height: 30px; align-items: center; justify-content: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Etykiety z polami wyboru</h1>
+    <label id="etykieta-duza"><input type="checkbox" id="pole-duze">Wersja lekka</label>
+    <label id="etykieta-43"><input type="checkbox" id="pole-43"></label>
+    <button id="przycisk-43" type="button"></button>
+    <label id="etykieta-mala"><input type="checkbox" id="pole-male"></label>
+  </main>
+</body>
+</html>

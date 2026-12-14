@@ -407,13 +407,55 @@ Zanim zlecisz jakikolwiek kod, wejdź w Plan Mode i ustal:
   `flows` — ich dowodem są testy jednostkowe i integracyjne; w przeglądarce
   co najwyżej ekran bez akcji nieodwracalnej. Feature bez zmian UI:
   scenariusz pomijasz z uzasadnieniem w planie.
+- **Sprawdzenia w scenariuszu (od 2026-12-14).** Zrzut oceniany okiem nie
+  wystarcza. W dniach 10–14 grudnia 2026 tester zgłosił 48 Bugów, z czego
+  około 30 dotyczyło wymiarów niezgodnych z makietą, fokusu i klawiatury albo
+  stanów błędu na małym ekranie. Scenariusz zawiera więc asercje
+  `browser-check` (`README.md`, sekcja „Sprawdzenia w trybie matrix”):
+  - **Wymiary z Figmy** (`expect.measure`). Dla każdego nowego albo
+    zmienionego stanu ekranu z makietą plan podaje tabelę wymiarów odczytanych
+    z Figmy (`get_design_context`, `get_metadata`), osobno dla każdego
+    viewportu: wysokości pól i przycisków, rozmiary ikon, odstępy między
+    kluczowymi elementami, marginesy treści od krawędzi, rozmiar okien
+    dialogowych i krój nagłówków (`style`). Wartości wspólne bierzesz
+    z dokumentacji, nie z pojedynczej makiety: przyciski i ikony
+    z `produkt/projekt-graficzny.md`, szerokość kolumny treści
+    z `wymagania-przekrojowe/czytelnosc-i-nawigacja.md`. Tolerancja
+    domyślna to 1 px, a większą uzasadniasz. Ta sama tabela trafia do briefu
+    wykonawcy ekranu.
+  - **Stany z kryteriów akceptacji**, każdy jako osobna pozycja `matrix`:
+    błąd, ponowny błąd po „Spróbuj ponownie”, ponowienie zakończone
+    sukcesem, przekroczenie czasu, pusta lista, otwarte okno dialogowe, długa
+    treść. Stan wywołujesz atrapą `network` (przekroczenie czasu przez
+    `"hang"`, nie `"abort"`) i krokami. Atrapa nie przechwytuje żądań SSR,
+    więc taki stan osiągasz nawigacją kliencką. Na 360×560 główna akcja
+    i komunikat stanu są w `expect.visible`, a tam, gdzie dokumentacja mówi,
+    dokąd trafia fokus, dochodzi `expect.focus`.
+  - **Klawiatura** (`keyboard`) na każdej trasie ze zmienionymi elementami
+    interaktywnymi. Stan z otwartym oknem dialogowym sprawdzasz
+    z `reverse: true`.
+  - **Cele dotyku**: `targetSize` na poziomie scenariusza,
+    `{ "min": 44, "viewports": ["mobile", "tablet"] }`, zgodnie
+    z `wymagania-przekrojowe/czytelnosc-i-nawigacja.md` (44 px do 991 px;
+    decyzja `decyzje/2026-11-29-pola-klikalne.md`). Odnośniki w tekście
+    narzędzie pomija samo. Każde inne wyłączenie przez `exclude` uzasadniasz
+    w planie wyjątkiem z dokumentacji. Elementy, które mają 44 px także na
+    komputerze (nagłówek, menu, pasek mediów), sprawdzasz przez
+    `expect.measure`.
+  - **Ograniczenie ruchu** (`motion: "reduce"`) dla ekranu z animacją,
+    szkieletem ładowania, filmem albo płynnym przewijaniem.
+  - Viewporty scenariusza nazywasz `mobile` (360×560), `tablet` (768×1024)
+    i `desktop` (1280×720).
 - **Gdy work item to Bug**, plan ma dodatkowo wskazać **test, który udowodni
   błąd**: jego rodzaj (spec Vitest / test xunit — nigdy test E2E w kodzie
   repo), plik i nazwę, dokładne kroki odtworzenia zamienione na asercje oraz
   oczekiwany wynik po naprawie. Błąd widoczny wyłącznie w prawdziwej
   przeglądarce dowodzisz odtworzeniem Playwrightem (artefakt sesji, nie test
   w kodzie) — wyjątek przeglądarkowy z Fazy 3; plan wskazuje wtedy jego
-  wariant (interaktywny / czysto wizualny). Bez tego punktu plan buga jest niekompletny —
+  wariant (interaktywny / czysto wizualny). Błąd wymiaru, fokusu,
+  zasłonięcia, celu dotyku albo animacji dowodzisz najpierw scenariuszem
+  `browser-check` ze sprawdzeniem, które przed łatką nie przechodzi, a po niej
+  przechodzi. Bez tego punktu plan buga jest niekompletny —
   patrz Faza 3, „Bug: test first”.
 - **SemVer i dostępność (komentarz z Fazy 6).** Dla każdego zmienionego repo
   aplikacji: wybrany bump (`major` / `minor` / `patch` / `none`),
@@ -861,6 +903,9 @@ a do tego czasu `browser-check` obejmuje tylko publiczny serwis.
 Exit 0 nie dowodzi czystości: oglądasz PNG i czytasz
 `consoleErrors`, `pageErrors`, `failedRequests` w `report.json`; PASS
 z `passedWithoutActions` to wada scenariusza (asercje spełnione na starcie).
+Niezaliczone sprawdzenie (`checks` z `ok: false`) blokuje odbiór jak czerwony
+test. Najpierw porównujesz wartość ze scenariusza z Figmą albo dokumentacją:
+błąd scenariusza poprawiasz, a defekt aplikacji wraca do autora.
 Wynik inny niż PASS triażujesz z raportu: defekt aplikacji → korekta do
 autora; wada scenariusza (cel, asercja, lokator) → poprawka i powtórka;
 `ERROR`, `TIMEOUT` lub `artifactError` → jedna powtórka. `browser-check`

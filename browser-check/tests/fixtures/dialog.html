@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Okno dialogowe bez pułapki</title>
+  <style>
+    body { margin: 0; }
+    main { padding: 16px; }
+    #okno { margin: 16px; padding: 16px; border: 1px solid #333; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Okno dialogowe</h1>
+    <button type="button">Za oknem 1</button>
+    <button type="button">Za oknem 2</button>
+    <button type="button" id="otworz">Otwórz okno</button>
+  </main>
+  <div id="okno" role="dialog" aria-modal="true" aria-label="Okno testowe" hidden>
+    <button type="button">Pierwszy</button>
+    <button type="button">Drugi</button>
+  </div>
+  <script>
+    const okno = document.getElementById('okno');
+
+    // Okno pokazuje się po kliknięciu, a fokus idzie na pierwszy przycisk okna.
+    document.getElementById('otworz').addEventListener('click', () => {
+      okno.hidden = false;
+      okno.querySelector('button').focus();
+    });
+  </script>
+</body>
+</html>

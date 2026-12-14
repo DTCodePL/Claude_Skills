@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Pływający pasek przykrywa róg pełnoszerokiego linku</title>
+  <style>
+    body { margin: 0; }
+    main { padding: 16px; }
+    .pelny-link {
+      position: absolute; left: 0; right: 0; top: 100px; height: 48px;
+      background: #dbe7f5; color: #1d3557;
+    }
+    /* Pasek przykrywa tylko prawy dolny róg linku: 20 × 20 px. */
+    .plywajacy-pasek {
+      position: fixed; right: 0; top: 128px; width: 20px; height: 20px;
+      background: #e63946; z-index: 30;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Pełnoszerokie linki</h1>
+  </main>
+  <a class="pelny-link" href="#sekcja">Przejdź do sekcji</a>
+  <div class="plywajacy-pasek"></div>
+</body>
+</html>

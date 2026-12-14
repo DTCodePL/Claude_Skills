@@ -2,7 +2,9 @@
   "name": "browser-check",
   "version": "1.0.0",
   "description": "Deterministic screenshot matrix and jev-driven acceptance flows for local app checks",
-  "scripts": {},
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
   "type": "module",
   "private": true,
   "dependencies": {

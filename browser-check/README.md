@@ -53,7 +53,8 @@ SHOT ok   programy desktop/light 1.3s  out\...\programy__desktop__light.png  con
 SHOT FAIL sprzedawcy mobile/dark 5.6s  out\...\sprzedawcy__mobile__dark.png  console:0 net:0  <komunikat>
 ```
 
-`console:N` to błędy konsoli, `net:N` — nieudane żądania; opcjonalnie `pageerr:`, `dialogs:`, `warn:`.
+`console:N` to błędy konsoli, `net:N` — nieudane żądania; opcjonalnie `pageerr:`, `dialogs:`, `warn:`
+i `checks:<zaliczone>/<wszystkie>` (tylko gdy zrzut ma sprawdzenia, patrz „Sprawdzenia w trybie matrix”).
 Na końcu: `RESULT ok|fail  shots 11/12  flows 0/0  report: <ścieżka>`.
 
 ## Scenariusz (JSON)
@@ -111,7 +112,8 @@ Wartości domyślne: jak powyżej (`login.url`, `login.successUrl`, `login.viewp
   `new URL(path, baseUrl)` i musi zostać w originie `baseUrl` (inaczej błąd scenariusza).
 - **Nazwy** viewportów, tras (`matrix[].name`) i przejść (`flows[].name`): `[a-z0-9-]+`, unikalne.
 - **Ścisłe klucze:** nieznany klucz na najwyższym poziomie oraz w `browser`, `login`, `login.fields[]`,
-  `theme`, `viewports[]`, `matrix[]` i `matrix[].steps[]` to błąd (np. `matrix[0].fulPage: nieznany klucz`).
+  `theme`, `viewports[]`, `matrix[]` i `matrix[].steps[]` oraz w obiektach sprawdzeń (`targetSize`, `matrix[].network[]`,
+  `expect`, `expect.measure[]`, `gapBelow`, `gapRight`, `keyboard`) to błąd (np. `matrix[0].fulPage: nieznany klucz`).
   Wyjątki: `flows` i `flowDefaults` — ich klucze sprawdza moduł flows (patrz niżej).
 - `timeoutMs` (scenariusza i trasy) ≤ 2147483647.
 - `login.fields[]`: `label` (skrót dla `target: { label }`) albo `target`, plus `value`.
@@ -178,7 +180,8 @@ Inna forma albo kilka naraz — błąd. W krokach i czekaniach używany jest zaw
 - `flowsSkipped: true`, gdy scenariusz ma `flows`, a `lib/flows.mjs` nie istnieje (to nie błąd). Istniejący,
   ale wadliwy moduł (błąd importu, brak `runFlow`) jest błędem — komunikat na stderr, kod 1.
 - Shot: `{ route, path, viewport, theme, ok, file, href, redirected, durationMs, themeEvidence: { darkClass,
-  bodyBackground }, consoleErrors, pageErrors, failedRequests: [{ url, status }], dialogs, warnings, error? }`.
+  bodyBackground }, consoleErrors, pageErrors, failedRequests: [{ url, status }], dialogs, warnings, checks, error? }`.
+  `checks` to tablica pozycji sprawdzeń (pusta, gdy trasa ich nie zamawia) — opis w następnej sekcji.
   Plik zrzutu: `<out>\<route>__<viewport>__<theme>.png`.
 - Błędy sieci liczone są tylko dla tego samego originu co `baseUrl`; `status: 0` oznacza `requestfailed`.
   Błędy konsoli i `pageerror` nie są filtrowane po originie. Zdarzenia zebrane między zrzutami
@@ -192,10 +195,139 @@ Inna forma albo kilka naraz — błąd. W krokach i czekaniach używany jest zaw
   (`ERR_ABORTED`) nie trafiają do `failedRequests`. W trybie matrix tak samo: `href` zrzutu przez `maskUrl`, `warnings`
   i `error` przez maskowanie sekretów i danych osobowych (flaga `redirected` liczona wcześniej, z surowego adresu).
 
+## Sprawdzenia w trybie matrix
+
+Zrzut ekranu ocenia człowiek; sprawdzenia zamieniają część tej oceny w asercje: wymiary z makiety, widoczność
+bez zasłonięcia, fokus po zmianie stanu, przebieg klawiaturą, rozmiar celów dotyku i ograniczenie ruchu. Atrapy
+sieci wywołują stany błędu, zawieszenia i opóźnienia. Scenariusze bez poniższych kluczy działają jak dotąd
+(w raporcie tylko pusta tablica `checks`). Tryb flows się nie zmienia.
+
+```json
+{
+  "targetSize": { "min": 44, "viewports": ["mobile"], "exclude": [ { "css": "#mapa" } ] },
+  "matrix": [
+    { "name": "plik", "path": "/panel/plik", "waitFor": { "role": "heading", "name": "Plik" },
+      "network": [ { "url": "**/api/plik/**", "respond": 503, "times": 1 } ],
+      "motion": "reduce",
+      "expect": {
+        "focus": { "role": "button", "name": "Spróbuj ponownie" },
+        "visible": [ { "role": "button", "name": "Spróbuj ponownie" }, { "text": "Nie udało się wczytać pliku" } ],
+        "measure": [ { "target": { "role": "button", "name": "Spróbuj ponownie" }, "viewports": ["mobile"],
+                       "height": 48, "left": 16, "right": 16, "tolerance": 1,
+                       "gapBelow": { "to": { "text": "Pole wymagane" }, "px": 8 },
+                       "style": { "outline-offset": "2px" } } ]
+      },
+      "keyboard": { "maxTabs": 60, "reverse": true, "settleMs": 150 } }
+  ]
+}
+```
+
+### Klucze
+
+Najwyższy poziom:
+
+- `targetSize` — `{ min, viewports, exclude? }`: `min` to liczba > 0 (px), `viewports` niepusta lista nazw viewportów,
+  `exclude` niepusta lista Targetów (element wewnątrz któregokolwiek z nich albo nim będący jest pomijany).
+  Sprawdzenie robi się w każdym zrzucie, którego viewport jest na liście.
+
+Pozycja `matrix[]` (wszystkie klucze opcjonalne):
+
+| Klucz        | Wartość                          | Znaczenie |
+| ------------ | -------------------------------- | --------- |
+| `network`    | niepusta tablica atrap           | Atrapy żądań przeglądarki. |
+| `motion`     | tylko `"reduce"`                 | Emulacja `prefers-reduced-motion: reduce` i sprawdzenie animacji. |
+| `expect`     | obiekt z `focus`, `visible`, `measure` (co najmniej jednym) | Asercje stanu po krokach. |
+| `keyboard`   | `true` albo `{ maxTabs, reverse, settleMs }` | Przebieg klawiaturą (domyślnie 60, `false`, 150 ms; `maxTabs` 1–500). |
+| `targetSize` | tylko `false`                    | Wyłącza dla tej trasy sprawdzenie z najwyższego poziomu. |
+
+- **Atrapa `network[]`**: `url` (glob jak w `page.route`) i dokładnie jedno z `respond` (`"abort"`, `"hang"` albo kod
+  HTTP 100–599) i `delayMs` (opóźnienie, potem żądanie idzie dalej); opcjonalnie `times` — po tylu żądaniach atrapa przestaje działać.
+- **`expect.focus`** — jeden Target; `document.activeElement` musi być nim albo jego potomkiem i być widoczny.
+- **`expect.visible`** — lista Targetów; każdy osobno musi być widoczny i niezasłonięty.
+- **`expect.measure[]`** — `target`, opcjonalne `viewports` (bez nich pozycja dotyczy wszystkich; z listą bez bieżącego
+  viewportu jest pomijana i nie trafia do raportu), `tolerance` (px, domyślnie 1) i co najmniej jedno z:
+  `width`, `height` (rozmiar elementu), `top`, `left` (odległość od krawędzi okna), `right`, `bottom` (odległość od prawej
+  i dolnej krawędzi okna; mogą być ujemne), `gapBelow` / `gapRight` (`{ "to": Target, "px": liczba }` — odstęp
+  do górnej / lewej krawędzi elementu `to`) oraz `style` (`{ "właściwość CSS": "wartość wyliczona" }`, porównanie dokładne).
+
+Algorytm „widoczny i niezasłonięty”: element ma niezerowy rozmiar, leży w całości w oknie (tolerancja 0,5 px) i
+żaden z pięciu punktów (środek oraz punkty w 25% i 75% szerokości i wysokości) nie jest przykryty przez element
+niezwiązany z nim (`document.elementFromPoint`). Brzegi i narożniki nie są próbkowane — zaokrąglony róg przepuszcza
+trafienie do elementu pod spodem, a pudełka sąsiednich linków bywają większe niż tekst — więc przykrycie samego brzegu
+nie jest zgłaszane. Tak samo ocenia się fokus w przebiegu klawiaturą.
+
+### Kolejność w zrzucie
+
+nawigacja → `waitForReady` → motyw (może przeładować stronę) → [gdy `network`: instalacja atrap → `page.reload()` →
+`waitForReady`] → kroki → sprawdzenia `expect` i `motion` → zrzut ekranu → `targetSize` → `keyboard` (oba przewijają
+stronę albo zmieniają fokus, dlatego idą po zrzucie). Atrapy i emulacja ruchu są zdejmowane po zrzucie, także po błędzie. Przeładowanie
+po instalacji atrap sprawia, że przeładowanie przy zmianie motywu nie zużywa `times`. Gdy nawigacja albo krok bez
+`optional` się nie powiódł, sprawdzeń nie wykonuje się (zrzut i tak jest `FAIL`). Gdy atrapa zawiesza żądanie, a trasa
+nie ma `waitFor`, `waitForReady` czeka na bezczynność sieci do 10 s — dla takich tras podaj `waitFor`.
+
+### Pole `checks` w raporcie
+
+```json
+"checks": [
+  { "kind": "focus", "subject": "role=button name=\"Zapisz\"", "ok": false, "problems": ["fokus na body"] },
+  { "kind": "keyboard", "subject": "Tab + Shift+Tab", "ok": true, "problems": [], "stops": 12 }
+]
+```
+
+- `kind`: `focus`, `visible`, `measure`, `keyboard`, `targetSize`, `motion`. Pozycje: `focus` — jedna; `visible` — jedna na
+  Target; `measure` — jedna na pozycję (wszystkie jej wielkości razem); `keyboard`, `targetSize`, `motion` — po jednej.
+  `subject` dla Targetu to jego opis (jak w komunikatach kroków). `problems` jest puste przy `ok: true`.
+- `keyboard` ma dodatkowo `stops` — liczbę różnych elementów w przebiegu w przód. Przebieg bez pełnego obiegu
+  (`maxTabs` wyczerpane) to ostrzeżenie w `warnings` zrzutu, nie błąd.
+- `subject` i `problems` są maskowane jak inne teksty raportu.
+- Pozycja z `ok: false` oznacza zrzut `ok: false`; gdy nie było wcześniejszego błędu, `error` to
+  `checks failed: <N> (<kind> <subject>: <pierwszy problem>)`. Kod wyjścia 1; błąd walidacji nowych kluczy to kod 2.
+- W stdout linia zrzutu dostaje ` checks:<zaliczone>/<wszystkie>` (po `warn:`, przed `REDIRECT`).
+
+### Przebieg klawiaturą (`keyboard`)
+
+Zakres: ostatnie widoczne okno `[role="dialog"][aria-modal="true"], dialog[open]`; bez niego cała strona. Do `maxTabs`
+razy `Tab` (po każdym pauza `settleMs`). Problemem jest: fokus, który wyszedł z okna dialogowego (na `body`) albo
+trafił na element poza nim, oraz fokus na elemencie, który nie jest widoczny i niezasłonięty (np. pod przyklejonym
+nagłówkiem). Przebieg kończy się po pełnym obiegu (powrót do już odwiedzonego elementu) albo po dwóch granicach
+strony z rzędu. Z `reverse: true` następuje drugi przebieg `Shift+Tab`.
+
+### `targetSize` i `motion`
+
+- `targetSize` (po zrzucie, przed `keyboard`): widoczne elementy interaktywne (odnośniki z `href`, przyciski, pola, `summary`, role `button`/`link`/`tab`/…
+  i `tabindex` ≠ -1) o prostokącie mniejszym niż `min` px (tolerancja 0,5 px, każda oś osobno). Pomijane: elementy o boku ≤ 1 px (np. ukryte odnośniki
+  „przejdź do treści”), wyłączone (`disabled`, `aria-disabled="true"`), odnośniki `display: inline` (wyjątek WCAG 2.5.8)
+  i objęte `exclude`. Raport podaje najwyżej 20 problemów, resztę jako „… i jeszcze N”.
+  Pole wewnątrz `<label>` mierzone jest razem z etykietą, bo kliknięcie w etykietę też je przełącza.
+  Element z za małym prostokątem dostaje drugą szansę przez trafianie w punkt, bo pole klikalne bywa powiększone
+  pseudo-elementem (np. `::after { inset: -6px }`): element jest przewijany na środek okna i sprawdzane są punkty oddalone
+  od środka o `min/2 − 1` px w osi, w której prostokąt jest za mały (lewo i prawo albo góra i dół); wszystkie muszą trafiać w
+  element lub jego potomka. Po sprawdzeniu przewinięcie okna wraca do poprzedniego (przewinięcie wewnętrznych kontenerów nie).
+  Problem podaje wymiary prostokąta z dopiskiem „pole klikalne mniejsze niż <min> px”.
+- `motion`: przy emulowanym `prefers-reduced-motion: reduce` każda trwająca animacja lub przejście dłuższe niż 200 ms
+  (także nieskończone) jest problemem.
+
+### Ograniczenia sprawdzeń
+
+- Atrapy sieci działają tylko dla żądań przeglądarki; żądań wykonanych przez serwer przy SSR nie przechwytują.
+- Sprawdzenia są oceniane raz, po krokach i ich pauzach `settleMs`; stan zależny od czasu (wolna animacja, opóźniona
+  odpowiedź) wymaga kroku `wait`.
+- `elementFromPoint` pomija nakładki z `pointer-events: none`, więc takie przykrycie nie jest wykrywane.
+- Odnośniki `display: inline` są zwolnione z `targetSize`.
+- Krok `optional` czeka pełny `timeoutMs` trasy (domyślnie 5 s), zanim trafi do `warnings`. Krok na element, którego często
+  nie ma (np. zamknięta już karta cookies), kosztuje więc tyle czasu w każdym zrzucie; dla takich tras ustaw krótki `timeoutMs`.
+- Próg animacji w `motion` to 200 ms. Elementy ukryte przez `display: none` albo `visibility: hidden` nie są liczone
+  w `targetSize` ani w zakresie okna dialogowego.
+
+### Testy narzędzia
+
+`npm test` uruchamia testy kontraktu z `tests/`: każdy plik serwuje lokalnie strony z `tests/fixtures/` i wywołuje
+`browser-check.mjs` jak użytkownik. Zmiana sprawdzenia wymaga strony testowej, na której stary kod daje zły wynik.
+
 ## Ograniczenia
 
 - Tylko Chrome (kanał `chrome`); brak pobierania przeglądarek.
-- Zrzuty to dowód wizualny — ocenia je człowiek/architekt; narzędzie sprawdza tylko wymiary okna,
+- Zrzuty to dowód wizualny — ocenia je człowiek/architekt; bez kluczy sprawdzeń narzędzie sprawdza tylko wymiary okna,
   dowód motywu, adres końcowy i błędy konsoli/sieci. Kontrastu WCAG nie mierzy.
 - Trasy `/panel/**` są renderowane na serwerze i hydratowane; `settleMs`/`waitFor` mają dać
   hydratacji czas, ale wolne środowisko może wymagać większych wartości.

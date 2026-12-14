@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Przyciski pod nagłówkiem</title>
+  <style>
+    body { margin: 0; }
+    header {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: 60px; z-index: 10;
+      background: #1d3557; color: #fff;
+    }
+    main { padding: 80px 16px 16px; }
+    button { position: absolute; }
+    #pod { top: 20px; z-index: 1; }
+    #nizej { top: 700px; }
+    #ok { top: 100px; }
+  </style>
+</head>
+<body>
+  <header>Nagłówek aplikacji</header>
+  <main>
+    <h1>Strona z przyciskami</h1>
+  </main>
+  <button id="pod" type="button">Pod nagłówkiem</button>
+  <button id="nizej" type="button">Niżej</button>
+  <button id="ok" type="button">OK</button>
+</body>
+</html>

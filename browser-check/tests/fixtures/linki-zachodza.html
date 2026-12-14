@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Dwa sąsiednie linki, pudełka zachodzą</title>
+  <style>
+    body { margin: 0; }
+    main { padding: 16px; }
+    a {
+      display: block; height: 30px; line-height: 30px;
+      background: #dbe7f5; color: #1d3557;
+    }
+    /* Drugi link wchodzi o 3 px na pierwszy, ale tekst obu linków się nie nakłada. */
+    #drugi { margin-top: -3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Dwa sąsiednie linki</h1>
+    <a id="pierwszy" href="#pierwszy">Pierwszy link</a>
+    <a id="drugi" href="#drugi">Drugi link</a>
+  </main>
+</body>
+</html>

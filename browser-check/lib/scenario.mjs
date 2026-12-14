@@ -1,14 +1,10 @@
 // Wczytanie scenariusza: JSON -> podstawienia ${env:NAZWA} -> wartości domyślne -> walidacja.
 import { readFile } from 'node:fs/promises';
-import { validateTarget } from './locators.mjs';
+import { normalizeTargetSize, normalizeRouteChecks, ROUTE_CHECK_KEYS } from './checks/validate.mjs';
 import { maskSecrets } from './mask.mjs';
+import { checkKeys, checkTarget, fail, isObject, ScenarioError } from './validation.mjs';
 
-export class ScenarioError extends Error {
-  constructor(message) {
-    super(message);
-    this.name = 'ScenarioError';
-  }
-}
+export { ScenarioError };
 
 const ENV_PATTERN = /\$\{env:([^}]*)\}/g;
 const NAME_PATTERN = /^[a-z0-9-]+$/;
@@ -17,13 +13,13 @@ const THEMES = ['light', 'dark'];
 const MIN_SECRET_LENGTH = 4;
 const MAX_TIMEOUT_MS = 2147483647; // górna granica setTimeout (int32); powyżej timer odpala natychmiast
 
-const TOP_LEVEL_KEYS = ['baseUrl', 'timeoutMs', 'settleMs', 'browser', 'login', 'theme', 'viewports', 'themes', 'matrix', 'flows', 'flowDefaults'];
+const TOP_LEVEL_KEYS = ['baseUrl', 'timeoutMs', 'settleMs', 'browser', 'login', 'theme', 'viewports', 'themes', 'matrix', 'targetSize', 'flows', 'flowDefaults'];
 const BROWSER_KEYS = ['channel', 'headless'];
 const LOGIN_KEYS = ['url', 'successUrl', 'viewport', 'submit', 'fields'];
 const LOGIN_FIELD_KEYS = ['label', 'target', 'value'];
 const THEME_KEYS = ['toggle', 'toggleByViewport', 'darkClass', 'settleMs'];
 const VIEWPORT_KEYS = ['name', 'width', 'height'];
-const MATRIX_KEYS = ['name', 'path', 'waitFor', 'timeoutMs', 'fullPage', 'steps'];
+const MATRIX_KEYS = ['name', 'path', 'waitFor', 'timeoutMs', 'fullPage', 'steps', ...ROUTE_CHECK_KEYS];
 const STEP_KEYS = ['action', 'target', 'value', 'ms', 'optional'];
 
 const DEFAULT_VIEWPORTS = [
@@ -78,29 +74,6 @@ function secretForms(secrets) {
     }
   }
   return [...forms].sort((a, b) => b.length - a.length);
-}
-
-function fail(where, message) {
-  throw new ScenarioError(`${where}: ${message}`);
-}
-
-function isObject(value) {
-  return value !== null && typeof value === 'object' && !Array.isArray(value);
-}
-
-/** Ścisłe klucze: nieznany klucz to błąd z jego pełną ścieżką (np. `matrix[0].fulPage`). */
-function checkKeys(object, allowed, where) {
-  for (const key of Object.keys(object)) {
-    if (!allowed.includes(key)) fail(where === '' ? key : `${where}.${key}`, `nieznany klucz (dozwolone: ${allowed.join(', ')})`);
-  }
-}
-
-function checkTarget(target, where) {
-  try {
-    validateTarget(target);
-  } catch (error) {
-    fail(where, error.message);
-  }
 }
 
 function checkPositiveInt(value, where) {
@@ -254,7 +227,7 @@ function normalizeStep(step, where) {
   return { ...step, optional: step.optional ?? false };
 }
 
-function normalizeMatrix(raw) {
+function normalizeMatrix(raw, viewports) {
   const matrix = raw ?? [];
   if (!Array.isArray(matrix)) fail('matrix', 'musi być tablicą');
   const names = new Set();
@@ -275,6 +248,7 @@ function normalizeMatrix(raw) {
       ...route,
       fullPage: route.fullPage ?? false,
       steps: steps.map((step, stepIndex) => normalizeStep(step, `${where}.steps[${stepIndex}]`)),
+      ...normalizeRouteChecks(route, where, viewports),
     };
   });
 }
@@ -363,14 +337,15 @@ function buildScenario(parsed, secrets) {
 
   const login = normalizeLogin(raw.login, viewports);
   const theme = normalizeTheme(raw.theme, themes, viewports);
-  const matrix = normalizeMatrix(raw.matrix);
+  const matrix = normalizeMatrix(raw.matrix, viewports);
+  const targetSize = normalizeTargetSize(raw.targetSize, viewports);
   const flows = normalizeFlows(raw.flows, viewports, theme);
 
   if (login) checkSameOrigin(login.url, 'login.url', baseUrl);
   matrix.forEach((route, index) => checkSameOrigin(route.path, `matrix[${index}].path`, baseUrl));
   flows.forEach((flow, index) => checkSameOrigin(flow.startPath, `flows[${index}].startPath`, baseUrl));
 
-  const scenario = { baseUrl, timeoutMs, settleMs, browser: browserConfig, login, theme, viewports, themes, matrix, flows };
+  const scenario = { baseUrl, timeoutMs, settleMs, browser: browserConfig, login, theme, viewports, themes, matrix, targetSize, flows };
   if (raw.flowDefaults !== undefined) scenario.flowDefaults = raw.flowDefaults; // bez walidacji — czyta ją moduł flows
   return scenario;
 }

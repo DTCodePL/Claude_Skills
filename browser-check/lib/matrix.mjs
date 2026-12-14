@@ -1,6 +1,9 @@
 // Tryb matrix: viewport x motyw x trasa -> zrzut ekranu + błędy konsoli/sieci.
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
+import { checkKeyboard } from './checks/keyboard.mjs';
+import { installNetworkStubs, removeNetworkStubs } from './checks/network-stubs.mjs';
+import { runChecksAfterScreenshot, runChecksBeforeScreenshot } from './checks/run-checks.mjs';
 import { describeTarget, toLocator } from './locators.mjs';
 import { maskText, maskUrl } from './mask.mjs';
 import { ensureTheme, openPage, waitForReady } from './session.mjs';
@@ -39,7 +42,17 @@ function describeStep(step, index) {
   return `step ${index + 1} (${step.action}${target})`;
 }
 
-async function captureShot({ page, collector, scenario, outDir, route, viewport, theme }) {
+/** Atrapy sieci i emulacja ruchu są ustawieniami strony, więc po zrzucie (także nieudanym) wracają do stanu domyślnego. */
+async function captureShot(options) {
+  try {
+    return await takeShot(options);
+  } finally {
+    if (options.route.network) await removeNetworkStubs(options.page).catch(() => {});
+    if (options.route.motion) await options.page.emulateMedia({ reducedMotion: null }).catch(() => {});
+  }
+}
+
+async function takeShot({ page, collector, scenario, outDir, route, viewport, theme }) {
   const startedAt = Date.now();
   const file = path.join(outDir, `${route.name}__${viewport.name}__${theme}.png`);
   const shot = {
@@ -58,16 +71,24 @@ async function captureShot({ page, collector, scenario, outDir, route, viewport,
     failedRequests: [],
     dialogs: [],
     warnings: [],
+    checks: [],
   };
   let failure = null;
   let navigated = false;
   collector.drain(); // zdarzenia spóźnione z poprzedniej strony nie należą do tego zrzutu
 
   try {
+    if (route.motion) await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(new URL(route.path, scenario.baseUrl).href, { waitUntil: 'domcontentloaded', timeout: 30000 });
     await waitForReady(page, scenario, route);
     navigated = true;
     shot.themeEvidence = await ensureTheme(page, scenario, theme, route, viewport.name);
+    if (route.network) {
+      // Atrapy dopiero po ustawieniu motywu, żeby jego przeładowanie nie zużyło `times`; potem strona ładuje się od nowa już z atrapami.
+      await installNetworkStubs(page, route.network);
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await waitForReady(page, scenario, route);
+    }
     for (const [index, step] of route.steps.entries()) {
       try {
         await runStep(page, scenario, route, step);
@@ -83,6 +104,16 @@ async function captureShot({ page, collector, scenario, outDir, route, viewport,
     failure = firstLine(error); // zrzut stanu i tak powstaje jako dowód
   }
 
+  // Sprawdzenia mają sens tylko na stanie, który powstał z udanej nawigacji i kroków.
+  const stateReady = failure === null;
+  if (stateReady) {
+    try {
+      shot.checks = await runChecksBeforeScreenshot({ page, scenario, route, viewport });
+    } catch (error) {
+      failure = `checks: ${firstLine(error)}`;
+    }
+  }
+
   try {
     shot.href = await page.evaluate(() => location.href);
   } catch {
@@ -92,6 +123,25 @@ async function captureShot({ page, collector, scenario, outDir, route, viewport,
     await page.screenshot({ path: file, fullPage: route.fullPage ?? false });
   } catch (error) {
     failure = failure ?? `screenshot: ${firstLine(error)}`;
+  }
+
+  // Sprawdzenia, które przewijają stronę (rozmiar celów) albo zmieniają fokus (klawiatura), idą po zrzucie.
+  if (stateReady && failure === null) {
+    try {
+      shot.checks.push(...(await runChecksAfterScreenshot({ page, scenario, route, viewport })));
+      if (route.keyboard) {
+        const keyboard = await checkKeyboard(page, route.keyboard);
+        shot.checks.push(keyboard.check);
+        shot.warnings.push(...keyboard.warnings);
+      }
+    } catch (error) {
+      failure = `checks: ${firstLine(error)}`;
+    }
+  }
+  const failedChecks = shot.checks.filter((check) => !check.ok);
+  if (failedChecks.length > 0 && failure === null) {
+    const first = failedChecks[0];
+    failure = `checks failed: ${failedChecks.length} (${first.kind} ${first.subject}: ${first.problems[0]})`;
   }
 
   // Przekierowanie ma sens tylko po udanej nawigacji; przy błędzie goto/waitForReady adres jest przypadkowy.
@@ -109,6 +159,11 @@ async function captureShot({ page, collector, scenario, outDir, route, viewport,
   // Do raportu i stdout trafiają tylko zamaskowane: adres i komunikaty mogą nieść dane osobowe (konsolę i sieć maskuje kolektor).
   shot.href = maskUrl(scenario, shot.href);
   shot.warnings = shot.warnings.map((text) => maskText(scenario, text));
+  shot.checks = shot.checks.map((check) => ({
+    ...check,
+    subject: maskText(scenario, check.subject),
+    problems: check.problems.map((problem) => maskText(scenario, problem)),
+  }));
   if (failure) {
     shot.ok = false;
     shot.error = maskText(scenario, failure);
@@ -127,6 +182,7 @@ function formatLine(shot) {
   if (shot.pageErrors.length > 0) line += ` pageerr:${shot.pageErrors.length}`;
   if (shot.dialogs.length > 0) line += ` dialogs:${shot.dialogs.length}`;
   if (shot.warnings.length > 0) line += ` warn:${shot.warnings.length}`;
+  if (shot.checks.length > 0) line += ` checks:${shot.checks.filter((check) => check.ok).length}/${shot.checks.length}`;
   if (shot.redirected) {
     let pathname = shot.href;
     try {

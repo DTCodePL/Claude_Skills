@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Klawiatura, przycisk pod nagłówkiem</title>
+  <style>
+    body { margin: 0; }
+    header {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: 60px; z-index: 10;
+      background: #1d3557; color: #fff;
+    }
+    main { padding: 80px 16px 16px; }
+    #b { position: fixed; top: 10px; left: 10px; z-index: 1; }
+  </style>
+</head>
+<body>
+  <header>Nagłówek aplikacji</header>
+  <main>
+    <h1>Klawiatura</h1>
+    <button type="button">A</button>
+    <button type="button" id="b">B</button>
+  </main>
+</body>
+</html>

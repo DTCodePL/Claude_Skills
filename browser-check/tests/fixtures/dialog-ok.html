@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Okno dialogowe z pułapką fokusu</title>
+  <style>
+    body { margin: 0; }
+    main { padding: 16px; }
+    #okno { margin: 16px; padding: 16px; border: 1px solid #333; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Okno dialogowe</h1>
+    <button type="button">Za oknem 1</button>
+    <button type="button">Za oknem 2</button>
+    <button type="button" id="otworz">Otwórz okno</button>
+  </main>
+  <div id="okno" role="dialog" aria-modal="true" aria-label="Okno testowe" hidden>
+    <button type="button">Pierwszy</button>
+    <button type="button">Drugi</button>
+  </div>
+  <script>
+    const okno = document.getElementById('okno');
+
+    document.getElementById('otworz').addEventListener('click', () => {
+      okno.hidden = false;
+      okno.querySelector('button').focus();
+    });
+
+    // Tab na ostatnim przycisku wraca do pierwszego, Shift+Tab na pierwszym idzie na ostatni.
+    okno.addEventListener('keydown', (zdarzenie) => {
+      if (zdarzenie.key !== 'Tab') return;
+      const przyciski = okno.querySelectorAll('button');
+      const pierwszy = przyciski[0];
+      const ostatni = przyciski[przyciski.length - 1];
+      if (zdarzenie.shiftKey && document.activeElement === pierwszy) {
+        zdarzenie.preventDefault();
+        ostatni.focus();
+      } else if (!zdarzenie.shiftKey && document.activeElement === ostatni) {
+        zdarzenie.preventDefault();
+        pierwszy.focus();
+      }
+    });
+  </script>
+</body>
+</html>

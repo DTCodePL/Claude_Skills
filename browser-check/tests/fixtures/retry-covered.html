@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Ponowne pobranie, komunikat niżej</title>
+  <style>
+    body { margin: 0; }
+    header {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: 60px; z-index: 10;
+      background: #1d3557; color: #fff;
+    }
+    main { padding: 80px 16px 16px; }
+    .odstep { height: 1200px; }
+    /* Pod komunikatem musi być miejsce, inaczej przeglądarka nie przewinie przycisku pod nagłówek. */
+    .odstep-dolny { height: 1200px; }
+  </style>
+</head>
+<body>
+  <header>Aplikacja testowa</header>
+  <main>
+    <h1>Pobieranie danych</h1>
+    <div class="odstep"></div>
+    <div id="stan"></div>
+    <div class="odstep-dolny"></div>
+  </main>
+  <script>
+    const stan = document.getElementById('stan');
+
+    function pokazLadowanie() {
+      stan.innerHTML = '<p>Ładowanie</p>';
+    }
+
+    // Fokus bez przewijania, a potem ręczne przewinięcie tak, by przycisk był tuż pod nagłówkiem.
+    function pokazBlad(komunikat) {
+      stan.innerHTML = '<p>' + komunikat + '</p><button type="button" id="ponow">Spróbuj ponownie</button>';
+      const przycisk = document.getElementById('ponow');
+      przycisk.addEventListener('click', pobierz);
+      przycisk.focus({ preventScroll: true });
+      window.scrollTo(0, przycisk.getBoundingClientRect().top + window.scrollY - 10);
+    }
+
+    async function pobierz() {
+      pokazLadowanie();
+      try {
+        const odpowiedz = await fetch('/api/data', { signal: AbortSignal.timeout(500) });
+        if (!odpowiedz.ok) throw new Error('status ' + odpowiedz.status);
+        stan.innerHTML = '<p>Dane wczytane</p>';
+      } catch (blad) {
+        if (blad.name === 'TimeoutError') {
+          pokazBlad('Przekroczono czas oczekiwania');
+        } else {
+          pokazBlad('Nie udało się wczytać');
+        }
+      }
+    }
+
+    pobierz();
+  </script>
+</body>
+</html>

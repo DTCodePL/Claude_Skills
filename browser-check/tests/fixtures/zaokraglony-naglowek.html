@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Zaokrąglony przycisk nad przyklejonym nagłówkiem</title>
+  <style>
+    body { margin: 0; }
+    header {
+      position: sticky; top: 0; height: 60px; z-index: 10;
+      background: #1d3557; color: #fff;
+    }
+    main { padding: 16px; }
+    .zaokraglony {
+      position: absolute; top: 4px; left: 16px; z-index: 20;
+      width: 200px; height: 52px; border-radius: 12px; border: 0;
+      background: #e63946; color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>Nagłówek przyklejony</header>
+  <button class="zaokraglony" type="button">Zamknij</button>
+  <main>
+    <h1>Strona z zaokrąglonym przyciskiem</h1>
+  </main>
+</body>
+</html>

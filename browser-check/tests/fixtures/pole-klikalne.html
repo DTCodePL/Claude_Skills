@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Przycisk 32 × 32 z powiększonym polem klikalnym</title>
+  <style>
+    body { margin: 0; }
+    main { padding: 16px; }
+    /* Pole klikalne 44 × 44 px daje pseudo-element, którego prostokąt elementu nie widzi. */
+    .maly-cel {
+      position: relative; width: 32px; height: 32px; padding: 0; border: 0;
+      background: #1d3557; color: #fff;
+    }
+    .maly-cel::after {
+      content: ''; position: absolute; inset: -6px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Pole klikalne</h1>
+    <button class="maly-cel" type="button" aria-label="Zamknij okno">×</button>
+  </main>
+</body>
+</html>

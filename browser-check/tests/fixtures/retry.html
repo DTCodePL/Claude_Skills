@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Ponowne pobranie</title>
+  <style>
+    body { margin: 0; }
+    header {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: 60px; z-index: 10;
+      background: #1d3557; color: #fff;
+    }
+    main { padding: 80px 16px 16px; }
+  </style>
+</head>
+<body>
+  <header>Aplikacja testowa</header>
+  <main>
+    <h1>Pobieranie danych</h1>
+    <div id="stan"></div>
+  </main>
+  <script>
+    const stan = document.getElementById('stan');
+
+    function pokazLadowanie() {
+      stan.innerHTML = '<p>Ładowanie</p>';
+    }
+
+    function pokazBlad(komunikat) {
+      stan.innerHTML = '<p>' + komunikat + '</p><button type="button" id="ponow">Spróbuj ponownie</button>';
+      const przycisk = document.getElementById('ponow');
+      przycisk.addEventListener('click', pobierz);
+      przycisk.focus();
+    }
+
+    async function pobierz() {
+      pokazLadowanie();
+      try {
+        const odpowiedz = await fetch('/api/data', { signal: AbortSignal.timeout(500) });
+        if (!odpowiedz.ok) throw new Error('status ' + odpowiedz.status);
+        stan.innerHTML = '<p>Dane wczytane</p>';
+      } catch (blad) {
+        if (blad.name === 'TimeoutError') {
+          pokazBlad('Przekroczono czas oczekiwania');
+        } else {
+          pokazBlad('Nie udało się wczytać');
+        }
+      }
+    }
+
+    pobierz();
+  </script>
+</body>
+</html>

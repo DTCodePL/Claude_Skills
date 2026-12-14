@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Szkielet z animacją</title>
+  <style>
+    body { margin: 0; }
+    main { padding: 16px; }
+    .skeleton {
+      width: 200px; height: 40px; background: #cfd8dc;
+      animation: puls 1s infinite;
+    }
+    @keyframes puls {
+      0% { opacity: 1; }
+      50% { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Szkielet ładowania</h1>
+    <div class="skeleton"></div>
+  </main>
+</body>
+</html>
