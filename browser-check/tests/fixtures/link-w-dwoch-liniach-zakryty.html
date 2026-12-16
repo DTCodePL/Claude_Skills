@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Odnośnik w dwóch liniach, druga pod nakładką</title>
+  <style>
+    body { margin: 0; }
+    main { padding: 16px; }
+    /* Akapit ma znane położenie, więc nakładka przykrywa dokładnie drugą linię: pierwsza to 100–124 px, druga to 124–148 px. */
+    .kolumna p { margin: 0; width: 220px; font-size: 16px; line-height: 24px; position: fixed; top: 100px; left: 16px; }
+    #nakladka {
+      position: fixed; top: 124px; left: 0; right: 0; height: 40px; z-index: 10;
+      background: #1d3557;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Odnośnik w dwóch liniach</h1>
+    <div class="kolumna">
+      <p><span>Informacja praktyczna: </span><a id="dojazd" href="#">Dojazd i noclegi</a><span> w recepcji.</span></p>
+    </div>
+  </main>
+  <div id="nakladka"></div>
+</body>
+</html>

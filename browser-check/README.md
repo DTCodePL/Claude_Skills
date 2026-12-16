@@ -252,9 +252,11 @@ Pozycja `matrix[]` (wszystkie klucze opcjonalne):
 
 Algorytm „widoczny i niezasłonięty”: element ma niezerowy rozmiar, leży w całości w oknie (tolerancja 0,5 px) i
 żaden z pięciu punktów (środek oraz punkty w 25% i 75% szerokości i wysokości) nie jest przykryty przez element
-niezwiązany z nim (`document.elementFromPoint`). Brzegi i narożniki nie są próbkowane — zaokrąglony róg przepuszcza
-trafienie do elementu pod spodem, a pudełka sąsiednich linków bywają większe niż tekst — więc przykrycie samego brzegu
-nie jest zgłaszane. Tak samo ocenia się fokus w przebiegu klawiaturą.
+niezwiązany z nim (`document.elementFromPoint`). Element złamany na kilka linii (kilka prostokątów `getClientRects()`)
+jest sprawdzany fragment po fragmencie: każdy musi leżeć w oknie i każdy jest próbkowany pięcioma punktami. Brzegi
+i narożniki nie są próbkowane — zaokrąglony róg przepuszcza trafienie do elementu pod spodem, a pudełka sąsiednich
+linków bywają większe niż tekst — więc przykrycie samego brzegu nie jest zgłaszane. Tak samo ocenia się fokus
+w przebiegu klawiaturą.
 
 ### Kolejność w zrzucie
 

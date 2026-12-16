@@ -48,17 +48,25 @@ function pageHelpers() {
     return fractions.map(([x, y]) => [rect.left + rect.width * x, rect.top + rect.height * y]);
   }
 
-  /** Tekst problemu albo `null`, gdy element jest w oknie, ma rozmiar i żaden punkt nie jest zasłonięty. */
+  /**
+   * Tekst problemu albo `null`, gdy element jest w oknie, ma rozmiar i żaden punkt nie jest zasłonięty. Tekst złamany
+   * na kilka linii ma osobne prostokąty i każdy jest sprawdzany osobno, bo wspólny prostokąt obejmuje też cudzą treść obok.
+   */
   function visibilityProblem(el) {
     const rect = el.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return 'element ma zerowy rozmiar';
-    const outside = outsideWindowProblem(rect);
-    if (outside) return outside;
-    for (const [x, y] of samplePoints(rect)) {
-      const hit = document.elementFromPoint(x, y);
-      // Punkt tuż za krawędzią okna (w granicach tolerancji) nie trafia w żaden element — nie jest to zasłonięcie.
-      if (hit === null) continue;
-      if (!el.contains(hit) && !hit.contains(el)) return `zasłonięty przez ${describeElement(hit)}`;
+    const fragments = Array.from(el.getClientRects()).filter((fragment) => fragment.width > 0 && fragment.height > 0);
+    // Jeden fragment to zwykły element: sprawdzany jest wspólny prostokąt jak dotąd.
+    const boxes = fragments.length > 1 ? fragments : [rect];
+    for (const box of boxes) {
+      const outside = outsideWindowProblem(box);
+      if (outside) return outside;
+      for (const [x, y] of samplePoints(box)) {
+        const hit = document.elementFromPoint(x, y);
+        // Punkt tuż za krawędzią okna (w granicach tolerancji) nie trafia w żaden element — nie jest to zasłonięcie.
+        if (hit === null) continue;
+        if (!el.contains(hit) && !hit.contains(el)) return `zasłonięty przez ${describeElement(hit)}`;
+      }
     }
     return null;
   }

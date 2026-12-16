@@ -48,6 +48,9 @@ describe('scenariusz, w którym wskazane sprawdzenia nie przechodzą', () => {
           keyboard: { maxTabs: 10, reverse: true },
         }),
         trasa('klawiatura-zakryta', '/keyboard-covered.html', { keyboard: true }),
+        trasa('link-zakryta-linia', '/link-w-dwoch-liniach-zakryty.html', {
+          expect: { visible: [{ css: '#dojazd' }] },
+        }),
         trasa('ruch-bez-poprawki', '/motion.html', { motion: 'reduce' }),
       ],
     }));
@@ -71,6 +74,7 @@ describe('scenariusz, w którym wskazane sprawdzenia nie przechodzą', () => {
       'fokus-brak-elementu',
       'okno-bez-pulapki',
       'klawiatura-zakryta',
+      'link-zakryta-linia',
       'ruch-bez-poprawki',
     ];
     for (const nazwa of trasy) {
@@ -101,6 +105,18 @@ describe('scenariusz, w którym wskazane sprawdzenia nie przechodzą', () => {
     it('przycisk poniżej dolnej krawędzi okna nie przechodzi widoczności na mobile', () => {
       const pozycja = pozycjaSprawdzenia(zrzut(wynik, 'cover-zasloniete', 'mobile'), 'visible', '#nizej');
       oczekujNiezaliczona(pozycja, 'mobile');
+    });
+
+    // Pierwsza linia jest odsłonięta, ale druga leży pod nakładką, więc link jako całość nie przechodzi.
+    it('odnośnik w dwóch liniach z drugą linią pod nakładką nie przechodzi widoczności', () => {
+      for (const viewport of ['mobile', 'desktop']) {
+        const pozycja = pozycjaSprawdzenia(zrzut(wynik, 'link-zakryta-linia', viewport), 'visible', '#dojazd');
+        oczekujNiezaliczona(pozycja, viewport);
+        assert.ok(
+          pozycja.problems.some((problem) => problem.includes('zasłonięty przez')),
+          `brak problemu „zasłonięty przez”: ${JSON.stringify(pozycja.problems)}`,
+        );
+      }
     });
 
     it('każdy cel widoczności daje osobną pozycję', () => {

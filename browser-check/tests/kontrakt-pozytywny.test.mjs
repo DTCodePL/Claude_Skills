@@ -64,6 +64,7 @@ describe('scenariusz, w którym wszystkie sprawdzenia przechodzą', () => {
           expect: { visible: [{ text: 'Ładowanie' }] },
         }),
         trasa('klawiatura-ok', '/keyboard-ok.html', { keyboard: true }),
+        trasa('link-w-dwoch-liniach', '/link-w-dwoch-liniach.html', { keyboard: true }),
         trasa('okno-z-pulapka', '/dialog-ok.html', {
           steps: [{ action: 'click', target: { role: 'button', name: 'Otwórz okno' } }],
           keyboard: { maxTabs: 10, reverse: true },
@@ -175,6 +176,15 @@ describe('scenariusz, w którym wszystkie sprawdzenia przechodzą', () => {
         const pozycja = pozycjaSprawdzenia(zrzut(wynik, 'klawiatura-ok', viewport), 'keyboard');
         oczekujZaliczona(pozycja, viewport);
         assert.ok(pozycja.stops >= 1, `stops ${pozycja.stops}, oczekiwano co najmniej 1`);
+      }
+    });
+
+    // Wspólny prostokąt linku obejmuje też sąsiedni tekst, więc sprawdzenie patrzy na każdy fragment linii osobno.
+    it('odnośnik łamany na dwie linie przechodzi przebieg klawiaturą bez fałszywego zasłonięcia', () => {
+      for (const viewport of ['mobile', 'desktop']) {
+        const pozycja = pozycjaSprawdzenia(zrzut(wynik, 'link-w-dwoch-liniach', viewport), 'keyboard');
+        oczekujZaliczona(pozycja, viewport);
+        assert.equal(pozycja.stops, 2, `stops ${pozycja.stops}, oczekiwano 2`);
       }
     });
 
