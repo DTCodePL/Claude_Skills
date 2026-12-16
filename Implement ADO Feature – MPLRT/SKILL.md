@@ -391,8 +391,8 @@ Zanim zlecisz jakikolwiek kod, wejdź w Plan Mode i ustal:
   na oba, inaczej sekwencyjne (reguła 6).
 - **Scenariusz weryfikacji w przeglądarce** (`browser-check`, od 5.16):
   plik JSON w scratchpadzie sesji — specyfikacja odbioru, którą piszesz
-  w planie jak kryteria akceptacji, nie test w repo produktu (E2E prowadzi
-  kto inny); nie zastępuje czerwonego testu Buga z Fazy 3, poza jej
+  w planie jak kryteria akceptacji, nie test w repo produktu (w MPLRT nie
+  robimy testów E2E); nie zastępuje czerwonego testu Buga z Fazy 3, poza jej
   wyjątkiem przeglądarkowym. `matrix`: trasy
   zmienione przez feature × telefon 360×560, tablet 768×1024 i HD
   1280×720 × Light/Dark, z `waitFor`
@@ -477,8 +477,10 @@ Jeden `mcp__azure-devops__wit_work_item_write` `action: update_batch`:
 2. **Wszystkie taski deweloperskie, które plan przewiduje do wykonania**
    (FE/BE/DB/Figma; dla Buga sub-task `Fix`) **→ `In Progress` — od razu
    wszystkie, nie etap po etapie.** Stan mówi „tym się zajmuję lub zaraz
-   zajmę", nie „to właśnie się dzieje w tej minucie". `Manual tests` /
-   `E2e tests` (dla Buga `Retest`) zostają nietknięte — to praca testera.
+   zajmę", nie „to właśnie się dzieje w tej minucie". `Manual tests`
+   (dla Buga `Retest`) zostaje nietknięty — to praca testera. Otwarty task
+   `E2e tests` ze starszego PBI zamykasz jako `Rejected`: w MPLRT nie
+   robimy testów E2E (decyzja użytkownika z 2026-12-16).
 3. **Taski wypisane w planie jako nieadekwatne → `Rejected`** z komentarzem
    uzasadniającym z planu (`wit_work_item_comment_write` przed zmianą stanu).
 4. **Marker zużycia tokenów.** Tuż po batchu ADO uruchom
@@ -966,8 +968,8 @@ Gdy work item to **Bug**, kolejność jest obowiązkowa i niezmienna:
    Wykonawcę i recenzenta kwalifikujesz i wybierasz wg Fazy 2 (nazwany
    `tester` pozostaje kandydatem z własnym modelem i effortem).
    Zautomatyzowany test (spec Vitest / test xunit; **nigdy test E2E
-   Playwright w kodzie repo** — E2E prowadzi kto inny, decyzja użytkownika
-   z 2026-10-04; błąd widoczny tylko w przeglądarce → wyjątek niżej) odtwarzający
+   Playwright w kodzie repo** — w MPLRT nie robimy testów E2E, decyzje
+   użytkownika z 2026-10-04 i 2026-12-16; błąd widoczny tylko w przeglądarce → wyjątek niżej) odtwarzający
    dokładnie scenariusz ze zgłoszenia i asertujący **zachowanie poprawne**.
    Tester uruchamia go na kodzie bez poprawki — **musi być czerwony**, i to
    z powodu buga, nie z powodu literówki w teście czy brakującego providera —
@@ -1452,7 +1454,7 @@ Wykonaj w tej kolejności:
    tego zadania** — w drzewie bywa cudza praca w toku z równoległej sesji,
    nigdy `git add -A`.
 2. **Statusy tasków deweloperskich** PBI (FE/BE/DB itd. — nie Manual
-   tests/E2e tests, te zostają otwarte, zwykle już przypisane do testera):
+   tests, ten zostaje otwarty, zwykle już przypisany do testera):
    `Done` dla zrobionych (z `In Progress` ustawionego w Fazie 1b),
    `Rejected` z komentarzem uzasadniającym dla pominiętych (zwykle już
    ustawione w Fazie 1b — tu tylko te, które wypadły z zakresu później).

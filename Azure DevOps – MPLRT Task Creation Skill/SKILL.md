@@ -3,11 +3,11 @@ name: azure-devops-mplrt
 description: >
   Zasady tworzenia tasków w Azure DevOps dla projektu MPLRT.
   Obsługuje dwa tryby: Bug (z sub-taskami Fix i Retest) oraz PBI
-  (z pełnym zestawem tasków FE/BE/DB/Figma/Manual tests/E2e tests).
+  (z pełnym zestawem tasków FE/BE/DB/Figma/Manual tests; bez testów E2E).
   Wymusza weryfikację hierarchii Epic→Feature przed utworzeniem PBI,
   pilnuje przypisań i sprintów, treści pisze po polsku, czerpie opisy
   z zatwierdzonej dokumentacji produktowej i linkuje do dokumentacji interfejsów lub Figmy.
-version: '1.1'
+version: '1.2'
 language: pl
 project: MPLRT
 organization: DTCode
@@ -69,11 +69,9 @@ cp /tmp/skill_remote.md <ścieżka_do_lokalnego_SKILL.md>
 | Projekt          | `MPLRT` (id `c400858f-3365-4c1a-b9d7-32b5c1e27e9d`)                                                  |
 | Team             | `MPLRT Team` (id `9dd0b33d-cfd4-4a55-a01f-6b702f9f1bdc`; jedyny team w projekcie)                    |
 | Iteracja domyślna | `MPLRT\Sprint 1` (bieżąca; istnieją też `Sprint 2`…`Sprint 6`, wszystkie w `MPLRT`)                  |
-| Iteracja E2e     | **Brak** — w projekcie MPLRT nie istnieje dedykowana iteracja E2e; task `E2e tests` trafia do iteracji PBI (`MPLRT\Sprint 1`) |
 | Area             | `MPLRT` — jedyna, bez pod-obszarów; nie ustawiaj `System.AreaPath` ręcznie                          |
 | Projekt (URL)    | `https://dev.azure.com/DTCode/MPLRT`                                                                 |
 | Sprint 1 URL     | `https://dev.azure.com/DTCode/MPLRT/_sprints/taskboard/MPLRT%20Team/MPLRT/Sprint%201`                 |
-| E2e Sprint URL   | *brak* (nie istnieje osobna iteracja)                                                                |
 | Repo FE          | `https://github.com/DTCodePL/MPLRTFE` (folder lokalny `D:\projects\DTCode\MPLRT_FE`)                  |
 | Repo BE          | `https://github.com/DTCodePL/MPLRTBE` (folder lokalny `D:\projects\DTCode\MPLRT_BE`)                  |
 | Figma            | `https://www.figma.com/design/4wlzvrRUg5fr89LjGDS5Bd/MPLRT` (fileKey `4wlzvrRUg5fr89LjGDS5Bd`) — makiety; na start pusty, ekran bez makiety opisuje wyłącznie `interfejsy/` |
@@ -191,7 +189,7 @@ Tylko jeśli uzgodniono z użytkownikiem:
 - Przypisany do: `kontakt@DTCode.pl`
 - Iteracja (sprint): **Sprint 1** (`MPLRT\Sprint 1`)
 
-### Krok 4 – Utwórz 6 tasków pod PBI
+### Krok 4 – Utwórz 5 tasków pod PBI
 
 Każdy task: Typ = `Task`, Rodzic = ID PBI z kroku 3.
 
@@ -202,13 +200,12 @@ Każdy task: Typ = `Task`, Rodzic = ID PBI z kroku 3.
 | 3   | `DB`           | `kontakt@DTCode.pl`      | Sprint 1 |
 | 4   | `Figma`        | `Piotr.Tunski@DTCode.pl` | Sprint 1 |
 | 5   | `Manual tests` | `Piotr.Tunski@DTCode.pl` | Sprint 1 |
-| 6   | `E2e tests`    | `Piotr.Tunski@DTCode.pl` | Sprint 1 |
 
 > 🛈 **Zestaw jest pełny nawet teraz, gdy `MPLRTBE` jest jeszcze pustym repozytorium.**
 > Backend MPLRT dopiero powstaje — taski `BE` i `DB` tworzymy planowo, a nie warunkowo.
 > Nie pomijaj ich „bo backendu nie ma". Podobnie task `Figma` tworzymy planowo,
 > także gdy ekran nie ma jeszcze makiety w pliku MPLRT (do tego czasu ekran specyfikuje dokumentacja interfejsów).
-> W projekcie MPLRT brak dedykowanej iteracji E2e — task `E2e tests` trafia do iteracji PBI (Sprint 1).
+> W MPLRT nie robimy testów E2E (decyzja Damiana z 16 grudnia 2026), więc PBI nie dostaje taska `E2e tests`. Gdy taki task znajdziesz otwarty, zamknij go jako `Rejected`.
 
 ### Kolejność wykonania dla PBI
 
@@ -222,7 +219,6 @@ Każdy task: Typ = `Task`, Rodzic = ID PBI z kroku 3.
 6. Utwórz Task "DB"           (parent = PBI, sprint = Sprint 1)
 7. Utwórz Task "Figma"        (parent = PBI, sprint = Sprint 1)
 8. Utwórz Task "Manual tests" (parent = PBI, sprint = Sprint 1)
-9. Utwórz Task "E2e tests"    (parent = PBI, sprint = Sprint 1)
 ```
 
 ---
@@ -430,7 +426,7 @@ Przekaż HTML z czystymi URL-ami (Wzorzec 3). Sprawdź wynik — jeśli obrazki 
 ## Język i treść zadań
 
 - **Wszystkie treści** (tytuły, opisy, kryteria akceptacji, komentarze, kroki do reprodukcji) pisz **wyłącznie po polsku**.
-- Tytuły tasków stałych (`Fix`, `Retest`, `FE`, `BE`, `DB`, `Figma`, `Manual tests`, `E2e tests`) pozostają w oryginalnej formie – są identyfikatorami, nie opisami.
+- Tytuły tasków stałych (`Fix`, `Retest`, `FE`, `BE`, `DB`, `Figma`, `Manual tests`) pozostają w oryginalnej formie – są identyfikatorami, nie opisami.
 
 ---
 
@@ -458,7 +454,7 @@ Przekaż HTML z czystymi URL-ami (Wzorzec 3). Sprawdź wynik — jeśli obrazki 
 | Narzędzie i akcja                                   | Do czego                                                                                     | Uwagi                                                                                                             |
 | --------------------------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `wit_work_item_write` (`action: "create"`)          | Tworzenie Feature / PBI / Bug / Task (tytuł + pola podstawowe)                               | **Nie przekazuj opisu tu — dodaj go osobno przez `action: "update"`**                                             |
-| `wit_work_item_write` (`action: "add_child"`)       | Tworzenie 6 tasków pod jednym PBI — tworzy I linkuje w jednym wywołaniu                      | ⚠️ **NIE obsługuje `assignedTo` per item** — po wywołaniu ZAWSZE wykonaj `update_batch` dla assignee (Wzorzec 5)  |
+| `wit_work_item_write` (`action: "add_child"`)       | Tworzenie 5 tasków pod jednym PBI — tworzy I linkuje w jednym wywołaniu                      | ⚠️ **NIE obsługuje `assignedTo` per item** — po wywołaniu ZAWSZE wykonaj `update_batch` dla assignee (Wzorzec 5)  |
 | `wit_work_item_link_write` (`action: "link"`)       | Przypięcie rodzica (Epic→Feature, Feature→PBI)                                               | Działa batchowo — do 6+ linków naraz                                                                              |
 | `wit_work_item_write` (`action: "update"`)          | Dodanie opisu HTML i kryteriów akceptacji do pojedynczego elementu                           | Przyjmuje `updates` (`op`, `path`, `value`; **bez pola `format`**)                                                |
 | `wit_work_item_write` (`action: "update_batch"`)    | Masowa aktualizacja pól wielu elementów naraz — m.in. ustawienie assignee na taskach         | Wymaga niepustej tablicy `batchUpdates` (tu dostępne jest pole `format: "Html" \| "Markdown"`)                    |
@@ -569,18 +565,18 @@ ETAP 3 — Zaktualizuj opisy i AC jeden po jednym
   według Wzorca 3 (id + updates z HTML dla /fields/System.Description
   i /fields/Microsoft.VSTS.Common.AcceptanceCriteria).
 
-ETAP 4 — Utwórz 6 tasków pod każdym PBI
+ETAP 4 — Utwórz 5 tasków pod każdym PBI
   Dla każdego PBI (331…336) wywołaj wit_work_item_write z action: "add_child"
   według Wzorca 5 (Krok A): podaj parentId, workItemType: "Task",
   project: "MPLRT" oraz items jako obiekty z polami title, description,
   iterationPath i format: "Html".
-  → zanotuj ID wszystkich zwróconych tasków (kolejność: FE, BE, DB, Figma, Manual, E2e)
+  → zanotuj ID wszystkich zwróconych tasków (kolejność: FE, BE, DB, Figma, Manual)
 
 ETAP 5 — Ustaw assignee na WSZYSTKICH taskach
   ⚠️ action: "add_child" NIE ustawia assignedTo — ten etap jest OBOWIĄZKOWY.
   Wywołaj wit_work_item_write z action: "update_batch" według Wzorca 5 (Krok B):
   → batchUpdates dla FE/BE/DB (pozycje 1-3 każdego PBI) → kontakt@DTCode.pl
-  → batchUpdates dla Figma/Manual/E2e (pozycje 4-6 każdego PBI) → Piotr.Tunski@DTCode.pl
+  → batchUpdates dla Figma/Manual (pozycje 4-5 każdego PBI) → Piotr.Tunski@DTCode.pl
 ```
 
 > ⛔ **STOP po Etapie 3 = błąd.** PBI bez tasków to niekompletna praca. Etapy 4 i 5 są obowiązkowe i nierozłączne.
@@ -592,8 +588,7 @@ ETAP 5 — Ustaw assignee na WSZYSTKICH taskach
 Używaj `wit_work_item_write` z `action: "add_child"` per PBI (tworzy i linkuje jednym wywołaniem), a następnie `wit_work_item_write` z `action: "update_batch"` (`batchUpdates`) dla assignee. To jedyna poprawna kolejność — `add_child` nie obsługuje `assignedTo` per item.
 
 ```
-// KROK A — Utwórz 6 tasków pod PBI (auto-linkuje do rodzica)
-// W MPLRT brak osobnej iteracji E2e — wszystkie taski, w tym E2e tests, trafiają do sprintu PBI (Sprint 1)
+// KROK A — Utwórz 5 tasków pod PBI (auto-linkuje do rodzica); bez E2e tests, bo w MPLRT nie robimy testów E2E
 wit_work_item_write(
   action: "add_child",
   parentId: <pbiId>,
@@ -604,15 +599,14 @@ wit_work_item_write(
     { title: "BE",           iterationPath: "MPLRT\\Sprint 1", description: "", format: "Html" },
     { title: "DB",           iterationPath: "MPLRT\\Sprint 1", description: "", format: "Html" },
     { title: "Figma",        iterationPath: "MPLRT\\Sprint 1", description: "", format: "Html" },
-    { title: "Manual tests", iterationPath: "MPLRT\\Sprint 1", description: "", format: "Html" },
-    { title: "E2e tests",    iterationPath: "MPLRT\\Sprint 1", description: "", format: "Html" }
+    { title: "Manual tests", iterationPath: "MPLRT\\Sprint 1", description: "", format: "Html" }
   ]
 )
-→ Odpowiedź zwraca IDs w tej samej kolejności: [FE_id, BE_id, DB_id, Figma_id, Manual_id, E2e_id]
+→ Odpowiedź zwraca IDs w tej samej kolejności: [FE_id, BE_id, DB_id, Figma_id, Manual_id]
 ```
 
 ```
-// KROK B — Ustaw assignee w batch (kontakt dla FE/BE/DB, Piotr dla Figma/Manual/E2e)
+// KROK B — Ustaw assignee w batch (kontakt dla FE/BE/DB, Piotr dla Figma/Manual)
 wit_work_item_write(
   action: "update_batch",
   batchUpdates: [
@@ -620,14 +614,13 @@ wit_work_item_write(
     { id: <BE_331>,     op: "Add", path: "/fields/System.AssignedTo", value: "kontakt@DTCode.pl" },
     { id: <DB_331>,     op: "Add", path: "/fields/System.AssignedTo", value: "kontakt@DTCode.pl" },
     { id: <Figma_331>,  op: "Add", path: "/fields/System.AssignedTo", value: "Piotr.Tunski@DTCode.pl" },
-    { id: <Manual_331>, op: "Add", path: "/fields/System.AssignedTo", value: "Piotr.Tunski@DTCode.pl" },
-    { id: <E2e_331>,    op: "Add", path: "/fields/System.AssignedTo", value: "Piotr.Tunski@DTCode.pl" }
+    { id: <Manual_331>, op: "Add", path: "/fields/System.AssignedTo", value: "Piotr.Tunski@DTCode.pl" }
     ... (analogicznie dla pozostałych PBI)
   ]
 )
 ```
 
-> ⚠️ Można zrobić wszystkie przypisania w jednym wywołaniu batch (dla 6 PBI = 36 wpisów).
+> ⚠️ Można zrobić wszystkie przypisania w jednym wywołaniu batch (dla 6 PBI = 30 wpisów).
 
 ---
 
@@ -643,10 +636,9 @@ Przed zakończeniem sprawdź, że każde PBI ma wszystkie poniższe elementy. **
 | ✅ Rodzic (Feature)                                                | `wit_work_item_link_write` (`action: "link"`)                    |
 | ✅ Opis HTML (User Story + szczegóły + link do interfejsu / Figmy) | `System.Description` via `wit_work_item_write` (`action: "update"`) |
 | ✅ Kryteria akceptacji HTML                                        | `AcceptanceCriteria` via `wit_work_item_write` (`action: "update"`) |
-| ✅ 6 tasków: FE, BE, DB, Figma, Manual tests, E2e tests            | `wit_work_item_write` (`action: "add_child"`)                    |
+| ✅ 5 tasków: FE, BE, DB, Figma, Manual tests (bez E2e tests)       | `wit_work_item_write` (`action: "add_child"`)                    |
 | ✅ FE/BE/DB → kontakt@DTCode.pl, Sprint 1                          | `wit_work_item_write` (`action: "update_batch"`)                 |
 | ✅ Figma/Manual → Piotr.Tunski@DTCode.pl, Sprint 1                 | `wit_work_item_write` (`action: "update_batch"`)                 |
-| ✅ E2e tests → Piotr.Tunski@DTCode.pl, Sprint 1                    | `wit_work_item_write` (`action: "update_batch"`)                 |
 
 ---
 

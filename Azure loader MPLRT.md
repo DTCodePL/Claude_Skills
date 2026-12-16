@@ -3,7 +3,7 @@ name: azure-devops-mplrt
 description: >
   Zasady tworzenia tasków w Azure DevOps dla projektu MPLRT.
   Obsługuje dwa tryby: Bug (z sub-taskami Fix i Retest) oraz PBI
-  (z pełnym zestawem tasków FE/BE/DB/Figma/Manual tests/E2e tests).
+  (z pełnym zestawem tasków FE/BE/DB/Figma/Manual tests; bez testów E2E).
   Wymusza weryfikację hierarchii Epic→Feature przed utworzeniem PBI,
   pilnuje przypisań i sprintów, treści pisze po polsku, czerpie opisy
   z zatwierdzonej dokumentacji produktowej i linkuje do dokumentacji interfejsów lub Figmy.
@@ -42,7 +42,7 @@ cat /tmp/mplrt_ado_skill.md
 **2. Wykonaj zadanie ściśle według pobranej treści** — to ona zawiera aktualne:
 
 - stałe projektu (organizacja `DTCode`, projekt `MPLRT`, team, iteracje, przypisania),
-- tryby Bug (Fix + Retest) i PBI (pełne 6 tasków: FE / BE / DB / Figma / Manual tests / E2e tests),
+- tryby Bug (Fix + Retest) i PBI (5 tasków: FE / BE / DB / Figma / Manual tests; testów E2E w MPLRT nie robimy),
 - wzorce wywołań MCP `azure-devops` (tworzenie, linkowanie, opisy HTML, batch assignee),
 - zasady czerpania treści z dokumentacji produktowej wg pola `status`,
 - procedurę dołączania screenshotów (Light i Dark; linkowanie do dokumentacji interfejsów / Figmy) jako załączników ADO,
