@@ -20124,6 +20124,24 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Dowody: audyt `screens` i `library` na 6 stronach layoutu i 2 sekcjach części — 0; odczyt jawnych trybów na wszystkich stronach pliku — tylko bieżąca kolekcja; zrzuty 85 oryginałów, skan pikseli — `#666666` 0, `#000000` tylko w obwiedni logo.
 - Wnioski: (1) brief layoutu (części + zestaw 14–24 wariantów + 12–16 ramek stanów) nie mieści się w jednym przebiegu Sonneta — kolejne briefy ekranów dzielę na stan podstawowy i pozostałe stany (4.1a/4.1b); (2) walidacja koordynatora z odczytem geometrii (`absoluteBoundingBox` fokusu względem ramki) wykryła defekt, którego zrzuty i audyt nie łapią — weszło do sprawdzeń briefów ekranów; (3) `importVariableByKeyAsync` potrafi oddać starszy obiekt kolekcji o tym samym kluczu — brief podaje id kolekcji wprost; (4) recenzent Figmy bez MCP zostawił 13 komórek pokrycia bez oceny (nazwy, tryby, id) — pokrywa je walidacja koordynatora odczytem.
 
+### Team99CMS Figma — poprawki biblioteki po layoutach i ekran pilotażowy, stan podstawowy (fala 4: 2.6, 4.1a, R4; pilotaż D, fala 4) — 2026-12-16
+
+- Klasa: Figma bez niezmiennika. Biblioteka: 5 zestawów, nowe właściwości i 162 warianty. Ekran: 2 części wspólne (108 + 3 warianty) i 6 ramek stanu podstawowego. Linie: Codex i Gemini A `zablokowane` do 19.12, Muse bez MCP, tempo Claude'a +11 pp. Fala przez `koordynator-fali` Sonnet `high`. Pewność średnia.
+- Briefy (`wykonawca` Sonnet `high`):
+  - 2.6: 0 rund, ok. 13 min;
+  - 4.1a: 1 kontynuacja po progu 300 tys. (oddał gotowy `GalleryTile` i 27 luźnych wariantów), ok. 11 + 18 min.
+- Koordynator: ok. 262 tys. tokenów, 84 min ścian, w tym 46 min czekania na recenzję. Odtworzył niezależnie 653 wpisy `PROP_REFS_LOST` i potwierdził, że limit 194 z pakietu był sprzeczny z briefem.
+- Recenzja R4 — Muse Spark `max`, 46 min, na zrzutach:
+  - P1 potwierdzone: przyciski `Secondary` na czerwonej sekcji wezwania do działania 1,57:1 i 1,12:1 względem tła;
+  - P2 potwierdzone: fokus kafelka galerii 1,11:1 na ciemnej krawędzi zdjęcia;
+  - 0 P0, 0 obalonych P0/P1; 6 z 14 P2/P3 to decyzje architekta, bez zwrotu.
+- Publikacja biblioteki: architekt przez Claude in Chrome (14 zmian, ok. 1 min) i przyjęcie aktualizacji. Odczyt 6 stron po aktualizacji: 0 domyślnych napisów.
+- Wnioski:
+  1. Brief ekranu z nowymi częściami wspólnymi przekracza próg Sonneta. Części wspólne i ramki ekranu dzielę na osobne briefy.
+  2. Próg audytu w pakiecie liczę po zamierzonych zmianach briefu, nie ze stanu sprzed fali.
+  3. Pakiet koordynatora podaje bazę „przed” (nazwy wariantów, stan stron), inaczej punktu „nic nie zniknęło” nie da się sprawdzić.
+  4. Spark `max` na zrzutach Figmy znalazł oba defekty kontrastu, których audyt i walidacja nie łapią (kontrast komponentu względem tła sekcji i fokusu na zdjęciu).
+
 ### MPLRT PBI #3739 — tło części górnej strony głównej: pokaz zdjęć z Torunia zamiast filmów (F0, F1, F1-K, D1, D1-K, G1, G1-K, R1, R2, Q1, Q1-K1, RQ1; pilotaż D, fala 1) — 2026-12-16
 - Klasa: bez niezmiennika (lista high-stakes MPLRT pusta), bez bramki Sol i Carbon. Archetypy: zasoby WebP przygotowane przez architekta skryptem (F0); komponent FE z taktem pokazu i `linkedSignal`, 9 plików (F1); dokumentacja, 13 plików (D1); makieta Figma, podmiana komponentu tła w 241 instancjach (G1); wydanie Z instrukcji redaktora (architekt); QA Sphere, przegląd 168 + 8 nowych. Wariant wyglądu wybrany z 3 makiet HTML; zgody z góry w planie. Pewność średnia.
 - Routing: Claude ZIELONY, tempo +11 pp (52–57 % tygodnia przy 41–47 % czasu) → fala 1 przez `koordynator-fali` Sonnet 5.5 `high` (pilotaż D, reguła 2); Codex `zablokowany` do 19.12 05:16; Gemini A `zablokowany` do 19.12 22:51; Gemini B `znany` ok; Muse bez odczytu procentu, bez 429. F1, D1, korekty i Q1 Spark 1.3 `max` (write, host windows); G1 `wykonawca` Sonnet `high` (jedyna linia z Figma MCP); recenzje R1, R2, RQ1 Hydrogen `high` na B (jedyna dostępna inna rodzina). G1 bez recenzji modelu — odbiór architekta zrzutami.
@@ -20148,3 +20166,12 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Brama i wdrożenie: polecenie właściciela „do samego końca bez ingerencji” z pierwszej części zadania; jedno pytanie dodatkowe (dokumenty prawne) zadane przez AskUserQuestion. Commit Dokumentacja `c2875382` (tylko `Team99CMS/`). Otwarte zostaje tylko pytanie o adresy profili Facebook i Instagram.
 - Tokeny: nie liczone (zadanie bez PBI).
 - Wnioski: (1) zestaw ustalonych nazw (klucze, etykiety, stałe teksty) we wspólnej części briefów utrzymał spójność 6 równoległych wykonawców — recenzje nie znalazły rozjazdów nazw, tylko pominięte warunki; (2) luki zgłaszane przez wykonawców w raportach fali U (20 spraw) zebrane w jeden plik doprecyzowań i wklejone do wszystkich korekt dały symetryczne reguły kursów i treningów bez drugiej rundy; (3) recenzja jednej części nie widzi zmian równoległej części — w briefie recenzji wymieniaj pliki innych części jako zmieniane równolegle, inaczej rośnie liczba obalonych P2; (4) przy odbiorze grep po odesłaniach do rejestrów kwestii otwartych w plikach spoza zakresów fali wyłapał zdanie odsyłające do pytania, którego nie było (dokumenty prawne).
+
+### Team99CMS — zgody marketingowe, ponowna akceptacja regulaminu, profile społecznościowe (K8, K9; recenzja R4; korekty K10) — 2026-12-16
+
+- Klasa: dokumentacja bez niezmiennika, kontynuacja wpisu o odpowiedziach na kwestie otwarte. Archetypy: dopisanie nowej sprawy (nowa reguła i zmiany w 13 plikach); zamknięcie ostatniego pytania (4 pliki); recenzja niskiej stawki; korekty po recenzji z gotowymi rozstrzygnięciami.
+- Routing: bez zmian wobec poprzedniego wpisu (Codex i Gemini A `zablokowane`, Claude +11 pp). K8, K9, K10 Spark 1.3 `max` (windows, write); R4 Hydrogen `high` na B (`-Access read`). Pewność średnia.
+- Czasy (wrapper): K8 ≈ 5 min, K9 2,7, R4 3,2, K10 4,0.
+- Znaleziska R4: 2 P1 potwierdzone (okno ponownej akceptacji zasłaniało sam regulamin; zgód nie dało się wycofać bez imienia i nazwiska), 5 P2 i 1 P3 potwierdzone, 1 zastrzeżenie do briefu obalone (rzekomo brakujący plik instrukcji — błąd odczytu nazwy). Wykonawca K8 sam wskazał sprzeczność w briefie architekta (blokada zmiany szczegółów konta a „wycofanie zgody w każdej chwili”).
+- Dowody: walidator dokumentacji na całym drzewie 0 błędów (odtworzony z transkryptu po usunięciu katalogu roboczego); skan sekretów czysty. Commit Dokumentacja `e8eae8cc`.
+- Wnioski: (1) brief z nową regułą blokującą (okno, odmowa serwera) wymaga od architekta przejścia ścieżek wyjścia: czy blokada nie zamyka drogi do treści, którą trzeba przeczytać, ani do czynności, które prawo każe umożliwić zawsze — oba P1 R4 były takimi ścieżkami; (2) narzędzie walidacji trzymaj poza katalogiem sprzątanym przy domknięciu etapu, dopóki zadanie może wrócić.
