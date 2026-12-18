@@ -125,10 +125,12 @@ wymusza inną poprawkę, właściciel koryguje coś na bramie, ograniczenie
 techniczne zmienia zachowanie. Dlatego (decyzja właściciela 2026-10-12)
 dokumentację prowadzisz **na bieżąco przez cały cykl**, a **przed bramą
 sprawdzasz jej zgodność z tym, co faktycznie zaimplementowano** — nie
-z tym, co zakładał plan. Zmiany w repo `Dokumentacja` robi linia wybrana
-per brief wg Fazy 2; brief każe jej przeczytać `AGENTS.md` tego repo
-i stosować `INSTRUKCJA-DLA-AI.md` (modyfikacja wymagania §10, kontrola
-wpływu §12, sprzeczności → `kwestie-otwarte/` §13, raport końcowy §17).
+z tym, co zakładał plan. Zmiany w repo `D:\projects\DTCode\Dokumentacja`
+robi linia wybrana per brief wg Fazy 2. Brief każe przeczytać
+`D:\projects\DTCode\Dokumentacja\MPLRT\AGENTS.md` i stosować
+`D:\projects\DTCode\Dokumentacja\MPLRT\INSTRUKCJA-DLA-AI.md`
+(modyfikacja wymagania §10, kontrola wpływu §12, sprzeczności →
+`kwestie-otwarte/` §13, raport końcowy §17).
 Diff repo `Dokumentacja` odbierasz tak jak diff kodu — raport wykonawcy
 nie jest dowodem.
 
@@ -215,10 +217,10 @@ wszystkich kroków, a każda wiadomość mówi, na którym z nich jesteś.
    - dla Buga zamiast pierwszej fali: czerwony test → odbiór czerwieni →
      łatka → ten sam test zielony i cały pakiet;
    - audyt SCSS (gdy diff zmienia SCSS);
+   - SemVer (podgląd i zapis wersji);
    - recenzja dodatkowa Gemini 4 Carbon `high`, potem bramka końcowa Sol
      `max` (gdy lista high-stakes istnieje i feature jest wysokiej
      stawki; FE i BE jako osobne kroki);
-   - SemVer (podgląd i zapis wersji);
    - przegląd zgodności dokumentacji (Faza 4c);
    - brama potwierdzenia — **czeka na właściciela**;
    - commit i push (kod, dokumentacja, wersje);
@@ -304,6 +306,10 @@ Zanim zlecisz jakikolwiek kod, wejdź w Plan Mode i ustal:
   trendów UI/UX i dobierz rozwiązanie świadomie, nie przez zgadywanie. Gdy
   brief nie ma linku do makiety, ekran opisuje wyłącznie dokumentacja
   `interfejsy/` i do niej odwołujesz się w planie.
+  Każdy wybór wyglądu zaczynasz od co najmniej trzech wariantów w HTML
+  i pokazujesz je w czacie jako obrazy PNG. Brief Figmy zlecasz po wyborze
+  właściciela. Przypadki brzegowe rozwiązujesz w ramach wybranego wariantu,
+  bez nowej rundy wariantów.
 - **PrimeNG maksymalnie, stylowania minimalnie.** Komponenty, design system
   PrimeNG i nasze tokeny kolorów — unikaj w jak najwyższym stopniu stylowania
   per komponent (własny CSS/SCSS). Do układu i responsywności strony używaj
@@ -385,7 +391,7 @@ Zanim zlecisz jakikolwiek kod, wejdź w Plan Mode i ustal:
   niepowodzenie wymaga ponownej kwalifikacji wg Fazy 2, nie stałego fallbacku.
 - **Bramka końcowa** — plan mówi wprost, czy feature jest wysokiej
   stawki (lista w Fazie 4b — w MPLRT pusta do decyzji właściciela),
-  i jeśli tak, przewiduje recenzję 6.1 Sola
+  i jeśli tak, przewiduje recenzję `gpt-6.2-sol`
   `max` całego diffu po recenzjach etapów. Przy dużym diffie FE i BE mają
   osobne przebiegi: równoległe, gdy `[pule]` pokazuje zapas okna 5 h Codexa
   na oba, inaczej sekwencyjne (reguła 6).
@@ -529,7 +535,9 @@ Główny wątek nigdy nie jest wykonawcą tego, co da się zlecić:
    specyfikację plus właściwe sekcje `AGENTS.md`, klauzulę "jeśli premisa w tej
    specyfikacji jest błędna, ZATRZYMAJ SIĘ i zgłoś zamiast wykonywać
    dosłownie" oraz wymaganą sekcję raportu "Co uważasz za błędne w tej
-   specyfikacji?". Brief implementacji i brief korekty podaje też ścieżki
+   specyfikacji?". Każdy brief piszący kod albo test cytuje sekcję „Kod
+   dla człowieka, nie dla agentów” z globalnego `CLAUDE.md`. Brief
+   implementacji i brief korekty podaje też ścieżki
    dokumentów z mapy, które jego zakres realizuje, i ma drugą wymaganą
    sekcję raportu: **„Odchylenia od dokumentacji”** — zachowania, napisy
    i reguły wdrożone inaczej, niż mówi brief albo dokument, oraz te, których
@@ -538,6 +546,9 @@ Główny wątek nigdy nie jest wykonawcą tego, co da się zlecić:
    zadanie jest diff, lint, testy, build, zrzut ekranu — nie deklaracja
    sukcesu. Odbiór robi jedno polecenie (od 2026-11-05):
    `python D:\projects\DTCode\Claude_Skills\narzedzia\fala-odbior\fala-odbior.py`.
+   `ng test` i `fala-odbior.py --repo` uruchamiasz ze ścieżką z wielką
+   literą dysku (`D:\…`). Przy `d:\…` Vitest kończy cały pakiet błędem
+   „failed to find the runner”.
    Przed falą piszesz pakiet (`_robocze\<numer>-odbior\pakiet.json`: `stos`
    i `briefy` z `id`, `autor` oraz globami `pliki`) i zapisujesz bazę:
    `--repo <repo> --zapisz-baze <baza.json>`. Po briefie: `--repo <repo>
@@ -548,21 +559,26 @@ Główny wątek nigdy nie jest wykonawcą tego, co da się zlecić:
    i przed bramą: to samo bez `--brief`, z `--pelny` i `--katalog-logow
    <_robocze\<numer>-odbior>` — zakres całej fali (pliki bez właściciela,
    nakładki), a do tego FE: pełne lint, format, testy, build; BE: build
-   i testy. **Pełny zestaw BE** (integracyjne SQL z
-   `MPLRT_TEST_SQLSERVER`) uruchamiasz raz po fali BE i raz
-   przed bramą Sol albo bramą potwierdzenia (od 2026-11-16, reguła 14).
-   Uwaga o narzędziu: `fala-odbior.py` w komunikatach sprawdza jeszcze
-   `ZEBRANI_TEST_SQLSERVER` i wymaga parzystości `pl.json`/`en.json` —
-   w MPLRT testy BE uruchamiasz z `MPLRT_TEST_SQLSERVER`, a jego błąd
-   „i18n: brak pliku `src/assets/i18n/en.json`” nie blokuje odbioru
-   (obowiązuje sam `pl.json`).
+   i testy. **Pełny zestaw BE** uruchamiasz raz po fali BE i raz przed bramą
+   Sol albo bramą potwierdzenia (od 2026-11-16, reguła 14). W procesie
+   odbioru ustawiasz `MPLRT_TEST_SQLSERVER` na lokalny `localhost\SQLEXPRESS`
+   z `Integrated Security=True` i `TrustServerCertificate=True`, bez
+   `Initial Catalog`, według `D:\projects\DTCode\MPLRT_BE\README.md`.
+   Bez tej zmiennej testy SQL są po cichu pomijane. W logu odbioru
+   sprawdzasz, czy testy SQL rzeczywiście się wykonały.
+   Uwaga o narzędziu: `fala-odbior.py` w komunikatach nadal sprawdza
+   `ZEBRANI_TEST_SQLSERVER`. W MPLRT sprawdza poprawność samego `pl.json`;
+   parzystość kluczy weryfikuje w repozytoriach, które mają też `en.json`.
    Korekty między nimi sprawdzasz bez `--pelny`: `fala-odbior --brief`,
    `dotnet build` i `dotnet test --filter` dotkniętych klas. Zależna fala
    czeka na recenzję tylko wtedy, gdy zależy od recenzowanych plików. Baza odcina
    cudze pliki, nie cudze zmiany: plik zmieniony już przed falą i ruszony
    w fali niesie obie — wymieniasz go w raporcie bramy, a do commita
    bierzesz tylko fragmenty briefu (łatka zawężona do nich, `git apply
-   --cached`). Werdykt ma ≤ 40 linii; pełne logi (`00-werdykt-pelny.log`
+   --cached`). Przy częściowym commicie tłumaczeń sprawdzasz klucze
+   wymagane przez commitowane zmiany w indeksie poleceniem
+   `git show :src/assets/i18n/pl.json`.
+   Werdykt ma ≤ 40 linii; pełne logi (`00-werdykt-pelny.log`
    i logi poleceń) czytasz przy błędzie albo werdykcie niejasnym lub uciętym. Przy walidacji fali przenosisz do dziennika rozbieżności każdą
    przyjętą pozycję z obu sekcji raportu i każdą decyzję podjętą po planie,
    a briefy dokumentacji dla nowych wpisów wysyłasz z kolejną porcją pracy.
@@ -575,7 +591,9 @@ Główny wątek nigdy nie jest wykonawcą tego, co da się zlecić:
      czyli cały diff fali tej rodziny w jednym przebiegu, po odbiorze
      ostatniego briefu tej rodziny w fali;
    - **feature bez niezmiennika mieszczący się w jednej fali** — jedna
-     recenzja na cały feature.
+     recenzja na cały feature, gdy recenzent jest z innej rodziny niż
+     każdy autor. W pozostałych mieszanych falach dzielisz zmiany według
+     autora i każdemu zbiorowi dajesz recenzenta innej rodziny.
 
    Recenzja biegnie równolegle z następną niezależną falą; czeka na nią
    tylko fala zależna od recenzowanych plików. Nie zastępujesz jej okresową
@@ -602,10 +620,15 @@ globalnego `CLAUDE.md`). Gdy decyzja jest ustalona — w kodzie albo w planie �
 prace pochodne ruszają naraz, w jednej wiadomości, a nie jedna po drugiej
 po kodzie:
 
-- **makiety w Figmie** → wybrana per brief linia z faktycznym dostępem
-  do Figmy (Claude, Codex albo Gemini po potwierdzeniu dostępu; Muse nie);
-- **dokumentacja produktowa** (`d:\projects\DTCode\Dokumentacja\MPLRT`,
-  osobne repo, własny `AGENTS.md`, `status` w front matter) → linia
+- **makiety w Figmie** → po wyborze wariantu przez właściciela zlecasz
+  brief linii z faktycznym dostępem do Figmy (Claude, Codex albo Gemini po
+  potwierdzeniu dostępu; Muse nie). Przypadki brzegowe zostają w wybranym
+  wariancie. Gdy QA stoi przez limit odczytu Figmy u testera, to blokada
+  jego środowiska. Makiet nie eksportujesz ani tego nie proponujesz.
+- **dokumentacja produktowa** (repo `D:\projects\DTCode\Dokumentacja`,
+  `D:\projects\DTCode\Dokumentacja\MPLRT\AGENTS.md`,
+  `D:\projects\DTCode\Dokumentacja\MPLRT\INSTRUKCJA-DLA-AI.md`,
+  `status` w front matter) → linia
   kwalifikująca się do tego briefu; **obowiązkowo przy każdej zmianie
   zachowania, napisu, reguły albo decyzji** — to źródło prawdy, nigdy pomijane.
   Każdy wpis dziennika rozbieżności dostaje brief w tej samej fali,
@@ -852,6 +875,12 @@ Pułapki, które w tym skillu kosztowały najwięcej:
   Bramka Sol `max` zachowuje własny model i effort; jej limit nie
   dopuszcza słabszej bramki. Gemini po trzykrotnym 503 traktujesz jako
   rzeczywiste niepowodzenie linii i ponownie kwalifikujesz kandydatów.
+  Gdy każda inna rodzina zdolna do stawki jest zablokowana rzeczywistym
+  limitem (status ze źródłem i czasem), pracę Claude'a recenzuje zastępczo
+  agent Claude'a innego modelu niż autor, tylko do odczytu, w świeżym
+  kontekście i z tym samym briefem (reguła 13). W rejestrze oznaczasz
+  recenzję jako zastępczą. Nie zastępuje ona bramki Sol `max` ani
+  recenzenta dodatkowego.
   Jeśli nie ma bezpiecznej dostępnej linii, **zatrzymaj zadanie i zgłoś
   blokadę** wraz z brakującym warunkiem; nie wymuszaj niedopuszczonego
   fallbacku. Zmianę linii meldujesz jednym zdaniem. Po resecie dostępności
@@ -869,7 +898,7 @@ Pułapki, które w tym skillu kosztowały najwięcej:
   `mechanik`a, nie w pięciu wywołaniach.
 - **Effort nie jest dźwignią kosztu recenzji, model i wybór diffu są.**
   Ok. 80 % kosztu recenzji to czytanie kodu (wejście), reasoning ~9 % —
-  stąd bramka na 6.1 Solu `max` raz na feature, na końcu, nie na etap
+  stąd bramka na `gpt-6.2-sol` `max` raz na feature, na końcu, nie na etap
   (pomiary Astry: `Claude_Skills/docs/routing-historia.md`).
 - **Recenzent z tej samej rodziny co autor to nie recenzja.** Muse (Wonder
   i Spark) nie recenzuje kodu Muse, Gemini — kodu Gemini, Sol — kodu Codexa, a Fable
@@ -890,18 +919,20 @@ HD 1280×720) × Light i Dark. Playwright MCP w sesji
 architekta nie używasz (od 2026-11-05). Dowód
 w przeglądarce dajesz sam narzędziem **`browser-check`**
 (`D:\projects\DTCode\Claude_Skills\browser-check`, `README.md` i `FLOWS.md`):
-FE (`npx ng serve`, na porcie z konfiguracji repozytorium — port nie
-ustalony, decyduje właściciel, sekcja „Environments” w `AGENTS.md` repo)
-i BE (`dotnet run --launch-profile http` w `MPLRT_BE\MPLRTBE`)
-uruchamiasz sam w tle — gdy nie wstają lokalnie,
-zatrzymujesz się i zgłaszasz brak dowodu. Potem `node browser-check.mjs
+FE (`npx ng serve`, port `4201` z `MPLRT_FE\angular.json`) i BE
+(`dotnet run --launch-profile http` w `MPLRT_BE\MPLRTBE`, adres
+`http://localhost:5194` z profilu `http` w `Properties\launchSettings.json`)
+uruchamiasz sam w tle — gdy nie wstają lokalnie, zatrzymujesz się i zgłaszasz
+brak dowodu. Potem `node browser-check.mjs
 <bezwzględna ścieżka scenariusza> --out <katalog w scratchpadzie>`
-z `BC_LOGIN`/`BC_PASSWORD`, gdy scenariusz loguje, i kluczem
-`TYPESAFE_API_KEY` ze zmiennych użytkownika, gdy ma `flows`
-(`[Environment]::GetEnvironmentVariable('TYPESAFE_API_KEY','User')`, nigdy
-nie wypisywany). Mechanizm logowania panelu MPLRT nie jest ustalony
-(`AT-UWIERZYTELNIANIE`): scenariusze z logowaniem czekają na tę decyzję,
-a do tego czasu `browser-check` obejmuje tylko publiczny serwis.
+z kluczem `TYPESAFE_API_KEY` ze zmiennych użytkownika, gdy scenariusz ma
+`flows` (`[Environment]::GetEnvironmentVariable('TYPESAFE_API_KEY','User')`,
+nigdy nie wypisywany). Kontrakt logowania opisuje
+`D:\projects\DTCode\Dokumentacja\MPLRT\architektura-techniczna\uwierzytelnianie.md`.
+`GET /api/panel/session` wydaje `XSRF-TOKEN`, a `POST /api/panel/auth/login`
+z nagłówkiem `X-XSRF-TOKEN` tworzy sesję w ciasteczku. Dane konta
+(`BC_LOGIN`/`BC_PASSWORD`) wczytuje proces scenariusza; nie trafiają do
+briefu ani logu. Korzystasz z istniejącego konta.
 Exit 0 nie dowodzi czystości: oglądasz PNG i czytasz
 `consoleErrors`, `pageErrors`, `failedRequests` w `report.json`; PASS
 z `passedWithoutActions` to wada scenariusza (asercje spełnione na starcie).
@@ -965,8 +996,9 @@ kontrastu ani interakcji nakładek.
 Gdy work item to **Bug**, kolejność jest obowiązkowa i niezmienna:
 
 1. **Najpierw test, który udowadnia błąd — osobny brief testowy.**
-   Wykonawcę i recenzenta kwalifikujesz i wybierasz wg Fazy 2 (nazwany
-   `tester` pozostaje kandydatem z własnym modelem i effortem).
+   Czerwony test Buga pisze zawsze nazwany agent `tester` (reguła 3).
+   Recenzenta kwalifikujesz osobno wg Fazy 2. Gdy `tester` jest
+   zablokowany, zgłaszasz brak warunku.
    Zautomatyzowany test (spec Vitest / test xunit; **nigdy test E2E
    Playwright w kodzie repo** — w MPLRT nie robimy testów E2E, decyzje
    użytkownika z 2026-10-04 i 2026-12-16; błąd widoczny tylko w przeglądarce → wyjątek niżej) odtwarzający
@@ -975,6 +1007,8 @@ Gdy work item to **Bug**, kolejność jest obowiązkowa i niezmienna:
    z powodu buga, nie z powodu literówki w teście czy brakującego providera —
    i wkleja wynik (nazwa testu, komunikat asercji) do raportu. Ty sprawdzasz,
    że czerwień pochodzi z buga.
+   Po odebraniu czerwieni zapisujesz SHA-256 każdego pliku dowodu
+   (`Get-FileHash -Algorithm SHA256`), także nowego, nieśledzonego.
 2. **Dopiero potem łatka — osobny brief na linię zakwalifikowaną i wybraną
    wg Fazy 2**, z zachowaniem high-stakes i dostępu do Figmy/narzędzi
    **— z zakazem edycji pliku testu.**
@@ -983,13 +1017,13 @@ Gdy work item to **Bug**, kolejność jest obowiązkowa i niezmienna:
    zachowanie, wracasz do kroku 1 z poprawionym briefem dla testera **przed**
    łatką — nigdy „dostrajanie” testu pod gotową łatkę.
 3. **Ten sam test, bez zmian, ma być zielony** — plus cały pakiet
-   (`npm test` / `dotnet test`), żeby łatka niczego nie rozjechała. Diff
-   pliku testu między krokiem 1 a 3 ma być pusty — sprawdzasz to sam
-   (`git diff` pliku testu); jeśli nie jest, dowód nie jest dowodem i wracasz
-   do kroku 1.
+   (`npm test` / `dotnet test`), żeby łatka niczego nie rozjechała.
+   Przed uznaniem zieleni porównujesz SHA-256 każdego pliku dowodu
+   ze skrótem zapisanym po odbiorze czerwieni. Zmiana pliku dowodu
+   oznacza powrót do kroku 1.
 4. Test zostaje w repozytorium na stałe jako test regresyjny, nazwany po
-   zachowaniu (nie po numerze buga w nazwie metody; numer buga idzie do
-   komentarza/opisu i do commita). Zanotuj jego ścieżkę, `describe`/klasę i
+   zachowaniu. Komentarz w teście może podać numer zgłoszenia ADO, który
+   trafia też do commita. Zanotuj jego ścieżkę, `describe`/klasę i
    nazwę oraz oba wyniki (czerwony/zielony) — trafią do komentarza
    pieczętującego Buga w ADO (Faza 6, pkt 4).
 
@@ -1052,8 +1086,9 @@ preferencją na podstawie dotychczasowej próby, nie wyłącznym przydziałem. A
 jeden przebieg bez pominiętego pliku; jawny model/native effort,
 uzasadnienie, pewność i alternatywy. Jeśli audyt pełni także rolę recenzji
 z Fazy 4b, wymaga innej rodziny niż autor; sam audyt jej nie zastępuje.
-Brief zawiera listę plików z `git diff --name-only` dostarczoną przez
-architekta (Muse nie uruchamia gita), kryteria dosłownie, zakaz modyfikacji
+Listę plików SCSS zbierasz z `git diff --name-only HEAD` i z nowych,
+nieśledzonych wpisów `git status --porcelain -uall`. Brief zawiera tę listę
+(Muse nie uruchamia gita), kryteria dosłownie, zakaz modyfikacji
 i raport „co zastąpić / co wydzielić / co zostawić i dlaczego” na stdout;
 po przebiegu `git status`. Gdy raport pominie plik, audyt nie jest odebrany:
 ponownie kwalifikujesz i wybierasz linię do pełnego przeglądu.
@@ -1072,9 +1107,10 @@ raportu — nie czytasz sam każdego SCSS. Kryteria:
 
 ## Faza 4b — Recenzja niezależna (przed bramą)
 
-Autor nie recenzuje sam siebie: **każdy brief od razu po jego odbiorze**
-(od 2026-11-05; wcześniej po całej fali), przed rozpoczęciem zależnej i przed bramą potwierdzenia, zlecasz przegląd niescommitowanego
-diffu recenzentowi **z innej rodziny modeli niż autor diffu** (reguła 13
+**Recenzję uruchamiasz od razu po odbiorze jej jednostki** (brief
+z plikiem niezmiennika albo ostatni brief danej rodziny w fali), przed
+zależną falą i bramą potwierdzenia. Przegląd niescommitowanego diffu
+zlecasz recenzentowi **z innej rodziny modeli niż autor diffu** (reguła 13
 globalnego `CLAUDE.md`). Po audycie SCSS zachowujesz kontrolę kompletności
 recenzji przed bramą. Okresowa ocena routingu nie zastępuje recenzji fali.
 
@@ -1101,15 +1137,20 @@ potwierdzone znaleziska poprawiasz przed bramką. Nie zastępuje recenzji
 ani bramki i nie recenzuje pracy Gemini.
 
 **Jednostka recenzji** (od 2026-11-16, reguła 13):
-- **plik niezmiennika** — recenzja per brief;
-- **briefy bez niezmiennika** — jedna recenzja na falę i rodzinę autora, cały diff fali tej rodziny w jednym przebiegu;
-- **feature bez niezmiennika mieszczący się w jednej fali** — jedna recenzja na cały feature.
+- **brief z plikiem niezmiennika** — recenzja per brief;
+- **briefy bez niezmiennika** — jedna recenzja na falę i rodzinę autora,
+  cały diff fali tej rodziny w jednym przebiegu;
+- **fala mieszana** — dzielisz zmiany według autora i każdemu zbiorowi
+  dajesz recenzenta z innej rodziny niż jego autor;
+- **feature bez niezmiennika mieszczący się w jednej fali** — jeden przebieg
+  na cały feature, gdy recenzent jest z innej rodziny niż każdy autor.
 
 Ponownej recenzji poprawki nie zlecasz po drobnej korekcie z Fazy 2 (krok 4b),
 chyba że poprawka zmienia logikę poza wskazanym miejscem.
-Fala mieszana → recenzje po zbiorach plików per autor, każda przez inną
-rodzinę niż ten autor. Liczby recenzji nie limitujesz. Brief recenzenta
-wymaga sprawdzenia scenariusza każdego P0/P1 przed zgłoszeniem i dosłownego
+Liczby recenzji nie limitujesz. Brief recenzenta wymaga sprawdzenia
+zgodności z sekcją „Kod dla człowieka, nie dla agentów” z globalnego
+`CLAUDE.md` i zgłaszania jej naruszeń jako znalezisk. Wymaga też
+sprawdzenia scenariusza każdego P0/P1 przed zgłoszeniem i dosłownego
 cytatu linii, a Ty każde P0/P1 potwierdzasz albo obalasz jednym poleceniem
 przed poprawką. Architekt odbiera
 rzeczywisty diff, lint, format, testy, build i wymagane dowody po każdej fali;
@@ -1118,7 +1159,7 @@ raport wykonawcy ani recenzenta nie jest sam w sobie dowodem.
 **Sol:**
 
 ```powershell
-$env:USERPROFILE\.claude\bin\worker-run.ps1 `
+& "$env:USERPROFILE\.claude\bin\worker-run.ps1" `
   -Engine codex -Mode review `
   -Repo D:\projects\DTCode\MPLRT_FE `
   -Model gpt-6.2-sol -Effort high `
@@ -1145,11 +1186,11 @@ nie zmienia.
 **Gemini:** `worker-run.ps1 -Engine gemini` z jawną konfiguracją
 pary `model/native effort` zapisanej w briefie po kwalifikacji i `-Access read`;
 effort musi odpowiadać suffixowi identyfikatora modelu, więc pomiń `-Effort`
-albo podaj wartość zgodną z suffixem — nigdy sprzeczną. Brief wg szablonu
-„Recenzja przez Gemini" z `external-workers`: diff przydzielonych plików
-innej rodziny wklejony do briefu,
-**wszystkie ścieżki bezwzględne**, `AGENTS.md` wskazany do przeczytania
-wprost (w trybie bez interfejsu nie ładuje się sam), zakaz poleceń powłoki.
+albo podaj wartość zgodną z suffixem — nigdy sprzeczną. Brief według
+sekcji „Gemini (Antigravity CLI `agy`)” skilla `external-workers`:
+wklejony diff przydzielonych plików innej rodziny, **wszystkie ścieżki
+bezwzględne**, jawne polecenie przeczytania `AGENTS.md` (w trybie bez
+interfejsu nie ładuje się sam) i zakaz poleceń powłoki.
 Uprawnienia Antigravity dopuszczają tylko odczyt `D:\projects\DTCode`
 i stron WWW, więc recenzja z definicji niczego nie zmienia.
 **Konto (od 2026-12-02):** konto B w WSL ma wyłącznie Hydrogen (bez MCP),
@@ -1189,9 +1230,9 @@ niezależność z recenzji fali z rodziny innej niż Codex — bramka czyta
 cały diff funkcji w jednym przebiegu (recenzji nie dzielisz na porcje
 ≤ 5 plików, te dotyczą implementacji/testów Codexa), ale dla nich nie
 zastępuje recenzji fali. Wyłącznie `max`, bez obniżania po limicie:
-limit Codexa blokuje bramkę do resetu; darmowy pełny reset Codexa (ważny
-do 2026-11-30, widoczny w `[pule]`) to rezerwa bramki — proponujesz go
-właścicielowi zamiast czekania i nie zużywasz go na zwykłe briefy. Bramka raz na feature się opłaca —
+limit Codexa blokuje bramkę do resetu. Darmowy pełny reset Codexa, gdy
+`[pule]` go pokazuje, to rezerwa bramki — proponujesz go właścicielowi
+zamiast czekania i nie zużywasz go na zwykłe briefy. Bramka raz na feature
 łapie defekty, które przeszły recenzje etapów. Znaleziska triażujesz razem
 z recenzjami etapów; w raporcie przed bramą zaznaczasz, co znalazła tylko
 bramka. Kryterium stawki wpisujesz do planu (Faza 1), nie decydujesz o nim
@@ -1250,8 +1291,8 @@ Pierwszy przegląd po **10–15 istotnych briefach**, kolejne po kolejnych
 **10–15** albo istotnej zmianie modeli/pomiaru limitów. Istotny błąd lub
 kilka kosztownych poprawek uruchamia dodatkowy przegląd. Wyniki oceniasz
 per archetyp; mała próbka nie uzasadnia rankingu. To rytm operacyjny,
-nie próg statystycznej wystarczalności ani scoring. Recenzja kodu (każdy
-brief od razu po odbiorze) i odbiór dowodów przez architekta (po każdej
+nie próg statystycznej wystarczalności ani scoring. Recenzja kodu (od razu
+po odbiorze jej jednostki) i odbiór dowodów przez architekta (po każdej
 fali) obowiązują bez zmian.
 
 ## Faza 4c — Przegląd zgodności dokumentacji z implementacją (przed bramą)
@@ -1281,10 +1322,12 @@ uzasadnienie, pewność, alternatywy i status dostępności; inna rodzina niż
 autor zmian dokumentacji w tym zadaniu (Fable nie recenzuje). Brief zawiera
 mapę dokumentacji i dziennik rozbieżności, listy zmienionych i nowych plików
 kodu z obu repo (`git diff --name-only HEAD` + `git status --porcelain -uall`)
-oraz plików dokumentacji, kryteria akceptacji PBI/Buga, polecenie przeczytania
-`AGENTS.md` repo `Dokumentacja` i wymagany format wyniku. Linia bez gita
-(Muse, Gemini) dostaje te listy od architekta. Jeden przebieg obejmuje cały
-zakres; gdy przekracza budżet briefu (reguła 15), dzielisz po grupach
+oraz plików dokumentacji, kryteria akceptacji PBI/Buga, polecenie
+przeczytania `D:\projects\DTCode\Dokumentacja\MPLRT\AGENTS.md`
+i stosowania `D:\projects\DTCode\Dokumentacja\MPLRT\INSTRUKCJA-DLA-AI.md`
+oraz wymagany format wyniku. Linia bez gita (Muse, Gemini) dostaje te
+listy od architekta. Jeden przebieg obejmuje cały zakres; gdy przekracza
+budżet briefu (reguła 15), dzielisz po grupach
 dokumentów — każda grupa w całości, z całym kodem, który ją realizuje. Przy
 diffie do ~5 plików i jednym–dwóch dokumentach przegląd robisz sam (reguła 11),
 w tym samym formacie.
@@ -1418,10 +1461,14 @@ pkt 5) — bez ogłaszania publikacji. Bez tych punktów brama nie jest gotowa.
 Raport potwierdza też recenzję i odbiór dowodów każdej fali, spełnienie
 ograniczeń routingu oraz wpisy istotnych briefów do rejestru (albo
 uzasadnione mechaniczne pominięcia); gdy lista high-stakes istnieje,
-zawiera też wynik niezmienionej bramki końcowej (6.1 Sol `max`).
+zawiera też aktualny wynik bramki końcowej (`gpt-6.2-sol` `max`).
 
 - Jeśli zgłoszę poprawki → najpierw ogłoś zmianę listy kroków (`Lista
-  kroków: N → M`) → wprowadź je → wróć do tej samej bramy. Każda
+  kroków: N → M`) → wprowadź je i odbierz. Gdy poprawka zmienia kod, przed
+  powrotem na bramę zlecasz recenzję tej zmiany wg reguły 13. Po drobnej
+  korekcie wg reguły 11 pomijasz ponowną recenzję, chyba że korekta zmienia
+  logikę poza wskazanym miejscem. Przy feature wysokiej stawki zapewniasz
+  aktualny wynik bramki końcowej dla zmienionego diffu (reguła 6). Każda
   poprawka, która zmienia zachowanie, napis albo regułę, dostaje wpis
   w dzienniku i brief dokumentacji, a Faza 4c przechodzi ponownie na
   delcie poprawek — dopiero potem wracasz na bramę.
@@ -1453,6 +1500,14 @@ Wykonaj w tej kolejności:
    `git add` **jawnie, tylko pliki z briefów
    tego zadania** — w drzewie bywa cudza praca w toku z równoległej sesji,
    nigdy `git add -A`.
+   **Wdrożenie na PRE po pushu jest wyłącznie ręczne.** Za zgodą właściciela
+   uruchamiasz `.github\workflows\deploy-preprod.yml` przez
+   `workflow_dispatch` w każdym zmienionym repo kodu (`MPLRT_FE`,
+   `MPLRT_BE`). Czekasz na przebiegi i sprawdzasz wersję na żywo (pkt 5).
+   Sam push niczego nie wdraża. Kontenery na `jan211` sprawdzasz przez MCP
+   Mikrusa. Nazwy zmiennych kontenera odczytujesz wyłącznie z `.Config.Env`
+   przez `docker inspect`: dzielisz każdy wpis przy pierwszym `=` po stronie
+   serwera i wypisujesz tylko nazwę. Nigdy nie używasz `printenv`.
 2. **Statusy tasków deweloperskich** PBI (FE/BE/DB itd. — nie Manual
    tests, ten zostaje otwarty, zwykle już przypisany do testera):
    `Done` dla zrobionych (z `In Progress` ustawionego w Fazie 1b),
@@ -1482,14 +1537,13 @@ Wykonaj w tej kolejności:
      akceptacji na CI: wynik każdego wymaganego przebiegu, liczby plików
      i testów (bez pominiętych i ponowionych) oraz wymagane braki w logu.
      Wynik wpisujesz w komentarzu do taska `Retest` (tabela kryterium ×
-     przebieg). Potem `Retest` i Bug idą do `Done`, przypisane do
-     `kontakt@DTCode.pl`, a pkt 6 i 7 pomijasz. Bug ze zmianą
-     zachowania aplikacji idzie dalej do testera.
+     przebieg). Następnie zapisujesz komentarz pieczętujący w Bugu (pkt 4).
+     Po obu komentarzach ustawiasz `Retest` i Bug na `Done` w pkt 8,
+     z przypisaniem do `kontakt@DTCode.pl`, a pkt 6 i 7 pomijasz.
+     Bug ze zmianą zachowania aplikacji idzie dalej do testera.
 3. **Przypadki testowe w QA Sphere — skill `qasphere-test-generator`, po
    pushu, przed przekazaniem testerowi** (decyzja właściciela 2026-10-13).
-   Projekt QA Sphere dla MPLRT nie istnieje — przed pierwszym użyciem
-   zatrzymaj się i poproś właściciela o założenie projektu i podanie jego
-   klucza; klucza nie zgadujesz.
+   Przypadki trafiają do projektu QA Sphere `MPL`.
    To uzgodnienie całego obszaru, nie dopisanie nowych: najpierw przegląd
    przypadków, które już są w QA Sphere (Krok 2b skilla — każdy dostaje
    werdykt zostaje / aktualizacja / `[Removed]`), potem nowe tylko tam, gdzie po
@@ -1508,15 +1562,20 @@ Wykonaj w tej kolejności:
      zakres `git diff` drzewa roboczego); dokumenty `zatwierdzony` z mapy
      dokumentacji i Fazy 4c, w brzmieniu po rewizjach zatwierdzonych na
      bramie; linki do makiet z planu, wyłącznie jako `links` (gdy brief
-     miał link — inaczej pomijasz); konta i dane środowiska PRE; znane
-     defekty i świadome pominięcia; zakres przeglądu
-     (id i ścieżki folderów) i zmiany zachowania z dziennika rozbieżności,
-     które mogą unieważnić istniejące przypadki. Dla Buga: przypadek
-     regresji z krokami odtworzenia z planu, opisujący zachowanie poprawne,
-     oraz werdykty dla przypadków, których dotyczy łatka.
+     miał link — inaczej pomijasz); adres PRE, wymagana rola i sposób
+     uzyskania dostępu; znane defekty i świadome pominięcia; zakres
+     przeglądu (id i ścieżki folderów) i zmiany zachowania z dziennika
+     rozbieżności, które mogą unieważnić istniejące przypadki. Dla Buga:
+     przypadek regresji z krokami odtworzenia z planu, opisujący poprawne
+     zachowanie, oraz werdykty dla przypadków, których dotyczy łatka.
+     Haseł nie wpisujesz do briefów ani przypadków. Dane konta redaktora
+     PRE są w `~/.claude/sekrety/mplrt-preprod-redaktor.env`.
    - **Podgląd przypadków to osobna brama** (Krok 5 skilla), której
      potwierdzenie z Fazy 5 nie obejmuje: tabela z `qas.py table` w
      wiadomości `**[Krok X/N]** Przypadki QA Sphere — czeka na Ciebie …`.
+     Przed publikacją sprawdzasz plik podglądu od Muse pod kątem
+     zepsutych polskich znaków (lint ich nie wykrywa). Przy błędzie plik
+     wraca do autora.
      Tabela pokazuje też wynik przeglądu: ile zostaje, co idzie do
      aktualizacji i listę „Do usunięcia — [Removed]” z powodami — każdy taki
      wpis akceptujesz z osobna. Zapis (`qas.py folders` → `push` → `update`
@@ -1539,10 +1598,12 @@ Wykonaj w tej kolejności:
      brief. Wynik potwierdzony przez `qas.py verify` (folder, `seq` nowych,
      zaktualizowanych i oznaczonych `[Removed]`, linki z Kroku 7 skilla) trafia
      do komentarza dostępności (pkt 5) i do komunikatu końcowego.
-4. **Komentarz pieczętujący Buga — obowiązkowy, przed zmianą stanu.** Po
-   naprawieniu buga dodaj do work itemu Buga (`wit_work_item_comment_write`)
-   komentarz z **nazwą i lokalizacją testu, który go pieczętuje**, w stałym
-   układzie:
+4. **Komentarz pieczętujący Buga — obowiązkowy, przed zmianą stanu.** Dla
+   Buga technicznego zapisujesz go po komentarzu z dowodem CI w `Retest`
+   (pkt 2), z sekcją dostępności z pkt 5, przed ustawieniem któregokolwiek
+   z nich na `Done`. Po naprawieniu buga dodaj komentarz bezpośrednio do
+   work itemu Buga (`wit_work_item_comment_write`), z **nazwą i lokalizacją
+   testu, który go pieczętuje**, w stałym układzie:
    - **Test pieczętujący:** `<ścieżka pliku od korzenia repo>` ›
      `<describe/klasa>` › `<nazwa testu>` (repo `MPLRT_FE` / `MPLRT_BE`);
    - **Przed łatką:** czerwony — wklej komunikat asercji z przebiegu na
@@ -1576,7 +1637,11 @@ Wykonaj w tej kolejności:
    Weryfikacja PRE — <czas odczytu UTC>:
    - FE wdrożony: <SemVer + SHA + build/run> albo "niezweryfikowane / niewdrożone".
    - BE wdrożony: <SemVer + SHA + build/run> albo "niezweryfikowane / niewdrożone".
-   - Odczyt: adresy PRE i endpointy wersji — nie ustalone (środowiska nie istnieją, `AT-DOMENA-I-HOSTING`); w UI pasek/stopka FE · BE (dopiero gdy endpointy/UI istnieją — przed ich implementacją jawnie brak mechanizmu).
+   - Odczyt (hosty według „Environments” w D:\projects\DTCode\MPLRT_FE\AGENTS.md):
+     FE — https://pre.mplrt.eu/version.json; BE — metadane z GET
+     https://api.pre.mplrt.eu/ (wersja assembly). Dla SHA i run BE
+     porównujesz digest obrazu uruchomionego kontenera z digestem
+     z przebiegu wdrożenia BE, który wskazuje commit.
    - Warunek rozpoczęcia retestu: live zawiera commit funkcji/fix po obu wymaganych stronach; numer i commit porównane do komentarza; FE w otwartej karcie może być starszy niż aktualny endpoint — odświeżyć i sprawdzić wersję ZAŁADOWANEGO FE.
    Przypadki testowe QA Sphere (projekt <klucz projektu>, folder "<ścieżka od korzenia projektu>"): nowe <seq, …>; zaktualizowane <seq, …>; wycofane — oznaczone [Removed], nie wykonywać <seq, …>; https://dtcode.eu1.qasphere.com/project/<klucz projektu>/tcase/<seq> — albo "brak — <powód pominięcia lub blokady>".
    ```
@@ -1615,9 +1680,14 @@ Wykonaj w tej kolejności:
 7. **Przypisanie PBI / Buga** (`System.AssignedTo`) na testera — **Piotr
    Tuński**, `Piotr.Tunski@DTCode.pl` (Bug techniczny: `kontakt@DTCode.pl`,
    patrz pkt 2).
-8. Zmiany 2, 6 i 7 rób przez `mcp__azure-devops__wit_work_item_write`
-   `action: update_batch`, jednym wywołaniem na wszystkie PBI/taski naraz,
-   gdzie to możliwe. **Zweryfikuj przez zwróconą treść odpowiedzi API** —
+8. Przed zapisem stanu i przypisania odczytaj aktualny stan, przypisanie
+   (`System.AssignedTo`) i `rev` każdego elementu. Zmiany 2, 6 i 7 rób przez
+   `mcp__azure-devops__wit_work_item_write`, `action: update_batch`, jednym
+   wywołaniem na wszystkie PBI/taski naraz, gdzie to możliwe. Pierwszą
+   operacją zmiany każdego elementu jest `test` na `/rev` z odczytaną
+   rewizją. Gdy test nie przejdzie, odczytaj element ponownie i oceń, czy
+   przejście jest nadal potrzebne — tester mógł już zamknąć element po
+   wdrożeniu. **Zweryfikuj przez zwróconą treść odpowiedzi API** —
    deklaracja sukcesu nie jest dowodem, dopiero zwrócony stan pola jest.
 9. **Komunikat końcowy** zaczyna się od `**[Krok N/N]** Domknięcie —
    zrobione · zostało: 0`; plik kroków ma wszystkie kroki `zrobione`.
