@@ -9,7 +9,7 @@ zlecasz recenzentowi **z innej rodziny modeli niż autor diffu** (reguła 13
 globalnego `CLAUDE.md`). Po audycie SCSS zachowujesz kontrolę kompletności
 recenzji przed bramą. Okresowa ocena routingu nie zastępuje recenzji fali.
 
-Jednostkę recenzji i dobór recenzenta opisuje `rdzen.md` (część o routingu); ustalasz je już w planie.
+Jednostkę recenzji i dobór recenzenta określa reguła 13 globalnego `CLAUDE.md`; ustalasz je już w planie (`rdzen.md`, Faza 1 i Krok 2 Fazy 2).
 
 Ponownej recenzji poprawki nie zlecasz po drobnej korekcie z Fazy 2 (krok 4b),
 chyba że poprawka zmienia logikę poza wskazanym miejscem.

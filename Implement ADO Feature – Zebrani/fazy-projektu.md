@@ -4,18 +4,7 @@ Czytasz sekcję fazy razem z plikiem tej fazy (mapa: `SKILL.md` projektu, sekcja
 
 ## Faza 2 — Zebrani
 
-### Pkt 4a «Potok zamiast szeregu» w `faza-2-fale.md` — notatka (na końcu punktu)
-
-   W #2913 przez 75 % aktywnego czasu w tle działało dokładnie jedno zadanie.
-
-### Routing — Walidacja wykonawców, notatka (po zdaniu o odbiorze architekta)
-
-W #2913 wykonawcy wywołali `dotnet test` ok. 37 razy, a pełny zestaw trwa
-12–13 min.
-
-### Routing — Brief krótki, notatka (na końcu akapitu)
-
-W #2913 trzy kontynuacje kosztowały ok. 1,7 h.
+Brak uzupełnień projektu.
 
 ## Faza 3 — Zebrani
 

@@ -1,6 +1,6 @@
 ## Faza 2 — Wykonanie: architekt + linie wykonawcze + recenzent
 
-Czytasz ten plik przed pierwszą falą, razem z sekcją «Faza 2» z `fazy-projektu.md`; routing z Fazy 2 (kwalifikacja, macierz, wybór linii i recenzentów, limity, high-stakes, pułapki) jest w `rdzen.md`.
+Czytasz ten plik przed pierwszą falą, razem z sekcją «Faza 2» z `fazy-projektu.md`; routing z Fazy 2 (kwalifikacja, wybór linii i recenzentów, limity, high-stakes) jest w `rdzen.md`.
 
 Główny wątek nigdy nie jest wykonawcą tego, co da się zlecić:
 

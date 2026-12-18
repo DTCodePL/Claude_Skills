@@ -132,12 +132,12 @@ małą zmianą.
 
 `Manual tests` / `E2e tests` (dla Buga `Retest`) zostają nietknięte — to praca testera.
 
-### Routing (Faza 2, Krok 1) — high-stakes (początek punktu, przed „(współbieżność…”)
+### Routing (Faza 2, Krok 1) — high-stakes
 
 - high-stakes: pliki niosące niezmiennik (uwierzytelnianie i sesja, płatności
   Stripe, PIN sprzedawcy, migracje danych, naliczanie pieczątek i nagród,
   jednorazowe kody, limity prób) oraz briefy za trudne dla Sonneta
-
-### Routing (Faza 2, Krok 1) — ekrany bez niezmiennika (po zdaniu o wyjątku blokady hooka)
-
-Ekrany, szablony, style i i18n tych funkcji bez niezmiennika oceniasz osobno.
+  (współbieżność, niezmienniki bezpieczeństwa, logika przekrojowa z cichym
+  błędem) — przydział według «Twardych bramek» globalnego `CLAUDE.md`:
+  `wykonawca-opus`, z wyjątkami CZERWONEGO (reguła 2) i ramienia próby C2
+  (reguła 14).

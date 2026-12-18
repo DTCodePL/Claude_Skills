@@ -211,7 +211,7 @@ przekazanie testerowi pomijasz. Szczegóły: `fazy-projektu.md`, «Faza 6».
 Otwarty task `E2e tests` ze starszego PBI zamykasz jako `Rejected`: w MPLRT
 nie robimy testów E2E (decyzja użytkownika z 2026-12-16).
 
-### Routing (Faza 2, Krok 1) — high-stakes (początek punktu, przed „(współbieżność…”)
+### Routing (Faza 2, Krok 1) — high-stakes
 
 - high-stakes: **lista MPLRT jest pusta** (decyzja właściciela, 2026-11-24) —
   logowanie i sesja panelu, przyjmowanie plików i migracje danych to zwykłe
@@ -221,3 +221,7 @@ nie robimy testów E2E (decyzja użytkownika z 2026-12-16).
   stawki z tego skilla (`wykonawca-opus` dla niezmiennika, recenzja per brief
   niezmiennika, bramka Sol `max`) stosujesz dopiero, gdy właściciel listę
   przywróci. Niezależnie od listy briefy za trudne dla Sonneta
+  (współbieżność, niezmienniki bezpieczeństwa, logika przekrojowa z cichym
+  błędem) idą do `wykonawca-opus` ze znacznikiem `[za trudny dla Sonneta: …]`
+  (reguła 3), z wyjątkami CZERWONEGO (reguła 2) i ramienia próby C2
+  (reguła 14).
