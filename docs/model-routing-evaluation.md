@@ -20142,6 +20142,176 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
   3. Pakiet koordynatora podaje bazę „przed” (nazwy wariantów, stan stron), inaczej punktu „nic nie zniknęło” nie da się sprawdzić.
   4. Spark `max` na zrzutach Figmy znalazł oba defekty kontrastu, których audyt i walidacja nie łapią (kontrast komponentu względem tła sekcji i fokusu na zdjęciu).
 
+### Team99CMS Figma — layouty na poprawionej bibliotece i stany strony głównej (fala 5: 3.4a, 3.4b, 4.1a-K, 4.1b, 4.1c, R5a, R5b; pilotaż D, fala 5) — 2026-12-16
+
+- Klasa: Figma bez niezmiennika. Layouty: 6 stron przebudowanych na bibliotece po fali 2.6. Strona główna: korekta stanu podstawowego, 6 sekcji stanów sekcji (ładowanie, brak, błąd, zalogowany, statusy, podgląd zdjęcia) i 34 ramki stanów elementów. Linie: Codex i Gemini A `zablokowane` do 19.12, Muse bez MCP, tempo Claude'a +14 pp. Fala przez `koordynator-fali` Sonnet `high`, równolegle z falą 6. Pewność średnia.
+- Briefy (`wykonawca` Sonnet `high`): 3.4a, 3.4b i 4.1a-K bez rund; 4.1b 1 kontynuacja po progu ok. 301 tys. (101 wywołań, ok. 10 min w kontynuacji) i 3 korekty architekta wykonane w kontynuacji; 4.1c 1 runda (ponowny eksport 10 zrzutów po zmianie części wspólnej przez 4.1b).
+- Koordynator: pierwszy przekroczył próg ok. 323 tys. przed uruchomieniem R5b i oddał raport przekazania; drugi dokończył (ok. 282 tys., 44 min). Kontynuacja koordynatora zadziałała bez strat: raport przekazania wystarczył.
+- Recenzje Muse Spark `max` (`-Access write` do skryptów Pillow): R5a 0 P0/P1, 1 P2 obalone (artefakt pliku powiększonego skryptem bez sufiksu `@2x`), 4 P3; R5b 1 P1 potwierdzone pomiarem (granica przycisków podglądu zdjęcia 1,03–3,84:1), ale spoza briefu wykonawcy, więc decyzja architekta: przyjęte, bo ikony mają ≥ 7,56:1 (WCAG 1.4.11); 2 P2 (1 poprawione, 1 to słabe warianty biblioteki), 3 P3.
+- Wnioski:
+  1. Brief recenzji oddziela zgodność z briefem od kryteriów projektowych; kryterium spoza briefu idzie do architekta, nie do wykonawcy (wpisane do briefów R7a i R7b).
+  2. Zmiana części wspólnej w trakcie fali unieważnia zrzuty innych briefów z jej instancjami; pakiet zakłada ich ponowny eksport.
+  3. Kontrola `Docs/` przez czasy modyfikacji jest niejednoznaczna, gdy architekt zmienia te same pliki; od fali 6 migawka `sha1sum`.
+  4. Koordynator fali z 5 briefami i 2 recenzjami nie mieści się w progu kontekstu; fale dzielę na mniejsze pakiety (7a i 7b).
+
+### Team99CMS Figma — kalendarz, okna zapisu i kontakt (fala 6: 4.2a, 4.2b, 4.2c, 4.2d, R6a, R6b; pilotaż D, fala 6) — 2026-12-16
+
+- Klasa: Figma bez niezmiennika. Kalendarz z komponentem `CalendarCard` (24 warianty), okno zapisu na kurs (9 sekcji), okno wyboru wariantu treningu (7 sekcji), strona kontaktu z 17 sekcjami stanów. Linie: Codex i Gemini A `zablokowane` do 19.12, Muse bez MCP, tempo Claude'a +14 pp. Fala przez `koordynator-fali` Sonnet `high`, równolegle z falą 5. Pewność średnia.
+- Briefy (`wykonawca` Sonnet `high`): każdy z czterech przekroczył próg 300 tys. w pierwszym przebiegu i miał 1 kontynuację. Rundy: 4.2a 1 (ceny testowe z `db.json`), 4.2b 1, 4.2c 2 (odstępy i ładowanie jak w oknie kursu), 4.2d 0.
+- Koordynator: sam przekroczył próg i oddał raport przekazania po zakończeniu recenzji; nic nie zostało otwarte.
+- Recenzje Muse Spark `max` (`-Access write`): R6a 0 P0/P1 (P2 i P3 obalone), R6b 0 P0/P1 (P2 potwierdzone i poprawione w 4.2c). Audyt: `4:4` 76 ramek, `4:5` 48, `4:35` w trybie `library` — 0 naruszeń.
+- Ucieczka do architekta: ani wykonawcy, ani recenzenci nie złapali tekstów niezgodnych ze specyfikacją (ceny bez „PLN brutto”, stała forma „wolnych miejsc”, godziny testowe z `db.json`). Znalazł je architekt próbnym zrzutem; poprawki objęły też stronę główną (4.1-K2: 136 instancji).
+- Wnioski:
+  1. Brief z 7–17 sekcjami stanów nie mieści się w ~150 wywołaniach; od fali 7b briefy stanów dzielę drobniej (stany sekcji, stany elementów i formularz osobno).
+  2. Reguły tekstów (cena z „PLN brutto”, odmiana liczby, zakaz wartości testowych) trafiły do `6-wspolne.md`, briefów recenzji i walidacji koordynatora; koordynator sprawdza teksty odczytem całej strony.
+  3. Brief zależny od zmiany cudzej części (kopie kart po korekcie) startuje po walidacji tej korekty, nie równolegle.
+
+### Team99CMS Figma — strony kursów Tactical Marksman i Ammo Master oraz Eventy biznesowe (fala 8a: 4.3b, 4.3c, 4.5a, 4.5a-2, R8a; pilotaż D, fala 8a) — 2026-12-16
+
+- Klasa: Figma bez niezmiennika. Dwie strony kursów sklonowane ze wzoru Long Range Shooting i strona wydarzeń z czterema nowymi komponentami. Linie: Codex i Gemini A `zablokowane` do 19.12, Muse bez MCP, tempo Claude'a około +19 pp. Fala przez `koordynator-fali` Sonnet `high`. Pewność średnia.
+- Przerwa: w trakcie fali skończył się dzienny limit Figma MCP konta (200 wywołań, wspólny z falami 7a i 7b). Falę wznowiono przez pomocnik figma-cli (CDP, bez MCP). Każdy brief miał przez to 1 kontynuację.
+- Briefy (`wykonawca` Sonnet `high`): 4.3b 0 rund, 4.3c 1 runda (P2), 4.5a/4.5a-2 2 rundy (P1, P3; P1 w dwóch podejściach).
+- Recenzja Muse Spark `max` (`-Access write`, 2515 s, 53 pary kontrastu): 0 P0, 1 P1 potwierdzone (najechanie łącza bez drugiego sygnału, 1,19:1), P2 i P3 potwierdzone, 0 obalonych. Audyty `library` i `screens`: 0 naruszeń.
+- Ucieczka do architekta: dwie drobne niezgodności treści ze starą stroną („:)”, brak kropki) zgłosił recenzent jako obserwacje; poprawił je architekt pomocnikiem. Sprzeczność „wyposażenie per poziom” rozstrzygnęła specyfikacja.
+- Wnioski:
+  1. Dzienny limit Figma MCP jest wspólny dla wszystkich wykonawców konta. Przy trzech równoległych falach briefy Figmy idą przez pomocnik figma-cli, a MCP zostaje na zrzuty i odczyty.
+  2. Formatowanie tekstu w Figmie jest wspólne dla warstw związanych z jedną właściwością. Stan, który różni się tylko formatowaniem, wymaga warstwy rysunkowej; zapisane w `praca-w-figmie.md`.
+  3. Wzór klonowany do kolejnych stron powinien mieć wyczyszczone ukryte właściwości. Inaczej każdy klon musi je czyścić sam.
+
+### Team99CMS Figma — Long Range Shooting z częściami kursów i pulpit z wykresami (fala 7a: 4.3a, 5.1, R7a, R7b; pilotaż D) — 2026-12-16
+
+- Klasa: Figma bez niezmiennika, strony `4:11` i `4:19` oraz części na `Components`. Codex i Gemini A były `zablokowane` do 19.12, Muse nie ma MCP, a tempo Claude'a wynosiło +20–22 pp. Falę prowadził `koordynator-fali` Sonnet `high` w dwóch koordynatorach, bo pierwszy przekroczył próg kontekstu i oddał przekazanie. Pewność średnia.
+- Wykonawcy `wykonawca` Sonnet `high`:
+  - 4.3a: 5 przebiegów (3 korekty, 1 kontynuacja), a po wznowieniu jeszcze 2 korekty: po R7a i wysokości ramek po zmianie layoutu przez inną falę;
+  - 5.1: 6 przebiegów (4 przekazania po progu kontekstu) i 1 korekta po R7b.
+- Recenzje Muse Spark `max`:
+  - R7a: 0 P0/P1, 3 × P2 (1 poprawione, 2 do decyzji);
+  - R7b: 1 P1 potwierdzone (fantomowy wycinek „Robocze” ze zmyślonych danych), P2/P3 głównie biblioteka i dane;
+  - 0 obalonych.
+- Koordynator 2 sam sprawdził zgodność ze starą stroną, bo brief R7a nie zawierał jej plików. Wykrył też obcięcie stopki po zmianie `Layout/Public` przez falę 8b.
+- Wnioski:
+  1. Brief Figmy z częściami wspólnymi i stroną (4.3a) albo stroną z czterema wykresami (5.1) przekracza jeden przebieg. Części wspólne i strona idą do osobnych briefów.
+  2. Fale równoległe zmieniają współdzielone layouty, przez co zwalidowane ramki i zrzuty się dezaktualizują. Wyrównanie ramek trzeba planować jako osobny brief po każdej zmianie layoutu.
+  3. Wykonawcy korekt meldowali się architektowi zamiast koordynatorowi. Prompt korekty od koordynatora musi wskazywać adresata raportu.
+  4. Brak właściwości długości słupka w bibliotece ChartJS zmusił wykonawcę do dobierania danych pod słupki, co dało niespójność z listą. Brak biblioteki trzeba zgłaszać, zamiast naginać dane.
+
+### Team99CMS Figma — kalendarz: korekta okien, formularz zapisu na trening, stany sekcji i elementów (fala 7b: 4.2-K1, 4.2e, 4.2f, 4.2g, R7c, R7d; pilotaż D, fala 7b) — 2026-12-16
+
+- Klasa: Figma bez niezmiennika, jedna strona (`4:4`) i zestaw `CalendarCard`. Linie: Codex i Gemini A `zablokowane` do 19.12, Muse bez MCP, tempo Claude'a +19–20 pp. Fala przez `koordynator-fali` Sonnet `high`. Pewność średnia.
+- Briefy (`wykonawca` Sonnet `high`): 4.2-K1 0 rund, 0 kontynuacji; 4.2e 0 rund, 5 kontynuacji; 4.2f 1 runda; 4.2g 0 rund, 2 kontynuacje. Kontynuacje 4.2e wynikały z przyczyn zewnętrznych: dziennego limitu Figma MCP, restartu demona figma-cli i dwóch zmian specyfikacji w trakcie fali (okno na telefonie, faktura, obywatelstwo i adres). Progu kontekstu nie przekroczyły.
+- Recenzje Muse Spark `max` (R7c dla 4.2e, R7d dla K1, 4.2f, 4.2g): 0 P0, 1 P1 potwierdzone (kontrast „Ładowanie harmonogramu…” w Light 2,36:1 przez rolę ciemnej sekcji), 0 obalonych. 3 P2 (najechanie `Outlined Primary` 1,05:1, fokus segmentu przy wybranym sąsiedzie, pola tylko do odczytu nieodróżnialne) trafiły do braków biblioteki. Audyt `screens` 0 w 31 zakresach, audyt `library` na `CalendarCard` 0.
+- Koordynator: 335 tys. tokenów, 62 wywołania, 79 min w ostatnim wznowieniu.
+- Wnioski:
+  1. Brief Figmy, którego specyfikacja zmienia się w trakcie, dzielić na sekcje z osobnymi raportami. 4.2e miał 7 sekcji w jednym briefie i każda zmiana specyfikacji wymagała kontynuacji.
+  2. Brief nie może zakładać komponentu, którego plik ekranów nie ma (`Dropdown`, `State` karty, 5 segmentów `SelectButton`). Od 16.12 klucze wszystkich komponentów biblioteki leżą w `klucze-biblioteki.json`, więc import kluczem działa bez Figma MCP.
+  3. Cały audyt strony z 30+ sekcjami przekracza limit czasu pomocnika figma-cli: audyt dzieli się per sekcja.
+
+### Team99CMS Figma — layouty po zmianach, okna zgód, logowanie, rejestracja i aktywacja konta (fala 8b: 3.5a, 3.5b, 3.5c, 4.6a-1, 4.6a-2, 4.6a-3, R8b-1, R8b-2; pilotaż D) — 2026-12-16
+
+- Klasa: Figma bez niezmiennika (logowanie i rejestracja to tylko makiety, bez kodu sesji). Linie: Codex i Gemini A `zablokowane` do 19.12, Muse bez MCP, Figma MCP z wyczerpanym dziennym limitem, więc wykonawcy pracowali przez pomocnik figma-cli (`figma-eval.mjs`). Tempo Claude'a +20–23 pp. Fala przez `koordynator-fali` Sonnet `high`. Pewność średnia.
+- Wykonawcy `wykonawca` Sonnet `high`, rundy / kontynuacje: 3.5a 1 / 0; 3.5b 2 / 0; 3.5c 1 / 1; 4.6a-1 3 / 0; 4.6a-2 3 / 1; 4.6a-3 0 / 0. Większość rund to decyzje architekta wydane w trakcie (ikony oka, `Switch`, telefon jako `Input-group`), a nie defekty. Kontekst pierwszych przebiegów 276–343 tys.; czas 17–95 min na brief.
+- Recenzje Muse Spark `max` (R8b-1 layouty i zgody, R8b-2 konto): 0 P0/P1, P2/P3 potwierdzone 4, obalone 2.
+- Audyt koordynatora nie przeszedł: błąd „Unable to establish connection to Figma after 10 seconds”. Przyczyną było czytanie węzłów niewczytanej strony. Narzędzie poprawione (`loadAsync` stron zamiast `setCurrentPageAsync`).
+- Wnioski:
+  1. Import komponentu kluczem w pomocniku figma-cli zawiesza się dla części zestawów (`Switch`, `Card`, `Input-group`, ikony spoza pliku). Obejście: architekt wstawia instancję w przeglądarce („View details → Insert instance”) do sekcji „Instancje źródłowe”, a wykonawcy biorą komponent po id.
+  2. Zmiana wysokości layoutu publicznego dezaktualizuje ramki wszystkich stron. Wyrównanie poszło osobnym briefem w fali 8e.
+
+### Team99CMS Figma — terminarz i kontakt: korekty okien według specyfikacji (fala 8c: 4.2-K2a, 4.2-K2b, 4.2-K2c, 4.2h, R9; pilotaż D) — 2026-12-16
+
+- Klasa: Figma bez niezmiennika, strony `4:4` i `4:5`. Linie jak w fali 8b. Pewność średnia.
+- Wykonawcy `wykonawca` Sonnet `high`, rundy / kontynuacje: K2a 0 / 1 (321 tys. w pierwszym przebiegu bez budowy); K2b 0 / 0 (297 tys.); K2c 1 / 0 (decyzja architekta o Turnstile); 4.2h 0 / 1 (316 + 193 tys.). Zakres 50–68 ramek na brief.
+- Recenzja Muse Spark `max` (208 ramek w jednym przebiegu): 0 P0/P1, 1 P2 potwierdzone (komunikat błędu pola bez ikony, brak biblioteki), 10 P3 obserwacji.
+- Wniosek: korekta okna z 13–14 sekcjami i ~50 ramkami przekracza próg 300 tys. kontekstu już na rozpoznaniu. Brief dzielić na sekcje istniejące i nowe.
+
+### Team99CMS Figma — poradnik sprzętowy, intro snajperskie i obozy treningowe (fala 9a: 4.4, 4.5b-1, 4.5b-2, R9a; pilotaż D) — 2026-12-16
+
+- Klasa: Figma bez niezmiennika, strony `4:10`, `4:7`, `4:8` i korekta `4:12`. Linie jak w fali 8b. Pewność średnia.
+- Wykonawcy `wykonawca` Sonnet `high`, rundy / kontynuacje: 4.4 0 (+1 korekta architekta: ceny, pisownia, dystans) / 2 (próg 302 tys., potem zerwanie połączenia z Figmą); 4.5b-1 0 / 1 (próg 301 tys.); 4.5b-2 0 / 0.
+- Recenzja Muse Spark `max` (36 min): 0 P0, 2 P1 potwierdzone, 0 obalonych, 5 P3. Oba P1 to kontrast tekstu na czerwonym pasie w komponentach z fali 8a (podpisy `EventStatsBar` 3,84:1, podtytuł `EventContactSection` 4,12:1). Recenzja fali 8a (R8a) ich nie wykryła. Poprawka w fali 8e.
+- Wniosek: kontrast tekstu na pełnym kolorze marki recenzent mierzy z pikseli, nie z ról. Brief recenzji części wspólnych musi to wymieniać.
+
+### Team99CMS Figma — dokumentacja fal 7a i 7b (D7, R-D7) — 2026-12-16
+
+- Klasa: dokumentacja bez niezmiennika, 3 pliki Markdown w `Docs/figma/`. Wykonawca Muse Spark 1.3 `max` (write, host windows), recenzent Gemini 4 Hydrogen `high` na koncie B (inna rodzina; Gemini A `zablokowane`). Pewność średnia.
+- D7: 0 rund. Dwa odstępstwa od briefu wykonawca uzasadnił w raporcie; recenzent ich nie podważył.
+- R-D7: 0 P0/P1; P2 „brak kontrolki telefonu w bibliotece” potwierdzone i dopisane; P3 „krycie farby w instancjach” potwierdzone i dopisane; P3 „`AdminPageHeader` bez przycinania” obalone odczytem Figmy (`clipsContent=false`). Poprawki architekt wprowadził sam (reguła 11).
+- Wniosek: Hydrogen `high` na B w recenzji dokumentacji makiet daje trafne znaleziska, ale nie widzi Figmy. Twierdzenie o węźle trzeba sprawdzić odczytem przed poprawką.
+
+### Team99CMS Figma — dokumentacja fal 8b, 8c i 9a (D8, R-D8, D8-K) — 2026-12-16
+
+- Klasa: dokumentacja bez niezmiennika, 4 pliki Markdown w `Docs/figma/` (ekrany, kwestie otwarte, braki w bibliotece, ikony), materiał z 17 raportów. Wykonawca Muse Spark 1.3 `max` (write, host windows), recenzent Gemini 4 Hydrogen `high` na koncie B (inna rodzina; Gemini A `zablokowane` do 19.12 22:51, Codex `zablokowany` do 19.12 05:16). Pewność średnia.
+- D8: 0 rund wykonawcy; 104 nowe wiersze, 21 zmienionych, 0 usuniętych (porównanie z kopiami sprzed przebiegu). Wykonawca zgłosił 7 uwag do briefu, w tym 2 przestarzałe wiersze spoza swojego zakresu.
+- R-D8: werdykt „niepoprawna” 0,92, 0 P0/P1. Potwierdzone P2/P3: telefon w `Public/Schedule` sprzed korekty fali 8c, zdublowane szerokości okien, brak położenia dwóch arkuszy, brak `Button` `Style=Link` i `Panel`/`Password`, zdublowana ikona `wrench`, brak `angle-up`/`angle-down`, brak id sekcji logowania i kontaktu, brak właściwości dwóch komponentów. Obalone 4: trzy opisują stan, który wprowadza trwająca fala 8e, a sekcja `112:23983` istnieje (odczyt Figmy).
+- D8-K: Spark `max`, 1 runda, 11,5 min; 13 punktów, 3 trafne odstępstwa od briefu (wiersz `Dropdown` leżał w innym pliku, niż podał brief; źródłem „Obozów treningowych” była fala 8b, nie 8c; usunięta tylko zdublowana ikona zamiast całego wiersza). Drobna korekta architekta (reguła 11): doprecyzowanie wiersza `wrench`.
+- Dowody: `prettier --check Docs/figma/*.md` OK; porównanie wierszy z kopiami po D8 bez niezamierzonych zmian.
+- Wnioski: (1) brief korekty pisany z triażu pomylił plik wiersza — przed briefem korekty sprawdzaj grepem, gdzie leży poprawiany wiersz; (2) Hydrogen `high` na B drugi raz z rzędu trafny w recenzji dokumentacji makiet; obalone uwagi wynikały z tego, że nie widzi Figmy ani trwającej fali.
+
+### Team99CMS Figma — kursy w panelu (fala 8d: 5.2a, 5.2b, 5.2c, R10-1; 5.2d i 5.2e zatrzymane; pilotaż D) — 2026-12-16
+
+- Klasa: ekrany panelu w Figmie bez niezmiennika, przez pomocnik figma-cli (Figma MCP z dziennym limitem). Wykonawca `wykonawca` Sonnet 5.5 `high`, recenzent Muse Spark 1.3 `max` (Codex i Gemini A `zablokowane` do 19.12). Pewność średnia.
+- Rundy: 5.2a 1 kontynuacja (pierwszy przebieg zużył ~318 tys. kontekstu bez budowy) + 1 korekta; 5.2b 2 kontynuacje (jedna przerwana błędem połączenia) + 1 korekta; 5.2c 1 korekta. 5.2d zatrzymany po 1 z 15 sekcji, 5.2e niezaczęty: brak `DataTable` w pliku, import po kluczu wisi.
+- R10-1: 0 P0/P1 (1 kandydat obalony pomiarem koloru), 118 par kontrastu; 2 × P2/P3 potwierdzone i poprawione.
+- Naprawa architekta: import 27 komponentów przez Figma MCP (limit wrócił), a potem przeładowanie karty figma-cli. Plugin API widzi komponenty dodane przez innego klienta dopiero po przeładowaniu, a Figma po przeładowaniu nie startuje API, dopóki okno jest zminimalizowane.
+- Wnioski: (1) przed pakietem sprawdzaj dostępność komponentów z briefu odczytem w pliku ekranów; (2) brief z 15 sekcjami przekracza próg kontekstu — dzielić do ≤ 8 sekcji; (3) dokończenie w fali 13.
+
+### Team99CMS Figma — korekty po falach 8b, 8c, 9a i wyrównanie ramek (fala 8e: 8e-A1, A2, B, C, D, E, R11; pilotaż D) — 2026-12-16
+
+- Klasa: korekta ekranów i layoutów w Figmie przez figma-cli, bez niezmiennika. Wykonawca `wykonawca` Sonnet 5.5 `high`, recenzent Muse Spark 1.3 `max`. Pewność niska.
+- Rundy: A1, B, D, E po 1 (brak kopii @2x zrzutów), A2 i C po 0; kontynuacji 0. W 5 z 6 briefów wykonawcy wykryli błędne założenia briefu (wysokość ramek auto-layout, margines „zwykle 80”, id na innej stronie, liczba przycisków, przyczyna niskiego kontrastu) i zgłosili je zamiast wykonać dosłownie.
+- R11: 0 P0/P1/P2, 5 × P3 (1 poprawione, reszta do decyzji architekta), 34 pary kontrastu, pokrycie 67/73 „jest”.
+- Audyt wymagał poprawki narzędzia (martwe nadpisania po podmianie ikon wisiały po 10 s); architekt przeniósł poprawkę do `Docs/figma/narzedzia/audyt-ramek.js` (`ONLY_SECTIONS`, pomijanie martwych nadpisań). Architekt usunął 9 luźnych ramek po skryptach na `4:7` i `4:9` (wspólne `figma.currentPage`).
+- Wnioski: (1) krok kopii @2x trzeba zapisywać w briefie wprost, bo „pomiń kroki `get_screenshot`” wykonawcy rozszerzają na cały eksport; (2) założenia o geometrii ramek sprawdzać odczytem przed briefem.
+
+### Team99CMS Figma — dokumentacja fal 8d i 8e (D9, R-D9, D9-K) — 2026-12-16
+
+- Klasa: dokumentacja makiet (4 pliki `Docs/figma/*.md`) z raportów fal, bez niezmiennika. Wykonawca Muse Spark 1.3 `max` (`-Access write`, Windows), recenzent Gemini 4 Hydrogen `high` na koncie B (`-Access read`). Pewność niska.
+- D9: 1036 s; poprawnie przeniesione wiersze ekranów, decyzje i propozycje tekstów. Wykonawca uznał listy braków i propozycji z decyzji architekta za zamknięte i pominął pozostały materiał z raportów (sam to zgłosił w raporcie). Architekt dopisał 3 ikony z decyzji; 2 z nich były błędne (ikona już w tabeli kodu, ekran spoza zakresu).
+- R-D9: 228 s; 2 × P1 potwierdzone (pominięte braki i kwestie 5.2a–5.2c), 2 × P2 potwierdzone (ikony architekta, 2 kwestie fali 8e), P3 częściowo: pisownia „Email” odroczona do dokumentacji po korekcie makiet, ikony `Assets` bez odpowiednika odrzucone (biblioteka je ma). Recenzent nie odczytał `zmiany.md`, bo narzędzie architekta zapisało go w cp1250 (`python -I` ignoruje `PYTHONIOENCODING`; trzeba `-X utf8`).
+- D9-K: 623 s, 1 runda; 21 kwestii, 4 nowe i 2 uzupełnione braki, 2 uwagi ekranu; architekt poprawił jedno zdanie. Bez ponownej recenzji: wiersze to sprawdzone szkice recenzenta.
+- Wnioski: (1) brief dokumentacji ma mówić wprost, że decyzje architekta poprawiają materiał źródłowy, a nie zastępują go; (2) zestawienie zmian dla recenzenta generować w UTF-8 i sprawdzać dekodowanie przed wysłaniem.
+
+### Team99CMS Figma — konto, zapisy i okna po akcji (fala 9b: 4.6b-1…4, 4.6c-1…3, K1–K4, R12, R12-b; pilotaż D) — 2026-12-17
+
+- Klasa: ekrany publiczne zalogowanego użytkownika w Figmie przez figma-cli, bez niezmiennika (makiety). Wykonawca `wykonawca` Sonnet 5.5 `high`, recenzent Muse Spark 1.3 `max`. Pewność niska.
+- Rundy: korekty K1 (1 + kontynuacja po awarii karty), K2 (1), K3 (1, w dwóch częściach), K4 (1, po R12). Koordynator: 3 instancje (2 przekazania przy progu kontekstu).
+- R12: 1 × P1 potwierdzone (błędy pól jako `Messages Inline` zamiast tekstu pod polem), 0 obalonych, 5 × P2, 5 × P3; R12-b po K4: 0 P0–P2.
+- Wnioski: (1) brief okna po akcji musi rozstrzygać z góry, czy sukces zamyka okno (strona z `Toast`), czy je zostawia (`Messages` w oknie) — bez tego wykonawcy pytali w raporcie; (2) koordynator na fali z 7 ekranami i 4 korektami przekracza próg kontekstu dwa razy — dzielić falę.
+
+### Team99CMS Figma — panel: kursy, uczestnicy i e-maile (fala 13; R13; pilotaż D) — 2026-12-17
+
+- Klasa: ekrany panelu w Figmie przez figma-cli, bez niezmiennika. Wykonawca `wykonawca` Sonnet 5.5 `high`, recenzent Muse Spark 1.3 `max`. Pewność niska.
+- R13: 0 P0/P1, 1 × P2, 10 × P3. Architekt sam poprawił licznik stron (4 teksty) i pisownię „E-mail” (38 tekstów w 10 sekcjach) skryptem (reguła 11).
+- Wniosek: decyzja ze wspólnego pliku briefów („Email” bez łącznika) była sprzeczna ze specyfikacją — decyzje wspólne sprawdzać ze specyfikacją przed falą.
+
+### Team99CMS Figma — kreatory kursu i treningu, dokumenty prawne (fala 14: 5.4a–e, 4.7a, 4.7b, R14; pilotaż D) — 2026-12-17
+
+- Klasa jak fala 13. Wykonawca `wykonawca` Sonnet 5.5 `high`, recenzent Muse Spark 1.3 `max` (1011 s). Pewność niska.
+- Rundy: 0 korekt w 7 briefach; 5 z 7 przekazań po progu 300 tys. (briefy 5.4b–5.4e za duże wobec reguły 15).
+- R14: 0 P0/P1, 1 × P2 obalone (przycisk ma `State=Disabled`), 6 × P3.
+- Wniosek: kreator z kilkoma krokami × 3 szerokości × 2 motywy to więcej niż jeden brief — dzielić po krokach.
+
+### Team99CMS Figma — próba Muse jako wykonawcy makiet przez figma-cli (5.3, 5.3-K, 4.9, 4.9-K; recenzje Claude) — 2026-12-17
+
+- Klasa: ekrany w Figmie bez niezmiennika; Muse nie ma MCP, więc pracuje przez pomocnik figma-cli (skrypty Plugin API na karcie Chrome). Zgoda właściciela na próbę z 17.12. Wykonawca Muse Spark 1.3 `max` (`-Access write`, Windows); recenzent `wykonawca` Sonnet 5.5 `high` tylko do odczytu (Codex i Gemini zablokowane, Muse nie recenzuje Muse). Pewność niska (2 ekrany).
+- 5.3 (panel, prośby o rezerwację): 3 przebiegi do pierwszej wersji (1. zatrzymanie na błędnej decyzji briefu — słusznie, 2. zawieszona karta, 3. 6424 s, 54 ramki). Recenzja: 3 × P1 potwierdzone (teksty toastów, stany filtrów `Default` zamiast `Hover`/`Focus`, brak powodu rezygnacji), 5 × P2, 5 × P3. 5.3-K: 1 przebieg 3972 s, 12/12, P1 sprawdzone skryptem przez architekta jako poprawione.
+- 4.9 (trzy strony informacyjne + komponent `FacilityCard`): brief z obowiązkowymi kontrolami tekstów, stanów i obcięć; 2052 s, 24 ramki. Recenzja: 1 × P1 potwierdzone (wszystkie ramki w punkcie 0,0 sekcji — poprawił architekt skryptem rozkładu), 4 × P3; kontrole tekstów i stanów zadziałały. 4.9-K: 1051 s, 4/5 poprawek; piątą wykonawca słusznie wstrzymał (brief korekty zakładał nieprawdziwy stan komponentu), a 3 z 5 założeń briefu korekty były fałszywe.
+- 4.8a (strony trzech szkoleń + komponent `ProgramDay`): 1781 s, 20 ramek, kontrole z briefu wykonane. Ramki znów leżały w sekcjach 3000×14000 na sobie i komponent 39 000 px poza sekcją — rozłożył architekt skryptem. Recenzja (Sonnet `high`, 435 s, niezgodne 0,85): 2 × P1 potwierdzone (tytuł ucięty na 6 ramkach Mobile — kontrola obcięć Muse sprawdzała tylko bezpośredniego rodzica; obrys fokusu ucięty przez `clipsContent` ramki stanu), 4 × P2 i 3 × P3 potwierdzone. Wszystko poprawił architekt skryptami (reguła 11, zadanie tańsze od briefu korekty); kontrola obcięć po poprawkach: 0.
+- 4.8b (dwie strony zawodów strzeleckich): 708 s, 13 ramek, rozmieszczenie poprawne od razu (reguła w briefie zadziałała). Architekt: zawinięcie tytułu Mobile w 4 ramkach, wysokości ramek, jawny tryb Light, interpunkcja. Recenzja wspólna z 4.10b (Sonnet `high`, 1597 s): 4.8b zgodne 0,85, 28 tekstów porównanych ze specyfikacją, 0 dopisanych faktów, 0 × P0/P1.
+- 4.10b (okno zapisu na zawody, 13 sekcji, 48 ramek): 2976 s; rozmieszczenie i obcięcia Mobile czyste od razu. Recenzja (Sonnet `high`, wspólna z 4.8b): niezgodne 0,8 — 1 × P1 potwierdzone (regulamin niezaznaczony po wysłaniu w 12 ramkach, sprzeczne ze specyfikacją), 2 × P2 potwierdzone (obwiednia fokusu ucięta przez `clipsContent`, brak oznaczenia skróconego tekstu), 3 × P3 bez zmian. 4.10b-K (Muse `max`, 1415 s): wszystkie poprawki plus zamiana `Toast` → `Messages` z decyzji architekta, rzetelne kontrole i 5 trafnych uwag do briefu. Po korekcie architekt poprawił sam (reguła 11): adnotację wstawioną do okna jak tekst interfejsu, ramki desktop powiększone ponad wysokość strony i format komunikatów — ten ostatni z winy briefu architekta (format „Tytuł. Treść” bez sprawdzenia wzorca). Bez ponownej recenzji: poprawki sprawdzone skryptem (0 obcięć w 22 ramkach, 0 nakładek) i zrzutami.
+- Wnioski: (1) Muse w Figmie daje dobrą strukturę i tani przebieg, ale bez jawnych kontroli w briefie myli teksty i stany, a bez reguły rozmieszczenia kładzie ramki na sobie — oba punkty są teraz w szablonie briefu; (2) brief korekty pisany z raportu recenzenta sprawdzać odczytem stanu przed wysłaniem; (3) przenoszenie węzłów z instancjami wewnątrz slotu instancji psuje drzewo (fantomy) — zapisane w zasadach Figmy; (4) ocena po 4.8a, 4.8b i 4.10b (7 briefów): Muse daje tani, rzetelny pierwszy przebieg i trafnie kwestionuje brief, ale P1 wracały w każdym ekranie z recenzją (teksty, stany, obcięcia, rozmieszczenie) — recenzja innej rodziny i kontrole skryptem architekta zostają obowiązkowe; kontrola obcięć musi iść względem najbliższego przodka z `clipsContent` i na wszystkich szerokościach, a wysokość ramki ustala reguła ekranu (desktop: max(strona, okno + 48)), nie przyrost treści. Linia zostaje dopuszczona dla makiet Figmy bez MCP przez figma-cli, pewność niska.
+
+### Team99CMS Figma — panel: użytkownicy, szablony e-maili, zawody; kalendarz i zawody publiczne (fala 15: 4.2i, 4.10a, 5.5a–b, 5.6a–b, 5.7a–c, R15b; pilotaż D, koordynator na progu) — 2026-12-17
+
+- Klasa: ekrany w Figmie przez figma-cli, bez niezmiennika. Wykonawca `wykonawca` Sonnet 5.5 `high` (4.2i, 4.10a, 5.5a, 5.5b, 5.6a, 5.6b, 5.7a); 5.7b i 5.7c po zatrzymaniu koordynatora przejęła Muse Spark 1.3 `max`. Recenzent briefów Claude'a: Muse Spark 1.3 `max` (R15b, 842 s); briefy Muse zrecenzuje `wykonawca` Sonnet `high` tylko do odczytu (Codex i Gemini zablokowane). Claude ŻÓŁTY, tydzień 93 %, tempo +33 pp — właściciel przyjął ryzyko limitu. Pewność niska.
+- Koordynator (`koordynator-fali` Sonnet `high`) zatrzymał się na progu kontekstu: 323 tys., 91 wywołań, ok. 7 h; zwalidował 4.2i, 4.10a, 5.5a i 5.6a, resztę walidacji, 5.7b, 5.7c i recenzję przejął architekt. Walidacja odczytami Figmy w sesji koordynatora zjadała kontekst.
+- Rundy korekt: 5.5a 2 (K1 ikony blokady, K2), 5.6a 1 (K1), pozostałe 0. Przekazania po progu 300 tys. w pierwszym przebiegu: 4.2i, 4.10a, 5.5a, 5.6a, 5.6b — wszystkie briefy Figmy tej fali były za duże wobec reguły 15.
+- 5.7b i 5.7c (Muse Spark `max`, write, figma-cli): pierwsze przebiegi zatrzymane, bo karty 6 i 7 nie widziały strony dodanej przez inną kartę. Potem karty padały przy dłuższych skryptach, a Chrome figma-cli zamknął się raz całkiem. Przyczyna: `page.findOne` przy `skipInvisibleInstanceChildren = false` na dużej stronie wyczerpywał pamięć karty (ten sam problem w `walkSlots` audytu, poprawiony zawężeniem do sekcji). 5.7c: 3 przebiegi (2730 + 852 s), 11 sekcji, 48 ramek. 5.7b: 4 przebiegi (ostatni 1525 s), 12 sekcji, 58 ramek. Walidacja architekta (audyt per sekcja i obcięcia) — 0 naruszeń poza znanym brakiem biblioteki.
+- R15c (5.7c) i R15d (5.7b): `wykonawca` Sonnet `high` tylko do odczytu — Codex i Gemini zablokowane, a autorem jest Muse, więc to zwykła recenzja innej rodziny, nie zastępcza. R15c 739 s, 290 tys.: niezgodny, 2 × P1 potwierdzone, 7 × P2. R15d 463 s, 261 tys.: 0 × P1, 4 × P2. Teksty w obu ekranach zgodne z README (46 i 47 porównań). Najcięższa wada R15c: w ramkach Dark powiązane kolory zostały w wartości Light, bo Figma nie przeliczyła ich po ustawieniu trybu przez figma-cli. Naprawia ją ponowne ustawienie trybu (wyczyszczenie i ustawienie). Architekt zrobił to na całej stronie i sprawdza resztę pliku. Wykonawca robił zrzuty tylko Light, więc wady nie widział. Korekty 5.7c-K1 i 5.7b-K1 wróciły do Muse.
+- 5.7c-K1 (Muse Spark `max`, write, karta 7): 1851 s, jedna runda korekty po R15c. Według raportu wykonawcy 10 poprawek z briefu, 32 ramki zmienione, kontrole 1–4 czyste: 32/32 ramek zgodnie z nazwą, tło Dark w 16 ramkach z próbek pikseli, 0 obcięć w 11 sekcjach. Ponownej recenzji nie było; korektę objęła kontrola trybów Dark, którą architekt zrobił na całej stronie.
+- R15b: 7/7 zgodne (0,85–0,95), 0 × P0–P2, 3 × P3: dwa poprawił architekt skryptem (podwójny błąd ładowania `Toast` + `Messages` — usunięty `Toast`, jak na 6 innych ekranach panelu; brak „(opcjonalnie)” przy polu), jedno obalone (przycisk ma już `State=Disabled`). 13 par kontrastu sprawdzonych drugą metodą.
+- Dokumentacja Figmy (Muse Spark `max`, write): D10a 1749 s, D10b 450 s — 0 korekt; zmiany sprawdzone diffem przez architekta. D10c (fala 15 bez 5.7b/c) 948 s, 0 korekt.
+- Wnioski: (1) brief Figmy dla `wykonawca` dzielić tak, żeby jeden brief obejmował jedną grupę sekcji ekranu, a nie cały ekran ze stanami i oknami; (2) koordynator nie powinien walidować odczytami Figmy sam — walidację per sekcja daje narzędzie `batch.sh`, a koordynator czyta tylko wynik; (3) karta przeglądarki otwarta przed dodaniem strony albo po utracie połączenia z serwerem Figmy wymaga przeładowania i pokazania okna — sprawdzać przed startem briefu; (4) skrypty figma-cli nie przeszukują całej strony, a każdy brief Figmy wymaga zrzutu Dark z próbką pikseli i ponownego ustawienia trybu po zmianach — audyt mechaniczny nie łapie nieprzeliczonych kolorów.
+
 ### MPLRT PBI #3739 — tło części górnej strony głównej: pokaz zdjęć z Torunia zamiast filmów (F0, F1, F1-K, D1, D1-K, G1, G1-K, R1, R2, Q1, Q1-K1, RQ1; pilotaż D, fala 1) — 2026-12-16
 - Klasa: bez niezmiennika (lista high-stakes MPLRT pusta), bez bramki Sol i Carbon. Archetypy: zasoby WebP przygotowane przez architekta skryptem (F0); komponent FE z taktem pokazu i `linkedSignal`, 9 plików (F1); dokumentacja, 13 plików (D1); makieta Figma, podmiana komponentu tła w 241 instancjach (G1); wydanie Z instrukcji redaktora (architekt); QA Sphere, przegląd 168 + 8 nowych. Wariant wyglądu wybrany z 3 makiet HTML; zgody z góry w planie. Pewność średnia.
 - Routing: Claude ZIELONY, tempo +11 pp (52–57 % tygodnia przy 41–47 % czasu) → fala 1 przez `koordynator-fali` Sonnet 5.5 `high` (pilotaż D, reguła 2); Codex `zablokowany` do 19.12 05:16; Gemini A `zablokowany` do 19.12 22:51; Gemini B `znany` ok; Muse bez odczytu procentu, bez 429. F1, D1, korekty i Q1 Spark 1.3 `max` (write, host windows); G1 `wykonawca` Sonnet `high` (jedyna linia z Figma MCP); recenzje R1, R2, RQ1 Hydrogen `high` na B (jedyna dostępna inna rodzina). G1 bez recenzji modelu — odbiór architekta zrzutami.
@@ -20188,6 +20358,28 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Tokeny (razem z cache): Claude 42,3 mln (architekt Opus 41,7 mln, `tester` Haiku 0,6 mln), Spark 16,9 mln, Gemini Hydrogen 2,5 mln, Codex 0.
 - Wnioski: (1) brief QA Sphere o fokusie musi wymienić, które elementy przewijają się ze stroną (treść), a które stoją (karta, nagłówek `sticky`, pasek mediów `fixed`), bo inaczej oczekiwanie „każdy element” jest fałszywe; (2) przypadek z paskiem narzędzi urządzenia Chrome musi uwzględnić emulację dotyku (`hover: none`), gdy zachowanie zależy od `(hover: hover)`; (3) browser-check w pierwszym przebiegu tuż po wdrożeniu może trafić stronę w innym stanie: wynik odbioru warto potwierdzić drugim przebiegiem, zanim uzna się go za defekt.
 
+### Team99CMS — audyt kompletności i zakres po analizie starej strony (fale F1–F7a, G1–G3, 20 briefów głównych, korekty KA–KD, recenzje R1–R2, korekty KF1–KF3, KG) — 2026-12-16
+
+- Klasa: dokumentacja bez niezmiennika (Team99 bez listy high-stakes, bez PBI), bez bramki Sol i Carbon. Archetypy: wprowadzenie decyzji do wielu dokumentów (F, główna fala: 29 briefów po 3–17 plików), analiza istniejącej strony WWW (G1–G3), korekty z gotowymi rozstrzygnięciami (KA–KD, KF1–KF3, KG), recenzja niskiej stawki całej zmiany (~130 plików) w dwóch częściach.
+- Routing: Codex `zablokowany` (tydzień 100 %, reset 19.12 05:16, `[pule]`), Gemini A `zablokowane` do 19.12 22:51, Gemini B `znany` ok, Muse `nieznany` (bez 429), Claude ZIELONY z tempem +11…+18 pp, więc wszystkie briefy poza Claude'em. Wykonawcy: Spark 1.3 contributor `max` (windows, write) — F, G1, G2, główna fala, wszystkie korekty; G3 Hydrogen `high` na B (odczyt WWW). Recenzja: Hydrogen `high` na B (`-Access read`), jedyna dostępna inna rodzina. Alternatywy: `wykonawca` Sonnet (odrzucony przez tempo tygodnia), recenzja Neon na A (zablokowane). Pewność średnia.
+- Czasy (wrapper): F 3–8 min, G 3–6, główna fala 3–14 (20 briefów równolegle w dwóch rzutach), KA–KD 7–9, R1 9, R2 6, KF1–KF3 6–7, KG ok. 5.
+- Rundy korekt: 2 rundy wykonawców (KA–KD po raportach fali, KF po recenzji) plus KG; drobne korekty architekta (reguła 11) w ok. 15 plikach.
+- Znaleziska: R1 — 4 P0, 11 P1, 6 P2, 2 P3; R2 — 3 P0, 9 P1, 6 P2, 3 P3; ok. 5 duplikatów między częściami. Potwierdzone: wszystkie P0 (przeklasyfikowane na P1: sprzeczności dokumentów, nie defekt działający), 19 z 20 P1, wszystkie P2/P3 jako uzupełnienia; obalone 1 P1 (przejście `published → completed` terminu kursu — „Zapisy do” nie może przekroczyć północy dnia startu). Sedno potwierdzonych: rozjazdy między dokumentem zmienianym w fali a dokumentem spoza jej zakresu (proces vs reguła, kontrakt API vs reguła, okno vs reguła) oraz zdania decyzji architekta sprzeczne z układem ekranu (kalendarz „w każdym dniu zakresu”).
+- Dowody: walidator dokumentacji `sprawdz.py` 163 pliki, 0 błędów, 0 oczekujących linków; grep nieaktualnej domeny i odnośników `tel:` czysty; skan sekretów i numerów kont czysty. Commit Dokumentacja `fb75ba25` (tylko `Team99CMS/`), push.
+- Tokeny: nie liczone (zadanie bez PBI).
+- Wnioski: (1) recenzja całej zmiany po rundzie korekt znalazła głównie sprzeczności z plikami spoza zakresów briefów — w briefie korekt warto kazać wykonawcy wypisać pliki spoza zakresu, które przeczą jego zmianie (KC i KD tak zrobiły i dały gotową listę); (2) na koncie B bez listowania recenzent potrzebuje dokładnych ścieżek: diff plików śledzonych w pliku w `_robocze` plus lista nowych plików działa przy ~450 KB na część; (3) rozstrzygnięcia architekta dopisywane po każdej rundzie (1–46) wymagają adnotacji przy zastępowanym zdaniu tej samej decyzji, inaczej recenzent zgłasza je jako sprzeczność.
+
+### DTCodeBE — nocny skan Trivy obejmuje drugą organizację GitHuba, Kartki-z-kotkiem (W1, W2, RW2, RW1; bez PBI decyzją właściciela) — 2026-12-16
+
+- Klasa: high-stakes (poświadczenia: przypisanie tokenu do organizacji, redakcja sekretów, lista zaufanych organizacji w walidatorze BE). Pliki niezmiennika / pliki briefu: W1 5/5 (skrypt, testy skryptu, workflow, walidator BE i jego testy — jeden niezmiennik w dwóch warstwach, zmiana sygnatur łamała testy w tym samym pliku); W2 dokumentacja obsługi 0/1; podtytuł panelu FE (2 linie) architekt, reguła 11.
+- Routing: Claude ZIELONY→ŻÓŁTY, tempo +20…+22 pp; Codex `zablokowany` (tydzień 100 %, reset 19.12 05:16, `[pule]`); Gemini A `zablokowane` do 19.12 22:51; Gemini B `znany` ok; Muse `nieznany` (bez 429). W1 `wykonawca-opus` (Opus `xhigh`); W2 Spark 1.3 contributor `max` (windows, write); RW2 Hydrogen `high` na B (jedyna dostępna rodzina inna niż Muse); RW1 Wonder Full `max` (read; Neon `xhigh` z G4 niedostępny — konto A). Carbon niedostępny (konto A). Bramka Sol `max` niedostępna do 19.12 — zastępczo decyzją właściciela „nie czekaj” (2026-10-28): RW1 przeczytał cały diff kodu funkcji, po nim kod bez zmian; pewność niska.
+- Rundy korekt: W1 0; W2 0 rund wykonawcy, 3 drobne korekty architekta po RW2 (reguła 11) i 1 po raporcie W1.
+- Czasy: W1 11,2 min (61 wywołań, 173 tys. tokenów), W2 1,5 min, RW2 1,7 min, RW1 8,3 min.
+- Znaleziska: RW2 — 2 × P2 i 1 × P3 potwierdzone (pominięty status „Podgląd” nowych repozytoriów; kolejność kroków dodania organizacji — sekret przed kodem; nazwa sekretu wielkimi literami z `_` zamiast `-`). RW1 — brak znalezisk, werdykt poprawny 0,86. W1 obalił przesłankę briefu sondą na lokalnym serwerze: zawężenie `http.<url>.extraHeader` do ścieżki organizacji nie chroni po przekierowaniu (git wysyła wybrany nagłówek dalej); decyzja architekta: bez `http.followRedirects=false`, poprawiony docstring i dokumentacja.
+- Dowody: unittest skryptu 53 OK (1 pominięty — tylko Linux); `fala-odbior` BE `--pelny`: build `-warnaserror` 0 ostrzeżeń, `dotnet test` 2631/0 (770 pominiętych integracyjnych bez SQL Servera); sonda Trivy 0.77.0 na `bun.lock` repo Kartki-z-kotkiem: 363 podatności (10 krytycznych), raport 2,7 MB < 25 MiB. Commity BE `90b459e`, FE `2f87a6e`.
+- Wnioski: (1) przed obietnicą „bez zmian w BE” sprawdzaj walidatory wejścia — tu walidator BE przyjmował tylko adresy jednej organizacji i pierwsza propozycja dla właściciela była błędna; (2) brief dokumentacji pisany równolegle z kodem według listy faktów działa, ale fakty muszą obejmować kolejność wdrożenia (sekret przed kodem), bo recenzent to wyłapał, a wykonawca nie.
+- Wdrożenie: push BE na `main` po zielonym CI gałęzi; Deploy (BE) run 49837862420 `success`; ręczny skan `kartki-z-kotkiem` run 49838913944 `success` (lista: 20 repozytoriów DTCodePL + 1 Kartki-z-kotkiem, wynik przyjęty przez BE); CI `main` `success`.
+
 ### DTCode Wizualizacje — AI-Slop.md uzupełnione o darmowe źródła: Taste Skill, UI Skills, Emil Kowalski, Uizze, Outclass (R1, R2, R3, R3b, D1, RV1; bez PBI) — 2026-12-17
 - Zakres: research 5 źródeł (tylko darmowe części) i nowa wersja `Dokumentacja/Wizualizacje/Instrukcje/AI-Slop.md` (11,5 → 21,4 tys. znaków). Stawka niska, dokumentacja. Pliki niezmiennika / pliki briefu: 0 / 1.
 - Routing: Claude ŻÓŁTY, tempo +26…+27 pp; Codex `zablokowany` (tydzień 100 %, reset 19.12 05:16, `[pule]`); Gemini A `zablokowane` do 19.12 22:51; Gemini B `znany` ok; Muse `nieznany` (bez 429). R1, R3, R3b Hydrogen `high` na B (read); R2 Spark 1.3 contributor `max` (wsl, read, narzędzia webowe); D1 Spark 1.3 contributor `max` (wsl, write); RV1 Hydrogen `high` na B (read, recenzja innej rodziny niż autor D1). Pewność niska.
@@ -20219,3 +20411,96 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Brama i wdrożenie: commit FE `8386b62` (0.31.3), Dokumentacja `4d28df79`; PRE FE run 49937862248 `success`, `version.json` z dokładnym SHA. CI push `8386b62`: 3 testy padły (2 × AXE `home.spec.ts` przez timeout 5000 ms i kaskadę „Axe is already running”, 1 × `schedule.spec.ts`) przy równoległym budowaniu wdrożenia na tym samym lokalnym runnerze; ponowienie nieudanego joba: `success` (CI bez zmian w kodzie). QA Sphere: MPL-585 zaktualizowany, 69 × `keep`, `verify` 1/0 różnic.
 - Tokeny (razem z cache): Claude 24,5 mln (architekt Opus 22,6 mln, recenzje Sonnet 1,9 mln), Spark 5,7 mln, Gemini Hydrogen 0,24 mln (przebieg z 429), Codex 0.
 - Wnioski: (1) konto Gemini B wyczerpało tydzień po jednym starcie Hydrogena `high` (429 z resetem za 129 h) — pula B nie jest pewnym recenzentem bez odczytu zapasu; przy blokadzie Codexa i obu kont Gemini recenzję pracy Muse niesie agent Claude'a, co przy tempie +28 pp kosztuje pulę, którą chcieliśmy oszczędzać; (2) przypadek QA Sphere z przyciskiem ruchu w części górnej i obserwacją paska niżej musi każdy klik poprzedzać przewinięciem, a obserwację paska — kursorem poza paskiem (pauza po najechaniu działa też przy ograniczeniu ruchu); (3) na PRE pasek ma 3 zdjęcia zamiast zestawu `full`, więc przypadki zakładające pętlę przy 1280 px (MPL-584, MPL-1075) mogą trafić na niespełniony warunek wstępny; (4) dwa briefy na tym samym lokalnym runnerze (CI i wdrożenie) dają fałszywe timeouty AXE — warto odpalać wdrożenie po zielonym CI.
+
+### Team99CMS Figma — braki biblioteki komponentów (fala 2.7: A1a–I2, K1–K5, 2.7P, 2.7Q, D10d, D10-K; recenzje R27a, R27M, R27b, R27c, R-D10) — 2026-12-17
+
+- Klasa: biblioteka komponentów i dokumentacja w Figmie przez figma-cli, bez niezmiennika. Wykonawca: Muse Spark 1.3 `max` (`-Access write`, karty 9–12 biblioteki, 6–7 pliku ekranów) we wszystkich briefach poza 2.7A2. Codex (tydzień 100 %) i Gemini (A i B zablokowane) niedostępne. Claude CZERWONY (tydzień 95 %). Właściciel 17.12 zgodził się na Claude do 100 % tygodnia, więc agenci Claude'a szli ze znacznikiem `[konieczny]`. Pewność niska.
+- Czasy pierwszych przebiegów: A1a 1718 s (pierwsza próba padła po 1 s), A1b 1065, B 2638, C1 1340, C2 3415, C3 1330, D 1540, E1 1584, E2 1378, F 1567, G 1363, H 1127, I1 2124, I2 1907 s. Korekty: K1 874, K2 930, K3 511, K4 1537, K5 734 s, czyli 1 runda korekt w 9 z 15 briefów; K6 (plik ekranów) czeka. Zestawienie braków przed falą: Gemini Hydrogen `medium` (B) 33 + 99 s, potem Muse 346 s.
+- Recenzje: R27a (`wykonawca` Sonnet `high`, odczyt, A1a–D) — 1 × P1 obalone (nieaktualna karta), 2 × P2 obalone albo przyjęte, 3 × P2 potwierdzone (→ K2, K3, poprawka architekta). R27M (Muse Spark `max`, A2) 705 s, 0 znalezisk. R27b (Sonnet, E1–I2) 0 × P0/P1, P2/P3 → K4, K5 i jedna poprawka architekta. R27c (Sonnet, K1–K5 i poprawki architekta) 1 × P1 potwierdzone: `Link` po K5 miał jeden kolor napisu we wszystkich 8 wariantach. Przyczyna: Figma synchronizuje kolor tekstu związanego z właściwością TEXT. Do tego 1 × P2 i 6 × P3. Architekt naprawił P1, P2 i P3 sam (drobna korekta, sprawdzona odczytem po przeładowaniu karty i zrzutem). R-D10 (Sonnet, dokumentacja) 1 × P1 potwierdzone grepem, 8 × P2 → D10-K (Muse, 877 s, 0 dalszych korekt).
+- Zjawiska: (1) karty otwarte długo pokazują nieaktualny stan nadpisań — dwa P1/P2 obalone dopiero na przeładowanej karcie; reguła: przeładowanie karty przed każdym briefem, recenzją i kontrolą; (2) Muse nie może zostawiać procesów w tle — giną z końcem przebiegu (2.7P zatrzymał się po 26 z 1001 zakresów, resztę wykonał architekt skryptem), briefy mówią „nic w tle”; (3) import klucza spoza mapy przez figma-cli zawiesza kartę, więc nowe klucze importuje MCP `use_figma`, a figma-cli dostaje mapę klucz → id; (4) `library search` figma-cli filtruje po `m.key`, a odpowiedź ma `component_key` — wyszukiwanie zwraca pustą listę.
+- Uwaga właściciela w trakcie: fala dodała do biblioteki 8 ikon, które są w PrimeIcons (Community). Usunięte (0 instancji); ekrany biorą ikony z Community przez sekcję „Instancje źródłowe”.
+- Wnioski: briefy biblioteki po jednym obszarze komponentów (A1a…I2) mieściły się w jednym przebiegu Muse bez przekazań; recenzja Claude'a dla pracy Muse znajdowała realne wady, ale też obalane P1/P2 z nieaktualnej karty — recenzent musi pracować na świeżo przeładowanej karcie.
+- 2.7P (spis przed akceptacją): skrypt architekta na kartach 7–10 równolegle, 1001/1001 zakresów, 83 946 instancji; karta 9 zawiesiła się 3 razy (dwie duże strony, raz zbyt krótkie czekanie po przeładowaniu zminimalizowanej karty). Scalenie i `ryzyka.md`: Muse Spark `max`, 1045 s, `done`, bez korekty; 2 uwagi wykonawcy przyjęte do briefu 2.8 (łączenie po id instancji, nazwy Calendar).
+- K6 (plik ekranów, Muse Spark `max`, karta 9): 1685 s; 3 z 4 punktów zrobione, punkt 1a zatrzymany słusznie (założenie briefu było błędne — tło `band` już było). Karta padła na końcu, bo kontrola wykonawcy przeszła przez 49 stron (420 705 instancji) w jednej karcie; kontrole końcowe przeniesione do 2.8A. Bez recenzji do czasu dostępności innej rodziny (Codex, Gemini) albo recenzji Claude'a po 2.8A.
+- Pamięć: plik ekranów wczytany w całości to ~98 % limitu karty (~2 GB, 1,41 mln warstw). Właściciel: bez dzielenia pliku, kopia wersji przed akceptacją. Akceptacja aktualizacji biblioteki strona po stronie skryptem CDP architekta; pierwszy przebieg dał fałszywe „przyjęte” (lista i toast z poprzedniej strony), dowodem jest etykieta przycisku bibliotek. Reguła dla briefów: jedna karta na grupę stron, przeładowanie co 3–4 strony, zakaz przeglądu całego pliku w jednej karcie.
+- 2.8A (Intro, Components, Assets pliku ekranów; Muse Spark `max`, karta 7): 1650 s, `done`, bez rundy korekt w zakresie briefu; 100 ikon podmienionych na Community, K6 dokończone, audyt 0 naruszeń; 5 trafnych uwag w sekcji „Co uważasz za błędne” (domyślny swap zestawu po podmianie ikony, glif Community, `porownaj.js` nie widzi podmian kluczy, ramki bez trybu, zagnieżdżone `Input`). Część pracy unieważniła ponowna publikacja biblioteki (niżej), więc korekta 2.8A-K czeka na akceptację.
+- Biblioteka: publikacja właściciela pominęła 7 nieprawidłowych zasobów z fali 2.7 (konflikty nazw slotów w 4 zestawach, nieużywana właściwość Listbox, 2 robocze komponenty). Recenzje fali 2.7 tego nie wychwyciły, bo sprawdzały komponenty w pliku biblioteki, nie stan publikacji. Wniosek dla briefów biblioteki: kontrola końcowa obejmuje sekcję „Invalid assets” okna publikacji i `getPublishStatusAsync`. Naprawa i ponowna publikacja: architekt (MCP + CDP), ok. 40 min.
+
+### Team99CMS Figma — ekrany po bibliotece, poprawki biblioteki i porządkowanie pliku (fale 2.8B–2.10, przegląd 6.1, korekty 6.1-K, rozkład 6.2; recenzje R28–R32) — 2026-12-18
+
+- Klasa i stawka: makiety Figmy (ekrany po bibliotece, poprawki biblioteki, porządkowanie pliku), bez niezmiennika, bez bramki Sol ani Carbon. Praca na całym pliku ekranów (53 strony, 49 merytorycznych): 45 briefów wykonawczych i 11 przebiegów recenzji.
+- Dostępność: Claude CZERWONY (tydzień 95–98%), ze zgodą właściciela z 17.12 na Claude do 100%; Gemini A i B zablokowane (resety 19.12 22:51 i 22.12 10:20); Codex dostępny od resetu 18.12 (tydzień 0% od 17.12 23:30, następny reset 24.12).
+- Wykonawcy i pary: briefy wykonawcze — Muse Spark 1.3 contributor `max`, `-Access write`, figma-cli, karty 7–9 (ekrany) i 13 (biblioteka); recenzje, C1 i przegląd 6.1 — Codex `gpt-6.2-sol` `high`, odczyt, Figma MCP. Pewność decyzji niska, bo to pierwsze briefy tego archetypu na figma-cli.
+- Przebiegi: 56 z dziennika od 2.8B (45 wykonawczych i 11 recenzji); czasy w sekundach i statusy z rekordów workerów z 17–18.12.
+
+| Brief | Linia | Czas [s] | Status | Rundy korekt / uwagi |
+|---|---|---:|---|---|
+| 2.8B | Muse `max` | 4872 | done | 0; kontrole końcowe w ciągu |
+| 2.8B-ciąg | Muse `max` | 1594 | done | 0 |
+| 2.8C | Muse `max` | 1279 | done | 0; niekompletny (49/155 zakresów), 2 ciągi |
+| 2.8C-ciąg | Muse `max` | 3610 | done | 0; urwany przed kontrolami końcowymi |
+| 2.8C-ciąg2 | Muse `max` | 1376 | done | 0 |
+| 2.8D | Muse `max` | 2869 | done | 0; dokończony ciągiem |
+| 2.8D-ciąg | Muse `max` | 7982 | done | 0 |
+| 2.8E | Muse `max` | 4619 | done | 0 |
+| 2.8S | Muse `max` | 3043 | done | 0 |
+| 2.8F1 | Muse `max` | 2321 | done | 0 |
+| 2.8F2 | Muse `max` | 1195 | done | 0 |
+| 2.8G | Muse `max` | 6487 | done | 0 |
+| 2.8H | Muse `max` | 6675 | done | 1 (H-K) |
+| 2.8H-K | Muse `max` | 11018 | done | 0 |
+| 2.8I1 | Muse `max` | 3911 | done | 1 (I1-K) |
+| 2.8I1-K | Muse `max` | 2194 | done | 0; plus 1 drobna korekta architekta (12 pasków Value=90) |
+| 2.8I2 | Muse `max` | 1509 | done | 0 |
+| 2.8I3 | Muse `max` | 3631 | done | 0 |
+| 6.1-0A | Muse `max` | 2556 | done | 0 |
+| 6.1-0B | Muse `max` | 6061 | done | 0; przerwany w połowie (proces w tle), dokończony ciągiem |
+| 6.1-0B-ciąg | Muse `max` | 3474 | done | 0 |
+| 6.1-0C | Muse `max` | 2827 | done | 0 |
+| C1 | Codex `high` | 348 | done | 0; bez recenzji, sprawdzenie mechaniczne 177/177 kotwic |
+| 2.9L | Muse `max` | 1420 | done | 3 (K, K2, K3) |
+| 2.9L-K | Muse `max` | 691 | done | 0 |
+| 2.9L-K2 | Muse `max` | 1538 | done | 0; Link wycofany do K3 |
+| 2.9L-K3 | Muse `max` | 173 | done | 0 |
+| 2.9E-A | Muse `max` | 1066 | done | 0 |
+| 2.9E-B | Muse `max` | 2968 | done | 0 |
+| 2.9E-C | Muse `max` | 5740 | done | 0; 2 słuszne STOP-y, rozstrzygnięte w 2.10L |
+| 2.10L v1 | Muse `max` | 652 | failed | przerwany przez architekta (błędna specyfikacja pkt 4) |
+| 2.10L v2 | Muse `max` | 1258 | done | 0 |
+| 2.10E-A | Muse `max` | 1603 | done | 0 |
+| 2.10E-B | Muse `max` | 3421 | done | 0 |
+| 6.1-K-A | Muse `max` | 1389 | done | 0 |
+| 6.1-K-B | Muse `max` | 939 | done | 0 |
+| 6.1-K-C | Muse `max` | 2450 | done | 0 |
+| 6.1-D | Muse `max` | 946 | done | 1 (D-K) |
+| 6.1-D-K | Muse `max` | 140 | done | 0 |
+| 6.2-A | Muse `max` | 2447 | done | 1 (K-A) |
+| 6.2-B | Muse `max` | 3305 | done | 1 (K-B) |
+| 6.2-C | Muse `max` | 5174 | done | 1 (K-C) |
+| 6.2-K-A | Muse `max` | 2079 | done | 0 |
+| 6.2-K-B | Muse `max` | 907 | done | 0 |
+| 6.2-K-C | Muse `max` | 2735 | done | 0 |
+| R28 v1 | Codex `high` | 69 | done | STOP na sprzeczności briefu, bez wyniku |
+| R28 v2 | Codex `high` | 240 | done | STOP na błędzie briefu, bez wyniku |
+| R28 v3 | Codex `high` | 889 | done | 0; wynik |
+| R29a | Codex `high` | 420 | done | 0 |
+| R29b | Codex `high` | 706 | done | 0 |
+| R30 | Codex `high` | 476 | done | 0 |
+| R31 | Codex `high` | 442 | done | 0 |
+| 6.1 przegląd | Codex `high` | 924 | done | 0 |
+| R32 v1 | Codex `high` | 79 | done | STOP na zbyt dosłownym briefie, bez wyniku |
+| R32 v2 | Codex `high` | 88 | done | STOP na zbyt dosłownym briefie, bez wyniku |
+| R32 v3 | Codex `high` | 993 | done | 0; wynik |
+
+- Recenzje R28–R30: R28 (3 przebiegi 69, 240 i 889 s; pierwsze dwa słusznie STOP na błędach briefu): 0×P0/P1, 5×P2, 4×P3 oraz 5 uwag do briefu (1×P2, 4×P3); P2 1–5 potwierdzone, a P2 2–5 (SelectButton, Stepper-Header, łącze w zgodzie) wywołały celowaną falę biblioteki 2.9. R29a (biblioteka 2.9L, 420 s): 0×P0/P1, 2×P2, 2×P3 oraz 4×P3 do briefu; K2 i K3 przyjęte, 2.9L i K do korekty w 2.10L. R29b (ekrany, 706 s, 64 odczyty): 0×P0/P1, 1×P2, 4×P3 oraz 5 uwag do briefu; przyjęte H-K, 6.1-0A/B/C i 2.9E-B, do korekty 2.9E-A (tylko klasyfikacja ikon w raporcie) i 2.9E-C. R30 (biblioteka 2.10L, 476 s): 0×P0/P1, 2×P2, 2×P3 oraz 5×P3 do briefu; Checkbox, Stepper i Compact przyjęte, P2 odstępu w Fill zamieniony na udokumentowany wyjątek, a P2 instrukcji migracji dopisany do briefu 2.10E.
+- Recenzje R31, 6.1 i R32: R31 (2.10E, 442 s): 0×P0/P1/P2, 4×P3 (1 rzeczowy: jawny Dark w `635:670`, do korekt po 6.1; 3 dokumentacyjne); 2.10E-A i 2.10E-B przyjęte. Przegląd 6.1 (924 s): 0×P0/P1, 4×P2, 11×P3 i 3 rekomendacje; audyt 299 wskazań (237 uzasadnionych, 62 do korekty), geometria pod 6.2 250/26/97. R32 (6.1-K i 6.1-D): dwa pierwsze przebiegi (79 i 88 s) przerwane przez zbyt dosłowny brief (brak `create_session`, kryterium usunięć), dopiero trzeci (993 s) dał wynik 0×P0/P1, 1×P2 i 8×P3; P2 o Tablecie szerokich okien rozstrzygnięty decyzją (okna do 720 px bez ramki Tablet, szersze do kwestii otwartych), 6 z 8 P3 poszło do 6.1-D-K, a 6.1-K przyjęte w całości (36 usunięć, 682/682 nazw, kontrasty co najmniej 7,23:1, Link 48/48, klucz 64/64).
+- Znaleziska potwierdzone i obalone: potwierdzone to wszystkie P2 z R28 (z id i wymiarami), oba P2 z R29a, P2 o compact z R29b (312×106 przy `Treść=false`) oraz P2 z R30 o instrukcji migracji. Obalona rekomendacja 2 z 6.1 (`arrows-alt` do uchwytu SeatCard): mapa Community ma tylko `arrows-h` i `arrows-v`, a `ikony.md` zapisuje `sort-alt` jako zamiennik. Stan compact 312×106 przy `Treść=false` obalony spisem sprzed 2.7 (wszystkie compact na 313 i 4:20 miały 312×40), co przerwało 2.10L v1 i poprawiło specyfikację pkt 4.
+- Klauzula „ZATRZYMAJ SIĘ” w briefie recenzji Codexa przerywa recenzję na drobnej nieścisłości: tak padły R28 v1/v2 (69 i 240 s) oraz R32 v1/v2 (79 i 88 s). Wniosek do briefów: w recenzji pisać „opisz i wykonaj resztę”.
+- Przyjęcie aktualizacji biblioteki 2.10 przestawiło właściwości logiczne 15 instancji compact na `Treść=true` (4 na 313, 11 na 4:20); 2.10E-B przywrócił `false` zgodnie ze stanem sprzed 2.7. Nowa oś zestawu jest widoczna w instancjach od razu po przyjęciu aktualizacji: 62 steppery na 4:22 przeszły na `Układ=Poziomy` samym `setProperties` z zachowanymi nadpisaniami, bez przepinania.
+- Karty padały na dużych stronach (313, 4:24, 120:199912): po akceptacji zakres spisu zużywa 2–4× więcej pamięci, a audyt całej strony 313 zabija kartę, więc audyt i wyrocznię uruchamia się sekcjami. Decyzja właściciela z 17.12: najwyżej 3 karty pracujące naraz (wykonawcy i skrypty architekta razem).
+- Wykonawcy Muse trafnie nie szli za błędnymi założeniami briefów: 2.9E-C zatrzymał się dwa razy (Poziomy daje wiersz 752×48 zamiast 752×40 i kolizje przy Steps=5/6; `Treść=false` chowa podpis w 12 compact na 313), a 6.1-D zatrzymał pkt 4 (`ekrany.md` nie zawiera nazw ramek). 6.1-K-A odrzucił błędną diagnozę (sekcja już miała Hug, a 276 px wynikało z ramy 100 px) i poprawił 4 węzły ekranowe, nie ruszając maina `109:3344`.
+- Błąd w briefie architekta 6.2 (zakaz ruszania stron z `ok=true`) zablokował odstępy na 4:3 (60 i 122 px zamiast 200) i wymusił dogrywkę 6.2-K (odstępy oraz prefiksy sekcji, w tym 20 sekcji na 313).
+- Dowody: wyrocznia rozkładu architekta po 6.2-K daje grupę A 21/21 i grupę B 15/15 stron z wynikiem 6 × 0; grupa C 13/13 (strony 4:24, 4:25, 4:29 i 4:30 sprawdzone ponownie na karcie 7, bo karta 8 straciła kontekst Figmy). Audyty ramek po falach bez nowych naruszeń (m.in. H-K, 6.1-0C, 2.9E-B/C, 2.10E-A/B, 6.1-K-B/C), z przyjętym wyjątkiem oS=1 w Assets (logo na kafelku podglądu, celowa kompozycja).
+- R33 (Codex `gpt-6.2-sol` `high`, odczyt + Figma MCP, 503 s): P0/P1 0, potwierdzone P2 2 (duplikat nazwy sekcji, cień na sąsiedzie), P2 odstępów rozstrzygnięte decyzją (rozłączny układ z pierwszych faz zostaje), P3 3 przyjęte jako uwagi procesu, obalonych 0. Przebieg skończył się statusem `failed` („prompt flagged” po kompletnym raporcie). Własny pomiar architekta dołożył stykanie ramek na Public/Legal i dwa kolejne duplikaty nazw; wniosek: wyrocznia rozkładu musi liczyć także stykanie (≤ 2 px), `absoluteRenderBounds` i unikalność nazw.
+- Wersje pliku ekranów zapisane przed falami: `2433964821961316524` (przed przyjęciem 2.7), `2434117680404060767` (przed 2.9), `2434139420455961536` (przed 2.10), `2434181485334275763` (przed 6.1-K) i `2434208243522712685` (po 6.1-K, przed 6.2).
+- Defekty po odbiorze: brak znanych w chwili wpisu (2026-12-18).
