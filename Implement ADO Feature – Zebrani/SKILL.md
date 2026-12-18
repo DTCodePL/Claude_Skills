@@ -636,7 +636,7 @@ brief, bo pula liczy koszt tokenów, a token Hydrogena kosztuje połowę
 Neona;
 delegowany audyt a11y — `audytor-a11y` albo Neon `xhigh` (odczyt, inna
 rodzina niż autor audytowanego kodu). **Tempo tygodnia**
-(reguła 2, podgląd do 2026-11-08): przy wyprzedzeniu tempa w linii
+(reguła 2): przy wyprzedzeniu tempa w linii
 `[limity Claude]` powyżej +10 pp fale bez niezmiennika mogą iść do
 `koordynator-fali` (pilotaż D), recenzje poza Wonderem, briefy bez Figmy
 poza Claude'em; powyżej +20 pp na Opusie zostaje tylko projekt, pliki
