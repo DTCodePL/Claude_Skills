@@ -1,7 +1,8 @@
 # Historia routingu — archiwum globalnego CLAUDE.md
 
 > **Nie jest to plik normatywny.** Obowiązują wyłącznie reguły w `~/.claude/CLAUDE.md`
-> (oraz streszczenie „Working Mode” w plikach reguł projektów). Tutaj leżą dane
+> (oraz kontrakt wykonawcy „Working Mode — Executor Contract” w plikach reguł projektów
+> i streszczenie dla architekta w `working-mode-architekt.md`). Tutaj leżą dane
 > historyczne, które wcześniej zajmowały większość globalnego pliku: datowane
 > odczyty Artificial Analysis, tabele i porównania kosztu, przebiegi prób,
 > uzasadnienia dawnych decyzji i kalibracje pul. Czytasz je przy przeglądzie
@@ -1282,6 +1283,18 @@ Muse: Ember 1.1 (8.12, 37 / 0,09 $, 0,07/0,35 $) i Glimmer 1.5 (18.12, 31, bez c
 >    - Hydrogen `low` — mechanika z gotową treścią, proste fakty z repo;
 >    - Hydrogen `medium` i `high` — tylko odczyt bez MCP na koncie B, zamiast Neona `low` i `medium`: fakty wymagające zrozumienia i audyt dokumentów (`medium`), research i recenzja niskiej stawki (`high`);
 >    **Konto B najpierw dla odczytu (właściciel, 2026-12-02).** Odczyt bez MCP na poziomie Neona `low` albo `medium` dostaje najpierw Hydrogen `medium` albo `high` na B, żeby pula A została na zapis, Figmę, MCP, recenzję średniej stawki i G4. Neona na A bierzesz, gdy brief wymaga MCP albo mocniejszego odczytu, albo gdy B jest zablokowane. Pewność niska: to porównanie z AA, bez lokalnych wyników. Po 5 briefach per archetyp porównujesz z Neonem rundy oraz potwierdzone i obalone P0/P1.
+
+---
+
+## Kontrakt wykonawcy zamiast streszczenia routingu w plikach reguł — 2026-12-19
+
+**Powód.** `MPLRT_FE/AGENTS.md` miał 63 997 B przy limicie Sparka 64 000 B, a `BeautyEffectFE` (64 734 B) i `PasujeFE` (64 557 B) już go przekraczały: Spark ucinał tam koniec „FE · Finishing Every Implementation”, czyli zdanie o sprawdzaniu tylko własnych plików i zakazie `npm install` oraz gita zmieniającego stan. Sekcja „Working Mode — Orchestrator + Subagents” (20 505 B, 32 % pliku MPLRT_FE) była w ok. 80 % routingiem, który czyta tylko architekt; architekt Claude ma go w globalnym `CLAUDE.md`, a w DTCode, TachoPing, UstawoZerca i BeautyEffect czytał go dodatkowo co turę z `.claude/CLAUDE.md`.
+
+**Decyzja właściciela (19.12).** W plikach reguł zostaje „Working Mode — Executor Contract” (4 981 B): brief i klauzula STOP, własne pliki i ciche sprawdzenia, testy BE, przeglądarka, recenzenci, kod dla człowieka, gotowa biblioteka. Reszta przeszła dosłownie do `docs/working-mode-architekt.md` dla architekta spoza Claude Code (reguła 4), z dwiema poprawkami rozjazdu: Helium zamiast Hydrogena w pracy pomocniczej oraz wyjątek numeru ADO w komentarzu testu buga (globalny `CLAUDE.md`, 2026-12-18). W MPLRT sekcje wspólne w `AGENTS.md` zastąpił skrót „Project Facts for Executors”; pełne zostały w `.claude/CLAUDE.md`, a bramka `instrukcje.yml` sprawdza zdania kontraktu i wiersze skopiowane do skrótu. `sync-routing.py` pomija DomSztukiFE (właściciel, 2026-12-01).
+
+**Rozmiary (B, przed → po).** `AGENTS.md`: MPLRT_FE 63 997 → 43 381, MPLRT_BE 53 187 → 32 499, ZebraniFE 61 876 → 46 352, ZebraniBE 52 450 → 36 882, PasujeFE 64 557 → 49 033, PasujeBE 58 348 → 42 824, BeautyEffectFE 64 734 → 49 210, BeautyEffectBE 48 964 → 33 440, DTCodeFE 51 566 → 35 998, DTCodeBE 22 361 → 6 793. `.claude/CLAUDE.md` z sekcją: DTCodeFE 52 998 → 37 430, DTCodeBE 21 901 → 6 333, TachoPingBE 34 084 → 18 516, TachoPingFE 29 359 → 13 835, UstawoZercaBE 29 423 → 13 899, UstawoZercaFE 48 556 → 33 032. Do sprawdzenia przy przeglądzie routingu: rundy korekt i znaleziska „kod dla człowieka” w briefach po zmianie wobec linii bazowej archetypów.
+
+**Następny krok (niezrobiony).** Skróty „Project Facts for Executors” w pozostałych projektach z sekcjami wspólnymi w `AGENTS.md` (Zebrani, Pasuje, BeautyEffect, DTCode); standard FE/BE bez zmian.
 
 ---
 
