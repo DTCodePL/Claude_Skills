@@ -62,9 +62,9 @@ bezwzględne**, jawne polecenie przeczytania `AGENTS.md` (w trybie bez
 interfejsu nie ładuje się sam) i zakaz poleceń powłoki.
 Uprawnienia Antigravity dopuszczają tylko odczyt `D:\projects\DTCode`
 i stron WWW, więc recenzja z definicji niczego nie zmienia.
-**Konto (od 2026-12-02):** konto B w WSL ma wyłącznie Hydrogen (bez MCP),
+**Konto (od 2026-12-02):** konto B w WSL ma wyłącznie Helium i Hydrogen (bez MCP),
 więc recenzja Neonem (`-Access read`) idzie bez parametru na konto A —
-wrapper sam kieruje tam modele, których B nie ma. Odczyt Hydrogenem idzie
+wrapper sam kieruje tam modele, których B nie ma. Odczyt Helium idzie
 bez parametru na B (ścieżki Windows tłumaczy wrapper, ścieżki bezwzględne
 dawaj w backtickach); na A tylko z `-GeminiHost windows -GeminiPowod
 "<powód>"`, gdy B jest zablokowane albo brief wymaga MCP. Materiał spoza
@@ -110,6 +110,13 @@ po fakcie.
 5–45 wiadomości / 5 h wobec 15–160 Sola 6.1), a 6.1 Sol `max` ma prawie
 Intelligence Index Astry `max` (51,8 wobec 52,7) za 4,5× niższy koszt
 zadania. Próba Astra/Sol z 2026-09-30 jest zamknięta jako niewykonalna.
+
+**Próba A6 (od 2026-12-19, reguła 14 globalnego `CLAUDE.md`).** W najbliższej
+funkcji wysokiej stawki `gpt-6.3-astra` `high` (`-Mode review`) czyta ten sam
+diff co bramka, zaraz po Solu `max` i przed poprawkami jego znalezisk; FE i BE
+osobno, sekwencyjnie. Przed i po każdym przebiegu zapisujesz z `[pule]` procent
+okna 5 h i tygodnia Codexa. Bramką do decyzji właściciela pozostaje Sol `max`;
+znaleziska obu przebiegów triażujesz razem i zapisujesz w rejestrze osobno.
 
 Co robisz z wynikiem — **triaż, nie posłuszeństwo** (skill
 `superpowers:receiving-code-review` obowiązuje):

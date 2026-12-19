@@ -1262,6 +1262,29 @@ Pomiar zewnętrzny ([mulletiq](https://mulletiq.com/blog/claude-max-20x-vs-5x), 
 
 ---
 
+## Gemini Helium zamiast Hydrogena, Astra 6.3 w próbie A6 — 2026-12-19
+
+**Odczyt AA (API, 19.12), indeks / koszt zadania indeksu.** Gemini Helium (`gemini-helium`, 18.12, 1,5/7,5 $ za 1M jak Hydrogen): `minimal` 21 / 0,15 $, `low` 25 / 0,21 $, `medium` 40 / 0,91 $, `high` 50 / 2,28 $, `xhigh` 55 / 3,80 $. Gemini 4 Hydrogen: `low` 22 / 0,41 $, `medium` 36 / 0,90 $, `high` 47 / 2,17 $, `xhigh` 50 / 3,61 $. Neon dla skali: `low` 39 / 1,02 $, `medium` 51 / 2,18 $, `high` 57 / 4,39 $, `xhigh` 59 / 7,52 $. Helium wypiera Hydrogena na każdym stopniu, Neona nie (Helium `high` ≈ Neon `medium`).
+
+`gpt-6.3-astra` (11.12, 8/40 $): `low` 39 / 0,41 $, `medium` 54 / 1,20 $, `high` 58 / 2,39 $, `xhigh` 59 / 3,37 $, `max` 61 / 8,06 $. Sol 6.2: `low` 36 / 0,22 $, `medium` 48 / 0,47 $, `high` 51 / 0,65 $, `xhigh` 52 / 0,73 $, `max` 54 / 1,14 $. Nowego Sola, Terry ani Luny nie ma.
+
+Muse: Ember 1.1 (8.12, 37 / 0,09 $, 0,07/0,35 $) i Glimmer 1.5 (18.12, 31, bez ceny); Spark 1.3 i Wonder 1.0 nadal najnowsze. Muse CLI 1.5.0 nie ma listy modeli, a `model-profile show` przyjmuje każdy identyfikator, także nieistniejący. Bez zmian w routingu. Claude: od Fable 5.2 (9.11) nic nowego.
+
+**Katalogi narzędzi (19.12).** `agy models` na A: Neon `low…xhigh`, Carbon `low…high`, Helium `low…xhigh`, Hydrogen `low…xhigh`, Orchestrator (Neon, Carbon), Claude Opus i Sonnet 5.5 `low…high`; Gemini 3.x Flash, Gemini 3.1 Pro, Claude 4.6 i GPT-OSS 120B zniknęły. Na B (`gemini2`): Helium i Hydrogen `low…xhigh`. Codex 0.172.0 (`app-server` `model/list`): `gpt-6.3-astra` jest domyślnym modelem klienta; wrapper ustawia `gpt-6.2-sol`.
+
+**Decyzje właściciela (19.12).** Helium zastępuje Hydrogena w drabinie Gemini 1:1; Hydrogen zostaje w katalogu poza routingiem. Helium `xhigh` poza routingiem do lokalnych wyników (kandydat na recenzję średniej stawki na B). Próba A6: `gpt-6.3-astra` `high` czyta diff obok bramki Sol `max` w najbliższej funkcji wysokiej stawki, z pomiarem Plusa; kryterium zaproponował architekt i właściciel potwierdza je przed pierwszym przebiegiem.
+
+**Zmienione:** globalny `CLAUDE.md` (budżety, macierz, reguły 3, 6 i 14), `worker-run.ps1` (domyślny model `gemini-helium-low`, `gpt-6.3-astra` w tablicy effortów; testy `-GeminiHost` 142/142), `limity-hook.mjs`, `czytanie-hook.mjs`, skill `external-workers`, sekcja routingu w `AGENTS.md` (sync), `faza-4b-recenzja.md`. Przepis na Terminal-Bench 4.0 z HTML AA przestał działać (brak pól `terminalBench40` i `scicode`).
+
+**Zmienione reguły (CLAUDE.md do 2026-12-19, dosłownie, fragment):**
+
+>    **Drabina Gemini (właściciel, 2026-12-02).** Pula Google liczy koszt tokenów: token Hydrogena kosztuje połowę Neona, a niższy effort tnie tokeny rozumowania (pomiar AA z 2026-12-02: archiwum). Stopień dobierasz najniższy, który udźwignie brief:
+>    - Hydrogen `low` — mechanika z gotową treścią, proste fakty z repo;
+>    - Hydrogen `medium` i `high` — tylko odczyt bez MCP na koncie B, zamiast Neona `low` i `medium`: fakty wymagające zrozumienia i audyt dokumentów (`medium`), research i recenzja niskiej stawki (`high`);
+>    **Konto B najpierw dla odczytu (właściciel, 2026-12-02).** Odczyt bez MCP na poziomie Neona `low` albo `medium` dostaje najpierw Hydrogen `medium` albo `high` na B, żeby pula A została na zapis, Figmę, MCP, recenzję średniej stawki i G4. Neona na A bierzesz, gdy brief wymaga MCP albo mocniejszego odczytu, albo gdy B jest zablokowane. Pewność niska: to porównanie z AA, bez lokalnych wyników. Po 5 briefach per archetyp porównujesz z Neonem rundy oraz potwierdzone i obalone P0/P1.
+
+---
+
 ## Część 3 — globalny CLAUDE.md z 2026-11-05 sprzed drugiej diety (dosłownie)
 
 # Zasady globalne — dobór silnika do zadania
