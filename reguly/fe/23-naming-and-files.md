@@ -9,7 +9,7 @@
 | Artifact       | File                       | Class / symbol        | Selector / name                     |
 | -------------- | -------------------------- | --------------------- | ----------------------------------- |
 | Component      | `user-profile.ts`          | `UserProfile`         | `<prefix>-user-profile`             |
-| Layout shell   | `logged-layout.ts`         | `LoggedLayout`        | `<prefix>-logged-layout`            |
+| Layout shell   | `public-layout.ts`         | `PublicLayout`        | `<prefix>-public-layout`            |
 | Directive      | `highlight.ts`             | `Highlight`           | `[<prefix>Highlight]`               |
 | Service        | `user-data.ts`             | `UserData`            | —                                   |
 | Store          | `accounts.store.ts`        | `AccountsStore`       | —                                   |

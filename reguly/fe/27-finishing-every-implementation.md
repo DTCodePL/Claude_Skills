@@ -6,6 +6,6 @@ After completing any frontend task, you MUST always:
 
 1. Run `npm run lint:fix` and fix any remaining lint errors manually.
 2. Run `npm run format`.
-3. Re-run until there are **zero** lint errors.
+3. Re-run `npm run lint` until it reports **zero** errors.
 4. Run `npm test` — AXE specs are part of it, but it does **not** prove `color-contrast` in jsdom (see FE · Accessibility).
 5. Verify: all i18n keys exist in every locale file; no hardcoded colors; no `@deprecated` usage.

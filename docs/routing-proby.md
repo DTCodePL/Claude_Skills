@@ -1,6 +1,6 @@
 # Protokoły prób routingu
 
-Plik normatywny razem z globalnym `CLAUDE.md` (źródło: `D:\projects\DTCode\Claude_Skills\harness\CLAUDE.md`). Warunki ogólne prób i spis prób z jednym zdaniem na próbę są w regule 14 („Próby”) tamtego pliku; tutaj leżą protokoły: warunki, kryteria i rozstrzygnięcie. Czytasz go, gdy planujesz funkcję wysokiej stawki, przydzielasz brief do ramienia próby albo ją rozliczasz.
+Plik normatywny razem z globalnym `CLAUDE.md` (źródło: `D:\projects\DTCode\Claude_Skills\harness\CLAUDE.md`). Warunki ogólne prób są w regule 14 („Próby”) tamtego pliku, a spis prób z jednym zdaniem na próbę w `routing-szczegoly.md` § Reguła 14; tutaj leżą protokoły: warunki, kryteria i rozstrzygnięcie. Czytasz go, gdy planujesz funkcję wysokiej stawki, przydzielasz brief do ramienia próby albo ją rozliczasz.
 
 Opisy przeniesiono dosłownie 2026-12-20 (zmieniono tylko wcięcie listy): próby w toku z reguły 14 globalnego `CLAUDE.md`, próby zamknięte z reguły 14 w kolejnych wersjach pliku. Odczyty AA, przebiegi prób i dawne wersje reguły: archiwum `D:\projects\DTCode\Claude_Skills\docs\routing-historia.md`.
 

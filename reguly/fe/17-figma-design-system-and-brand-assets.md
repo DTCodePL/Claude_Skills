@@ -5,7 +5,7 @@
 - **Path trap in Aura:** filled button variants live under `button.root.<severity>`, not `button.<severity>`. A token in the wrong path is **silently ignored** — no compile error. Always verify visually in the running app, not just by the build.
 - UI icons use the locally bundled `primeicons` package (`pi pi-*`). Do not fetch icon assets from Figma or a CDN. Third-party brand marks (identity providers, payment operators, wallets) are the vendor's official artwork, never repainted into tokens and never replaced with a PrimeIcons glyph — each such case needs its own recorded decision.
 - Typography: self-hosted WOFF2 only — **never** Google Fonts, a CDN, or an `@import` from the internet; `font-display: swap`; no component declares its own `font-family`; `font-synthesis: none`; Polish glyphs `ĄĆĘŁŃÓŚŹŻ ąćęłńóśźż` are a **blocking** requirement.
-- Brand assets (logotypes, symbols, favicon) used by the app live in `public/brand/` and are referenced through `shared/brand/brand-assets.ts`. Figma MCP asset URLs are temporary and must never be committed.
+- Brand assets (logotypes, symbols, favicon) used by the app live in the project's brand folder under `public/` and are referenced through one constants file, never hand-typed paths (both named in the project facts). Figma MCP asset URLs are temporary and must never be committed.
 - Static raster images use `NgOptimizedImage`; choose the Light/Dark logo variant that matches the active theme.
 - **Figma MCP asset sourcing**
   - Never transfer an asset through the conversation as Base64 or a data URL. After searching, use URLs/metadata, download only the selected source as binary, and upload it through the Figma MCP asset-upload flow. Import SVGs as editable vectors.
