@@ -696,8 +696,11 @@ function Test-PathAllowedForWrite {
 function Resolve-WriteLocation {
     param([string]$Path, [string]$BaseDirectory)
     $text = $Path.Trim() -replace '^(Microsoft\.PowerShell\.Core\\)?FileSystem::', ''
-    # Dostawca rejestru z pelna nazwa (Microsoft.PowerShell.Core\Registry::...) to tez rejestr.
-    if ($text -match '^(Microsoft\.PowerShell\.Core\\)?Registry::') { return @{ Kind = 'OtherDrive'; Path = 'Registry::' } }
+    # Sciezka z nazwa dostawcy (Registry::, Environment::, Function::...) nie trafia do systemu plikow.
+    if ($text -match '^([\w.]+\\)?(?<provider>\w+)::') {
+        if ($Matches.provider -eq 'Environment') { return @{ Kind = 'Environment'; Path = $text.Substring($Matches[0].Length) } }
+        return @{ Kind = 'OtherDrive'; Path = "$($Matches.provider)::" }
+    }
     if ($text -eq 'nul' -or $text -eq '$null') { return @{ Kind = 'Null' } }
     if ($text -match '^(?<drive>[A-Za-z][A-Za-z0-9_]+):(?<rest>.*)$') {
         switch ($Matches.drive.ToLowerInvariant()) {
@@ -1134,6 +1137,7 @@ function Get-TarDenyReason {
     $creates = $false
     $hasArchive = $false
     $archive = $null
+    $absolutePaths = $false
     $directories = [System.Collections.Generic.List[object]]::new()
     for ($index = 0; $index -lt $Arguments.Count; $index++) {
         $argument = $Arguments[$index]
@@ -1142,10 +1146,14 @@ function Get-TarDenyReason {
             $name, $value = $argument.Split('=', 2)
             if ($name -cin @('--extract', '--get')) { $extracts = $true }
             if ($name -ceq '--create') { $creates = $true }
-            if ($name -cin @('--file', '--directory')) {
+            # tar przyjmuje jednoznaczne skroty opcji dlugich (--dir, --fi) i alias --cd.
+            $isFile = $name.Length -ge 4 -and '--file'.StartsWith($name)
+            $isDirectory = $name -ceq '--cd' -or ($name.Length -ge 5 -and '--directory'.StartsWith($name))
+            if ($isFile -or $isDirectory) {
                 if ($null -eq $value) { $index += 1; $value = $Arguments[$index] }
-                if ($name -ceq '--file') { $hasArchive = $true; $archive = $value } else { $directories.Add($value) }
+                if ($isFile) { $hasArchive = $true; $archive = $value } else { $directories.Add($value) }
             }
+            if ($name -cin @('--absolute-paths', '--absolute-names')) { $absolutePaths = $true }
             continue
         }
         # Litery opcji: -xzf plik, -C katalog, a tar xf plik (bez myslnika) tylko jako pierwszy argument.
@@ -1156,6 +1164,7 @@ function Get-TarDenyReason {
             $letter = $letters[$position]
             if ($letter -ceq 'x') { $extracts = $true }
             if ($letter -ceq 'c') { $creates = $true }
+            if ($letter -ceq 'P') { $absolutePaths = $true }
             if ($letter -cnotin @('f', 'C')) { continue }
             $value = $letters.Substring($position + 1)
             if (-not $value) { $index += 1; $value = $Arguments[$index] }
@@ -1163,6 +1172,8 @@ function Get-TarDenyReason {
             break
         }
     }
+    # -P zostawia sciezki bezwzgledne z archiwum, wiec katalog docelowy nic nie mowi o celu.
+    if ($extracts -and $absolutePaths) { return Format-Denial 5 'tar -x -P: rozpakowuje pod sciezki bezwzgledne zapisane w archiwum' }
     if ($extracts) {
         $targets = if ($directories.Count -gt 0) { $directories } else { @('.') }
         foreach ($target in $targets) {
@@ -1454,6 +1465,11 @@ function Get-ProgramDenyReason {
         'xcopy' { return Get-XcopyDenyReason -Arguments $Arguments -Context $Context }
         'expand' { return Get-ExpandDenyReason -Arguments $Arguments -Context $Context }
         'tar' { return Get-TarDenyReason -Arguments $Arguments -Context $Context }
+        'fsutil' {
+            $subcommand = @($Arguments | Where-Object { $null -ne $_ })[0]
+            if ($subcommand -and $subcommand.ToLowerInvariant() -in @('hardlink', 'reparsepoint')) { return Format-LinkDenial -What "fsutil $subcommand" }
+            return $null
+        }
         'cmd' { return Get-CmdDenyReason -Arguments $Arguments -Context $Context }
         # rm.exe z Git for Windows (rm.exe, pelna sciezka albo w tekscie cmd /c);
         # samo rm w PowerShellu to alias Remove-Item.
@@ -1758,6 +1774,7 @@ function Get-MethodCallDenyReason {
     if ($CallAst.Member -isnot [StringConstantExpressionAst]) { return $null }
     $method = $CallAst.Member.Value
     $arguments = Get-MethodArguments -CallAst $CallAst
+    if ($method -eq 'CreateAsSymbolicLink') { return Format-LinkDenial -What ".$method()" }
     # DirectoryInfo.Delete($true) usuwa cale drzewo; Delete() bez argumentu - jeden element.
     if ($method -eq 'Delete' -and $arguments.Count -ge 1 -and (Get-StaticValue -Expression $arguments[0] -Context $Context) -ne 'False') {
         return Format-Denial 4 "$(Format-Element $CallAst): usuwa cale drzewo katalogow"

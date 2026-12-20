@@ -224,12 +224,12 @@ prefiksowa, więc `command(git diff)` przepuściłaby polecenie doklejone po `;`
        `Start-Transcript` ma cele zapisu w parametrach `-Path`, `-LiteralPath`,
        `-FilePath`, `-Destination`, `-DestinationPath`, `-OutFile`, `-Target` i `-OutputDirectory`
        (sprawdzane jak każda ścieżka; `Set-ItemProperty -Path HKCU:\…` → `deny`, bo
-       rejestr, także `Microsoft.PowerShell.Core\Registry::…`, leży poza dozwolonymi korzeniami); argumentu pozycyjnego strażnik nie
+       rejestr i każda ścieżka z nazwą dostawcy innego niż `FileSystem` — `Registry::`, `Function::`, `Microsoft.PowerShell.Core\Registry::…` — leżą poza dozwolonymi korzeniami, a `Environment::NAZWA` podlega kategorii 6); argumentu pozycyjnego strażnik nie
        zgaduje, a cmdlet bez parametru ścieżki (`Out-String`, `Set-Variable`) przechodzi.
        `Set-Location` i `Push-Location` są wyjęte, bo tylko zmieniają katalog.
        **Dowiązania:** `New-Item -ItemType SymbolicLink|Junction|HardLink` (także
        `-Type`, `-It`), `[IO.File]::CreateSymbolicLink` i
-       `[IO.Directory]::CreateSymbolicLink` oraz `mklink` w `cmd /c` → `deny` bez względu na cel, bo worktree
+       `[IO.Directory]::CreateSymbolicLink` `.CreateAsSymbolicLink()`, `fsutil hardlink|reparsepoint` oraz `mklink` w `cmd /c` → `deny` bez względu na cel, bo worktree
        usunięte przez junction skasowało już `node_modules` repozytorium; dowiązania
        tworzy tylko architekt.
        **Konstruktory .NET:** pierwszy argument `New-Object System.IO.StreamWriter` i
@@ -237,8 +237,8 @@ prefiksowa, więc `command(git diff)` przepuściłaby polecenie doklejone po `;`
        `[IO.FileStream]::new(…)` to cel zapisu; strumień podany zamiast ścieżki daje
        `deny` jak każda ścieżka w zmiennej.
        **Programy:** `xcopy` (cel to ostatni argument; bez celu katalog roboczy),
-       `expand` (ostatni argument), `tar -x` (katalog z `-C`/`--directory`, a bez
-       niego roboczy) i `tar -c` (plik z `-f`/`--file`; `-f -` to stdout); `tar -t`
+       `expand` (ostatni argument), `tar -x` (katalog z `-C`/`--directory`, także skrót `--dir` i alias `--cd`, a bez
+       niego roboczy; z `-P`/`--absolute-paths` zawsze `deny`) i `tar -c` (plik z `-f`/`--file`; `-f -` to stdout); `tar -t`
        niczego nie zapisuje. `Expand-Archive` sprawdza `-DestinationPath`.
     6. **podmiana uruchamianego programu** — przypisanie (`=`, `+=`, wielokrotne, z
        rzutowaniem, zmienna pętli `foreach`), `Set-Item`/`Set-Content`/`New-Item
@@ -304,6 +304,11 @@ prefiksowa, więc `command(git diff)` przepuściłaby polecenie doklejone po `;`
       (`$a = '--fix'`) — liczą się tylko stałe;
     - zmienna środowiska zmieniona w poleceniu i użyta w tekście `pwsh -c` (tekst
       widzi wartość z procesu agy);
+    - formy, których model nie pisze przez pomyłkę: `New-Object` przez splatting
+      (`New-Object @p`) albo z typem w zmiennej, `New-Item -ItemType $zmienna`,
+      `tar` z literami opcji `f` i `C` w jednym bloku (`tar xfC a.tar katalog`),
+      `tar -r`/`-u` (dopisywanie do archiwum), dowiązania zapisane w rozpakowywanym
+      archiwum;
     - odczyt plików spoza DTCode powłoką.
   - **Dziennik:** `~/.gemini/config/hooks/dtcode-guard.log`, linia na decyzję:
     znacznik czasu, `access=` (tryb), `cwd=` (katalog roboczy: `Cwd` z argumentów

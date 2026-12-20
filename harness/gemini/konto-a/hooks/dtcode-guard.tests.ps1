@@ -546,6 +546,9 @@ Test-Denied -Category 5 -Cases @(
     @{ Name = '[IO.File]::CreateSymbolicLink w DTCode'; Command = "[IO.File]::CreateSymbolicLink('$work\j', '$work\a')"; Reason = 'tworzy tylko architekt' }
     @{ Name = 'cmd /c mklink /J w DTCode'; Command = "cmd /c mklink /J $work\j $work\a"; Reason = 'tworzy tylko architekt' }
     @{ Name = 'cmd.exe /c mklink w cudzyslowie'; Command = "cmd.exe /c `"mklink /D $work\j $work\a`""; Reason = 'tworzy tylko architekt' }
+    @{ Name = 'fsutil hardlink create w DTCode'; Command = "fsutil hardlink create $work\j $work\a"; Reason = 'tworzy tylko architekt' }
+    @{ Name = 'fsutil reparsepoint'; Command = "fsutil reparsepoint delete $work\j"; Reason = 'tworzy tylko architekt' }
+    @{ Name = 'FileInfo.CreateAsSymbolicLink'; Command = "(Get-Item $work\j).CreateAsSymbolicLink('$work\a')"; Reason = 'tworzy tylko architekt' }
     # Konstruktory .NET otwieraja plik pierwszym argumentem.
     @{ Name = 'New-Object System.IO.StreamWriter(...)'; Command = "New-Object System.IO.StreamWriter('C:\x.txt')"; Reason = 'C:\x.txt' }
     @{ Name = 'New-Object IO.StreamWriter (nazwa skrocona, argument pozycyjny)'; Command = 'New-Object IO.StreamWriter C:\x.txt'; Reason = 'C:\x.txt' }
@@ -569,6 +572,11 @@ Test-Denied -Category 5 -Cases @(
     @{ Name = 'tar -xf bez -C, katalog roboczy poza DTCode'; Command = 'tar -xf a.tar'; Cwd = 'C:\poza-dtcode'; Reason = 'C:\poza-dtcode' }
     @{ Name = 'tar -czf do pliku poza DTCode'; Command = "tar -czf C:\x.tgz $work\src"; Reason = 'C:\x.tgz' }
     @{ Name = 'tar --create --file= poza DTCode'; Command = 'tar --create --file=C:\x.tar src'; Reason = 'C:\x.tar' }
+    @{ Name = 'tar -xf ze skrotem --dir= poza DTCode'; Command = 'tar -xf a.tar --dir=C:\x'; Reason = 'C:\x' }
+    @{ Name = 'tar -xf z aliasem --cd poza DTCode'; Command = 'tar -xf a.tar --cd C:\x'; Reason = 'C:\x' }
+    @{ Name = 'tar -xPf: sciezki bezwzgledne z archiwum'; Command = "tar -xPf a.tar -C $work\x"; Reason = 'sciezki bezwzgledne' }
+    @{ Name = 'tar --extract --absolute-paths'; Command = "tar --extract --absolute-paths --file=a.tar"; Reason = 'sciezki bezwzgledne' }
+    @{ Name = 'Set-Content ze sciezka Function::'; Command = 'Set-Content -Path Function::prompt -Value x'; Reason = 'Function::' }
     @{ Name = 'expand do katalogu poza DTCode'; Command = "expand $work\a.cab C:\x"; Reason = 'C:\x' }
     @{ Name = 'Expand-Archive -DestinationPath poza DTCode'; Command = "Expand-Archive -Path $work\a.zip -DestinationPath C:\x"; Reason = 'C:\x' }
     # Obejscia.
@@ -616,6 +624,8 @@ Test-Allowed -Group 'kategoria 5' -Cases @(
     @{ Name = 'tar -xf bez -C, katalog roboczy w DTCode'; Command = 'tar -xf a.tar' }
     @{ Name = 'tar -czf do pliku w DTCode'; Command = "tar -czf $work\x.tgz src" }
     @{ Name = 'tar -tf: tylko lista, nic nie zapisuje'; Command = 'tar -tf C:\a.tar' }
+    @{ Name = 'tar -xf ze skrotem --dir= w DTCode'; Command = "tar -xf C:\a.tar --dir=$work\x" }
+    @{ Name = 'fsutil fsinfo: tylko odczyt'; Command = 'fsutil fsinfo drives' }
     @{ Name = 'expand do katalogu w DTCode'; Command = "expand C:\a.cab $work\x" }
     @{ Name = 'Expand-Archive -DestinationPath w DTCode'; Command = "Expand-Archive -Path C:\a.zip -DestinationPath $work\x" }
     @{ Name = 'Join-Path ze zmiennej stalej'; Command = "`$dir = Join-Path 'D:\projects\DTCode' '_robocze'; Set-Content (Join-Path `$dir 'a.txt') x" }
@@ -841,6 +851,7 @@ Test-Denied -Category 6 -Cases @(
     @{ Name = 'Set-Item Env:'; Command = 'Set-Item Env:PATH x'; Reason = 'Env:PATH' }
     @{ Name = 'Set-Content Env:'; Command = 'Set-Content Env:NODE_OPTIONS x'; Reason = 'Env:NODE_OPTIONS' }
     @{ Name = 'New-Item Env:'; Command = 'New-Item Env:GIT_DIR -Value x'; Reason = 'Env:GIT_DIR' }
+    @{ Name = 'Set-Item ze sciezka Environment::'; Command = 'Set-Item -Path Environment::PATH -Value x'; Reason = 'PATH' }
     @{ Name = 'setx'; Command = 'setx PATH C:\x'; Reason = 'setx PATH' }
     @{ Name = 'setx z nazwa w zmiennej'; Command = 'setx $nazwa C:\x'; Reason = 'setx' }
     @{ Name = 'w cmd /c: set'; Command = 'cmd /c "set NODE_OPTIONS=--require x && node a.js"'; Reason = 'cmd set NODE_OPTIONS' }
