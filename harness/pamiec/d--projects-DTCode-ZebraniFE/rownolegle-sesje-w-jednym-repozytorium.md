@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 495596d0-0442-4ea7-be4f-b67e6be321ea
-  modified: 2026-08-27T15:24:53.022Z
+  modified: 2026-12-20T17:42:55.456Z
 ---
 
 Damian uruchamia **kilka sesji Claude Code naraz** na tych samych repozytoriach. 2026-08-27 dwie sesje pisały jednocześnie w `DTCodePL/Dokumentacja`: jedna budowała zadania dla ekranu logowania, druga dla rejestracji.
@@ -105,6 +105,13 @@ prostu z niego znikają, co wygląda jak porządek):
 **Wniosek na przyszłość:** przy pracy równoległej commituj swoje ścieżki **od razu po
 zamknięciu bramek**, pathspecem (`git commit -- <moje/ścieżki>`), nie czekając na ciszę
 w repozytorium. Numer PBI ustal PRZED startem, żeby brak numeru nie był powodem zwłoki.
+
+## Naprawa kontaminowanego commita bez ruszania cudzego drzewa
+
+Przypadek z 2026-09-15 (Bug #2040, FE): `git add` na całym `app.routes.ts` wciągnął do commita cudzy hunk (provider importujący plik jeszcze `??` untracked) — commit sam nie zbudowałby się na `main`. Po raporcie wykonawcy porównaj `git diff main..branch --stat` z zakresem briefu; każdy hunk spoza zakresu to kontaminacja. Naprawa (drzewo robocze zostaje z cudzym hunkiem):
+
+1. `git show main:<plik>`, nanieś tylko własną zmianę, `git hash-object -w`, `git update-index --cacheinfo 100644,<blob>,<plik>`, `git commit --amend --no-edit`.
+2. Merge do `main`, gdy `checkout main` odrzuca lokalne zmiany: `git commit-tree <tree> -p main -p branch` + `git update-ref refs/heads/main` + `git checkout main` (drzewa identyczne, więc checkout przechodzi mimo modyfikacji).
 
 ## Cudza sesja przełącza GAŁĄŹ pod tobą — i lokalny `main` przestaje być mainem
 

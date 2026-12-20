@@ -25,4 +25,4 @@ sprawdzając. Workerzy dodatkowo wyciągali z tego fałszywy wniosek, że
 `git ls-files --others --exclude-standard`). Zielony format bez żadnego
 dopasowanego pliku nie jest dowodem — przy wątpliwości zepsuj jeden plik
 w kopii roboczej i sprawdź, że wynik zmienia się na 2. Powiązane:
-[[zebrani-be-testy-sql-pomijane-bez-zmiennej]].
+[[be-testy-integracyjne-lokalny-sqlexpress]].

@@ -1,6 +1,6 @@
 ---
 name: zebrani-kanon-gestosci-tabel
-description: "Liczby dla nowoczesnej tabeli w Zebrani: wiersz 52, naglowek 36 zdaniowy 12 Regular, kropka zamiast wypelnionego znacznika, jedna ramka zamiast trzech"
+description: "Liczby dla nowoczesnej tabeli w Zebrani (po makiecie właściciela 2026-08-20): wiersz 56, naglowek 40 WERSALIKAMI 12 SemiBold, miekka plakietka, jedna ramka zamiast trzech"
 metadata:
   node_type: memory
   type: project

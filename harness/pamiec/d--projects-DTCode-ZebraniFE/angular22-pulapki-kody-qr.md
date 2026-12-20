@@ -27,4 +27,4 @@ Odkryte 2026-09-14 (Feature #1522, strona Kody QR), każde kosztowało osobny pr
 
 **How to apply:** przy nowym widoku z `httpResource`, wymaganymi wejściami w `host` albo dialogiem
 z potwierdzeniem odrzucenia — sprawdź te cztery punkty w briefie, zanim wykonawca je odkryje.
-Powiązane: [[zebrani-fe-hmr-nie-pokazuje-prawdy]], [[zebrani-kreator-blokuje-nawigacje-playwrighta]].
+Powiązane: [[ng-serve-hmr-stary-styl-w-browser-check]], [[zebrani-kreator-blokuje-nawigacje-playwrighta]].

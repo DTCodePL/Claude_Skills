@@ -1,11 +1,11 @@
 ---
 name: gemini-konto-b-w-wsl
-description: "Konta Gemini: A Windows (zapis, MCP), B WSL gemini2 (tylko odczyt, tylko Hydrogen, wróciło 2.12 z adresu dawnego C); C nie istnieje; read domyślnie B; pułapki: logowanie podsuwa inne konto, wsl -- rozwija $, Git Bash psuje /home"
+description: "Konta Gemini: A Windows (zapis, MCP), B WSL gemini2 (tylko odczyt, Hydrogen i od 19.12 Helium, bez WWW od 16.12, wróciło 2.12 z adresu dawnego C); C nie istnieje; read domyślnie B; pułapki: logowanie podsuwa inne konto, wsl -- rozwija $, Git Bash psuje /home"
 metadata:
   node_type: memory
   type: project
   originSessionId: 5dcf806e-e3f4-489d-8b90-2f1f305b6ba7
-  modified: 2026-12-02T15:00:00.000Z
+  modified: 2026-12-20T17:43:29.386Z
 ---
 
 Od 2026-11-02 Gemini ma dwa konta Google AI Pro: **A** — `agy` natywnie na Windows (token w Menedżerze
@@ -21,11 +21,11 @@ i `gemini3`. Po południu 2026-12-02 właściciel: „nie potrzebnie usunęliśm
 Tożsamość konta sprawdzaj hashem adresu z `applyAuthResult` (A ≠ B), nie po prefiksie — adresy zaczynają
 się tak samo.
 
-**Modele na B (od 2026-12-02):** wyłącznie Hydrogen (`low`–`xhigh`). Właściciel sądził, że to konto ma też
+**Modele na B:** od 2026-12-02 wyłącznie Hydrogen (`low`–`xhigh`); od 2026-12-19 także Helium (`low`–`xhigh`), bez Neona. Właściciel sądził, że to konto ma też
 Neona — `agy models` po zalogowaniu pokazał tylko Hydrogen; przy następnej takiej deklaracji sprawdź
 `agy models` jako `gemini2`, zanim zmienisz wrapper. Lista tylko-A (`$GeminiOnlyAModelPrefixes`): Neon,
 Carbon, Orchestrator, Claude Opus/Sonnet 5.5 — bez `-GeminiHost` idą na A także przy odczycie. Domyślny
-model wrappera: `gemini-4-hydrogen-low` (jest na obu kontach).
+model wrappera: `gemini-helium-low` (jest na obu kontach; do 2026-12-19 był to `gemini-4-hydrogen-low`).
 
 **Why:** właściciel chciał wykorzystać oba abonamenty „w bezpieczny sposób”, a potem (2026-11-02): wszystko,
 co umie B, ma iść najpierw na B, żeby pula A została na zadania, których B nie zrobi. Bany Google 2026
@@ -42,12 +42,11 @@ dotyczyły narzędzi firm trzecich i rotacji kont, więc: tylko oficjalne `agy`,
   Każdy 429 trafia do `~/.claude/limity/gemini-konta.json` i do `[pule]` (`Gemini: A …, B …`); wrapper
   odmawia startu na zablokowanym koncie i podaje gotowe polecenie dla A. Ręczne sprawdzanie blokad
   i przepisywanie ścieżek na `/mnt/d/…` jest zbędne.
-- Na B model nie ma listowania ani grepa (tylko `read_file`, `read_url`, `search_web`) — brief podaje
+- Na B model nie ma listowania ani grepa (tylko `read_file`); `search_web` i pobieranie stron w trybie bez okna są odrzucane (od 2026-12-16) — brief podaje
   dokładne ścieżki plików; materiał spoza `D:\projects\DTCode` kopiuj do `_robocze`.
 - Logowanie B od nowa: adres z `agy` otwierać w **oknie prywatnym** — przy pierwszym logowaniu zwykłe okno
   podsunęło konto A. Zawsze sprawdź `applyAuthResult: email=` w `~gemini2/.gemini/antigravity-cli/log/cli-*.log`.
 - Z Git Bash: `MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu -u gemini2 -e bash -c '…'` — bez zmiennej Git Bash psuje
   `/home/…`, a `wsl.exe -- …` przepuszcza przez powłokę Linuksa, która rozwija `$`. Pliki w home `gemini2`
   zmieniaj jako root (`wsl -u root`) skryptem z pliku — `rm` w napisie blokuje PowerShell.
-- Mechanika: skill `external-workers` › „Konto B — WSL”. Powiązane: [[agy-wewnetrzne-nazwy-narzedzi-a-hooki]],
-  [[antigravity-agy-pulapki-trybu-bez-interfejsu]], [[gemini-pula-tygodnia-przy-zablokowanym-muse]].
+- Mechanika: skill `external-workers` › „Konto B — WSL”. Powiązane: [[gemini-pula-tygodnia-przy-zablokowanym-muse]].

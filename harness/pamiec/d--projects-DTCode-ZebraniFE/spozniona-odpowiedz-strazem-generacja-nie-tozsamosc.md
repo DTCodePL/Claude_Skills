@@ -12,4 +12,4 @@ Strażnikiem spóźnionej odpowiedzi na polecenie w obszarze konta jest **genera
 
 **Why:** dwie rundy recenzji Gemini obaliły kolejne wersje łatki (L5 → L6). Sprawdzone: `setSession` podbija generację tylko przy innym koncie, `clear()`/`startSession()` zawsze; `startSession` wołają wyłącznie strony publiczne.
 
-**How to apply:** nowy handler odpowiedzi w `logged/` — generacja, nie `isCurrentAccount`. Token próby tylko dla flag „w toku” w `finalize` (reset w `onAccountSwitch`). A → null → A przy żywej sekcji jest dziś nieosiągalne: każde `Session.clear()` w obszarze konta przechodzi poza sekcję. Powiązane: [[signal-forms-submit-blokuje-do-rozliczenia-akcji]].
+**How to apply:** nowy handler odpowiedzi w `logged/` — generacja, nie `isCurrentAccount`. Token próby tylko dla flag „w toku” w `finalize` (reset w `onAccountSwitch`). A → null → A przy żywej sekcji było 2026-09-30 nieosiągalne: każde `Session.clear()` w obszarze konta przechodzi poza sekcję. Powiązane: [[signal-forms-submit-blokuje-do-rozliczenia-akcji]].

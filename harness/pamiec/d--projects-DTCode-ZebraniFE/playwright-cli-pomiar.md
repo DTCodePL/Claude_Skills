@@ -5,14 +5,14 @@ metadata:
   node_type: memory
   type: project
   originSessionId: ccc3253f-6fcd-441e-a398-7a094856e0b7
-  modified: 2026-10-12T11:26:59.013Z
+  modified: 2026-12-20T17:43:21.000Z
 ---
 
 Pomiar 2026-10-12: Spark `max`, 5 przejść z PoC [[browser-check-narzedzie]] (konto demo właściciela), po 2 przebiegi na ramię, kolejność A1 B1 C1 C2 B2 A2. Wszystkie 30 przejść PASS, a stan końcowy sprawdzony niezależnie.
 
 | ramię | tury | wejście (śr.) | czas (śr.) | pełne snapshoty |
 |---|---|---|---|---|
-| A — MCP jak dziś | 42 / 37 | 2,04 mln | 207 s (263/150) | 16 / 13 |
+| A — MCP jak w dniu pomiaru (2026-10-12) | 42 / 37 | 2,04 mln | 207 s (263/150) | 16 / 13 |
 | B — CLI + instrukcja oszczędna | 18 / 19 | 0,61 mln | 164 s (151/177) | 0 / 0 |
 | C — MCP + ta sama instrukcja | 50 / 43 | 1,97 mln | 222 s (255/189) | 0 / 0 |
 

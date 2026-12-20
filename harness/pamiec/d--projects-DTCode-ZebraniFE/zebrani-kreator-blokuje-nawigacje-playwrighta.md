@@ -23,4 +23,4 @@ przebiegi po 60 s stracone, zanim `browser_close` pokazal `["beforeunload" dialo
 to on ujawnia zablokowany dialog. Potem `browser_navigate` na nowa karte dziala normalnie.
 Taniej: przed nawigacja zamknij kreator jego wlasnym „X", zamiast liczyc na przeladowanie.
 
-Powiązane: [[zebrani-fe-hmr-nie-pokazuje-prawdy]], [[theme-dark-test-przez-przelacznik]]
+Powiązane: [[ng-serve-hmr-stary-styl-w-browser-check]], [[theme-dark-test-przez-przelacznik]]

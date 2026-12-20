@@ -67,7 +67,7 @@ poprawione; ~20 neutralnych wzmianek `/k/<PublicId>` (adres odczytywany z QR) zo
 PRAWDZIWEGO kodu w złym zapisie — zmyślony identyfikator dałby 404 zawsze i niczego by nie dowodził.
 
 **CR #2263 (PBI) i Bug #2264:**
-- Payloady i skrypt pushu leżały w `D:\projects\DTCode\_qasphere-2263\` — usunięte 2026-10-19 (sprzątanie; treść w QA Sphere, wysyłkę robi dziś `qas.py`).
+- Payloady i skrypt pushu leżały w `D:\projects\DTCode\_qasphere-2263\` — usunięte 2026-10-19 (sprzątanie; treść w QA Sphere, wysyłkę robi `qas.py`, trwały od 2026-09-29).
 - Limit nieudanych prób (5 nieznanych kodów z rzędu daje blokadę 1/5/15 min) **blokuje konto testera** przy seryjnym wykonywaniu przypadków z nieznanymi kodami. Przypadki 689, 694, 698, 712, 719–721 i 723 mają w warunku SQL zdejmujący blokadę:
   - `DELETE FROM dbo.LoginThrottles WHERE ScopeCode='ReceiptCodeAccount' AND ScopeKey='<AccountId>'`;
   - `AccountId` bierzesz z `dbo.Accounts` po `Email`.

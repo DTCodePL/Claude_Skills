@@ -19,4 +19,4 @@ tylko wtedy, gdy heredoc jest osobnym poleceniem w łańcuchu — a tak zwykle j
 **How to apply:** pliki pośrednie zawsze w katalogu scratchpadu (`C:/Users/Damian/AppData/Local/Temp/claude/...`),
 przekazanym do Pythona przez zmienną środowiskową; po kroku Pythona sprawdź `print('ok')` ZANIM
 pójdzie `git commit`. Patrz też [[bash-heredoc-zjada-odwrotne-ukosniki]] i
-[[subagent-commituje-cudze-zmiany-z-drzewa]] (cudze hunki w tym samym pliku — stage'uj selektywnie).
+[[rownolegle-sesje-w-jednym-repozytorium]] (cudze hunki w tym samym pliku — stage'uj selektywnie).

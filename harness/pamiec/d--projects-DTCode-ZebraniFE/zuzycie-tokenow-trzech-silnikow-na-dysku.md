@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: 1c0977d9-1b48-4559-9d38-82f68bda4675
-  modified: 2026-09-30T07:11:23.835Z
+  modified: 2026-12-20T17:44:34.660Z
 ---
 
 Od 2026-09-21 skill `implement-ado-feature-zebrani` (v5.1) kończy zadanie
@@ -26,6 +26,7 @@ bez trybu historycznego (decyzja użytkownika).
   stderr `session id:` — wrapper zapisuje je jako `workerSessionId`.
 - **Spark**: skill `external-workers` twierdził „bez śladu” — nieprawda od muse
   1.3: `\\wsl.localhost\Ubuntu\home\damian\.local\share\muse\sessions\RRRR\MM\DD\<id>\session.jsonl`
+  (host `wsl`; host `windows` od 2026-11-01 — natywnie `%USERPROFILE%\.local\share\muse\sessions\RRRR\MM\DD\<id>\session.jsonl`, oba katalogi czyta `token-report.py`)
   (+ `subagent/*/session.jsonl`), zdarzenie `payload.event.kind == "model_completed"`
   z `model` i `usage` (`cached_tokens` zawarte w `input_tokens`). `muse exec
   --session-id <GUID v4>` działa — wrapper nadaje własny id.
@@ -54,9 +55,9 @@ najpierw uruchom raport, potem orzekaj.
 `used_percent` = zużyto, `resets_at` epoch); rollouty apki i przebiegi
 przerwane limitem mają `primary: null`, szukaj wstecz. Po wyczerpaniu log
 wrappera ma „You've hit your usage limit… try again at <data>”. Spark —
-muse nie ma polecenia stanu puli, a `session.jsonl` nie niesie limitów;
-jedyny sygnał to błąd limitu w logu wrappera. Gemini — `agy -p="/quota"`,
-Claude — `~/.claude/limity/stan.json`.
+od muse 1.4.14 zapas daje `muse usage --json` (wtedy, 2026-09-30, muse nie miał polecenia stanu puli; `session.jsonl` nie niesie limitów, a sygnałem był błąd limitu w logu wrappera). Gemini — `agy -p="/quota"`
+w headless nie działa (sprawdzone 2026-11-01); sygnał dają komunikaty wrappera i `~/.claude/limity/gemini-konta.json`.
+Claude — `~/.claude/limity/stan.json`. Zapas Codexa i Muse pokazuje też linia `[pule]` hooka.
 
 **How to apply:** sumując rollouty Codexa po oknie czasu nie łącz globów dnia startu
 i dnia końca bez deduplikacji — ten sam dzień policzy każdy plik 2× (mój błąd

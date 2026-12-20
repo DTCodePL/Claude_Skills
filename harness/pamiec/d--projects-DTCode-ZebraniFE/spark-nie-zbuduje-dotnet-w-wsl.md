@@ -5,10 +5,12 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 711b06c0-9692-46ba-872b-0cc29df44d2e
-  modified: 2026-09-28T19:31:31.609Z
+  modified: 2026-12-20T17:44:15.891Z
 ---
 
-Spark (`muse`) działa w WSL Ubuntu, gdzie **nie ma systemowego SDK.NET**. Przy
+**Notatka dotyczy hosta WSL (`-MuseHost wsl`).** Na hoście `windows` (od 2026-11-01) dotnet działa natywnie.
+
+Spark (`muse`) na hoście WSL działa w Ubuntu, gdzie **nie ma systemowego SDK.NET**. Przy
 zadaniu backendowym w `ZebraniBE` zgłosił „implementacja kompletna, zweryfikowana
 statycznie — przeczytałem każdy plik", po czym `dotnet build` na Windowsie dał
 **cztery błędy**. W drugim przebiegu doinstalował sobie SDK do `/tmp/dotnet`, ale
@@ -30,7 +32,7 @@ stan repozytorium.
 SDK, **napisz to w pierwszym zdaniu raportu**, zamiast pisać »zweryfikowane
 statycznie«". Build i testy uruchamiam sam, na Windowsie, na `.slnx`. Zanim uwierzę
 w „pre-existing", robię pomiar różnicowy na `HEAD` — ten sam odruch co przy
-[[zebrani-fe-hmr-nie-pokazuje-prawdy]].
+[[ng-serve-hmr-stary-styl-w-browser-check]].
 
 **Aktualizacja 2026-09-28 — dotnet z Windows przez interop DZIAŁA.** Przy
 `-Access write` (piaskownica wyłączona) Spark w BE-3b-A (PBI #1762) sam zbudował

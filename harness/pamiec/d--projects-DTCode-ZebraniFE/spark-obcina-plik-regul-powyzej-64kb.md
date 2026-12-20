@@ -4,7 +4,7 @@ description: "Spark (muse) obcina AGENTS.md powyzej 65536 B kontekstu startowego
 metadata:
   node_type: memory
   type: project
-  modified: 2026-09-28T12:16:56.824Z
+  modified: 2026-12-20T17:44:20.065Z
   originSessionId: ee750e37-4084-4057-a297-d24389394902
 ---
 
@@ -28,8 +28,7 @@ Dwie pułapki w liczeniu:
    przegląda, bo są na dole pliku.
 
 Spark ostrzega też, że `.claude/CLAUDE.md` **ignoruje** — dla niego istnieje wyłącznie `AGENTS.md`.
-To bez znaczenia, dopóki kopie są identyczne, ale znaczy tyle, że cicha rozbieżność między kopiami
-oznacza workerów pracujących wg innej wersji reguł niż sesja główna.
+Tak ma być: od 2026-11-05 w Zebrani pełne reguły są w `AGENTS.md`, a `.claude/CLAUDE.md` to odchudzony plik architekta — to już nie są kopie (stan z 2026-09-28, gdy były kopie: cicha rozbieżność oznaczała workerów pracujących wg innej wersji reguł niż sesja główna).
 
 **Limitu Sparka nie da się podnieść** (sprawdzone 2026-09-28 na muse 1.4.0-R4302.1): brak flagi
 `muse exec`, klucza `settings.json` (`run.*`, `context.*`, `context_compaction.*`) i zmiennej
@@ -51,6 +50,6 @@ pierwszą sekcją `[...]` — niżej TOML przypisze go do tej sekcji.
 z subagentów Claude'a tego nie zgłosił — ostrzeżenie widać wyłącznie w strumieniu Sparka,
 więc czytaj cały jego output, nie tylko końcowy raport.
 
-**How to apply:** czytaj `stderr` Sparka, nie tylko ostatnią wiadomość. Bramka CI trzyma dziś
-rozmiar poniżej 64 000 B w obu repozytoriach Zebrani — patrz
+**How to apply:** czytaj `stderr` Sparka, nie tylko ostatnią wiadomość. Bramka CI trzyma rozmiar
+poniżej 64 000 B w obu repozytoriach Zebrani (próg bieżący na 2026-12-20 — ostrzega też `sync-routing.py`) — patrz
 [[zebrani-instrukcje-to-dwie-osobne-kopie]].

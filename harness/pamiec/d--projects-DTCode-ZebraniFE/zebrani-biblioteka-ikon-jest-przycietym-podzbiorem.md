@@ -1,6 +1,6 @@
 ---
 name: zebrani-biblioteka-ikon-jest-przycietym-podzbiorem
-description: "Primeng Design system (Zebrani) to starszy, niepełny podzbiór PrimeIcons — sprawdź obecność glifu, zanim wpiszesz go do specyfikacji"
+description: "Primeng Design system (Zebrani) to starszy, niepełny podzbiór PrimeIcons — nie bierz z niego ikon do nowej pracy; ikony ekranów wyłącznie z PrimeIcons (Community)"
 metadata: 
   node_type: memory
   type: project
@@ -12,8 +12,8 @@ W pliku Figma Zebrani.pl są **dwie** biblioteki ikon: `Primeng Design system (Z
 
 Ustalone 2026-08-21: `file-edit` **nie istnieje** w bibliotece Zebrani, choć są w niej `file-pdf` i `file-excel`. Istnieją za to `filter`, `send`, `users`, `pencil`, `phone`, `envelope`, `times`, `check`, `circle`, `chevron-*`, `sliders-h`.
 
-**Why:** specyfikacja, która wymienia glif z pamięci, generuje albo zatrzymanie wykonawcy, albo cichą podmianę na coś innego. Sięgnięcie po brakujący glif do biblioteki Community rozjeżdża źródło ikon wewnątrz jednego ekranu — a tego nie widać na zrzucie, tylko w kluczu komponentu głównego.
+**Why:** specyfikacja, która wymienia glif z pamięci, generuje albo zatrzymanie wykonawcy, albo cichą podmianę na coś innego. Pochodzenie ikony nie jest widoczne na zrzucie, tylko w kluczu komponentu głównego.
 
-**How to apply:** zanim wpiszesz nazwę ikony do briefu, sprawdź ją przez `search_design_system` i podaj **zapasową ścieżkę decyzyjną**: „jeśli glif nie istnieje w bibliotece Zebrani, zatrzymaj się i zgłoś, nie bierz go z Community i nie rysuj". Do rozstrzygnięcia zostaje pytanie systemowe: odświeżyć bibliotekę Zebrani wobec aktualnych PrimeIcons, czy jawnie usankcjonować Community jako drugie źródło.
+**How to apply:** ikony ekranów pochodzą wyłącznie z PrimeIcons (Community), bez komponentów-opakowań — TWARDE [[zebrani-ikony-tylko-z-primeicons-community]] (2026-08-23). Brak glifu w bibliotece Zebrani nie jest więc powodem do zatrzymania ani do zapasowej ścieżki w briefie; stara biblioteka zostaje tylko tam, gdzie ikony siedzą w zdalnych komponentach. Pytanie systemowe z 2026-08-21 (odświeżyć bibliotekę Zebrani czy sankcjonować Community) jest rozstrzygnięte na korzyść Community.
 
 Znane defekty tej samej biblioteki, wykryte przy okazji: komponent `Button` rodzi etykietę w `Primary/Filled` z wagą `Regular`, a w `Secondary/Outline` z wagą `Medium` — dwa przyciski obok siebie mają różną wagę, dopóki się jej nie nadpisze. Powiązane: [[figma-primeng-library-defaults]], [[figma-ikona-maluje-wlasne-tlo]], [[primeng-first-in-figma]].

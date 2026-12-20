@@ -11,7 +11,6 @@ metadata:
 Podindeks MEMORY.md — jedna linia na wpis; pliki leżą w tym samym katalogu.
 
 - [PrimeNG pierwsze, minimum CSS](zebrani-fe-primeng-first-minimal-custom-css.md) — biblioteka+Bootstrap
-- [HMR nie pokazuje prawdy](zebrani-fe-hmr-nie-pokazuje-prawdy.md) — restartuj dev server
 - [PrimeNG Drawer bez role=dialog](zebrani-primeng-drawer-brak-role-dialog.md) — axe nie łapie
 - [Podkreślenie scoped do inline-block](zebrani-fe-podkreslenie-scoped-do-inline-block.md) — margines z paddingu
 - [text-button: border na hover](zebrani-primeng-text-button-hover-border-jump.md) — skok 2px
@@ -28,7 +27,6 @@ Podindeks MEMORY.md — jedna linia na wpis; pliki leżą w tym samym katalogu.
 - [Drawer bez onHide przy modelu](primeng-drawer-onhide-nie-leci-przy-zmianie-modelu.md) — zamknięcie musi…
 - [Koszyk reguły axe zależy od OS](axe-koszyk-reguly-zalezy-od-systemu.md) — incomplete na Win
 - [AXE wisi pod sztucznym zegarem](axe-wisi-pod-sztucznym-zegarem-vitest.md) — `vi.useRealTimers()`
-- [no-restricted-imports: literał](eslint-restricted-imports-dopasowuje-literal.md) — klamry nie rozwijane
 - [Tryb ciemny przez przełącznik](theme-dark-test-przez-przelacznik.md) — nie ręczny `app-dark`
 - [ngx-webstorage obniża klucze](ngx-webstorage-obniza-klucze.md) — getItem surowy chybia
 - [maxlength a maska](primeng-maxlength-blokuje-pole-z-maska.md) — licz długość zamaskowaną
@@ -54,7 +52,6 @@ Podindeks MEMORY.md — jedna linia na wpis; pliki leżą w tym samym katalogu.
 - [Prerender a zawieszony BE](prerender-wisi-na-zawieszonym-lokalnym-be.md) — BE :5193 wisi
 - [Node 26: localStorage w Vitest](node26-localstorage-pusty-w-vitest.md) — atrapa LOCAL_STORAGE
 - [afterNextRender a PLATFORM_ID](afternextrender-w-testbed-ignoruje-platform-id.md) — bramką ngServerMode
-- [npm test z Git Bash pada](vitest-mala-litera-dysku-git-bash.md) — PowerShell, `D:\`
 - [toggleswitch po odmowie](primeng-toggleswitch-odmowa-wymaga-afternextrender.md) — afterNextRender
 - [whenStable() wisi](whenstable-wisi-przy-niesflushowanym-zadaniu.md) — tick()/waitFor przed flushem
 - [TimeoutError w cudzym pliku](vitest-wyciek-timeout-rxjs-w-cudzym-pliku.md) — expectOne bez flush

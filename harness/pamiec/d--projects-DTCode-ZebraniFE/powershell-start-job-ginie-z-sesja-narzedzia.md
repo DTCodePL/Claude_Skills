@@ -17,8 +17,5 @@ powłoki jest jednorazowa (stan nie persystuje), więc joby giną razem z nią. 
 jednym wywołaniem; oba padły bez wykonania czegokolwiek, a bez zajrzenia do rekordów
 stanu wyglądałoby to na „pracują w tle”.
 
-**How to apply:** każdy worker zewnętrzny = **osobne wywołanie narzędzia PowerShell
-z `run_in_background: true`** (proces odłączony, powiadomienie po zakończeniu).
-Równoległość osiąga się kilkoma takimi wywołaniami, nie `Start-Job`. Po starcie
-sprawdź rekord w `%USERPROFILE%\.claude\worker-status\` — `running` z żywym PID.
+**How to apply:** zob. globalny `CLAUDE.md`, reguła 14 (każdy wrapper osobnym wywołaniem w tle, bez `Start-Job`); po starcie sprawdź rekord w `%USERPROFILE%\.claude\worker-status\` — `running` z żywym PID.
 Pokrewne: [[powershell-start-process-argumentlist-nie-cytuje]], [[claude-sygnal-konca-subagenta-async]].

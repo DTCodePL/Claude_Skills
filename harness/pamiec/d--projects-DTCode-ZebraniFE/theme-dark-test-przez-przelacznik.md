@@ -40,4 +40,4 @@ ta sama para daje **6,08:1** (obrys 5,09:1). Odczyt czesciowy jest grozniejszy n
 odczytu, bo obie liczby sa "prawdziwe" — tylko pochodza z dwoch roznych motywow naraz.
 Nie ratuj sie odczekaniem: przelacz przelacznikiem i przeladuj strone.
 
-Powiązane: [[zebrani-fe-hmr-nie-pokazuje-prawdy]], [[figma-render-nie-jest-dowodem]]
+Powiązane: [[ng-serve-hmr-stary-styl-w-browser-check]], [[figma-render-nie-jest-dowodem]]

@@ -24,4 +24,4 @@ z `environment.siteUrl` (prod `https://zebrani.pl`, dev `http://localhost:4200`)
 `npm run build` → `grep -o '<link rel="canonical"[^>]*>' dist/Zebrani/browser/o-nas/index.html`.
 Pre-prod (`jan211.mikrus.xyz`) świadomie wskazuje kanonicznie na produkcję.
 
-Pokrewne: [[zebrani-ssr-guard-przekierowuje-zalogowanego]], [[zebrani-fe-hmr-nie-pokazuje-prawdy]]
+Pokrewne: [[zebrani-ssr-guard-przekierowuje-zalogowanego]], [[ng-serve-hmr-stary-styl-w-browser-check]]

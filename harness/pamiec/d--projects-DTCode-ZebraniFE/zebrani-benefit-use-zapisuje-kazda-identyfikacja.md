@@ -12,4 +12,4 @@ metadata:
 
 **Why:** 2026-09-18, PBI #2128 — pierwotna definicja „naliczenie wykorzystane = po nim odbiór nagrody ALBO skorzystanie z korzyści” blokowałaby cofnięcie po zwykłym F5. Wykryła to recenzja `/code-review` BE, nie testy (mocki) ani SQL na bazie. Właściciel produktu zawęził wykorzystanie do odbioru nagrody (typ 2) — [[zebrani-okno-wycofania-15-minut]].
 
-**How to apply:** każda reguła biznesowa/zapytanie liczące „skorzystanie z korzyści” (typ 4) jako zdarzenie biznesowe musi uwzględnić, że powstaje ono przy technicznym odświeżeniu — albo wykluczyć typ 4, albo najpierw zmienić model zapisu w `IdentifyCustomer`. Przy recenzji zmian BE pisanych przez Codex (Terra) recenzentem jest Claude `/code-review` (inna rodzina niż autor), nie Sol.
+**How to apply:** każda reguła biznesowa/zapytanie liczące „skorzystanie z korzyści” (typ 4) jako zdarzenie biznesowe musi uwzględnić, że powstaje ono przy technicznym odświeżeniu — albo wykluczyć typ 4, albo najpierw zmienić model zapisu w `IdentifyCustomer`.

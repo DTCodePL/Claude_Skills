@@ -31,7 +31,7 @@ Zmierzone, gdy mimo to zmieniono go na wartość odwracającą się (Cream 50 / 
 | `surfaces/band` — pastylka inicjałów | 1,13 | 17,52 | **1,00** |
 | `surfaces/raised` — licznik `ring/current` | 1,00 | 11,91 | **1,47** |
 
-Dwie ostatnie pozycje są **zepsute niezależnie, już dziś w trybie jasnym** (1,13 i 1,00) — to osobne defekty pliku produktu, nie skutek tej zmiany.
+Dwie ostatnie pozycje są **zepsute niezależnie, już 2026-08-24 w trybie jasnym** (1,13 i 1,00) — to osobne defekty pliku produktu, nie skutek tej zmiany.
 
 **Migracja `SidebarItem` na `surfaces/inverse` jest możliwa, ale to ZMIANA WYGLĄDU, nie naprawa długu.** W trybie ciemnym aktywna pozycja przestałaby być dyskretnym Ink 800, a stała się jasną kremową pastylką. Właściciel tego nie zatwierdził; do rozważenia osobno.
 

@@ -11,4 +11,4 @@ When you change UX/UI in code (new buttons, colors, hover states, layout, copy a
 
 **Why:** User said "Pamiętaj, zmiany UX = aktualizacja w Figma." Figma is the agreed source of truth; drift makes it unreliable for QA/design review.
 
-**How to apply:** After implementing a UX change, use the Figma MCP (`use_figma`, load `figma:figma-use` skill first) to update the relevant frame(s) in the project file (`NF2sMo5czLt2RCVpVHDDnb`). For the acts-details feature the frames live under node `62-265`. The PBI usually has a dedicated Figma task (e.g. #1137) — do this as part of finishing the work, not as an afterthought. See [[fe-enums-over-union-types]] for other FE conventions.
+**How to apply:** After implementing a UX change, use the Figma MCP (`use_figma`, load `figma-use` skill first) to update the relevant frame(s) in the project file (`NF2sMo5czLt2RCVpVHDDnb`). For the acts-details feature the frames live under node `62-265`. The PBI usually has a dedicated Figma task (e.g. #1137) — do this as part of finishing the work, not as an afterthought. See [[fe-enums-over-union-types]] for other FE conventions.

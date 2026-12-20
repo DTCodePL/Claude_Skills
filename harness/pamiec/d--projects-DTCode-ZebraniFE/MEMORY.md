@@ -2,6 +2,7 @@
 - [Indeks: workerzy, routing i pomiary](workerzy-indeks.md) — czytaj przed zleceniem pracy
 - [Analiza czasu sesji 16.11](analiza-czasu-sesji-2026-11-16.md) — uśpienie PC = 26 h zawieszeń; rework ≈ 2–3× pierwszego przebiegu
 - [Nie czekaj na reset — zmień silnik](nie-czekaj-na-reset-zmien-silnik.md) — linia zablokowana = kwalifikuj dostępną teraz; recenzent w tle nie blokuje bramy; „czekam do X” = uruchom niezależne kroki od razu
+- [Praca w tle bez „czekam”](praca-w-tle-bez-czekania.md) — przy agencie w tle rób rejestr/raport/przygotowanie; status: „wznowię sam po powiadomieniu”
 - [Indeks: Angular, PrimeNG i testy FE](angular-primeng-testy-indeks.md) — czytaj przed briefem FE i walidacją
 - [Indeks: powłoka, git i BE](narzedzia-powloka-be-indeks.md) — PowerShell, Git Bash, dotnet, T-SQL
 - [Indeks: QA Sphere](qasphere-indeks.md) — czytaj przed generowaniem testów
@@ -40,3 +41,4 @@
 - [ng test: litera dysku D:, nie d:](ng-test-wielkosc-litery-dysku.md) — „failed to find the runner” na wszystkich specach = cwd d:\
 - [PRE: fill przed hydratacją gubi tekst](browser-check-pre-wpisanie-przed-hydratacja.md) — w scenariuszu PRE `wait` 3000 przed `fill`
 - [TWARDE: junction przed worktree remove](git-worktree-remove-przechodzi-przez-junction.md) — skanuj ReparsePoint i usuń link, inaczej kasuje node_modules repo (2× do 12.12)
+- [Sprzątanie pamięci 20.12](sprzatanie-pamieci-2026-12-20.md) — jednorazowe z akceptacją, kopia zip; Auto Dream nie włączony

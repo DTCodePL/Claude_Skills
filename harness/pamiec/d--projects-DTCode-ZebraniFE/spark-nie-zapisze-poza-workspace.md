@@ -1,14 +1,16 @@
 ---
 name: spark-nie-zapisze-poza-workspace
-description: "Ani Spark, ani Codex nie zapisze pliku poza workspace - raport zleceniowy kieruj do katalogu repo, nie do scratchpada sesji"
+description: "Spark na hoście WSL (-MuseHost wsl) i Codex (workspace-write) nie zapiszą pliku poza workspace - raport zleceniowy kieruj do katalogu repo, nie do scratchpada sesji"
 metadata:
   node_type: memory
   type: feedback
   originSessionId: 98fce4c8-40a3-4770-ab18-b65d7ba241b8
-  modified: 2026-10-05T17:33:50.694Z
+  modified: 2026-12-20T17:44:14.220Z
 ---
 
-Spark (`muse`) nie zapisze pliku pod ścieżką na dysku C:. Dwie niezależne
+**Zakres: host WSL (`-MuseHost wsl`).** Na hoście `windows` (od 2026-11-01) tych ograniczeń Sparka nie ma — zapis na C: działa, `/tmp` nie znika (skill `external-workers`). Ograniczenia Codexa (piaskownica `workspace-write`: zapis tylko w repo) obowiązują bez zmian.
+
+Na hoście WSL Spark (`muse`) nie zapisze pliku pod ścieżką na dysku C:. Dwie niezależne
 blokady naraz: `/mnt/c` jest zamontowane jako `9p (ro)` na poziomie jądra WSL
 (`touch` zwraca `Read-only file system`), a wbudowane `muse.write_file` odrzuca
 każdą ścieżkę spoza workspace'u komunikatem `absolute path is outside the

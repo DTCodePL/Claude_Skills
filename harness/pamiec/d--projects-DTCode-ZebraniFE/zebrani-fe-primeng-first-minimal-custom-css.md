@@ -8,11 +8,11 @@ metadata:
   modified: 2026-09-02T10:03:36.581Z
 ---
 
-Przy tworzeniu komponentów front-endowych (Zebrani.pl, ale zasada ogólna dla stylu pracy z PrimeNG) używać jak najwięcej gotowych komponentów PrimeNG i biblioteki (kolory, tokeny, warianty) zamiast pisać własny CSS per komponent. Layout/responsywność opierać na gridzie Bootstrapa (`.container`/`.row`/`.col-*`), nie na własnych rozwiązaniach.
+Zasada „PrimeNG pierwsze, grid Bootstrapa” jest w `AGENTS.md` (FE · Figma Design System & Brand Assets, FE · Responsive, FE · Styling & Colors) i w globalnej regule „Najpierw gotowa biblioteka”. Zostają dwa szczegóły, których reguły nie mają:
 
-**Why:** Użytkownik wprost potwierdził to jako standard pracy przy planowaniu implementacji layoutu publicznego (2026-09-02) — chce, żeby UI opierało się na PrimeNG design system z podpiętymi własnymi kolorami (tokeny presetu), a nie na warstwie custom CSS nałożonej na komponenty. To rozwinięcie już istniejącej twardej zasady z `CLAUDE.md` („Style PrimeNG tylko przez theming, nigdy `::ng-deep` ani `.p-*`”) — feedback podkreśla kierunek „maksимum biblioteki” jako pozytywną preferencję, nie tylko zakaz.
+**Why:** właściciel potwierdził ten kierunek 2026-09-02 przy planowaniu layoutu publicznego — UI ma stać na PrimeNG z tokenami presetu, a nie na warstwie własnego CSS; poniższy przypadek pokazał, że „koloruj przez tokeny” nie wystarcza, bo mechanizm stanu (hover/focus) też ma pochodzić z biblioteki.
 
-**How to apply:** Zanim dla nowego elementu UI napiszesz własny SCSS, sprawdź czy PrimeNG ma gotowy komponent/wariant, który da się dopiąć tokenami. Własny SCSS zostaw wyłącznie na to, czego biblioteka i grid nie dają — pozycjonowanie, animacje (patrz `FE · Animations` w `CLAUDE.md`), i jawnie nazwane wyjątki bespoke (jak `zeb-pin-cells`). Dotyczy też sytuacji, gdy implementujesz layout z Figmy: makieta ustala wygląd, ale nie zwalnia z reguły „PrimeNG pierwsze” — patrz [primeng-first-in-figma](primeng-first-in-figma.md) dla analogicznej zasady po stronie projektowania w Figmie.
+**How to apply:** zanim dla linku lub elementu nawigacji napiszesz własny SCSS, użyj `<a pButton [link]="true">` (szczegóły niżej); analogiczna zasada po stronie projektowania w Figmie: [primeng-first-in-figma](primeng-first-in-figma.md).
 
 **Przypadek złapany na żywo (2026-09-02, implementacja navbaru i stopki layoutu publicznego):** dwóch subagentów zbudowało zwykłe `<a routerLink>`/`<button>` jako linki nawigacyjne, w całości stylowane ręcznym SCSS — `color`, `:hover`, `:focus-visible { text-decoration: underline }`, `transform` na hover — mimo że kolory szły przez tokeny `--zeb-*`. Użytkownik to złapał wprost w IDE: „czemu używasz `<a>` i stylujesz to hardcodowo zamiast komponentów button od PrimeNG”. To pokazuje, że sama reguła „koloruj przez tokeny” NIE wystarcza — MECHANIZM stanu (hover/focus/kolor) też ma pochodzić z biblioteki, nie tylko jego paleta barw.
 

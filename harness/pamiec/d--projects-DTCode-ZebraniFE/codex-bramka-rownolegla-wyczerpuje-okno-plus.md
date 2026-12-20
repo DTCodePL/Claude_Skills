@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: f66093b7-4a52-46a1-8f83-35a82ab442c2
-  modified: 2026-10-05T21:03:58.636Z
+  modified: 2026-12-20T17:43:22.269Z
 ---
 
 2026-10-05, PBI #1603 (Stripe, zmiana abonamentu): bramka G-1 puszczona równolegle — `gpt-6-astra` `max` i `gpt-6.1-sol` `max`, `-Mode review --uncommitted` na ZebraniBE (195 plików w `git status`). Obie padły po ~800 s komunikatem „You've hit your usage limit … try again at 4:49 PM” (okno 5 h ChatGPT Plus). Żaden przebieg nie zostawił znalezisk ani raportu — praca stracona w całości, okno zużyte.
@@ -17,6 +17,6 @@ metadata:
 **Decyzja właściciela 2026-10-05:** „recenzja na Astra max to idiotyzm, który nie ma prawa działać w planie Plus” → reguła 6 zmieniona na stałe: bramka = `gpt-6.1-sol` `max` (globalny CLAUDE.md, sekcja wspólna, skill v5.18, commity 2026-10-05). Dla PBI #1604+#2370 przy zablokowanym Codexie właściciel zlecił jednorazowo bramkę na Sparku `max`.
 
 **How to apply:**
-- Bramka: 6.1 Sol `max`, osobno FE i BE, **sekwencyjnie**, każde repo w całości. Astry do bramki nie proponuj.
+- Bramka: 6.2 Sol `max` (`gpt-6.2-sol`; Sol 6.2 od 2026-11-25, w dniu decyzji z 2026-10-05 był to 6.1), osobno FE i BE, **sekwencyjnie**, każde repo w całości. Astry do bramki nie proponuj.
 - Przed bramką sprawdź rozmiar diffu (`git status --porcelain | Measure-Object`). Przy ≥ ~150 plikach licz się z tym, że jeden przebieg `max` może nie zmieścić się w jednym oknie. Recenzji nie wolno dzielić na porcje (reguła 6), a limit nie uprawnia do słabszej bramki — przy takim ryzyku zgłoś blokadę z góry.
 - Powiązane: [[pomiar-zuzycia-claude-2026-09-28]], [[proba-fal-rownoleglych-dane]].

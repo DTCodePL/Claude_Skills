@@ -17,7 +17,7 @@ z MCP. To samo dla precondition i kroków (`Środowisko`, `Hasło`, `zł`, `„"
 Co poszło nie tak 2026-09-06 — dwa kandydaty, nie do rozstrzygnięcia wstecz:
 
 1. **Klient**: body jako literał w poleceniu powłoki Windows (cp1250) albo odczyt wyniku w konsoli
-   Git Bash, która renderuje poprawny UTF-8 jako `���` — dziś `repr()` w Pythonie pokazał dokładnie
+   Git Bash, która renderuje poprawny UTF-8 jako `���` — 2026-09-22 `repr()` w Pythonie pokazał dokładnie
    taki „mojibake" przy poprawnych bajtach. Najbardziej prawdopodobne.
 2. **Serwer** naprawiony w 26W36 „Osnova" (2026-09-22 to pierwszy pomiar po wydaniu).
 

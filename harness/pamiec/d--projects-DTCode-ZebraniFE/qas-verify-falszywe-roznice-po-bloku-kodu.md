@@ -16,6 +16,11 @@ metadata:
 - podkreślnik w zwykłym tekście → serwer eksportuje go jako `\_` (np. `PAST\_DUE`, `SEAT\_REDUCTION`) — potwierdzone 2026-10-05, PBI #1603, seq 1544–1578.
 - lista numerowana z ≥ 10 punktami → eksport Markdown dopełnia numer zerem (`live: 01. …` wobec `plik: 1. …`) — potwierdzone 2026-10-15, PBI #2694, seq 1632 i 1637 (HTML `<ol>` zgodny z plikiem).
 
+Pierwszy pomiar autolinku (2026-09-30, Bug #2467, ZEB-1200…1207): 9 różnic, wszystkie autolinkami. Dwie drobne właściwości `verify` z tego pomiaru:
+- exit bywa 1 przy `--only` i 0 przy pełnym przebiegu, więc kod wyjścia nie rozstrzyga;
+- wyświetlane linie `plik:`/`live:` są ucinane „…”, więc porównanie z wyjścia bywa nierozstrzygające — ucięte linie dociągnij `get_test_case` (MCP) i porównaj pełny tekst;
+- URL w `steps[].data[].text` (plaintext) się nie autolinkuje, tylko w polach Markdown (`precondition`, `steps[].description`).
+
 2026-10-05: przy 35 przypadkach `verify` zgłosił różnicę w KAŻDYM (gołe URL w warunku wstępnym). Doraźny skrypt `verify_normalized.py` (import `qas.py`, normalizacja `[url](url)`→url i `\_`→`_`, potem `compare_case`) dał 0 realnych różnic; pozostałe 2 (akapit po bloku kodu w 1060/1061) rozstrzygnął odczyt `get_test_case` w markdown i html. **Skrypt już nie istnieje** — leżał w `_qasphere-1603`, usuniętym przy sprzątaniu 2026-10-19; `norm_text` w `qas.py` nadal tych dwóch normalizacji nie ma (sprawdzone tego dnia). Odtwórz go z opisu albo — lepiej — dopisz obie normalizacje (i zero wiodące w numeracji) do `norm_text`.
 
 2026-10-21 (PBI #2210, seq 1743–1775): te same fałszywe różnice (autolink w 33 przypadkach, `\_` w C5) plus **kolejność `requirements`** — serwer zwraca te same pozycje w innej kolejności (update 1375). Doraźny `verify_norm.py` w scratchpadzie sesji (import `qas.py` przez `importlib`, podmiana `norm_text`, pełne `_short`) dał 0 realnych różnic. Tego dnia też `retire` padał na „odczyt niepełny”, bo `get_test_case` **pomija klucz `tags`** (oraz `requirements`/`links`), gdy są puste — poprawione w `_retire_live_case` (`live.get("tags", [])`), niescommitowane w `Claude_Skills` do decyzji właściciela.
@@ -55,3 +60,5 @@ Plik `verify_norm2.py` leżał w scratchpadzie sesji, więc zniknie. Odtwórz go
 - 2026-11-12 (PBI #1548, seq 2441–2476): serwer zwraca `[TEST ONLY]` jako `\[TEST ONLY]` (7 fałszywych różnic) i `requirements` w innej kolejności (3); treść poprawna — sprawdzenie skryptem z `norm_text` + porównanie zbiorów.
 
 - 2026-11-12 (Bug #2951, seq 2480–2486): prostsza droga niż skrypt normalizujący — pusta linia **po zamykającym ```** w pliku podglądu (korekta u autora, Spark `high`, ~3,5 min) dała pełne `verify` 0 różnic bez ponownej wysyłki: serwer i tak trzyma akapit osobno, więc plik po prostu zrównał się z eksportem. Zlecaj ją od razu w briefie generatora: „po każdym zamykającym ``` pusta linia”.
+
+Powiązane: [[qasphere-indeks]], [[qasphere-mcp-server]].

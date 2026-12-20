@@ -16,7 +16,7 @@ po przepisaniu kodu SMS. Nie ma ekranu „Sprawdź e-mail" i **nie powinno go by
 brzmi *„Założenie konta i próba zalogowania przed potwierdzeniem potwierdza, że konto
 działa bez potwierdzonego adresu"*. `UI-PUBLICZNE-REJESTRACJA-KLIENTA` linia 329 dokłada:
 *„Potwierdzenie adresu e-mail odbywa się poza tym ekranem i nie warunkuje utworzenia konta"*.
-To jest też **dosłowne kryterium akceptacji PBI #1365**, dziś w `Ready for tests`.
+To jest też **dosłowne kryterium akceptacji PBI #1365**, 2026-09-07 w `Ready for tests`.
 
 Potwierdzenie adresu jest **terminem 48 h na usunięcie konta**, nie bramką aktywacyjną.
 Termin biegnie od skutecznego przekazania wiadomości do doręczenia, nie od założenia konta.
@@ -27,7 +27,7 @@ konto wyłącznie klienckie pulpitu nie ma (`DEC-KLIENT-BEZ-PULPITU`), a rolę k
 domyślnie każde konto. Zdanie z `WP-POTWIERDZENIE-ADRESU-EMAIL` o „interfejsie pulpitu"
 było nieaktualne i zostało 2026-09-07 poprawione u źródła; brzmienia żyją w
 `UI-LAYOUT-ZALOGOWANY`, sekcja „Pas komunikatu o stanie konta". PBI #1365 zostawiło tę dziurę **świadomie** —
-wymienia oba braki w sekcji „Czego tu świadomie nie ma". Backend ma dziś wyłącznie
+wymienia oba braki w sekcji „Czego tu świadomie nie ma". Backend miał 2026-09-07 wyłącznie
 anonimowe `inspect` / `confirm` / `reject`; brak autoryzowanego odczytu stanu i wysyłki
 ponownej. Model danych już wystarcza: `Accounts.EmailConfirmedAt` oraz `ExpiresAt`,
 `HardBouncedAt`, `DeliveryHandedOffAt` na zgłoszeniu potwierdzenia.

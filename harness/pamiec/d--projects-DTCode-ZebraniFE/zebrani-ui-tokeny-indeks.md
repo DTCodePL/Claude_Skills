@@ -19,9 +19,9 @@ Podindeks MEMORY.md — jedna linia na wpis; pliki leżą w tym samym katalogu.
 - [Szuflada mobilna bez zapasu](zebrani-szuflada-mobilna-bez-zapasu.md) — 1px do przepełnienia
 - [Marka bez palety kategorialnej](zebrani-marka-nie-ma-palety-kategorialnej.md) — Ink i Jade = jedna rodzina
 - [Wasabi na torze niewidoczny](zebrani-wasabi-na-torze-jest-niewidoczny.md) — mierniki rysuj Jade
-- [Kanon gęstości tabel](zebrani-kanon-gestosci-tabel.md) — wiersz 52, nagłówek 36
+- [Kanon gęstości tabel](zebrani-kanon-gestosci-tabel.md) — wiersz 56, nagłówek 40
 - [Tokeny *-transparent nieprzezroczyste](zebrani-tokeny-transparent-sa-nieprzezroczyste.md) — stan wg Aury
-- [Biblioteka ikon przycięta](zebrani-biblioteka-ikon-jest-przycietym-podzbiorem.md) — sprawdź glif
+- [Biblioteka ikon przycięta](zebrani-biblioteka-ikon-jest-przycietym-podzbiorem.md) — nie do nowej pracy; ikony ekranów tylko z PrimeIcons (TWARDE)
 - [Para powierzchni odwróconej od 2026-08-24](zebrani-brak-tokenu-powierzchni-odwroconej.md) — `inverse-text` to nie para
 - [Dwie biblioteki ikon, inne pudełko](zebrani-dwie-biblioteki-ikon-inna-konwencja-pudelka.md) — Community od krawędzi
 - [color(srgb) ma składowe 0–1](color-srgb-ma-skladowe-zero-jeden.md) — 0–255 zawyża kontrast

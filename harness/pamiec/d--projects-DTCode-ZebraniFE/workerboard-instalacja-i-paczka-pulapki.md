@@ -30,5 +30,4 @@ package` pakuje wszystko, czego ignore nie wyklucza.
 **How to apply:** materiały referencyjne dla workera kładź poza publicznym repo
 albo usuwaj je przed `npm run package`; przed instalacją i publikacją wypisz
 zawartość `.vsix` (to zwykły ZIP) i sprawdź, czy nie ma w niej plików spoza
-listy. Powiązane: [[spark-nie-zapisze-poza-workspace]],
-[[antigravity-agy-pulapki-trybu-bez-interfejsu]].
+listy. Powiązane: [[spark-nie-zapisze-poza-workspace]].

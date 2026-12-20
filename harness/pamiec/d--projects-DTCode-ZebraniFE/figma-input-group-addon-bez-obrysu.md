@@ -20,8 +20,7 @@ część pola. Zaobserwowane 2026-08-19 przy `Seller/Login`.
 **Jak stosować:** po wstawieniu instancji nadaj addonowi
 `strokes = [Semantic/forms/border]`, `strokeAlign = 'INSIDE'` i wagi
 `góra/dół/lewa = 1`, `prawa = 0`. Docelowa naprawa należy do biblioteki —
-tak jak przy , gdzie poprawka
-zadziałała dopiero po publikacji.
+poprawka zadziała tam dopiero po publikacji.
 
 **Przy okazji zmierzone wartości promienia biblioteki:** pole i przycisk mają
 `radius/sm = 4`, karta `Zebrani/LoginCard` ma `radius/lg = 8`. Własne kontrolki

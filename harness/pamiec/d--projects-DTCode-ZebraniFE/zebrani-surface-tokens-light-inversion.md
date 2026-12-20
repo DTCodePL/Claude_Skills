@@ -16,9 +16,9 @@ metadata:
 | `content/background` (strona) | `#fff9ed` | `#1f3231` |
 | `content/raised-background` (karta) | `#fffdf8` | `#253b39` |
 
-Kolejność jest teraz **taka sama w obu motywach**: chrome najdalej od oka, strona pośrodku, karta najbliżej. Głębia rośnie z jasnością w Light i w Dark.
+Kolejność jest od 2026-08-04 **taka sama w obu motywach**: chrome najdalej od oka, strona pośrodku, karta najbliżej. Głębia rośnie z jasnością w Light i w Dark.
 
-**Skutek praktyczny — zmienił się względem poprzedniej wersji tej notatki.** Blok, który ma się czytać jako **wpuszczony** wewnątrz karty, bierze dziś **`content/background`**: jest ciemniejszy od karty w obu trybach (`#fff9ed` pod `#fffdf8` w Light, `#1f3231` pod `#253b39` w Dark). Wcześniejsza rada, żeby w tej roli używać `content/chrome-background`, **przestała obowiązywać** — była obejściem odwróconej hierarchii, a nie regułą.
+**Skutek praktyczny — zmienił się względem poprzedniej wersji tej notatki.** Blok, który ma się czytać jako **wpuszczony** wewnątrz karty, bierze od 2026-08-04 **`content/background`**: jest ciemniejszy od karty w obu trybach (`#fff9ed` pod `#fffdf8` w Light, `#1f3231` pod `#253b39` w Dark). Wcześniejsza rada, żeby w tej roli używać `content/chrome-background`, **przestała obowiązywać** — była obejściem odwróconej hierarchii, a nie regułą.
 
 **Why:** Do 2026-08-04 `content/background` w Light stało na Cream 50, czyli na najjaśniejszym kroku całego zestawu — jaśniejszym niż karta, która ma się z niego wynosić. W Dark działało, w Light było odwrócone, a tło strony czytało się jako biel wbrew zasadzie marki. Damian zgłosił to przy ekranach odzyskiwania hasła; pomiar potwierdził, że wada siedzi w tokenach, nie w wypełnieniach węzłów. Naprawą była zamiana wartości `content/background` i `content/raised-background` **wyłącznie w trybie Light** — patrz „Sprostowanie" w `DEC-TOKENY-POWIERZCHNI`.
 

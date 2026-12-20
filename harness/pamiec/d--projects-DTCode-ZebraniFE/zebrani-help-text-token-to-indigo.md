@@ -12,7 +12,7 @@ metadata:
 
 `Semantic/text/help-text` to **severity `help`** — ta sama rodzina co `success` / `info` / `warn` / `danger`, czyli funkcjonalna paleta PrimeNG. To **nie jest** „tekst pomocniczy". Nazwa popycha ku złemu odczytaniu i właśnie na nim zbudowałem wniosek „nieprzemapowany defekt do naprawy".
 
-Kolor spoza palety Ink + Cream + Wasabi + Jade jest tam **poprawny i zamierzony** — dokładnie tak jak zieleń w `success` czy czerwień w `danger`. Reguła „kolory tylko z palety marki" nie obejmuje palet funkcjonalnych; mówi o tym wprost `FE · Styling & Colors` w `CLAUDE.md` („`success` / `info` / `warn` / `danger` / `help` keep Aura's functional palettes").
+Kolor spoza palety Ink + Cream + Wasabi + Jade jest tam **poprawny i zamierzony** — dokładnie tak jak zieleń w `success` czy czerwień w `danger`. Reguła „kolory tylko z palety marki" nie obejmuje palet funkcjonalnych; `help` jest realnym severity PrimeNG (`AGENTS.md` FE, FE · PrimeNG 22 — verified API notes: „`ButtonSeverity` has `primary` and `help`").
 
 **Co obaliło pierwotne uzasadnienie** (odczytane z zainstalowanej `@primeuix/themes/dist/aura`):
 

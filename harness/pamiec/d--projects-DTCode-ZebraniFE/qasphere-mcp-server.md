@@ -105,4 +105,4 @@ w UI). Inwentarz schematów: `C:\Users\Damian\AppData\Local\Temp\qasphere_mcp_to
 - Test przycinania spacji w `steps[].data` (`format: plaintext`) — nie sprawdzony.
 - **Odczyt gubi język bloku kodu i koduje `>`** (zmierzone 2026-09-29, PBI #1762). ```` ```sql ```` wraca jako ```` ``` ````, a `>` jako `&gt;`. Weryfikator porównujący z plikiem daje przez to fałszywe różnice (tu 16 z 38). Normalizuj przed porównaniem: `re.sub(r"```[a-z]+", "```", s)` + `html.unescape`. Treść w bazie jest poprawna — nie aktualizuj przypadków „na naprawę”.
 
-Powiązane: [[qasphere-testy-zebrani]], [[qasphere-api-bez-delete]], [[spark-mcp-gubi-tablice-parametrow]].
+Powiązane: [[qasphere-testy-zebrani]], [[qasphere-api-bez-delete]].

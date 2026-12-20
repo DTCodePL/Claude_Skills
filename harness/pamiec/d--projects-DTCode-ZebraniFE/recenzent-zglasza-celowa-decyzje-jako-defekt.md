@@ -23,4 +23,4 @@ decyzji; „zachowanie wygląda na karę dla użytkownika” to hipoteza, nie de
 współdzielonego albo stan zastany, jednym poleceniem szukaj udokumentowanej intencji: `git show HEAD:DbDiagram.dbml`
 (notatki indeksów/kolumn), komentarz nad plikiem `.sql`/metodą, test nazwany od tego zachowania, katalog decyzji
 w dokumentacji. Jest intencja → odrzuć znalezisko albo zapytaj właściciela, nie zlecaj poprawki.
-Pokrewne: [[recenzje-sol-astra-spark-dane-i-proba]], [[parafraza-pbi-nie-zastepuje-dokumentu]].
+Pokrewne: [[parafraza-pbi-nie-zastepuje-dokumentu]].

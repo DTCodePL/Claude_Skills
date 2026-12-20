@@ -14,7 +14,7 @@ się z filtrów **nigdy nie kończy** drugiego przeładowania w zoneless `TestBe
 `HttpTestingController` — specy wiszą, nie padają. Kod produkcyjny w przeglądarce działał.
 
 **Why:** to ograniczenie frameworka/harnessu, nie błąd komponentu; `rxResource` jest w
-`CLAUDE.md` domyślnym sposobem na odczyty, więc następny wykonawca sięgnie po niego odruchowo
+`AGENTS.md` (FE · Services & HTTP) domyślnym sposobem na odczyty, więc następny wykonawca sięgnie po niego odruchowo
 i straci godziny na „wiszące testy”.
 
 **How to apply:** dla list sterowanych parametrami (filtry, stronicowanie serwerowe) używaj

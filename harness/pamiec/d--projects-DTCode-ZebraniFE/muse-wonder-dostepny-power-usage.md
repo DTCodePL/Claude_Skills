@@ -1,14 +1,14 @@
 ---
 name: muse-wonder-dostepny-power-usage
-description: "Linia Muse od 2026-10-25: Wonder BARDZO drogi (bez trybu contributor) — Full tylko high-stakes, limit 2/dzień i 6/tydz.; Wonder 1.0 bez archetypu; reszta Spark 1.3 contributor (tani); tydzień ≈ 21 Full ≈ 190 Spark"
+description: "Linia Muse od 2026-10-25: Wonder BARDZO drogi (bez trybu contributor) — Full tylko high-stakes, limit 3/dzień i 10/tydz. (wrapper); Wonder 1.0 bez archetypu; reszta Spark 1.3 contributor (tani); tydzień ≈ 21 Full ≈ 190 Spark"
 metadata:
   node_type: memory
   type: project
   originSessionId: 3cd09daa-7aab-4c61-8886-de89a6c1006b
-  modified: 2026-11-01T12:18:27.576Z
+  modified: 2026-12-20T17:43:50.362Z
 ---
 
-**Od 2026-10-25 linia Muse ma dwa szczeble kosztu, bez pośredniego** (reguła 8 globalnego `CLAUDE.md`): Spark 1.3 contributor ~0,5 % tygodnia na przebieg, Wonder ~5 %. Wonder Full `max` tylko wyjątek CZERWONEGO i recenzja fali plików niezmiennika high-stakes, w limicie **2 przebiegi Wondera na dzień roboczy i 6 na tydzień** (Full i 1.0 razem, z przerwanymi); po limicie recenzja → Sol `high` albo następny dzień. Wonder 1.0 bez archetypu (liczony jak Full). Spark 1.3 `max` — cała reszta, także QA Sphere w funkcji high-stakes i recenzja średniej stawki; Spark `high` — `pwcli`, PRE, ADO.
+**Od 2026-10-25 linia Muse ma dwa szczeble kosztu, bez pośredniego** (reguła 8 globalnego `CLAUDE.md`): Spark 1.3 contributor ~0,5 % tygodnia na przebieg, Wonder ~5 %. Wonder Full `max` tylko wyjątek CZERWONEGO i recenzja fali plików niezmiennika high-stakes, w limicie **3 przebiegi Wondera na dzień i 10 na tydzień** (egzekwuje wrapper; do 2026-11-01 było 2/6; Full i 1.0 razem, z przerwanymi); po limicie recenzja → Sol `high` albo następny dzień. Wonder 1.0 bez archetypu (liczony jak Full). Spark 1.3 `max` — cała reszta, także QA Sphere w funkcji high-stakes i recenzja średniej stawki; Spark `high` — `pwcli`, PRE, ADO.
 
 **Cennik (zrzut Damiana 2026-10-25, za 1M cache/wejście/wyjście):** Wonder 1.0 tylko standard 0,20/4,00/20,00 $ — tryb contributor „Not available”, choć katalog i `model_completed.model` podają `-contributor`; Spark 1.3 contributor 0,002/0,10/0,20 $ (standard 0,15/1,25/4,25 $). Wondera Full w cenniku brak.
 
@@ -18,4 +18,4 @@ metadata:
 
 **Why:** Damian 2026-10-25: „muse-wonder-1.0 jest BARDZO drogim modelem, możemy go używać, ale musimy robić to racjonalnie, bo 21 przebiegów zabiło nasz tygodniowy limit. A za to Spark 1.3 contributor jest bardzo tanim modelem”. Wcześniej (2026-10-20) „wypłaszczyć… używać rozumowania tylko tam, gdzie trzeba”. Full zarabia tylko w recenzjach plików niezmiennika (potwierdzone P1); jako autor dawał to samo co Spark `max` za ~10× puli.
 
-**How to apply:** przed parą Wonder policz przebiegi od poniedziałku (polecenie w skillu `external-workers`) wobec limitu 2/6; brief Wondera tylko z diffem plików niezmiennika i specyfikacją (przebieg Full 4,8–8,8 mln tokenów); Spark zawsze z `-contributor`. Rejestr: „Przegląd 3 linii Muse — 2026-10-25”. Zob. [[spark-max-domyslny-ocena]], [[workerzy-indeks]].
+**How to apply:** przed parą Wonder sprawdź liczniki wrappera (polecenie w skillu `external-workers`) wobec limitu 10/3; kalibrację kosztu (3 % / ~70 Sparków) czytaj z reguły 8; brief Wondera tylko z diffem plików niezmiennika i specyfikacją (przebieg Full 4,8–8,8 mln tokenów); Spark zawsze z `-contributor`. Rejestr: „Przegląd 3 linii Muse — 2026-10-25”. Zob. [[workerzy-indeks]].

@@ -14,7 +14,7 @@ MUSISZ wprowadzić tę samą zmianę w pliku Figma projektu — design i kod maj
 przestają opisywać realny produkt, a testerzy/PM porównują do nieaktualnego ekranu.
 
 **How to apply:** Po (lub w ramach) implementacji zmiany UI użyj skilli figma
-(`figma:figma-use` + `figma:figma-generate-design`) i [[reference_figma_file]] (key
+(`figma-use` + `figma-generate-design`) i [[reference_figma_file]] (key
 aF4IGcuZGCT2rgdl1o9E7g) — odbuduj/zaktualizuj odpowiedni ekran/komponent w Figmie tokenami
 design-systemu. Traktuj krok „update Figma" jako część definicji ukończenia zadania UI,
 nie jako opcjonalny dodatek. Dotyczy też fixów bugów, które zmieniają wygląd

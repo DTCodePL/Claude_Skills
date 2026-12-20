@@ -5,14 +5,14 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: f5a4ad11-8739-4369-8fdb-9e0bc621745b
-  modified: 2026-11-24T14:16:36.358Z
+  modified: 2026-12-20T17:43:07.131Z
 ---
 
 Dane do routingu silników biorę z **Artificial Analysis API**:
 `GET https://artificialanalysis.ai/api/v2/language/models/free?page=N` z nagłówkiem
-`x-api-key: aa_VWEcKsAOWeGWbMYJxAsFOCejTJrAFvro` (klucz od 2026-11-24). Od 2026-09-30, z wyboru
-Damiana po ostrzeżeniu, klucz jest jawnie w globalnym `~/.claude/CLAUDE.md`
-(skille `implement-ado-feature-*` odsyłają do niego zamiast literału) — nie traktuj go jako sekretu do ukrywania. Potwierdzone ponownie 2026-10-04 („mało istotny klucz, niech zostanie”) po tym, jak Codex podmienił go na nieistniejącą zmienną `ARTIFICIAL_ANALYSIS_API_KEY` — przywrócony literał; nie zgłaszaj go jako wycieku ani nie zamieniaj na zmienną.
+`x-api-key` z pliku `~/.claude/sekrety/artificialanalysis.env` (zmienna `AA_API_KEY`;
+klucz obecny od 2026-11-24). Od 2026-11-24 klucz nie leży jawnie w regułach ani w tej notatce
+(do tego czasu, od 2026-09-30, był jawnie w globalnym `~/.claude/CLAUDE.md` z wyboru właściciela).
 
 - **2026-11-05 AA wyłączył `/api/v2/data/*` (HTTP 410)** — migracja:
   `artificialanalysis.ai/data-api/migrate-v2-data`. Nowy klucz jest darmowy:
@@ -29,7 +29,7 @@ Damiana po ostrzeżeniu, klucz jest jawnie w globalnym `~/.claude/CLAUDE.md`
   to nadal osobny rekord (`gpt-6-1-sol-high`, `claude-sonnet-5-5-medium`).
   „Indeks myślenia" ze starszych wersji routingu = Intelligence Index (II).
 
-- **TB4 i SciCode bez przeglądarki (2026-11-24):** `curl -A "Mozilla/5.0"
+- **TB4 i SciCode bez przeglądarki (2026-11-24) — NIEAKTUALNE od 2026-12-19:** statyczny HTML nie ma już pól `terminalBench40` i `scicode` (reguła globalna); bez nowego źródła ich nie używasz. Opis stanu z 2026-11-24: `curl -A "Mozilla/5.0"
   https://artificialanalysis.ai/evaluations/terminalbench-4-0` (~1 MB), po
   zamianie `\"` na `"` rekordy niosą `"slug","name","shortName"` i pola
   `terminalBench40`, `scicode`, `terminalBench21` — **tylko najwyższy wariant
@@ -85,5 +85,4 @@ nowe modele nie miały CI i porównanie wyszłoby na pustych polach.
 **How to apply:** przy aktualizacji routingu zapisz pełny JSON do scratchpada
 i sprawdź CI nowych modeli; gdy `null` — porównuj II i koszt zadania,
 a w dokumentach oznacz CI jako niepoliczony i dopisz do „Do sprawdzenia".
-Powiązane: [[codex-wiadomosc-wazy-tyle-ile-effort]],
-[[brief-nie-awansuj-jednego-pomiaru-na-regule]], skill `external-workers`.
+Powiązane: [[brief-nie-awansuj-jednego-pomiaru-na-regule]], skill `external-workers`.

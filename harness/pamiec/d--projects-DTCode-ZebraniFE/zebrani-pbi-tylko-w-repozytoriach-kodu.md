@@ -1,9 +1,11 @@
 ---
 name: zebrani-pbi-tylko-w-repozytoriach-kodu
-description: "Repozytorium Dokumentacja UŻYWA dziś numerów PBI w commitach — konwencja zmieniła się po 2026-08-17; zawsze sprawdzaj git log, nie pamięć"
+description: "Repozytorium Dokumentacja UŻYWA (od 2026-09-04) numerów PBI w commitach — konwencja zmieniła się po 2026-08-17; zawsze sprawdzaj git log, nie pamięć"
 metadata:
   node_type: memory
   type: feedback
+  originSessionId: e23c833e-b730-4614-80ea-5a134835a7e0
+  modified: 2026-12-20T17:43:11.078Z
 ---
 
 **Stan na 2026-09-04: repozytorium `Dokumentacja` UŻYWA numerów PBI w commitach**, tak samo

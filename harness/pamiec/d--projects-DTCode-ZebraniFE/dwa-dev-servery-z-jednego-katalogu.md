@@ -25,4 +25,4 @@ frontu wskazującego inny backend, zatrzymaj istniejący i podnieś go ponownie 
 `API_TARGET`, zamiast stawiać drugi obok. Pamiętaj, że `TaskStop` ubija opakowanie `npm`,
 a `node` z `ng serve` przeżywa — sprawdź port i zatrzymaj proces po PID, po wcześniejszym
 potwierdzeniu, że to Twój (czas startu), bo na tych portach potrafią stać cudze sesje.
-Powiązane: [[ng-test-pada-przez-pozostawiony-dev-server]], [[zebrani-fe-hmr-nie-pokazuje-prawdy]].
+Powiązane: [[ng-test-pada-przez-pozostawiony-dev-server]], [[ng-serve-hmr-stary-styl-w-browser-check]].

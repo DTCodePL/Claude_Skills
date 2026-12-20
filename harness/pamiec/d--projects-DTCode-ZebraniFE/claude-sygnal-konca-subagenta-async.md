@@ -5,12 +5,12 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: 2fb2ff73-bf25-498a-a5bc-545833343464
-  modified: 2026-09-06T12:06:42.684Z
+  modified: 2026-12-20T17:43:19.187Z
 ---
 
 Obserwując subagentów Claude Code z zewnątrz (z plików w `~/.claude/projects`),
 **`tool_result` nie jest sygnałem ukończenia**. Dla agenta uruchomionego
-asynchronicznie — a to jest dziś tryb domyślny — wraca on natychmiast po starcie
+asynchronicznie — a to jest tryb domyślny (2026-09-06) — wraca on natychmiast po starcie
 z treścią `Async agent launched successfully`. Heurystyka „skończony, gdy
 `tool_use_id` jest w pliku rodzica" oznacza więc **każdego** agenta w tle jako
 ukończonego sekundę po starcie.

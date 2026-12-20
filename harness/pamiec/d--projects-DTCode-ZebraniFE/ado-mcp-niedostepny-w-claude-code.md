@@ -26,15 +26,13 @@ claude mcp remove azure-devops -s user
 claude mcp add azure-devops -s user --env PERSONAL_ACCESS_TOKEN="$B64" --env NODE_OPTIONS="--use-system-ca" -- npx -y @azure-devops/mcp dtcode --authentication pat
 ```
 
-**Status na koniec sesji 2026-08-29 (bieżąca naprawa):** `.claude.json` zaktualizowany z poprawnym blobem. **Nieprzetestowane w nowej sesji** — podproces stdio bieżącej sesji wystartował ze STARYM (błędnym, surowym-PAT) env przed tą naprawą i nadal zwracał `401` po zapisie configu (patrz pułapka niżej). Pierwsza rzecz do zrobienia w kolejnej nowej sesji: wywołać `mcp__azure-devops__core_list_projects` i potwierdzić `200`. Jeśli nadal `401` mimo faktycznie nowej sesji — dopiero wtedy podejrzewać wygasły/unieważniony PAT (zweryfikuj przez REST v7.1 poniżej) i wygenerować nowy.
-
 **Pułapka do pamiętania — nie zmienia się:** dodanie/naprawienie serwera w trakcie sesji NIE odświeża tej sesji — ani listy narzędzi (`ToolSearch` jej nie widzi), ani samego połączenia (podproces stdio wystartował ze STARYM env i żyje do końca sesji). Reload okna VS Code NIE wystarcza — to nie ubija procesu sesji Claude Code ani podprocesu `npx @azure-devops/mcp`. Trzeba realnie zamknąć konwersację i zacząć nową.
 
 **`claude mcp get azure-devops` pokazujące ✔ Connected nic nie dowodzi** — potwierdza tylko, że proces stdio wystartował, nie że PAT (czy jego kodowanie) jest poprawne wobec API ADO.
 
 Fallback przez REST v7.1 (zawsze działa, niezależnie od stanu MCP/sesji; 2026-11-02 MCP padł na CONNECT_TIMEOUT, a REST z blobem odczytanym w Pythonie z `~/.claude.json` → `mcpServers.azure-devops.env.PERSONAL_ACCESS_TOKEN` działał bez wypisywania tokenu):
 
-PAT: sprawdź `claude mcp get azure-devops` (env `PERSONAL_ACCESS_TOKEN`, teraz poprawnie base64) albo `claude_desktop_config.json` (Claude Desktop, `C:\Users\Damian\AppData\Local\Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming\Claude\claude_desktop_config.json`, ten sam PAT tak samo zakodowany pod `mcpServers.azure-devops.env.PERSONAL_ACCESS_TOKEN`). Nagłówek: `Authorization: Basic <ten blob wprost>` (jeśli masz surowy PAT zamiast blobu, policz `base64(":"+PAT)` najpierw).
+PAT: sprawdź `claude mcp get azure-devops` (env `PERSONAL_ACCESS_TOKEN`, poprawnie base64) albo `~/.claude.json` › `mcpServers.azure-devops.env.PERSONAL_ACCESS_TOKEN`. Nagłówek: `Authorization: Basic <ten blob wprost>` (jeśli masz surowy PAT zamiast blobu, policz `base64(":"+PAT)` najpierw).
 
 ```
 curl -s -o /dev/null -w "HTTP %{http_code}\n" -H "Authorization: Basic <blob>" "https://dev.azure.com/DTCode/_apis/projects?api-version=7.1"

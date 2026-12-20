@@ -45,3 +45,4 @@ Podindeks MEMORY.md — jedna linia na wpis; pliki leżą w tym samym katalogu.
 - [Ręczne expire Checkout → webhook](stripe-reczne-wygaszenie-checkout-wywoluje-webhook.md) — expires_at bez zmian; wypisz wszystkie ścieżki zamykające zlecenie w planie
 - [Pomysł w ADO = krótka notatka](ado-pomysl-to-krotka-notatka.md) — pomysł + do ustalenia, bez pełnego szablonu
 - [Ready for Review = 2 znaczenia](ado-ready-for-review-dwa-znaczenia.md) — Fix To Do = czeka na dev; QA Blocked PBI czekają na te Bugi
+- [Komentarz domknięcia: uwagi architekta](ado-komentarz-uwagi-architekta-dla-testera.md) — metoda retestu, artefakt automatu, ryzyko resztkowe (20.12)

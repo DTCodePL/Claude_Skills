@@ -1,6 +1,6 @@
 ---
 name: zebrani-bramka-mierzy-nieotwarty-komponent
-description: "Para kontrastu dla komponentu, którego pierwsza instancja powstaje dopiero po pomiarze, raportuje zmyślone 1,00:1 zamiast błędu — /design/kolory ma teraz sondę i drugi przebieg"
+description: "Para kontrastu dla komponentu, którego pierwsza instancja powstaje dopiero po pomiarze, raportuje zmyślone 1,00:1 zamiast błędu — /design/kolory ma od 2026-08-24 sondę i drugi przebieg"
 metadata:
   node_type: memory
   type: project

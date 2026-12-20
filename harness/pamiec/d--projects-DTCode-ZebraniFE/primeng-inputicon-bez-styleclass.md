@@ -24,4 +24,4 @@ ani lintu — wychodzą wyłącznie na zrzucie z przeglądarki:
 `fieldset` — zrzut z przeglądarki, nie snapshot a11y (oba defekty są niewidoczne w drzewie
 dostępności).
 
-Pokrewne: [[zebrani-fe-hmr-nie-pokazuje-prawdy]], [[signal-forms-invalid-maluje-primeng-od-razu]]
+Pokrewne: [[ng-serve-hmr-stary-styl-w-browser-check]], [[signal-forms-invalid-maluje-primeng-od-razu]]

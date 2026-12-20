@@ -5,23 +5,16 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 951a5c23-fe71-4bca-b9d5-4ee7c868a7a9
-  modified: 2026-10-19T13:20:30.391Z
+  modified: 2026-12-20T17:46:00.835Z
 ---
 
-Pliki pośrednie zadania domyślnie trzymaj w scratchpadzie sesji. Do `D:\projects\DTCode\_robocze\<numer>-<rodzaj>\`
-(np. `2715-qasphere`, `2715-recenzja`) idzie tylko to, co worker ma otworzyć sam (`agy` czyta wyłącznie
-`D:\projects\DTCode`), i to, co musi przeżyć sesję. **Nigdy nowy folder w korzeniu `D:\projects\DTCode`.**
-Po odbiorze zadania usuń `_robocze\<numer>-*`; przerwane sprząta hook SessionStart
-`~/.claude/bin/sprzatanie-robocze.mjs` po 14 dniach bez zmian (plik `.zachowaj` w korzeniu folderu go wyłącza,
-dziennik `~/.claude/limity/sprzatanie-robocze.jsonl`). Narzędzia wielokrotnego użytku (nie pliki zadania) leżą
-w `D:\projects\DTCode\_narzedzia\` — hook ich nie dotyka (np. `stripe-e2e-zebrani`, [[zebrani-stripe-konto-testowe]]).
+Lokalizacja plików pracy, sprzątanie przy domknięciu i hook 14 dni z `.zachowaj` — skill `external-workers` („Gdzie kłaść pliki dla workera”). **Nigdy nowy folder w korzeniu `D:\projects\DTCode`**; pliki idą do `D:\projects\DTCode\_robocze\<numer>-<rodzaj>\`.
 
-**Why:** 2026-10-19 Damian: „zrobił się straszny śmietnik… masa zbędnych folderów, które nie są usuwane po pracy”.
-32 foldery (`_qasphere-*`, `_review-*`, `_weryfikacja-*`, `_pbi2290` z 1,15 GB kopią BE, `.zebrani-work`) — skill
-QA Sphere kazał je zakładać bez kroku usunięcia, a workerzy nie mogą sprzątać (`dtcode-guard` blokuje `rm -r`).
-Przy sprzątaniu przepadł doraźny `verify_normalized.py` — zanim usuniesz katalog, sprawdź, czy nie ma w nim
-narzędzia, którego nie ma nigdzie indziej (wtedy przenieś do `_narzedzia` albo do `Claude_Skills`).
+Dodatkowo:
+- narzędzia wielokrotnego użytku (nie pliki zadania) leżą w `D:\projects\DTCode\_narzedzia\` — hook sprzątający ich nie dotyka (np. `stripe-e2e-zebrani`, [[zebrani-stripe-konto-testowe]]);
+- zanim usuniesz katalog `_robocze\<numer>-*`, sprawdź, czy nie ma w nim narzędzia, którego nie ma nigdzie indziej (lekcja `verify_normalized.py` z 2026-10-19; wtedy przenieś do `_narzedzia` albo do `Claude_Skills`);
+- dziennik hooka sprzątającego: `~/.claude/limity/sprzatanie-robocze.jsonl`.
 
-**How to apply:** reguła jest w skillach `qasphere-test-generator` v1.10 (Krok 7), `implement-ado-feature-zebrani`
-v5.29 (sekcja „Pliki pracy”, Faza 6 pkt 9) i `external-workers` („Gdzie kłaść pliki dla workera”). Powiązane:
-[[qas-verify-falszywe-roznice-po-bloku-kodu]].
+**Why:** 2026-10-19 Damian: „zrobił się straszny śmietnik… masa zbędnych folderów, które nie są usuwane po pracy”; workerzy nie mogą sprzątać (`dtcode-guard` blokuje `rm -r`), więc sprzątanie to krok architekta przy domknięciu.
+
+**How to apply:** pliki pośrednie zadania domyślnie w scratchpadzie sesji; do `_robocze\<numer>-<rodzaj>\` (np. `2715-qasphere`) tylko to, co worker ma otworzyć sam, i to, co musi przeżyć sesję; po odbiorze usuń `_robocze\<numer>-*` (przerwane sprząta hook po 14 dniach bez zmian; plik `.zachowaj` w korzeniu folderu go wyłącza). Powiązane: [[qas-verify-falszywe-roznice-po-bloku-kodu]].

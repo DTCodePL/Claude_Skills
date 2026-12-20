@@ -17,7 +17,7 @@ Podindeks MEMORY.md — jedna linia na wpis; pliki leżą w tym samym katalogu.
 - [Start-Job ginie z sesją](powershell-start-job-ginie-z-sesja-narzedzia.md) — osobne wywołania
 - [worktree remove przez junction](git-worktree-remove-przechodzi-przez-junction.md) — kasuje node_modules
 - [Zablokowany bin\Debug → Release](dotnet-zablokowany-debug-buduj-release.md) — MSB3027
-- [Mutacja przywrócona Copy-Item zostaje w DLL (4×)](dotnet-przywrocenie-copy-item-zachowuje-mtime.md) — dotknij datę W TYM SAMYM poleceniu
+- [Mutacja przywrócona Copy-Item zostaje w DLL (4×)](dotnet-przywrocenie-copy-item-zachowuje-mtime.md) — dotknij datę W TYM SAMYM poleceniu; scalanie robocopy → `--no-incremental`
 - [Dev server a Select-String -First](dev-server-wiesza-sie-na-select-string-first.md) — loguj do pliku
 - [T-SQL zagnieżdża komentarze](tsql-zagniezdzone-komentarze-blokowe.md) — wywala batch 0
 - [static readonly DateTime leniwe](xunit-static-readonly-utcnow-beforefieldinit.md) — beforefieldinit
@@ -30,11 +30,9 @@ Podindeks MEMORY.md — jedna linia na wpis; pliki leżą w tym samym katalogu.
 - [Cudzysłowy drukarskie w PS](powershell-cudzyslowy-drukarskie-lamia-polecenie.md) — commit tylko -F
 - [QuestPDF: pułapki](questpdf-pulapki-fontu-i-rozstrzelenia.md) — font zmienny, LetterSpacing, kompresja
 - [Analizatory BE a kształt DTO](zebrani-be-analizatory-ograniczaja-ksztalt-dto.md) — S107: 7 param.
-- [Testy SQL BE bez zmiennej](zebrani-be-testy-sql-pomijane-bez-zmiennej.md) — ZEBRANI_TEST_SQLSERVER
-- [BE AGENTS.md bez „jednej deklaracji”](zebrani-be-agents-bez-reguly-jednej-deklaracji.md) — to reguła FE; w briefie BE nie cytuj
+- [BE AGENTS.md: słabsza reguła jednej deklaracji](zebrani-be-agents-bez-reguly-jednej-deklaracji.md) — od 20.11 jedna klasa/enum/interfejs na plik; ostrej reguły FE (helpery) w BE nie cytuj
 - [dotnet format: --include względnie](dotnet-format-include-sciezka-bezwzgledna.md) — bezwzględna ścieżka = exit 0 bez sprawdzenia
 - [sqlcmd na PRE: UPDATE z -I](pre-sqlcmd-update-wymaga-flagi-i.md) — Msg 1934, indeksy filtrowane
 - [Test zerowania bez zasianego stanu](test-zerowania-wymaga-zasianego-stanu.md) — asercja „0” prawdziwa przed akcją; seed upsertem
-- [CI FE: 1 worker, wierne odtworzenie](ci-fe-wierne-odtworzenie-docker.md) — 2 vCPU, docker --cpuset-cpus 2 rdzenie, --memory 8g
+- [CI FE: 1 worker, wierne odtworzenie](ci-fe-wierne-odtworzenie-docker.md) — dotyczy runnera GitHuba (`CI_RUNNER=github`); domyślny runner WSL (`local`)
 - [Nowy wymagany parametr szablonu a kolejka](zebrani-nowy-parametr-szablonu-a-kolejka.md) — render przy wysyłce z PayloadJson → DeadLetter; przed prod obal SELECT-em na PRE (#2668)
-- [Scalanie z kopii robocopy: build --no-incremental](scalanie-kopii-robocopy-build-przyrostowy.md) — stare znaczniki czasu → kompilacja przyrostowa pomija zmienione pliki

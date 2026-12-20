@@ -13,7 +13,7 @@ pomocnicze, `let` i interfejs. To samo znalezisko odrzuciłem wcześniej w recen
 (setki speców z lokalnymi helperami, wzorzec skopiowany z sąsiedniego pliku) — i musiałem to odwrócić
 refaktorem po fakcie.
 
-**Why:** reguła FE w `.claude/CLAUDE.md` nie wyłącza speców i wprost ostrzega, że łamie się ją kopiowaniem
+**Why:** reguła FE w `AGENTS.md` nie wyłącza speców i wprost ostrzega, że łamie się ją kopiowaniem
 sąsiedniego pliku; nieeksportowana funkcja na poziomie modułu to nadal naruszenie. Lint (`max-classes-per-file`)
 łapie tylko klasy, więc zielony lint niczego nie dowodzi.
 

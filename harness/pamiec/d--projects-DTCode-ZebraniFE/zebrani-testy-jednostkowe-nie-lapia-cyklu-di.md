@@ -37,4 +37,4 @@ się dopiero po uruchomieniu w prawdziwej przeglądarce i sprawdzeniu konsoli �
 samo jak przy kontraście, którego jsdom nie mierzy.
 
 Pokrewne: [[zebrani-ssr-guard-przekierowuje-zalogowanego]],
-[[zebrani-fe-hmr-nie-pokazuje-prawdy]], [[spark-nie-zbuduje-dotnet-w-wsl]]
+[[ng-serve-hmr-stary-styl-w-browser-check]], [[spark-nie-zbuduje-dotnet-w-wsl]]

@@ -35,4 +35,10 @@ Za czwartym razem wpis istniał, ale nie został przeczytany przed mutacją. Pom
 - Sygnałem ostrzegawczym jest podejrzanie krótki build po mutacjach (~2 s zamiast ~11 s).
 - W briefach BE z dowodami czerwieni wpisuj ten wzorzec dosłownie. Alternatywa: walidacyjny `dotnet build --no-incremental` przed pełnym testem.
 
-Powiązane: [[dotnet-zablokowany-debug-buduj-release]], [[zebrani-be-testy-sql-pomijane-bez-zmiennej]], [[narzedzia-powloka-be-indeks]].
+**Ten sam mechanizm przy scalaniu z izolowanej kopii** (`_robocze\<nr>-<brief>\ZebraniBE`, PBI #1548, B7-K, 2026-11-10): `robocopy` zachowuje znacznik czasu źródła, starszy niż wyjścia ostatniego buildu, więc `dotnet build` bywa „zielony” w 3 s bez kompilacji, a liczba testów nie rośnie o nowe. Same NOWE pliki wymuszają kompilację (zmienia się lista wejść), zmiany istniejących nie. W B3-K2 (2026-11-10) ta sama pułapka dała fałszywe „15/15 czerwonych” z poprawką. Raport workera nie jest dowodem.
+
+- Po każdym scaleniu z kopii: `dotnet build … --no-incremental` (albo dotknięcie plików), potem testy; porównaj liczbę testów z raportem workera.
+- `robocopy /L /XO` pokazuje tylko pliki workera (Older = cudze poprawki w drzewie). Diff do ponownej recenzji zapisz `git diff --no-index` PRZED kopiowaniem.
+- Mutacje wprowadzaj narzędziem Edit, nie `sed` (Git Bash zamienia CRLF na LF). Nowe pliki od workerów sprawdzaj też na CRLF — B3-K2 zgłosił CRLF, a plik miał same LF.
+
+Powiązane: [[workerzy-indeks]], [[dotnet-zablokowany-debug-buduj-release]], [[be-testy-integracyjne-lokalny-sqlexpress]], [[narzedzia-powloka-be-indeks]].

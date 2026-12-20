@@ -36,4 +36,4 @@ mignięcie ramy z zarysem. To ta sama klasa kompromisu co mignięcie jasnego mot
 z `WP-WYBOR-MOTYWU`.
 
 Pokrewne: [[zebrani-konto-dziala-bez-potwierdzenia-adresu]],
-[[zebrani-fe-hmr-nie-pokazuje-prawdy]]
+[[ng-serve-hmr-stary-styl-w-browser-check]]
