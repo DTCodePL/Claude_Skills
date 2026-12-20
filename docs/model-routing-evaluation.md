@@ -20549,3 +20549,28 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Rundy korekt: B1 2, B6 1, B8 3, B9a 1, B9b 1, B10-P1 1, B10-P3 1, B11b 1 (DTCode); pozostałe 0
 - Wnioski: (1) przenoszenie sekcji do pliku projektu wymaga oracle strukturalnego — powtórzone nagłówki i zgubione reguły złapała dopiero recenzja, teraz łapie je generator; (2) bloki kanonu niosły fakty Zebrani (`.app-dark`, helper AXE, `ci.yml`, `public/brand`), co wymusiło wiele `zastap` w innych repo — bloki do dalszego uogólnienia; (3) Neon `high` w recenzji plików reguł: 11 potwierdzonych P1 na 2 recenzje, 0 obalonych.
 - Commity: `Claude_Skills` 2b9b8bb; repozytoria: ZebraniFE 46c59a66, ZebraniBE bc1d44b, MPLRT_FE a529420, MPLRT_BE 97b7989, BeautyEffectFE 0c6b716, BeautyEffectBE aeaefe5, PasujeFE b48dee1, PasujeBE 47143f7, TachoPingFE 811184a, TachoPingBE a8a813e, UstawoZercaFE 91f39c4, UstawoZercaBE 7e9dc58, DTCodeFE dbff56e, DTCodeBE 019ce85
+
+### ZEB-2427-fala1 — pakiet 14 Bugów (kreator, pulpit personelu, sprzedawcy, BE administratora, Figma) + przypadki QA Sphere — 2026-12-20
+- Archetyp: poprawki Bugów FE (szablony, style, sygnały, i18n, token motywu), BE (zapytania SQL odczytu), makieta Figma, manualne przypadki testowe
+- Stawka: średnia (bez plików niezmiennika; bez bramki Sol `max`)
+- Niepewność: średnia (dwa Bugi z przyczyną w animacji PrimeNG i w geometrii; jeden wymóg dokumentu niewykonalny)
+- Pliki niezmiennika / pliki briefu: 0 / ok. 45
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - Czerwone testy T-C, T-DF, T-DF2, T-BE: `tester` Haiku 5.5 `xhigh`; czerwień z powodu buga w każdym; 1 sonda testu regresji animacji niemożliwa w jsdom (zgłoszona, bez testu).
+  - V-PRZED / V-PO (4 Bugi wizualne): Muse Spark 1.3 `high` (pwcli, Windows); te same asercje przed i po; wartości liczbowe kompletne.
+  - C kreator: `wykonawca` Sonnet 5.5 `high`; recenzja R-Claude Codex `gpt-6.2-sol` `high`; korekty K-C i K-C2 (2 rundy); STOP przy wymogu niewykonalnym (słuszny, decyzja właściciela i rewizja dokumentu).
+  - D personel: Gemini A `gemini-4-neon-high` (zapis, Figma MCP); recenzja R-Gemini Codex `gpt-6.2-sol` `high`.
+  - F sprzedawcy: Codex `gpt-6.2-sol` `high`; 1. przebieg STOP słuszny (błędna przesłanka briefu o kliknięciu w maskę), 2. przebieg zaakceptowany; recenzja R-Codex Gemini A Neon `high`.
+  - BE: Muse Spark 1.3 `max` (Windows, jedyny wykonawca BE); recenzja R-Muse Gemini A Neon `medium`; po recenzji tester dopisał 2 testy skutku wygaśnięcia.
+  - Research mechanizmu maski: Gemini A Neon `medium` (odczyt) — wskazał mechanizm w PrimeNG, potwierdzony scenariuszem „okno animacji” (FAIL 3/3 → PASS 3/3).
+  - M1 i18n + token: `mechanik` Haiku 5.5 `low`; audyt SCSS: Spark `max`; ponowna recenzja korekt R-korekty: Neon `high`; 4c zgodność dokumentacji: Neon `low` (zastępczo za Helium na B — B zablokowane).
+  - FIG makieta: `wykonawca` Sonnet `high` (Figma MCP).
+  - QA Sphere Q1–Q4: generatory Spark 1.3 `max` (4 równolegle, 10–19 min); recenzje Neon `medium` (3–4 min); korekty Spark `max`.
+- Dopuszczone alternatywy: wg planu (Neon `high` / Sol `high` zamiennie dla C i D; Spark `max` dla F; Sol `medium` dla BE)
+- Sygnał dostępności: Claude ZIELONY (tydzień 0 → 9 %, hook); Codex 5 h do 28 %, tydzień 18 % (`[pule]`); Muse tydzień 42 %; Gemini A ok, B zablokowane do 22.12 10:20
+- Pewność decyzji: średnia
+- Rundy korekt: C 2, F 1 (STOP), QAS Q1 2, Q2 1, Q3 1 (+ poprawka architekta), Q4 1; pozostałe 0
+- Znaleziska recenzji: QAS — każdy z 4 plików Sparka miał potwierdzone P0/P1 (Q1: 4 P1 + po korekcie P0 i P1 z błędnych przesłanek briefu korekty architekta; Q2: 2 P1; Q3: 3 P0; Q4: 1 P1), Neon `medium` obalone 1 P1 (zły work item); wykonawcy korekt dwukrotnie słusznie obalili przesłanki briefu (motyw w menu awatara, przycisk X ekranu ukończenia). Liczby znalezisk recenzji fal kodu nie zostały przeniesione (kompakcja sesji).
+- Defekty po odbiorze: brak do domknięcia; poza zakresem zgłoszono 3 Bugi istniejące przed falą i 1 rozbieżność kod–dokument do decyzji właściciela
+- Wymagane testy i dowody: czerwone/zielone testy z niezmienionym SHA-256 (FE 8 plików, BE 3 klasy); pełne FE 894 pliki / 10 094 testy, BE 14 849 / 0 / 2 pominięte; browser-check i pomiary przed/po; PRE FE 1.30.2 i BE 1.34.2 z przodkowaniem commitów; QA Sphere `verify` 40 przypadków / 0 różnic
+- Wnioski: (1) przy briefach korekty QA Sphere architekt dwa razy wpisał nieprawdziwy fakt UI — przed korektą fakty UI sprawdzać w kodzie; (2) Bug „nie odtwarza się” rozstrzygnął scenariusz celujący w okno animacji, nie powtórzenie kroków zgłoszenia
