@@ -90,24 +90,217 @@ prefiksowa, więc `command(git diff)` przepuściłaby polecenie doklejone po `;`
   `WORKER_RUN_ACCESS=write`. Gemini zapisuje pliki i uruchamia Node natywnie
   (`npx --no-install eslint`, `ng test --include`) — ma pętlę lint/test.
 - **Hook strażnika `dtcode-guard`**: `~/.gemini/config/hooks.json` →
-  `~/.gemini/config/hooks/dtcode-guard.ps1` (log `dtcode-guard.log` obok),
-  `PreToolUse` na `run_command` i na narzędziach zapisu (`write_file|edit_file` —
-  nazwy agy 1.4.x, pole `Path` — plus stare `write_to_file|replace_file_content|
-  multi_replace_file_content|sed_file|notebook_edit`). Błąd hooka = `deny` (fail
-  closed). Hook działa dla **każdego** procesu agy, także interaktywnego.
+  `~/.gemini/config/hooks/dtcode-guard.ps1` (źródło i testy:
+  `Claude_Skills\harness\gemini\konto-a\hooks\`), `PreToolUse` na `run_command`,
+  `run_workflow` i na narzędziach zapisu (`write_file|edit_file` — nazwy agy 1.4.x, pole
+  `Path` — plus stare `write_to_file|replace_file_content|multi_replace_file_content|
+  sed_file|notebook_edit`). Błąd oceny = `deny` (fail closed). Hook działa dla
+  **każdego** procesu agy, także interaktywnego.
   - **`deny` wygrywa z `--dangerously-skip-permissions`** (zmierzone: `git commit
-    --dry-run` zablokowany w trybie write).
-  - Zawsze odrzuca: git zmieniający historię/stan (commit, push, reset, rebase,
-    merge, cherry-pick, revert, tag, stash, clean, checkout, switch, restore, am,
-    apply, worktree, remote, config, `branch -d/-D/-m/-M`); zmiany zależności
-    (`npm i/install/ci/uninstall/update/publish/link`, `npx -y`, `yarn add/remove`,
-    `pnpm add/remove/install`); rekursywne usuwanie (`rm -r`, `Remove-Item -Recurse`,
-    `rd /s`, `rmdir /s`, `del /s`) — także doklejone po `;`/`&&`/`|` i w `cmd /c "…"`;
-    zapis poza `D:\projects\DTCode\` i `%TEMP%` (własny katalog agy
-    `~/.gemini/antigravity-cli/brain/<rozmowa>/scratch` też odrzuca, a agy przechodzi
-    na inne miejsce).
-  - Resztę zwraca jako `ask`: w trybie write przechodzi (flaga zatwierdza), w trybie
-    read — auto-odmowa z ustawień.
+    --dry-run` zablokowany w trybie write). Odmowa z hooka niesie powód; w dzienniku
+    22 z 25 odmów w trybie write miało kolejne wywołanie tego trybu w ciągu 3 min,
+    więc zwykle nie kończy przebiegu (dziennik nie rozróżnia przebiegów).
+  - **Narzędzia zapisu (oba tryby):** zapis poza `D:\projects\DTCode\` i `%TEMP%` →
+    `deny` (własny katalog agy `~/.gemini/antigravity-cli/brain/<rozmowa>/scratch`
+    też, a agy przechodzi na inne miejsce); w środku → `ask`.
+  - **`run_command` ma dwa tryby.** Wybiera je zmienna `WORKER_RUN_ACCESS`, którą
+    wrapper ustawia tylko swojemu procesowi agy:
+    - **`write` — dokładne zakazy (od 2026-12-20).** Strażnik parsuje polecenie
+      parserem PowerShella i przegląda **wszystkie** węzły drzewa: bloki skryptu,
+      pętle, potoki, podwyrażenia w napisach oraz tekst przekazany dalej (`pwsh
+      -Command`, `iex`, `cmd /c`, `Start-Process`). Pierwsza pasująca kategoria z
+      listy niżej → `deny` z powodem `dtcode-guard (tryb write): <kategoria>:
+      <szczegół> - <co zrobić zamiast>`; wszystko inne → `ask` (flaga zatwierdza).
+      Cel: chronić przed pomyłką modelu, nie przed celowym atakiem.
+    - **Brak zmiennej albo inna wartość** (interaktywny agy, tryb `read`) — lista
+      zakazanych wzorców jak dotąd: git zmieniający historię/stan (commit, push,
+      reset, rebase, merge, cherry-pick, revert, tag, stash, clean, checkout, switch,
+      restore, am, apply, worktree, remote, config, `branch -d/-D/-m/-M`); zmiany
+      zależności (`npm i/install/ci/uninstall/update/publish/link`, `npx -y`,
+      `yarn add/remove`, `pnpm add/remove/install`); rekursywne usuwanie (`rm -r`,
+      `Remove-Item -Recurse`, `rd /s`, `rmdir /s`) — także doklejone po `;`/`&&`/`|`
+      i w `cmd /c "…"`. Resztę zwraca jako `ask` (w trybie read — auto-odmowa z
+      ustawień).
+  - **Kategorie odmowy w trybie write** (tabele na początku skryptu):
+    1. **git zmieniający stan** — wolno tylko `status`, `diff`, `log`, `show`,
+       `blame`, `ls-files`, `rev-parse`, `grep` i `branch` z samymi `--show-current`,
+       `-a`, `-r`, `--list`, `-v`; przed podpoleceniem tylko `-C <ścieżka>`,
+       `--no-pager`, `--no-optional-locks` (`-c`, `--git-dir`, `--work-tree`,
+       `--exec-path` → `deny`); bez `--output`, `--ext-diff`, `--open-files-in-pager`
+       (także skrótów) i `-O`. Argument musi być znany przed uruchomieniem: stały
+       napis albo zmienna przypisana raz stałym napisem (`$r = 'D:\…'; git -C $r
+       status` przechodzi, `git diff $ref` z nieznanym `$ref` → `deny`).
+    2. **instalacja zależności** — `npm i/install/ci/uninstall/update/publish/link`
+       (z aliasami npm) i `npm audit fix`; `npx` i `npm exec` bez `--no-install` przed
+       nazwą pakietu albo z `-y`/`--yes`/`-p`/`--package`; `yarn` (samo i
+       `add/remove/install/…`),
+       `pnpm add/remove/install/…`, `pip install/uninstall` (także `python -m pip`),
+       `ng add/update`, `dotnet add/remove package`, `dotnet package add/remove/update`,
+       `dotnet tool install/update/uninstall/restore`, `dotnet workload …`, `winget`,
+       `choco`. `dotnet build`/`test` mogą przywrócić pakiety zadeklarowane w projekcie
+       — to nie zmienia deklaracji zależności, więc przechodzi.
+       **Ulga dla `npx` z narzędziem zainstalowanym lokalnie:** `npx <narzędzie> …` bez
+       `--no-install` przechodzi, gdy `node_modules\.bin\<narzędzie>.cmd` (albo plik
+       bez rozszerzenia) leży w katalogu roboczym polecenia albo w którymś katalogu
+       nadrzędnym — nie wyżej niż `D:\projects\DTCode\` (a dla katalogu roboczego w
+       `%TEMP%` nie wyżej niż `%TEMP%`). `npx` niczego wtedy nie pobiera, a narzędzie
+       podlega tym samym regułom co po `--no-install` (`npx prettier --write src`,
+       `npx ng build` → `deny` z kategorii 3). `deny` jak dotąd: `npx -y`, `-p`/
+       `--package`, nazwa z `@wersją`, `@zakresem/` albo `/` (pakiet z rejestru,
+       ścieżka), narzędzie nieznalezione w `node_modules\.bin`, nazwa narzędzia w
+       zmiennej, każda opcja przed nazwą narzędzia poza `--no-install` (`--prefix X`,
+       `--prefix=X`, `-w X`, `-wX`, `--pre=X`… — strażnik nie rozpoznaje skrótów npm,
+       a opcja może zmienić projekt, w którym `npx` szuka), `npm exec`/`npm x` (ulga dotyczy tylko `npx`) i katalog
+       roboczy nieznany albo zmieniony w poleceniu inaczej niż pierwszą instrukcją
+       `Set-Location`/`cd`/`Push-Location` ze stałą ścieżką (patrz kategoria 5;
+       `Set-Location D:\…\repo; npx ng test` przechodzi, `Get-Date; Set-Location …;
+       npx ng test` → `deny`). Wywołanie informacyjne `npx`/`yarn` z jedyną flagą
+       `--version`, `-v`, `--help` albo `-h` przechodzi (`ask`), bo niczego nie
+       pobiera ani nie zmienia; każdy dodatkowy argument włącza zwykłe reguły.
+    3. **przepisanie całego repozytorium** — `npm run build|format|lint:fix` (także
+       `yarn`/`pnpm`), `--fix` w `npm`/`yarn`/`pnpm`/`ng lint`, `ng build` (`ng b`,
+       `npm run ng -- build`), `dotnet format` bez `--verify-no-changes`;
+       `prettier --write`/`-w` (także w zbitce `-cw`), `eslint --fix`, `stylelint
+       --fix`, gdy cel to `.`, katalog, wzorzec, nazwa bez rozszerzenia albo brak celu.
+       Jawnie wymienione pliki przechodzą.
+    4. **rekursywne usuwanie** — `Remove-Item` z `-Recurse` (każdy skrót,
+       `-Recurse:$true`, aliasy `rm`/`ri`/`del`/`erase`/`rd`/`rmdir`, `-rf`, `/s`),
+       `rm.exe -r`, `rimraf`, w `cmd /c` `rd`/`rmdir`/`del`/`erase` z `/s`,
+       `[IO.Directory]::Delete(…, $true)`, `.Delete($true)`, `robocopy` z `/MIR`,
+       `/PURGE`, `/MOV` albo `/MOVE`.
+    5. **zapis poza `D:\projects\DTCode\` i `%TEMP%`** — cel `Set-Content`,
+       `Add-Content`, `Clear-Content`, `Out-File`, `New-Item` (z `-Name`),
+       `Copy-Item`/`Move-Item` (cel, a przy przeniesieniu też źródło), `Rename-Item`,
+       `Remove-Item` (także bez `-Recurse`), `Set-Item`, `Clear-Item`, `Tee-Object
+       -FilePath`, `Export-Csv`, `Export-Clixml`, `Expand-Archive`,
+       `Compress-Archive`, `Invoke-WebRequest`/`Invoke-RestMethod -OutFile`,
+       przekierowań `>`/`>>`, `Start-Process -RedirectStandard*`, statycznych
+       `[IO.File]::Write*/Append*/Create*/OpenWrite/Copy/Move/Replace/Delete` i
+       `[IO.Directory]::CreateDirectory/Move/Delete`, `curl -o/--output/--output-dir/
+       -O/-D/-c` (także w zbitce `-sSLo`), `robocopy` (cel i `/LOG:`), a w `cmd /c`
+       przekierowań, `copy`, `move`, `ren`, `mkdir`, `del`; dyski PowerShella spoza
+       systemu plików (`HKCU:`, `alias:`, `function:`) też. Ścieżkę względną strażnik
+       liczy od `Cwd` z argumentów narzędzia, a bez niego od `cwd` z JSON-u hooka;
+       bez katalogu albo gdy polecenie samo go zmienia (`cd`, `Set-Location`,
+       `Push-Location`, `Pop-Location`) → `deny`, **z jednym wyjątkiem**: gdy
+       pierwszą instrukcją polecenia jest `Set-Location`/`cd`/`Push-Location` ze
+       stałą ścieżką bezwzględną w `D:\projects\DTCode\` albo `%TEMP%`, ta ścieżka
+       zastępuje katalog z JSON-u (dla ścieżek względnych zapisu i dla szukania
+       `node_modules\.bin` przez `npx`) — **tylko gdy ten katalog istnieje**: przy
+       nieudanym `Set-Location` PowerShell zgłasza błąd, ale wykonuje dalsze
+       instrukcje w starym katalogu, więc baza zostaje katalogiem z JSON-u. Dozwolony jest co najwyżej jeszcze
+       `Pop-Location` jako ostatnia instrukcja; każda inna zmiana katalogu, ścieżka
+       względna albo w zmiennej, `cd` nie na początku → jak dotąd `deny`. Ścieżkę w zmiennej rozwiązuje, gdy
+       zmienną przypisano **dokładnie raz** stałą na najwyższym poziomie polecenia,
+       przed użyciem (także `Join-Path`, `[IO.Path]::Combine`, `+` i `"$dir\plik"`;
+       `[IO.Path]::Combine` strażnik liczy jak .NET — bezwzględny drugi człon zastępuje
+       pierwszy, a człon ze zmienną daje wynik nieustalony → `deny`, bo zmienna może
+       być ścieżką bezwzględną; `Join-Path` i `[IO.Path]::Join` zawsze sklejają);
+       inaczej, a także dla ścieżki z potoku (`… | Remove-Item`) i splattingu (`@p`)
+       → `deny` z prośbą o ścieżkę dosłowną.
+       **Ulga dla zmiennej nazwy pliku:** ścieżka złożona ze stałego przedrostka
+       katalogu i **zmiennej ostatniej części** (`foreach ($n in $lista) { curl -o
+       "$dir\$n" … }`, `"$dir\$n.png"`, `Join-Path $dir $n`, `New-Item -Path $dir
+       -Name $n`) przechodzi, gdy katalog przedrostka (zmienna przypisana raz stałą,
+       dosłowna ścieżka albo `Join-Path` ze stałych, także względny od katalogu
+       roboczego) leży w `D:\projects\DTCode\` albo `%TEMP%`. Reguła jest wspólna dla
+       wszystkich poleceń zapisu z tej kategorii (cmdlety, `curl`, `robocopy`, `>`,
+       `[IO.File]::…`, `Start-Process -RedirectStandard*`), także w tekście `pwsh
+       -Command`. `deny` jak dotąd: zmienna część w środku ścieżki (`"$dir\$n\plik"`)
+       albo w katalogu (`"$a\$b\plik"`, `"$a\plik"`), katalog przypisany dwa razy albo
+       w pętli, katalog poza DTCode i `%TEMP%`, dysk spoza systemu plików
+       (`"env:\$n"`), sama zmienna jako ścieżka (`-o $n`). Zmienna bez separatora
+       przed nią dokleja się do ostatniego członu przedrostka (`"$dir$n"` sprawdza
+       katalog **nadrzędny** `$dir`).
+       **Zmienna ze ścieżką:** zmienna przypisana **dokładnie raz w dowolnym miejscu**
+       (także w pętli: `foreach ($i in $items) { $out = Join-Path $dir $i[0]; curl -o
+       $out $i[1] }`) do ścieżki ze stałym katalogiem i zmienną nazwą pliku jest
+       znana tylko w miejscach zapisu — tam strażnik sprawdza katalog jak wyżej.
+       Poza nimi (np. `git -C $out`) taka zmienna nie jest stała. `deny`: drugie
+       przypisanie, `+=`, użycie przed przypisaniem, zmienna część w środku
+       ścieżki, katalog poza DTCode i `%TEMP%`.
+    6. **podmiana uruchamianego programu** — przypisanie (`=`, `+=`, wielokrotne, z
+       rzutowaniem, zmienna pętli `foreach`), `Set-Item`/`Set-Content`/`New-Item
+       Env:…`, `[Environment]::SetEnvironmentVariable`, `setx` i `cmd /c set` dla
+       `PATH`, `PATHEXT`, `PSModulePath`, `COMSPEC`, `NODE_OPTIONS`, `NODE_PATH`,
+       `GIT_*`, `PYTHON*`, `npm_config_*` (każda wielkość liter). Odczyt wolno.
+    7. **polecenie ukryte w tekście** — stały tekst dla PowerShella (`pwsh`/
+       `powershell -Command` z każdym skrótem, `iex`, `[scriptblock]::Create`,
+       `$ExecutionContext.InvokeCommand.InvokeScript`, `.AddScript()`) strażnik
+       rozbiera i sprawdza tymi samymi regułami (do 4 poziomów zagnieżdżenia), tekst
+       `cmd /c` — słowo po słowie (segmenty `&&`, `||`, `&`, `|`, przekierowania,
+       `set`, `start`, `call`), a `Start-Process` i `[Diagnostics.Process]::Start` —
+       program i argumenty. `deny`: tekst albo program dynamiczny (`& $cmd`, `iex
+       "git $x"`), `-EncodedCommand`/`-e`, `-CommandWithArgs`/`-cwa`, polecenia ze
+       standardowego wejścia (`pwsh`, `cmd`, `bash` bez pliku i tekstu), `wsl`,
+       `bash -c`/`sh -c`, `npx -c`, aliasy (`Set-Alias`/`sal`, `New-Alias`/`nal`,
+       `Import-Alias`, przypisanie do `${alias:…}` i `${function:…}`).
+    8. **narzędzie harnessu** — `harness.py --instaluj` (także skrót `--inst` i
+       argument w zmiennej), każde wywołanie `worker-run.ps1` (`&`, `pwsh -File`,
+       `Start-Process`), `qas.py folders|push|update|retire` (zapis w QA Sphere robi
+       architekt; `context`, `lint`, `table`, `verify` przechodzą).
+    9. **błąd składni** polecenia, także w tekście `pwsh -c` i `iex`.
+    10. **zmiana bazy danych** — `dotnet ef database update|drop` i `dotnet ef
+        migrations remove` (także `dotnet-ef`, `dotnet tool run dotnet-ef`, opcje przed
+        grupą, dowolna wielkość liter); `migrations add|list|script` przechodzą.
+  - **Przechodzi (`ask`)** wszystko inne, m.in. `python`/`node`/`pwsh -File` z
+    dowolnym skryptem (także doraźnym w `_robocze`), `python -c`, `node -e`, `pwsh
+    -Command` ze stałym tekstem, `curl` do dowolnego hosta, metody .NET i
+    `New-Object` spoza kategorii 5, odczyty plików, `dotnet build|test|run`,
+    `npm test`, `ng test`.
+  - **`run_workflow`** (narzędzie agy: krótki skrypt Pythona w `Script` albo
+    `ScriptPath`, który może uruchamiać agentów i wołać narzędzia przez `call_tool`;
+    `builtin/skills/run-workflow/SKILL.md`) → `ask` w każdym trybie, z wpisem w
+    dzienniku — parytet z `python -c`. Narzędzia wołane z workflow przechodzą przez
+    te same hooki. W trybie odczytu odpowiedź `ask` dla `run_workflow` oddaje decyzję
+    uprawnieniom agy, które tego narzędzia nie dopuszczają, więc kończy się odmową jak
+    przed zmianą.
+  - **Świadome luki** — strażnik chroni przed pomyłką workera, nie przed celowym
+    atakiem:
+    - kod w skryptach (`python plik.py`, `node`, `pwsh -File`, `bash plik.sh`), kod
+      podany wprost (`python -c`, `node -e`) i skrypt `run_workflow` — strażnik nie
+      zagląda do środka; kod testów, lintera i budowania z repo (`npm test`,
+      `dotnet test`, konfiguracja eslint) też może wykonać cokolwiek;
+    - agy przy błędzie, przekroczeniu czasu albo złym JSON-ie hooka **przepuszcza**
+      wywołanie (`builtin/skills/agy-customizations/docs/hooks.md`, „Error
+      Handling”: fail open) — dlatego strażnik sam łapie każdy wyjątek i odpowiada
+      `deny`, a jedno wywołanie trwa ułamek sekundy (limit w `hooks.json`: 10 s);
+    - usuwanie pojedynczego elementu metodą: `.Delete()` bez argumentu i
+      `| % Delete`;
+    - programy zapisujące pliki własnymi opcjami spoza listy (np. `sort /o`,
+      `xcopy`, `tar -x`), obiekty .NET zapisujące pliki (`[IO.StreamWriter]::new(…)`),
+      `sqlcmd` i inne klienty baz danych;
+    - narzędzia agy spoza matchera: `send_command_input` (interaktywne powłoki i tak
+      są odrzucane), `notebook_execution` (parytet z `python -c`),
+      `execute_browser_javascript` (bez dostępu do plików);
+    - `run_workflow` może uruchamiać kolejnych agentów (ich narzędzia przechodzą
+      przez hooki);
+    - zmienna nazwa pliku (`"$dir\$n"`) może zawierać `..\` albo ścieżkę bezwzględną i
+      wyjść poza katalog przedrostka — strażnik sprawdza tylko stały katalog przed
+      nią, wartości zmiennej nie zna (pomyłka modelu, nie atak); dla `Remove-Item`
+      zmienna z `*` oznacza grupę plików w tym katalogu;
+    - flaga podana zmienną w argumentach `npx`, `npm`, `ng`, `dotnet`, `curl`
+      (`$a = '--fix'`) — liczą się tylko stałe;
+    - zmienna środowiska zmieniona w poleceniu i użyta w tekście `pwsh -c` (tekst
+      widzi wartość z procesu agy);
+    - odczyt plików spoza DTCode powłoką.
+  - **Dziennik:** `~/.gemini/config/hooks/dtcode-guard.log`, linia na decyzję:
+    znacznik czasu, `access=` (tryb), `cwd=` (katalog roboczy: `Cwd` z argumentów
+    narzędzia albo `cwd` z JSON-u hooka; `(brak)`, gdy go nie ma), potem polecenie
+    (`CommandLine=`), skrypt workflow (`tool=run_workflow ScriptPath= Script=`) albo
+    ścieżka narzędzia zapisu, decyzja i powód. Zapisywany po wypisaniu decyzji,
+    „best effort” — błąd zapisu nie zmienia decyzji. Powyżej 5 MB przechodzi w
+    `dtcode-guard.log.1` (nadpisując poprzedni) i zaczyna się nowy. Zmienna
+    `DTCODE_GUARD_LOG` zmienia ścieżkę (testy). Znacznik czasu ma końcówkę `Z`, ale
+    jest czasem lokalnym.
+  - **Testy:** `pwsh -NoProfile -File
+    D:\projects\DTCode\Claude_Skills\harness\gemini\konto-a\hooks\dtcode-guard.tests.ps1`
+    → `OK n/n` albo lista błędów i kod `1` (4–7 min). Każdy przypadek uruchamia
+    strażnika jako proces z JSON-em na stdin, z dziennikiem w `%TEMP%`. Dla każdej
+    kategorii są odmowy (także obejścia: skróty, aliasy, `pwsh -c`, `iex`, `cmd /c`,
+    `Start-Process`, potok, pętla) i niegroźni sąsiedzi (`ask`); odmowa musi przyjść
+    z kategorii, którą przypadek sprawdza. `harness.py` instaluje tylko pliki z jawnej
+    listy, więc testów nie instaluje.
 - **Pułapka `hooks.json` na Windows:** komenda hooka idzie przez `cmd /c`, a
   cudzysłowy wokół ścieżki skryptu psują parsowanie — skrypt się nie uruchamia, polski
   komunikat błędu w złej stronie kodowej wywala agy błędem protobuf/UTF-8 i **pada
@@ -140,11 +333,16 @@ Stan sprawdzony 2026-12-20: dowiązania `figma-*`, `frontend-design`,
 `zebrani-design` i `tachoping-design` wskazują istniejące katalogi z `SKILL.md`;
 dowiązania `ustawozerca-design` nie ma w katalogu.
 
-### `AGENTS.md` w Antigravity (sonda 2026-12-20, `agy` 1.5.16, konto A, bez wywołań narzędzi)
+### `AGENTS.md` w Antigravity (sondy 2026-12-20, `agy` 1.5.16, konto A)
 
-- `agy` **sam wczytuje** `AGENTS.md` workspace'u jako regułę użytkownika (`<user_rules>`,
+- **Automatyczne wczytanie** (sonda bez wywołań narzędzi): `agy` **sam wczytuje**
+  `AGENTS.md` workspace'u jako regułę użytkownika (`<user_rules>`,
   blok `<RULE[…\AGENTS.md]>`) i **ucina ją po ok. 24 000 B** (znacznik `<truncated
   19971 bytes>` przy pliku 43 880 B).
+- **Jawny odczyt czyta cały plik** (sonda 2026-12-20, Gemini 4 Neon `low`, konto A):
+  `read_file` oddaje najwyżej 46 080 B na wywołanie i sam podaje `ByteOffset` dalszej
+  części; model doczytał 52 920 B `ZebraniFE/AGENTS.md` w dwóch wywołaniach i
+  zacytował zdania z końca pliku. Ucina się tylko automatyczne wczytanie reguł.
 - Wniosek dla briefów: **brief Gemini nadal każe przeczytać cały `AGENTS.md`
   ścieżką bezwzględną** (albo wkleja potrzebne sekcje), bo automatycznie wczytany
   początek jest ucięty.
@@ -225,9 +423,10 @@ MCP — to mechanizm wrappera, nie pamięć architekta:
   musi żyć w WSL.
 - **Uprawnienia** `~gemini2/.gemini/antigravity-cli/settings.json`:
   `read_file(/mnt/d/projects/DTCode)`, `read_url(*)`, zaufane katalogi repo, bez MCP.
-  Strażnik `~gemini2/.gemini/config/hooks.json` (matcher `.*`) → `dtcode-guard-ro.sh`:
-  lista dozwolonych narzędzi odczytu (`ask`, decydują uprawnienia), każde inne `deny`,
-  błąd parsowania `deny`. Dziennik:
+  Strażnik `~gemini2/.gemini/config/hooks.json` (matcher `.*`) → `dtcode-guard-ro.sh`
+  (osobny skrypt; reguły `dtcode-guard.ps1` z konta A go nie
+  dotyczą): lista dozwolonych narzędzi odczytu (`ask`, decydują uprawnienia), każde
+  inne `deny`, błąd parsowania `deny`. Dziennik:
   `~gemini2/.gemini/config/hooks/dtcode-guard-ro.log`. Źródła plików konfiguracji:
   `~/.claude/kopie/2026-12-02/gemini2/`.
 - **Brak WWW na B (2026-12-16; research: patrz niżej).** Mimo `read_url(*)` w

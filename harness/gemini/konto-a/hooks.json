@@ -2,7 +2,7 @@
   "dtcode-guard": {
     "PreToolUse": [
       {
-        "matcher": "run_command",
+        "matcher": "run_command|run_workflow",
         "hooks": [
           {
             "type": "command",
