@@ -548,6 +548,7 @@ Test-Denied -Category 5 -Cases @(
     @{ Name = 'cmd.exe /c mklink w cudzyslowie'; Command = "cmd.exe /c `"mklink /D $work\j $work\a`""; Reason = 'tworzy tylko architekt' }
     @{ Name = 'fsutil hardlink create w DTCode'; Command = "fsutil hardlink create $work\j $work\a"; Reason = 'tworzy tylko architekt' }
     @{ Name = 'fsutil reparsepoint'; Command = "fsutil reparsepoint delete $work\j"; Reason = 'tworzy tylko architekt' }
+    @{ Name = 'fsutil z podpoleceniem w zmiennej'; Command = "fsutil `$p create $work\j $work\a"; Reason = 'fsutil: podpolecenie w zmiennej' }
     @{ Name = 'FileInfo.CreateAsSymbolicLink'; Command = "(Get-Item $work\j).CreateAsSymbolicLink('$work\a')"; Reason = 'tworzy tylko architekt' }
     # Konstruktory .NET otwieraja plik pierwszym argumentem.
     @{ Name = 'New-Object System.IO.StreamWriter(...)'; Command = "New-Object System.IO.StreamWriter('C:\x.txt')"; Reason = 'C:\x.txt' }
@@ -576,6 +577,8 @@ Test-Denied -Category 5 -Cases @(
     @{ Name = 'tar -xf z aliasem --cd poza DTCode'; Command = 'tar -xf a.tar --cd C:\x'; Reason = 'C:\x' }
     @{ Name = 'tar -xPf: sciezki bezwzgledne z archiwum'; Command = "tar -xPf a.tar -C $work\x"; Reason = 'sciezki bezwzgledne' }
     @{ Name = 'tar --extract --absolute-paths'; Command = "tar --extract --absolute-paths --file=a.tar"; Reason = 'sciezki bezwzgledne' }
+    @{ Name = 'tar -xf --insecure (synonim -P w bsdtar)'; Command = "tar -xf a.tar --insecure -C $work\x"; Reason = 'sciezki bezwzgledne' }
+    @{ Name = 'tar -xf ze skrotem --absolute'; Command = "tar -xf a.tar --absolute -C $work\x"; Reason = 'sciezki bezwzgledne' }
     @{ Name = 'Set-Content ze sciezka Function::'; Command = 'Set-Content -Path Function::prompt -Value x'; Reason = 'Function::' }
     @{ Name = 'expand do katalogu poza DTCode'; Command = "expand $work\a.cab C:\x"; Reason = 'C:\x' }
     @{ Name = 'Expand-Archive -DestinationPath poza DTCode'; Command = "Expand-Archive -Path $work\a.zip -DestinationPath C:\x"; Reason = 'C:\x' }
@@ -852,6 +855,7 @@ Test-Denied -Category 6 -Cases @(
     @{ Name = 'Set-Content Env:'; Command = 'Set-Content Env:NODE_OPTIONS x'; Reason = 'Env:NODE_OPTIONS' }
     @{ Name = 'New-Item Env:'; Command = 'New-Item Env:GIT_DIR -Value x'; Reason = 'Env:GIT_DIR' }
     @{ Name = 'Set-Item ze sciezka Environment::'; Command = 'Set-Item -Path Environment::PATH -Value x'; Reason = 'PATH' }
+    @{ Name = 'Set-Item ze sciezka Environment::\ (ukosnik przed nazwa)'; Command = 'Set-Item -Path Environment::\PATH -Value x'; Reason = 'PATH' }
     @{ Name = 'setx'; Command = 'setx PATH C:\x'; Reason = 'setx PATH' }
     @{ Name = 'setx z nazwa w zmiennej'; Command = 'setx $nazwa C:\x'; Reason = 'setx' }
     @{ Name = 'w cmd /c: set'; Command = 'cmd /c "set NODE_OPTIONS=--require x && node a.js"'; Reason = 'cmd set NODE_OPTIONS' }

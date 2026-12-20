@@ -229,7 +229,7 @@ prefiksowa, więc `command(git diff)` przepuściłaby polecenie doklejone po `;`
        `Set-Location` i `Push-Location` są wyjęte, bo tylko zmieniają katalog.
        **Dowiązania:** `New-Item -ItemType SymbolicLink|Junction|HardLink` (także
        `-Type`, `-It`), `[IO.File]::CreateSymbolicLink` i
-       `[IO.Directory]::CreateSymbolicLink` `.CreateAsSymbolicLink()`, `fsutil hardlink|reparsepoint` oraz `mklink` w `cmd /c` → `deny` bez względu na cel, bo worktree
+       `[IO.Directory]::CreateSymbolicLink` `.CreateAsSymbolicLink()`, `fsutil hardlink|reparsepoint` (podpolecenie `fsutil` w zmiennej też `deny`) oraz `mklink` w `cmd /c` → `deny` bez względu na cel, bo worktree
        usunięte przez junction skasowało już `node_modules` repozytorium; dowiązania
        tworzy tylko architekt.
        **Konstruktory .NET:** pierwszy argument `New-Object System.IO.StreamWriter` i
@@ -238,7 +238,7 @@ prefiksowa, więc `command(git diff)` przepuściłaby polecenie doklejone po `;`
        `deny` jak każda ścieżka w zmiennej.
        **Programy:** `xcopy` (cel to ostatni argument; bez celu katalog roboczy),
        `expand` (ostatni argument), `tar -x` (katalog z `-C`/`--directory`, także skrót `--dir` i alias `--cd`, a bez
-       niego roboczy; z `-P`/`--absolute-paths` zawsze `deny`) i `tar -c` (plik z `-f`/`--file`; `-f -` to stdout); `tar -t`
+       niego roboczy; z `-P`, `--absolute-paths` i jej skrótami oraz `--insecure` zawsze `deny`) i `tar -c` (plik z `-f`/`--file`; `-f -` to stdout); `tar -t`
        niczego nie zapisuje. `Expand-Archive` sprawdza `-DestinationPath`.
     6. **podmiana uruchamianego programu** — przypisanie (`=`, `+=`, wielokrotne, z
        rzutowaniem, zmienna pętli `foreach`), `Set-Item`/`Set-Content`/`New-Item

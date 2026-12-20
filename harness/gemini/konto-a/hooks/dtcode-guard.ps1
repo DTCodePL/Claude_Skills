@@ -698,7 +698,12 @@ function Resolve-WriteLocation {
     $text = $Path.Trim() -replace '^(Microsoft\.PowerShell\.Core\\)?FileSystem::', ''
     # Sciezka z nazwa dostawcy (Registry::, Environment::, Function::...) nie trafia do systemu plikow.
     if ($text -match '^([\w.]+\\)?(?<provider>\w+)::') {
-        if ($Matches.provider -eq 'Environment') { return @{ Kind = 'Environment'; Path = $text.Substring($Matches[0].Length) } }
+        if ($Matches.provider -eq 'Environment') {
+            $name = $text.Substring($Matches[0].Length).TrimStart('\', '/')
+            # Nazwa zmiennej to zwykly identyfikator; cokolwiek innego traktujemy jak nieznany dysk.
+            if ($name -match '[\\/:]') { return @{ Kind = 'OtherDrive'; Path = 'Environment::' } }
+            return @{ Kind = 'Environment'; Path = $name }
+        }
         return @{ Kind = 'OtherDrive'; Path = "$($Matches.provider)::" }
     }
     if ($text -eq 'nul' -or $text -eq '$null') { return @{ Kind = 'Null' } }
@@ -1153,7 +1158,9 @@ function Get-TarDenyReason {
                 if ($null -eq $value) { $index += 1; $value = $Arguments[$index] }
                 if ($isFile) { $hasArchive = $true; $archive = $value } else { $directories.Add($value) }
             }
-            if ($name -cin @('--absolute-paths', '--absolute-names')) { $absolutePaths = $true }
+            # --insecure to w bsdtar (tar.exe Windows) synonim -P.
+            $isAbsolute = $name -ceq '--insecure' -or ($name.Length -ge 5 -and ('--absolute-paths'.StartsWith($name) -or '--absolute-names'.StartsWith($name)))
+            if ($isAbsolute) { $absolutePaths = $true }
             continue
         }
         # Litery opcji: -xzf plik, -C katalog, a tar xf plik (bez myslnika) tylko jako pierwszy argument.
@@ -1466,8 +1473,10 @@ function Get-ProgramDenyReason {
         'expand' { return Get-ExpandDenyReason -Arguments $Arguments -Context $Context }
         'tar' { return Get-TarDenyReason -Arguments $Arguments -Context $Context }
         'fsutil' {
-            $subcommand = @($Arguments | Where-Object { $null -ne $_ })[0]
-            if ($subcommand -and $subcommand.ToLowerInvariant() -in @('hardlink', 'reparsepoint')) { return Format-LinkDenial -What "fsutil $subcommand" }
+            if ($Arguments.Count -eq 0) { return $null }
+            $subcommand = $Arguments[0]
+            if ($null -eq $subcommand) { return Format-Denial 5 'fsutil: podpolecenie w zmiennej - podaj je doslownie' }
+            if ($subcommand.ToLowerInvariant() -in @('hardlink', 'reparsepoint')) { return Format-LinkDenial -What "fsutil $subcommand" }
             return $null
         }
         'cmd' { return Get-CmdDenyReason -Arguments $Arguments -Context $Context }
