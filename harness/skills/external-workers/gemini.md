@@ -175,7 +175,7 @@ prefiksowa, więc `command(git diff)` przepuściłaby polecenie doklejone po `;`
        -FilePath`, `Export-Csv`, `Export-Clixml`, `Expand-Archive`,
        `Compress-Archive`, `Invoke-WebRequest`/`Invoke-RestMethod -OutFile`,
        przekierowań `>`/`>>`, `Start-Process -RedirectStandard*`, statycznych
-       `[IO.File]::Write*/Append*/Create*/OpenWrite/Copy/Move/Replace/Delete` i
+       `[IO.File]::Write*/Append*/Create*/Open/OpenWrite/Copy/Move/Replace/Delete` i
        `[IO.Directory]::CreateDirectory/Move/Delete`, `curl -o/--output/--output-dir/
        -O/-D/-c` (także w zbitce `-sSLo`), `robocopy` (cel i `/LOG:`), a w `cmd /c`
        przekierowań, `copy`, `move`, `ren`, `mkdir`, `del`; dyski PowerShella spoza
@@ -219,6 +219,27 @@ prefiksowa, więc `command(git diff)` przepuściłaby polecenie doklejone po `;`
        Poza nimi (np. `git -C $out`) taka zmienna nie jest stała. `deny`: drugie
        przypisanie, `+=`, użycie przed przypisaniem, zmienna część w środku
        ścieżki, katalog poza DTCode i `%TEMP%`.
+       **Cmdlety spoza tabeli:** cmdlet z czasownikiem `Set`, `New`, `Add`, `Remove`,
+       `Move`, `Copy`, `Rename`, `Out`, `Export`, `Expand`, `Compress`, `Clear` albo
+       `Start-Transcript` ma cele zapisu w parametrach `-Path`, `-LiteralPath`,
+       `-FilePath`, `-Destination`, `-DestinationPath`, `-OutFile`, `-Target` i `-OutputDirectory`
+       (sprawdzane jak każda ścieżka; `Set-ItemProperty -Path HKCU:\…` → `deny`, bo
+       rejestr, także `Microsoft.PowerShell.Core\Registry::…`, leży poza dozwolonymi korzeniami); argumentu pozycyjnego strażnik nie
+       zgaduje, a cmdlet bez parametru ścieżki (`Out-String`, `Set-Variable`) przechodzi.
+       `Set-Location` i `Push-Location` są wyjęte, bo tylko zmieniają katalog.
+       **Dowiązania:** `New-Item -ItemType SymbolicLink|Junction|HardLink` (także
+       `-Type`, `-It`), `[IO.File]::CreateSymbolicLink` i
+       `[IO.Directory]::CreateSymbolicLink` oraz `mklink` w `cmd /c` → `deny` bez względu na cel, bo worktree
+       usunięte przez junction skasowało już `node_modules` repozytorium; dowiązania
+       tworzy tylko architekt.
+       **Konstruktory .NET:** pierwszy argument `New-Object System.IO.StreamWriter` i
+       `IO.FileStream` (nazwa pełna albo skrócona), `[IO.StreamWriter]::new(…)` oraz
+       `[IO.FileStream]::new(…)` to cel zapisu; strumień podany zamiast ścieżki daje
+       `deny` jak każda ścieżka w zmiennej.
+       **Programy:** `xcopy` (cel to ostatni argument; bez celu katalog roboczy),
+       `expand` (ostatni argument), `tar -x` (katalog z `-C`/`--directory`, a bez
+       niego roboczy) i `tar -c` (plik z `-f`/`--file`; `-f -` to stdout); `tar -t`
+       niczego nie zapisuje. `Expand-Archive` sprawdza `-DestinationPath`.
     6. **podmiana uruchamianego programu** — przypisanie (`=`, `+=`, wielokrotne, z
        rzutowaniem, zmienna pętli `foreach`), `Set-Item`/`Set-Content`/`New-Item
        Env:…`, `[Environment]::SetEnvironmentVariable`, `setx` i `cmd /c set` dla
@@ -268,7 +289,7 @@ prefiksowa, więc `command(git diff)` przepuściłaby polecenie doklejone po `;`
     - usuwanie pojedynczego elementu metodą: `.Delete()` bez argumentu i
       `| % Delete`;
     - programy zapisujące pliki własnymi opcjami spoza listy (np. `sort /o`,
-      `xcopy`, `tar -x`), obiekty .NET zapisujące pliki (`[IO.StreamWriter]::new(…)`),
+      `7z x`), obiekty .NET zapisujące pliki inną drogą niż wymienione konstruktory,
       `sqlcmd` i inne klienty baz danych;
     - narzędzia agy spoza matchera: `send_command_input` (interaktywne powłoki i tak
       są odrzucane), `notebook_execution` (parytet z `python -c`),

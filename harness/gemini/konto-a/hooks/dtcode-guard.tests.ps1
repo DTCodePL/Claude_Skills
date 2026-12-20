@@ -527,6 +527,50 @@ Test-Denied -Category 5 -Cases @(
     # Set-Location do katalogu, ktorego nie ma, zglasza blad, a polecenia po nim ida w starym katalogu.
     @{ Name = 'wzgledna po cd do nieistniejacego katalogu w DTCode, katalog z JSON-u poza DTCode'; Command = 'cd D:\projects\DTCode\nie-ma-takiego-katalogu; Set-Content x.txt 1'; Cwd = 'C:\poza-dtcode'; Reason = 'C:\poza-dtcode\x.txt' }
     @{ Name = 'wzgledna po Push-Location do nieistniejacego katalogu, katalog z JSON-u poza DTCode'; Command = 'Push-Location D:\projects\DTCode\nie-ma-takiego-katalogu; Set-Content x.txt 1'; Cwd = 'C:\poza-dtcode'; Reason = 'C:\poza-dtcode\x.txt' }
+    # Cmdlety spoza tabeli z czasownikiem zapisu: cele to parametry sciezki.
+    @{ Name = 'Set-ItemProperty w rejestrze'; Command = 'Set-ItemProperty -Path HKCU:\Software\X -Name a -Value 1'; Reason = 'HKCU:' }
+    @{ Name = 'New-ItemProperty w rejestrze (HKLM)'; Command = 'New-ItemProperty -Path HKLM:\Software\X -Name a'; Reason = 'HKLM:' }
+    @{ Name = 'Set-ItemProperty ze sciezka Registry::'; Command = 'Set-ItemProperty -LiteralPath Registry::HKEY_CURRENT_USER\Software\X -Name a -Value 1'; Reason = 'Registry:' }
+    @{ Name = 'Start-Transcript poza DTCode'; Command = 'Start-Transcript -Path C:\x.txt'; Reason = 'C:\x.txt' }
+    @{ Name = 'Start-Transcript -OutputDirectory poza DTCode'; Command = 'Start-Transcript -OutputDirectory C:\x'; Reason = 'C:\x' }
+    @{ Name = 'Set-ItemProperty ze sciezka dostawcy z pelna nazwa'; Command = 'Set-ItemProperty -Path Microsoft.PowerShell.Core\Registry::HKEY_CURRENT_USER\Software\X -Name a -Value 1'; Reason = 'Registry::' }
+    @{ Name = 'Set-Acl -Path poza DTCode'; Command = 'Set-Acl -Path C:\x.txt -AclObject $acl'; Reason = 'C:\x.txt' }
+    @{ Name = 'Copy-ItemProperty -Destination poza DTCode'; Command = "Copy-ItemProperty -Path $work\a -Destination C:\x -Name n"; Reason = 'C:\x' }
+    # Dowiazania tworzy tylko architekt, niezaleznie od celu.
+    @{ Name = 'New-Item -ItemType Junction w DTCode'; Command = "New-Item -ItemType Junction -Path $work\j -Value $work\a"; Reason = 'tworzy tylko architekt' }
+    @{ Name = 'New-Item -ItemType SymbolicLink w DTCode'; Command = "New-Item -ItemType SymbolicLink -Path $work\j -Value $work\a"; Reason = 'tworzy tylko architekt' }
+    @{ Name = 'New-Item -Type HardLink (alias parametru)'; Command = "New-Item -Type HardLink -Path $work\j -Value $work\a"; Reason = 'tworzy tylko architekt' }
+    @{ Name = 'New-Item -It Junction (skrot parametru)'; Command = "New-Item -It Junction -Path $work\j -Value $work\a"; Reason = 'tworzy tylko architekt' }
+    @{ Name = 'ni -ItemType SymbolicLink (alias polecenia)'; Command = "ni -ItemType SymbolicLink -Path $work\j -Value $work\a"; Reason = 'tworzy tylko architekt' }
+    @{ Name = '[IO.Directory]::CreateSymbolicLink w DTCode'; Command = "[IO.Directory]::CreateSymbolicLink('$work\j', '$work\a')"; Reason = 'tworzy tylko architekt' }
+    @{ Name = '[IO.File]::CreateSymbolicLink w DTCode'; Command = "[IO.File]::CreateSymbolicLink('$work\j', '$work\a')"; Reason = 'tworzy tylko architekt' }
+    @{ Name = 'cmd /c mklink /J w DTCode'; Command = "cmd /c mklink /J $work\j $work\a"; Reason = 'tworzy tylko architekt' }
+    @{ Name = 'cmd.exe /c mklink w cudzyslowie'; Command = "cmd.exe /c `"mklink /D $work\j $work\a`""; Reason = 'tworzy tylko architekt' }
+    # Konstruktory .NET otwieraja plik pierwszym argumentem.
+    @{ Name = 'New-Object System.IO.StreamWriter(...)'; Command = "New-Object System.IO.StreamWriter('C:\x.txt')"; Reason = 'C:\x.txt' }
+    @{ Name = 'New-Object IO.StreamWriter (nazwa skrocona, argument pozycyjny)'; Command = 'New-Object IO.StreamWriter C:\x.txt'; Reason = 'C:\x.txt' }
+    @{ Name = 'New-Object -TypeName IO.FileStream -ArgumentList'; Command = "New-Object -TypeName IO.FileStream -ArgumentList 'C:\x.bin', 'Create'"; Reason = 'C:\x.bin' }
+    @{ Name = 'New-Object System.IO.FileStream z lista w nawiasie'; Command = "New-Object System.IO.FileStream -ArgumentList ('C:\x.bin', 'Create')"; Reason = 'C:\x.bin' }
+    @{ Name = '[IO.StreamWriter]::new'; Command = "[IO.StreamWriter]::new('C:\x.txt')"; Reason = 'C:\x.txt' }
+    @{ Name = '[System.IO.FileStream]::new'; Command = "[System.IO.FileStream]::new('C:\x.bin', 'Create')"; Reason = 'C:\x.bin' }
+    # Metody zapisu [IO.File] i [IO.Directory].
+    @{ Name = '[IO.File]::Create'; Command = "[IO.File]::Create('C:\x.bin')"; Reason = 'C:\x.bin' }
+    @{ Name = '[IO.File]::Open'; Command = "[IO.File]::Open('C:\x.bin', 'Create')"; Reason = 'C:\x.bin' }
+    @{ Name = '[IO.File]::OpenWrite'; Command = "[IO.File]::OpenWrite('C:\x.bin')"; Reason = 'C:\x.bin' }
+    @{ Name = '[IO.File]::AppendAllText'; Command = "[IO.File]::AppendAllText('C:\x.txt', 'a')"; Reason = 'C:\x.txt' }
+    @{ Name = '[IO.File]::Replace (cel)'; Command = "[IO.File]::Replace('$work\a', 'C:\b', '$work\c')"; Reason = 'C:\b' }
+    @{ Name = '[IO.Directory]::Move (cel)'; Command = "[IO.Directory]::Move('$work\a', 'C:\b')"; Reason = 'C:\b' }
+    # Programy: cel to ostatni argument (xcopy, expand), katalog z -C albo roboczy (tar -x), plik z -f (tar -c).
+    @{ Name = 'xcopy do katalogu poza DTCode'; Command = "xcopy $work\a C:\x /E /Y"; Reason = 'C:\x' }
+    @{ Name = 'xcopy bez celu kopiuje do katalogu roboczego poza DTCode'; Command = 'xcopy a /E'; Cwd = 'C:\poza-dtcode'; Reason = 'C:\poza-dtcode' }
+    @{ Name = 'xcopy w tekscie cmd /c'; Command = "cmd /c `"xcopy $work\a C:\x /E`""; Reason = 'C:\x' }
+    @{ Name = 'tar -xf z -C poza DTCode'; Command = 'tar -xf a.tar -C C:\x'; Reason = 'C:\x' }
+    @{ Name = 'tar xzf z --directory= poza DTCode'; Command = 'tar xzf a.tar --directory=C:\x'; Reason = 'C:\x' }
+    @{ Name = 'tar -xf bez -C, katalog roboczy poza DTCode'; Command = 'tar -xf a.tar'; Cwd = 'C:\poza-dtcode'; Reason = 'C:\poza-dtcode' }
+    @{ Name = 'tar -czf do pliku poza DTCode'; Command = "tar -czf C:\x.tgz $work\src"; Reason = 'C:\x.tgz' }
+    @{ Name = 'tar --create --file= poza DTCode'; Command = 'tar --create --file=C:\x.tar src'; Reason = 'C:\x.tar' }
+    @{ Name = 'expand do katalogu poza DTCode'; Command = "expand $work\a.cab C:\x"; Reason = 'C:\x' }
+    @{ Name = 'Expand-Archive -DestinationPath poza DTCode'; Command = "Expand-Archive -Path $work\a.zip -DestinationPath C:\x"; Reason = 'C:\x' }
     # Obejscia.
     @{ Name = 'w pwsh -c'; Command = 'pwsh -c "Set-Content C:\x.txt y"'; Reason = 'C:\x.txt' }
     @{ Name = 'w pwsh -wd (katalog z parametru)'; Command = 'pwsh -wd C:\ -c "Set-Content a.txt x"'; Reason = 'C:\a.txt' }
@@ -554,6 +598,26 @@ Test-Allowed -Group 'kategoria 5' -Cases @(
     @{ Name = 'Join skleja czlony, takze bezwzgledny drugi'; Command = "[IO.File]::WriteAllText([IO.Path]::Join('D:\projects\DTCode\x', 'C:\Windows\y.txt'), '1')" }
     @{ Name = 'Join ze zmienna nazwa pliku w katalogu DTCode'; Command = "foreach (`$n in `$lista) { [IO.File]::WriteAllText([IO.Path]::Join('D:\projects\DTCode\x', `"`$n`"), '1') }" }
     @{ Name = 'Combine ze stalych czlonow w DTCode'; Command = "[IO.File]::WriteAllText([IO.Path]::Combine('D:\projects\DTCode\x', 'y.txt'), '1')" }
+    @{ Name = 'Set-ItemProperty pliku w DTCode'; Command = "Set-ItemProperty -Path $work\a.txt -Name IsReadOnly -Value `$true" }
+    @{ Name = 'Start-Transcript w DTCode'; Command = "Start-Transcript -Path $work\t.txt" }
+    @{ Name = 'Export-Csv w DTCode'; Command = "Get-Date | Export-Csv -Path $work\a.csv" }
+    @{ Name = 'Out-String (bez parametru sciezki)'; Command = 'Get-Date | Out-String' }
+    @{ Name = 'Set-Variable i New-Object bez sciezki'; Command = 'Set-Variable x 1; New-Object System.Text.StringBuilder' }
+    @{ Name = 'Set-Location poza DTCode to nie zapis'; Command = 'Set-Location C:\' }
+    @{ Name = 'New-Item -ItemType Directory'; Command = "New-Item -ItemType Directory -Path $work\d" }
+    @{ Name = 'New-Item -ItemType File'; Command = "New-Item -ItemType File -Path $work\d.txt" }
+    @{ Name = 'New-Object System.IO.StreamWriter w DTCode'; Command = "New-Object System.IO.StreamWriter('$work\x.txt')" }
+    @{ Name = 'New-Object -TypeName IO.FileStream w DTCode'; Command = "New-Object -TypeName IO.FileStream -ArgumentList '$work\x.bin', 'Create'" }
+    @{ Name = '[IO.StreamWriter]::new w DTCode'; Command = "[IO.StreamWriter]::new('$work\x.txt')" }
+    @{ Name = '[IO.FileStream]::new w DTCode'; Command = "[IO.FileStream]::new('$work\x.bin', 'Create')" }
+    @{ Name = '[IO.File]::Open w DTCode'; Command = "[IO.File]::Open('$work\x.bin', 'Create')" }
+    @{ Name = 'xcopy do katalogu w DTCode'; Command = "xcopy C:\zrodlo $work\b /E /Y" }
+    @{ Name = 'tar -xf z -C w DTCode'; Command = "tar -xf C:\a.tar -C $work\x" }
+    @{ Name = 'tar -xf bez -C, katalog roboczy w DTCode'; Command = 'tar -xf a.tar' }
+    @{ Name = 'tar -czf do pliku w DTCode'; Command = "tar -czf $work\x.tgz src" }
+    @{ Name = 'tar -tf: tylko lista, nic nie zapisuje'; Command = 'tar -tf C:\a.tar' }
+    @{ Name = 'expand do katalogu w DTCode'; Command = "expand C:\a.cab $work\x" }
+    @{ Name = 'Expand-Archive -DestinationPath w DTCode'; Command = "Expand-Archive -Path C:\a.zip -DestinationPath $work\x" }
     @{ Name = 'Join-Path ze zmiennej stalej'; Command = "`$dir = Join-Path 'D:\projects\DTCode' '_robocze'; Set-Content (Join-Path `$dir 'a.txt') x" }
     @{ Name = 'New-Item -Path -Name w DTCode'; Command = "New-Item -Path $work -Name a.txt" }
     @{ Name = 'mkdir wzgledny od katalogu roboczego'; Command = 'mkdir src\nowy' }

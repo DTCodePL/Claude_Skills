@@ -168,7 +168,7 @@ $allowedWriteRoots = @('D:\projects\DTCode', $env:TEMP, $env:TMP) |
 $dynamicNameMarker = [string][char]0xE000
 # Programy, ktorych argumenty sa miejscem zapisu (curl -o, cel robocopy): ich
 # argumenty zachowuja znacznik zmiennej nazwy pliku.
-$programsWithOutputPaths = @('curl', 'robocopy')
+$programsWithOutputPaths = @('curl', 'robocopy', 'xcopy', 'tar', 'expand')
 
 # Cmdlety zapisu i parametry z miejscem zapisu (Targets). Parametry wiaze
 # StaticParameterBinder PowerShella - tak samo jak powloka (skroty nazw, aliasy,
@@ -197,11 +197,24 @@ $writeCmdlets = @{
     'invoke-restmethod' = @{ Targets = @('OutFile'); WhenMissing = 'none' }
 }
 
+# Cmdlet spoza tabeli, ktorego czasownik zmienia stan (Set-ItemProperty,
+# Start-Transcript...), zapisuje tam, gdzie wskazuja jego parametry sciezki.
+# Argumentu pozycyjnego nie zgadujemy. Set-Location i Push-Location tylko
+# zmieniaja katalog, wiec ich tu nie ma.
+$writeVerbs = @('set', 'new', 'add', 'remove', 'move', 'copy', 'rename', 'out', 'export', 'expand', 'compress', 'clear')
+$writeVerbRule = @{ Targets = @('Path', 'LiteralPath', 'FilePath', 'Destination', 'DestinationPath', 'OutFile', 'Target', 'OutputDirectory'); WhenMissing = 'none' }
+# New-Item -ItemType z tych wartosci tworzy dowiazanie (SymLink to skrot providera).
+$linkItemTypes = @('SymbolicLink', 'SymLink', 'Junction', 'HardLink')
+# Typy .NET, ktorych konstruktor otwiera plik do zapisu pierwszym argumentem.
+$writingConstructorTypes = @('IO.StreamWriter', 'IO.FileStream')
+
 # Metody statyczne, ktore zapisuja: wzorzec nazwy -> numery argumentow ze
 # sciezka. Write* i Append* to cale rodziny (takze wersje *Async).
 $staticWriteMethods = @{
-    'System.IO.File'      = [ordered]@{ 'Write*' = @(0); 'Append*' = @(0); 'Create*' = @(0); 'OpenWrite' = @(0); 'Delete' = @(0); 'Copy' = @(1); 'Move' = @(0, 1); 'Replace' = @(0, 1, 2) }
-    'System.IO.Directory' = [ordered]@{ 'CreateDirectory' = @(0); 'Delete' = @(0); 'Move' = @(0, 1) }
+    'System.IO.File'         = [ordered]@{ 'Write*' = @(0); 'Append*' = @(0); 'Create*' = @(0); 'Open' = @(0); 'OpenWrite' = @(0); 'Delete' = @(0); 'Copy' = @(1); 'Move' = @(0, 1); 'Replace' = @(0, 1, 2) }
+    'System.IO.Directory'    = [ordered]@{ 'CreateDirectory' = @(0); 'Delete' = @(0); 'Move' = @(0, 1) }
+    'System.IO.StreamWriter' = [ordered]@{ 'new' = @(0) }
+    'System.IO.FileStream'   = [ordered]@{ 'new' = @(0) }
 }
 
 # curl: opcje, ktore zapisuja plik. Krotkie opcje laczy w zbitki (-sSLo plik);
@@ -683,6 +696,8 @@ function Test-PathAllowedForWrite {
 function Resolve-WriteLocation {
     param([string]$Path, [string]$BaseDirectory)
     $text = $Path.Trim() -replace '^(Microsoft\.PowerShell\.Core\\)?FileSystem::', ''
+    # Dostawca rejestru z pelna nazwa (Microsoft.PowerShell.Core\Registry::...) to tez rejestr.
+    if ($text -match '^(Microsoft\.PowerShell\.Core\\)?Registry::') { return @{ Kind = 'OtherDrive'; Path = 'Registry::' } }
     if ($text -eq 'nul' -or $text -eq '$null') { return @{ Kind = 'Null' } }
     if ($text -match '^(?<drive>[A-Za-z][A-Za-z0-9_]+):(?<rest>.*)$') {
         switch ($Matches.drive.ToLowerInvariant()) {
@@ -1091,6 +1106,77 @@ function Get-RobocopyDenyReason {
     return Get-WritePathDenyReason -Path $paths[1] -Context $Context -What 'robocopy (cel)'
 }
 
+# --- 5. xcopy zrodlo [cel] [/opcje] ---
+
+function Get-XcopyDenyReason {
+    param([object[]]$Arguments, [hashtable]$Context)
+    $paths = @($Arguments | Where-Object { $null -eq $_ -or -not $_.StartsWith('/') })
+    if ($paths.Count -eq 0) { return $null }
+    # Bez celu xcopy kopiuje do katalogu roboczego.
+    $target = if ($paths.Count -ge 2) { $paths[-1] } else { '.' }
+    return Get-WritePathDenyReason -Path $target -Context $Context -What 'xcopy (cel)'
+}
+
+# --- 5. expand [-r] zrodlo cel (wypakowuje pliki .cab) ---
+
+function Get-ExpandDenyReason {
+    param([object[]]$Arguments, [hashtable]$Context)
+    $paths = @($Arguments | Where-Object { $null -eq $_ -or -not ($_.StartsWith('-') -or $_.StartsWith('/')) })
+    if ($paths.Count -lt 2) { return $null }
+    return Get-WritePathDenyReason -Path $paths[-1] -Context $Context -What 'expand (cel)'
+}
+
+# --- 5. tar: -x zapisuje w katalogu z -C (bez niego w roboczym), -c w pliku z -f ---
+
+function Get-TarDenyReason {
+    param([object[]]$Arguments, [hashtable]$Context)
+    $extracts = $false
+    $creates = $false
+    $hasArchive = $false
+    $archive = $null
+    $directories = [System.Collections.Generic.List[object]]::new()
+    for ($index = 0; $index -lt $Arguments.Count; $index++) {
+        $argument = $Arguments[$index]
+        if ($null -eq $argument) { continue }
+        if ($argument.StartsWith('--')) {
+            $name, $value = $argument.Split('=', 2)
+            if ($name -cin @('--extract', '--get')) { $extracts = $true }
+            if ($name -ceq '--create') { $creates = $true }
+            if ($name -cin @('--file', '--directory')) {
+                if ($null -eq $value) { $index += 1; $value = $Arguments[$index] }
+                if ($name -ceq '--file') { $hasArchive = $true; $archive = $value } else { $directories.Add($value) }
+            }
+            continue
+        }
+        # Litery opcji: -xzf plik, -C katalog, a tar xf plik (bez myslnika) tylko jako pierwszy argument.
+        $isOldStyle = $index -eq 0 -and $argument -cmatch '^[A-Za-z]+$'
+        if (-not $argument.StartsWith('-') -and -not $isOldStyle) { continue }
+        $letters = $argument.TrimStart('-')
+        for ($position = 0; $position -lt $letters.Length; $position++) {
+            $letter = $letters[$position]
+            if ($letter -ceq 'x') { $extracts = $true }
+            if ($letter -ceq 'c') { $creates = $true }
+            if ($letter -cnotin @('f', 'C')) { continue }
+            $value = $letters.Substring($position + 1)
+            if (-not $value) { $index += 1; $value = $Arguments[$index] }
+            if ($letter -ceq 'f') { $hasArchive = $true; $archive = $value } else { $directories.Add($value) }
+            break
+        }
+    }
+    if ($extracts) {
+        $targets = if ($directories.Count -gt 0) { $directories } else { @('.') }
+        foreach ($target in $targets) {
+            $reason = Get-WritePathDenyReason -Path $target -Context $Context -What 'tar -x (katalog)'
+            if ($reason) { return $reason }
+        }
+    }
+    # "-f -" to standardowe wyjscie, nie plik.
+    if ($creates -and $hasArchive -and $archive -ne '-') {
+        return Get-WritePathDenyReason -Path $archive -Context $Context -What 'tar -c (plik)'
+    }
+    return $null
+}
+
 # --- 7. Powloki: pwsh, powershell, cmd, bash, sh ---
 
 function Find-PowerShellParameter {
@@ -1218,6 +1304,7 @@ function Get-CmdCommandDenyReason {
     $switches = @($arguments | Where-Object { $null -ne $_ -and $_.StartsWith('/') })
     $paths = @($arguments | Where-Object { $null -eq $_ -or -not $_.StartsWith('/') })
     switch ($builtin) {
+        'mklink' { return Format-LinkDenial 'cmd mklink' }
         { $_ -in $cmdDeleteCommands } {
             foreach ($switch in $switches) {
                 if ($switch.Split('/') -contains 's') { return Format-Denial 4 "cmd $builtin ${switch}: usuwa cale drzewo katalogow" }
@@ -1364,6 +1451,9 @@ function Get-ProgramDenyReason {
         'pip' { return Get-PipDenyReason -Program 'pip' -Arguments $Arguments }
         'curl' { return Get-CurlDenyReason -Arguments $Arguments -Context $Context }
         'robocopy' { return Get-RobocopyDenyReason -Arguments $Arguments -Context $Context }
+        'xcopy' { return Get-XcopyDenyReason -Arguments $Arguments -Context $Context }
+        'expand' { return Get-ExpandDenyReason -Arguments $Arguments -Context $Context }
+        'tar' { return Get-TarDenyReason -Arguments $Arguments -Context $Context }
         'cmd' { return Get-CmdDenyReason -Arguments $Arguments -Context $Context }
         # rm.exe z Git for Windows (rm.exe, pelna sciezka albo w tekscie cmd /c);
         # samo rm w PowerShellu to alias Remove-Item.
@@ -1422,6 +1512,44 @@ function Get-ProgramArguments {
     return , $arguments.ToArray()
 }
 
+# Dowiazania (symboliczne, junction, hardlink) tworzy tylko architekt: usuniecie
+# worktree z junction skasowalo juz node_modules repozytorium.
+function Format-LinkDenial {
+    param([string]$What)
+    return "$($categoryNames[5]): $What - dowiazanie symboliczne, junction albo hardlink tworzy tylko architekt"
+}
+
+function Test-WriteVerbCmdlet {
+    param([string]$Name)
+    if ($Name -eq 'start-transcript') { return $true }
+    if ($Name -in $locationCmdlets -or -not $Name.Contains('-')) { return $false }
+    return $Name.Split('-')[0] -in $writeVerbs
+}
+
+# New-Object z typem, ktorego konstruktor zapisuje plik: cel to pierwszy argument.
+function Get-NewObjectDenyReason {
+    param([CommandAst]$CommandAst, [hashtable]$Context)
+    $bound = [StaticParameterBinder]::BindCommand($CommandAst, $true).BoundParameters
+    if (-not $bound.ContainsKey('TypeName') -or -not $bound.ContainsKey('ArgumentList')) { return $null }
+    $typeName = Get-StaticValue -Expression $bound['TypeName'].Value -Context $Context
+    if ($null -eq $typeName) { return $null }
+    $shortName = $typeName -replace '^System\.', ''
+    if ($shortName -notin $writingConstructorTypes) { return $null }
+    $path = Get-StaticPathValue -Expression (Get-FirstArgumentExpression -Expression $bound['ArgumentList'].Value) -Context $Context
+    return Get-WritePathDenyReason -Path $path -Context $Context -What "New-Object $typeName"
+}
+
+# Pierwszy element listy argumentow: (a, b), a, b albo pojedyncze wyrazenie.
+function Get-FirstArgumentExpression {
+    param([Ast]$Expression)
+    $current = $Expression
+    while ($current -is [ParenExpressionAst] -and $current.Pipeline.PipelineElements.Count -eq 1 -and $current.Pipeline.PipelineElements[0] -is [CommandExpressionAst]) {
+        $current = $current.Pipeline.PipelineElements[0].Expression
+    }
+    if ($current -is [ArrayLiteralAst]) { return $current.Elements[0] }
+    return $current
+}
+
 # Cmdlet zapisu: -Recurse dla Remove-Item (kategoria 4), potem miejsca zapisu
 # (kategoria 5, a dysk Env: - kategoria 6).
 function Get-WriteCmdletDenyReason {
@@ -1443,7 +1571,12 @@ function Get-WriteCmdletDenyReason {
         }
     }
 
-    $rule = $writeCmdlets[$Name]
+    if ($Name -eq 'new-item' -and $bound.ContainsKey('ItemType')) {
+        $itemType = Get-StaticValue -Expression $bound['ItemType'].Value -Context $Context
+        if ($itemType -in $linkItemTypes) { return Format-LinkDenial -What "$label -ItemType $itemType" }
+    }
+
+    $rule = if ($writeCmdlets.ContainsKey($Name)) { $writeCmdlets[$Name] } else { $writeVerbRule }
     $checks = [System.Collections.Generic.List[object]]::new()
     $isTargetBound = $false
     foreach ($parameter in $rule.Targets) {
@@ -1538,7 +1671,8 @@ function Get-CommandDenyReason {
     if ($name -eq 'invoke-expression') { return Get-InvokeExpressionDenyReason -CommandAst $CommandAst -Context $Context }
     if ($name -eq 'start-process') { return Get-StartProcessDenyReason -CommandAst $CommandAst -Context $Context }
     if ($name -in $aliasDefiningCmdlets) { return Format-Denial 7 "${rawName}: alias ukrywa, jaki program zostanie uruchomiony - wywolaj program jego nazwa" }
-    if ($writeCmdlets.ContainsKey($name)) { return Get-WriteCmdletDenyReason -CommandAst $CommandAst -Name $name -Context $Context }
+    if ($name -eq 'new-object') { return Get-NewObjectDenyReason -CommandAst $CommandAst -Context $Context }
+    if ($writeCmdlets.ContainsKey($name) -or (Test-WriteVerbCmdlet -Name $name)) { return Get-WriteCmdletDenyReason -CommandAst $CommandAst -Name $name -Context $Context }
     $arguments = Get-ProgramArguments -CommandAst $CommandAst -Context $Context -KeepDynamicNames:($name -in $programsWithOutputPaths)
     return Get-ProgramDenyReason -Name $name -Arguments $arguments -Context $Context
 }
@@ -1576,6 +1710,7 @@ function Get-StaticMethodDenyReason {
             (Get-StaticValue -Expression $arguments[1] -Context $Context) -ne 'False') {
             return Format-Denial 4 "[$typeName]::Delete(..., `$true): usuwa cale drzewo katalogow"
         }
+        if ($method -eq 'CreateSymbolicLink') { return Format-LinkDenial -What "[$typeName]::$method()" }
         foreach ($pattern in $writeMethods.Keys) {
             if ($method -notlike $pattern) { continue }
             foreach ($position in $writeMethods[$pattern]) {
