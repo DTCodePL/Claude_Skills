@@ -4,8 +4,8 @@ Czytasz ten plik po potwierdzeniu właściciela, razem z sekcją «Faza 6» z `f
 
 Wykonaj w tej kolejności:
 
-1. **Commit i push** na `main` — numer PBI w branchu i w commicie
-   (CLAUDE.md · Git Workflow). Dokumentację produktową commitujesz
+1. **Commit i push** na `main`. Umieść numer work itemu ADO (PBI albo Bug)
+   w nazwie gałęzi i w komunikacie commita. Dokumentację produktową commitujesz
    i pushujesz w tym samym kroku w repo `Dokumentacja` — nigdy „później”;
    `git add` tylko pliki dokumentacji z dziennika i z Fazy 4c (w tym repo
    też bywa cudza praca w toku). Przed commitem dziennik rozbieżności ma
@@ -73,7 +73,7 @@ Wykonaj w tej kolejności:
      przypadki. Dla Buga:
      przypadek regresji z krokami odtworzenia z planu, opisujący poprawne
      zachowanie, oraz werdykty dla przypadków, których dotyczy łatka.
-     Haseł nie wpisujesz do briefów ani przypadków.
+     Hasła kont demo PRE z plików seed (np. `*.demo@zebrani.pl`) wolno wpisywać w przypadkach QA Sphere, briefach i raportach — decyzja właściciela 2026-12-20: to tylko środowisko demo, UX ponad bezpieczeństwo. Hasła innych kont, tokeny i klucze — nigdy.
      Uzupełnienie projektu: `fazy-projektu.md`, sekcja «Faza 6».
    - **Podgląd przypadków to osobna brama** (Krok 5 skilla), której
      potwierdzenie z Fazy 5 nie obejmuje: tabela z `qas.py table` w
@@ -115,15 +115,17 @@ Wykonaj w tej kolejności:
      kodzie bez poprawki;
    - **Po łatce:** zielony, test bez zmian; wynik całego pakietu
      (`npm test` / `dotnet test` — liczby);
-   - **Commit:** hash i gałąź z `(Bug #<numer>)`.
+   - **Commit:** hash, nazwa gałęzi i komunikat z `(Bug #<numer>)`.
 
    Bez tego komentarza nie przechodzisz do pkt 5 — tester ma wiedzieć, co
    dokładnie chroni tę naprawę i gdzie to znaleźć, bez czytania diffu. Jeśli
    zaszedł wyjątek przeglądarkowy z Fazy 3, komentarz mówi to wprost
-   i zamiast testu podaje: kroki odtworzenia, nazwę i skrót SHA-256
-   scenariusza albo asercje workera MCP, wartości BEFORE (FAIL) i AFTER
-   (PASS), zrzuty BEFORE/AFTER, kto dowodził, a kto łatał, wynik całego
-   pakietu (`npm test` / `dotnet test` — liczby) oraz hash commita.
+   i zamiast testu podaje kroki odtworzenia oraz dowód BEFORE i AFTER
+   zgodny z Fazą 3. Dla błędu interaktywnego podaj nazwę scenariusza,
+   SHA-256, statusy i spisane wartości `actual` z BEFORE (`FAIL`) oraz
+   AFTER (`PASS`). Dla błędu wizualnego podaj asercje i wartości stylu.
+   Dołącz zrzuty BEFORE/AFTER, wskaż autora dowodu i autora łatki oraz podaj
+   wynik całego pakietu (`npm test` / `dotnet test` — liczby) i hash commita.
 
 5. **Komentarz dostępności wersji — obowiązkowy, do SAMEGO PBI albo Buga,
    po autoryzowanym commicie/pushu, PRZED zmianą stanu na `Ready for tests`.**
@@ -194,12 +196,13 @@ Wykonaj w tej kolejności:
    deklaracja sukcesu nie jest dowodem, dopiero zwrócony stan pola jest.
 9. **Komunikat końcowy** zaczyna się od `**[Krok N/N]** Domknięcie —
    zrobione · zostało: 0`; plik kroków ma wszystkie kroki `zrobione`.
-   Przed jego wysłaniem usuń katalogi robocze zadania
-   (`Remove-Item -Recurse -Force D:\projects\DTCode\_robocze\<numer>-*`,
-   sekcja „Pliki pracy” w `rdzen.md`) — wyniki są w repo, ADO, QA Sphere
-   i rejestrze
-   routingu. Zostawiasz tylko katalog niedokończonego zestawu QA Sphere
-   (Krok 7 skilla) i podajesz jego ścieżkę w komunikacie.
+   Jeśli zestaw QA Sphere jest niedokończony (Krok 7 skilla), oznacz jego
+   katalog plikiem `.zachowaj` przed sprzątaniem i podaj ścieżkę w komunikacie.
+   Przed wysłaniem komunikatu architekt usuwa wyłącznie katalogi `_robocze`
+   wymienione w `~/.claude/worker-status/tasks/<numer>-robocze.md`
+   (sekcja „Pliki pracy” w `rdzen.md`). Używa zapisanych pełnych ścieżek,
+   bez wzorców, i pomija katalogi z plikiem `.zachowaj`. Po sprzątaniu usuwa
+   sam plik ewidencji.
    Zawiera wynik pkt 3: projekt i folder QA Sphere, wynik przeglądu
    (zostaje / zaktualizowane / `[Removed]`) i liczbę nowych przypadków z `seq`
    i linkami — albo powód pominięcia — oraz listę adresów przypadków

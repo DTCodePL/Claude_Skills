@@ -1,0 +1,167 @@
+{
+  "generated": "GENERATED FILE — DO NOT EDIT BY HAND. Any manual change is silently overwritten on the next run. Regenerate in the ZebraniFE repository with: npm run ds:tokens",
+  "rationale": "Why a value is what it is: the rationale lives in the code comments of `ZebraniFE/scripts/design-system/mirror-tokens.ts` (`FIGMA_TOKEN_MAP`) and in the rule sections of this package's `readme.md` and `SKILL.md` — it is deliberately not duplicated here.",
+  "lastSynced": "2026-12-20",
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "entries": [
+    {
+      "figma": "Semantic/surfaces/chrome",
+      "kod": "content.chromeBackground",
+      "light": "Zebrani/Cream/300",
+      "dark": "Zebrani/Ink/950"
+    },
+    {
+      "figma": "Semantic/surfaces/band",
+      "kod": null,
+      "light": "Zebrani/Cream/200",
+      "dark": "Zebrani/Ink/950"
+    },
+    {
+      "figma": "Semantic/surfaces/content",
+      "kod": "content.background",
+      "light": "Zebrani/Cream/100",
+      "dark": "Zebrani/Ink/900"
+    },
+    {
+      "figma": "Semantic/surfaces/raised",
+      "kod": "content.raisedBackground",
+      "light": "Zebrani/Cream/50",
+      "dark": "Zebrani/Ink/800"
+    },
+    {
+      "figma": "Semantic/surfaces/border",
+      "kod": "content.borderColor",
+      "light": "Zebrani/Cream/400",
+      "dark": "Zebrani/Ink/600"
+    },
+    {
+      "figma": "Semantic/surfaces/primary",
+      "kod": "primary.color",
+      "light": "Zebrani/Wasabi/400",
+      "dark": "Zebrani/Wasabi/300"
+    },
+    {
+      "figma": "Semantic/surfaces/mask",
+      "kod": "mask.background",
+      "light": "Zebrani/Ink/950 @ 45%",
+      "dark": "Zebrani/Ink/950 @ 72%"
+    },
+    {
+      "figma": "Semantic/text/default-text",
+      "kod": "text.color",
+      "light": "Zebrani/Ink/900",
+      "dark": "Zebrani/Cream/50"
+    },
+    {
+      "figma": "Semantic/text/secondary-text",
+      "kod": "text.mutedColor",
+      "light": "Zebrani/Ink/600",
+      "dark": "Zebrani/Ink/300"
+    },
+    {
+      "figma": "Semantic/text/primary-text",
+      "kod": "zebrani.readablePrimaryColor",
+      "light": "Zebrani/Wasabi/800",
+      "dark": "Zebrani/Wasabi/300"
+    },
+    {
+      "figma": "Semantic/text/accent",
+      "kod": "zebrani.accentTextColor",
+      "light": "Zebrani/Jade/600",
+      "dark": "Zebrani/Jade/300"
+    },
+    {
+      "figma": "Semantic/text/success-text",
+      "kod": "zebrani.successTextColor",
+      "light": "Zebrani/Green/800",
+      "dark": "Zebrani/Green/300"
+    },
+    {
+      "figma": "Semantic/text/info-text",
+      "kod": "zebrani.infoTextColor",
+      "light": "Zebrani/Sky/800",
+      "dark": "Zebrani/Sky/300"
+    },
+    {
+      "figma": "Semantic/text/warning-text",
+      "kod": "zebrani.warnTextColor",
+      "light": "Zebrani/Orange/800",
+      "dark": "Zebrani/Orange/300"
+    },
+    {
+      "figma": "Semantic/text/help-text",
+      "kod": "zebrani.helpTextColor",
+      "light": "Zebrani/Indigo/800",
+      "dark": "Zebrani/Indigo/300"
+    },
+    {
+      "figma": "Semantic/text/danger-text",
+      "kod": "zebrani.dangerTextColor",
+      "light": "Zebrani/Red/800",
+      "dark": "Zebrani/Red/300"
+    },
+    {
+      "figma": "Semantic/text/on-filled",
+      "kod": "primary.contrastColor",
+      "light": "Zebrani/Ink/950",
+      "dark": "Zebrani/Ink/950"
+    },
+    {
+      "figma": "Semantic/forms/background",
+      "kod": "formField.background",
+      "light": "Zebrani/Cream/50",
+      "dark": "Zebrani/Ink/900"
+    },
+    {
+      "figma": "Semantic/forms/border",
+      "kod": "formField.borderColor",
+      "light": "Zebrani/Cream/600",
+      "dark": "Zebrani/Ink/400"
+    },
+    {
+      "figma": "Semantic/forms/hover-border",
+      "kod": "formField.hoverBorderColor",
+      "light": "Zebrani/Jade/500",
+      "dark": "Zebrani/Jade/300"
+    },
+    {
+      "figma": "Semantic/forms/focus-border",
+      "kod": "formField.focusBorderColor",
+      "light": "Zebrani/Jade/500",
+      "dark": "Zebrani/Jade/300"
+    },
+    {
+      "figma": "Semantic/controls/switch-track",
+      "kod": "zebrani.switchTrackColor",
+      "light": "Zebrani/Cream/600",
+      "dark": "Zebrani/Ink/300"
+    },
+    {
+      "figma": "Semantic/controls/switch-handle",
+      "kod": "zebrani.switchHandleColor",
+      "light": "Zebrani/Cream/50",
+      "dark": "Zebrani/Ink/900"
+    },
+    {
+      "figma": "Semantic/utility/danger-background",
+      "kod": "zebrani.dangerFillColor",
+      "light": "Zebrani/Red/700",
+      "dark": "Zebrani/Red/400"
+    },
+    {
+      "figma": "Semantic/utility/warning-background",
+      "kod": "zebrani.warnFillColor",
+      "light": "Zebrani/Orange/700",
+      "dark": "Zebrani/Orange/400"
+    },
+    {
+      "figma": "Semantic/utility/success-background",
+      "kod": "zebrani.successFillColor",
+      "light": "Zebrani/Green/700",
+      "dark": "Zebrani/Green/400"
+    }
+  ]
+}

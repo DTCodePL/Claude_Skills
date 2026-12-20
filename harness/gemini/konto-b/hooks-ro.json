@@ -1,0 +1,16 @@
+{
+  "dtcode-guard-ro": {
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/gemini2/.gemini/config/hooks/dtcode-guard-ro.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

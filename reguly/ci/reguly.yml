@@ -1,0 +1,84 @@
+name: Reguły projektu
+
+# Tytuł runa na liście Actions, np. "Reguły ✅ main — ddziuraDTCODE".
+run-name: Reguły ✅ ${{ github.ref_name }} — ${{ github.actor }}
+
+# Szablon: skopiuj do `.github/workflows/reguly.yml` repozytorium, które ma `AGENTS.projekt.md`.
+# `AGENTS.md` jest tam generowany (python narzedzia/reguly/reguly.py --generuj) ze wspólnych bloków
+# z publicznego repozytorium DTCodePL/Claude_Skills (katalog reguly/). Workflow bierze SHA źródła
+# z nagłówka `AGENTS.md`, pobiera Claude_Skills dokładnie w tej wersji i sprawdza, że plik jest zgodny ze
+# źródłem. Skryptu generatora nie ma w repozytorium projektu — dlatego checkout Claude_Skills.
+# Plik jest identyczny we wszystkich repozytoriach.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'AGENTS.md'
+      - 'AGENTS.projekt.md'
+      - '.reguly/**'
+      - '.github/workflows/reguly.yml'
+  pull_request:
+    paths:
+      - 'AGENTS.md'
+      - 'AGENTS.projekt.md'
+      - '.reguly/**'
+      - '.github/workflows/reguly.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: reguly-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: AGENTS.md zgodny ze źródłem reguł
+    # Maszyna jak w ci.yml: zmienna repozytorium CI_RUNNER (`local` = runner na komputerze, inaczej GitHub);
+    # pull request spoza tego repozytorium (fork) zawsze idzie na maszynę GitHuba.
+    runs-on: ${{ vars.CI_RUNNER == 'local' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","local"]') || 'ubuntu-latest' }}
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      # SHA źródła stoi w pierwszej linii `AGENTS.md` (`…Claude_Skills@<sha> (reguly/)…`). Czytamy go
+      # samym sedem, bo generatora w tym repozytorium jeszcze nie ma. `<sha>+zmiany` znaczy, że plik
+      # wygenerowano ze źródła z niezatwierdzonymi zmianami — takiego pliku nie przyjmujemy.
+      - name: SHA źródła z nagłówka AGENTS.md
+        id: zrodlo
+        # Skrypt używa sed, grep i case, więc bash na każdym runnerze (maszyna local bywa Windowsem).
+        shell: bash
+        run: |
+          sha=$(head -n 1 AGENTS.md | sed -n 's/.*Claude_Skills@\([^ ]*\) .*/\1/p')
+          case "${sha}" in
+            *+zmiany)
+              echo "::error::Nagłówek AGENTS.md ma SHA ${sha}: plik wygenerowano ze źródła z niezatwierdzonymi zmianami. Wypchnij DTCodePL/Claude_Skills i wygeneruj AGENTS.md ponownie."
+              exit 1
+              ;;
+          esac
+          if ! echo "${sha}" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "::error::Pierwsza linia AGENTS.md nie ma nagłówka generatora z SHA źródła. Wygeneruj plik: python <Claude_Skills>/narzedzia/reguly/reguly.py --generuj --repo ."
+            exit 1
+          fi
+          echo "SHA źródła: ${sha}"
+          echo "sha=${sha}" >> "$GITHUB_OUTPUT"
+
+      # Repozytorium Claude_Skills jest publiczne, więc nie potrzeba własnego tokenu. Akcja wymaga jednak
+      # pola `token`, a jego domyślna wartość to tylko odczytowy token tego workflow (permissions: contents: read);
+      # `persist-credentials: false` nie zostawia go w pobranym katalogu.
+      - name: Checkout wspólnych reguł (Claude_Skills w SHA z nagłówka)
+        uses: actions/checkout@v5
+        with:
+          repository: DTCodePL/Claude_Skills
+          ref: ${{ steps.zrodlo.outputs.sha }}
+          path: claude-skills
+          persist-credentials: false
+
+      - name: AGENTS.md zgodny ze źródłem
+        shell: bash
+        env:
+          SHA: ${{ steps.zrodlo.outputs.sha }}
+        run: python3 claude-skills/narzedzia/reguly/reguly.py --check --repo . --zrodlo claude-skills/reguly --sha "${SHA}"

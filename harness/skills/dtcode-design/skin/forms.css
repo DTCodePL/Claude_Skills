@@ -1,0 +1,182 @@
+/* DTCode — forms & inputs. PrimeNG-shaped classes, DTCode skin.
+   Buttons are pills w/ blue gradient; inputs 12px radius; visible focus on both themes. */
+
+/* ── Field wrapper (label above, help/error below) ─────────────────── */
+.dt-field { display: flex; flex-direction: column; gap: var(--dt-space-2); }
+.dt-field-label { font: var(--dt-weight-semibold) var(--dt-label-size)/var(--dt-label-lh) var(--dt-font-ui); color: var(--dt-text-primary); display: inline-flex; align-items: center; gap: 4px; }
+.dt-field-label .dt-required { color: var(--dt-error); }
+.dt-field-help { font: var(--dt-weight-medium) var(--dt-caption-size)/var(--dt-caption-lh) var(--dt-font-ui); color: var(--dt-text-muted); }
+.dt-field-error { display: inline-flex; align-items: center; gap: 6px; font: var(--dt-weight-medium) var(--dt-caption-size)/var(--dt-caption-lh) var(--dt-font-ui); color: var(--dt-error); }
+
+/* ── Button ────────────────────────────────────────────────────────── */
+.dt-btn { --dt-btn-h: 42px; --dt-btn-px: 20px; --dt-btn-fs: var(--dt-button-size); font-family: var(--dt-font-ui); font-weight: var(--dt-weight-semibold); font-size: var(--dt-btn-fs); line-height: 1; display: inline-flex; align-items: center; justify-content: center; gap: var(--dt-gap-inline); min-height: var(--dt-btn-h); padding: 0 var(--dt-btn-px); border: 1px solid transparent; border-radius: var(--dt-radius-button); cursor: pointer; white-space: nowrap; user-select: none; text-decoration: none; transition: background var(--dt-duration-fast) var(--dt-ease-standard), border-color var(--dt-duration-fast) var(--dt-ease-standard), color var(--dt-duration-fast) var(--dt-ease-standard), box-shadow var(--dt-duration-fast) var(--dt-ease-standard), transform var(--dt-duration-fast) var(--dt-ease-standard); }
+.dt-btn:focus-visible { outline: none; box-shadow: var(--dt-focus-halo); }
+.dt-btn:active { transform: translateY(0.5px); }
+.dt-btn[disabled], .dt-btn.dt-disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; box-shadow: none; }
+.dt-btn-sm { --dt-btn-h: 34px; --dt-btn-px: 14px; --dt-btn-fs: var(--dt-body-s-size); }
+.dt-btn-lg { --dt-btn-h: 50px; --dt-btn-px: 26px; --dt-btn-fs: var(--dt-body-size); }
+.dt-btn-block { display: flex; width: 100%; }
+.dt-btn-icon-only { padding: 0; width: var(--dt-btn-h); }
+.dt-btn .dt-icon { font-size: 1.1em; }
+
+/* filled (default). Primary uses the brand blue gradient. */
+.dt-btn-primary { background: linear-gradient(180deg, var(--dt-blue-500), var(--dt-blue-600)); color: #fff; box-shadow: var(--dt-shadow-sm); }
+.dt-btn-primary:hover { background: linear-gradient(180deg, var(--dt-blue-400), var(--dt-blue-500)); box-shadow: var(--dt-shadow-sm), 0 0 0 4px rgba(35,167,255,0.14); }
+.dt-btn-primary:active { background: linear-gradient(180deg, var(--dt-blue-600), var(--dt-blue-700)); }
+.dt-btn-secondary { background: var(--dt-secondary); color: var(--dt-secondary-contrast); border-color: var(--dt-border-default); }
+.dt-btn-secondary:hover { background: var(--dt-secondary-hover); }
+.dt-btn-success { background: var(--dt-success-600); color: #fff; }
+.dt-btn-success:hover { background: var(--dt-success-500); }
+.dt-btn-info { background: var(--dt-info-600); color: #fff; }
+.dt-btn-info:hover { background: var(--dt-info-500); }
+.dt-btn-warning { background: var(--dt-warning-500); color: #3a2708; }
+.dt-btn-warning:hover { background: var(--dt-warning-400); }
+.dt-btn-danger { background: var(--dt-error-600); color: #fff; }
+.dt-btn-danger:hover { background: var(--dt-error-500); }
+.dt-btn-help { background: #7c3aed; color: #fff; }
+.dt-btn-help:hover { background: #8b5cf6; }
+.dt-btn-contrast { background: var(--dt-text-primary); color: var(--dt-bg-base); }
+
+/* outlined */
+.dt-btn-outlined { background: transparent; }
+.dt-btn-outlined.dt-btn-primary { color: var(--dt-primary); border-color: color-mix(in srgb, var(--dt-primary) 45%, transparent); box-shadow: none; }
+.dt-btn-outlined.dt-btn-primary:hover { background: var(--dt-primary-soft); border-color: var(--dt-primary); }
+.dt-btn-outlined.dt-btn-secondary { color: var(--dt-text-secondary); background: transparent; border-color: var(--dt-border-strong); }
+.dt-btn-outlined.dt-btn-secondary:hover { background: var(--dt-surface-hover); }
+.dt-btn-outlined.dt-btn-success { color: var(--dt-success); border-color: var(--dt-success-border); }
+.dt-btn-outlined.dt-btn-success:hover { background: var(--dt-success-surface); }
+.dt-btn-outlined.dt-btn-danger { color: var(--dt-error); border-color: var(--dt-error-border); }
+.dt-btn-outlined.dt-btn-danger:hover { background: var(--dt-error-surface); }
+
+/* text */
+.dt-btn-text { background: transparent; box-shadow: none; }
+.dt-btn-text.dt-btn-primary { color: var(--dt-primary); }
+.dt-btn-text.dt-btn-primary:hover { background: var(--dt-primary-soft); }
+.dt-btn-text.dt-btn-secondary { color: var(--dt-text-secondary); }
+.dt-btn-text.dt-btn-secondary:hover { background: var(--dt-surface-hover); }
+.dt-btn-text.dt-btn-danger { color: var(--dt-error); }
+.dt-btn-text.dt-btn-danger:hover { background: var(--dt-error-surface); }
+
+/* link */
+.dt-btn-link { background: transparent; color: var(--dt-primary); border-radius: var(--dt-radius-sm); min-height: auto; padding: 2px 4px; box-shadow: none; }
+.dt-btn-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* loading spinner */
+.dt-btn-spinner { width: 1em; height: 1em; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: dt-spin 0.6s linear infinite; }
+@keyframes dt-spin { to { transform: rotate(360deg); } }
+
+/* ── Text input / textarea ─────────────────────────────────────────── */
+.dt-input, .dt-textarea { font-family: var(--dt-font-ui); font-size: var(--dt-body-size); line-height: 1.4; color: var(--dt-text-primary); background: var(--dt-surface); border: 1px solid var(--dt-border-default); border-radius: var(--dt-radius-input); padding: 10px 14px; width: 100%; transition: border-color var(--dt-duration-fast) var(--dt-ease-standard), box-shadow var(--dt-duration-fast) var(--dt-ease-standard), background var(--dt-duration-fast) var(--dt-ease-standard); }
+.dt-input::placeholder, .dt-textarea::placeholder { color: var(--dt-text-muted); }
+.dt-input:hover, .dt-textarea:hover { border-color: var(--dt-border-strong); }
+.dt-input:focus, .dt-textarea:focus { outline: none; border-color: var(--dt-primary); box-shadow: var(--dt-focus-halo); }
+.dt-input:disabled, .dt-textarea:disabled { background: var(--dt-surface-sunken); color: var(--dt-text-muted); cursor: not-allowed; }
+.dt-input-sm { padding: 7px 12px; font-size: var(--dt-body-s-size); border-radius: var(--dt-radius-md); }
+.dt-input-lg { padding: 13px 16px; font-size: var(--dt-body-l-size); }
+.dt-input.dt-invalid, .dt-textarea.dt-invalid { border-color: var(--dt-error); }
+.dt-input.dt-invalid:focus, .dt-textarea.dt-invalid:focus { box-shadow: 0 0 0 2px var(--dt-error), 0 0 0 6px rgba(239,68,68,0.18); }
+.dt-textarea { min-height: 96px; resize: vertical; line-height: var(--dt-body-lh); }
+
+/* input with leading/trailing icon */
+.dt-input-icon { position: relative; display: flex; align-items: center; }
+.dt-input-icon > .dt-icon { position: absolute; color: var(--dt-text-muted); pointer-events: none; }
+.dt-input-icon-left > .dt-icon { left: 14px; } .dt-input-icon-left > .dt-input { padding-left: 40px; }
+.dt-input-icon-right > .dt-icon { right: 14px; } .dt-input-icon-right > .dt-input { padding-right: 40px; }
+
+/* ── Input group (addons) ──────────────────────────────────────────── */
+.dt-input-group { display: flex; align-items: stretch; width: 100%; }
+.dt-input-group > .dt-input { border-radius: 0; }
+.dt-input-group > :first-child { border-top-left-radius: var(--dt-radius-input); border-bottom-left-radius: var(--dt-radius-input); }
+.dt-input-group > :last-child { border-top-right-radius: var(--dt-radius-input); border-bottom-right-radius: var(--dt-radius-input); }
+.dt-input-group > * + * { margin-left: -1px; }
+.dt-input-group:focus-within > .dt-input { border-color: var(--dt-primary); z-index: 1; }
+.dt-input-addon { display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; background: var(--dt-surface-sunken); border: 1px solid var(--dt-border-default); color: var(--dt-text-secondary); font-size: var(--dt-body-s-size); white-space: nowrap; }
+
+/* ── Checkbox / Radio ──────────────────────────────────────────────── */
+.dt-choice { display: inline-flex; align-items: center; gap: var(--dt-space-2); cursor: pointer; font-size: var(--dt-body-size); color: var(--dt-text-primary); user-select: none; }
+.dt-choice-box { --sz: 20px; width: var(--sz); height: var(--sz); flex: 0 0 var(--sz); display: inline-flex; align-items: center; justify-content: center; background: var(--dt-surface); border: 1.5px solid var(--dt-border-strong); color: #fff; transition: all var(--dt-duration-fast) var(--dt-ease-standard); }
+.dt-checkbox-box { border-radius: 6px; }
+.dt-radio-box { border-radius: 50%; }
+.dt-choice:hover .dt-choice-box { border-color: var(--dt-primary); }
+.dt-choice-box.dt-checked { background: var(--dt-primary); border-color: var(--dt-primary); }
+.dt-radio-box.dt-checked { background: var(--dt-surface); border-width: 6px; }
+.dt-choice-input:focus-visible + .dt-choice-box { box-shadow: var(--dt-focus-halo); }
+.dt-choice-mark { font-size: 13px; opacity: 0; transition: opacity var(--dt-duration-fast); }
+.dt-choice-box.dt-checked .dt-choice-mark { opacity: 1; }
+.dt-choice.dt-disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Toggle switch ─────────────────────────────────────────────────── */
+.dt-switch { position: relative; display: inline-flex; align-items: center; width: 44px; height: 26px; border-radius: 999px; background: var(--dt-border-strong); cursor: pointer; transition: background var(--dt-duration-standard) var(--dt-ease-standard); flex: 0 0 auto; }
+.dt-switch.dt-on { background: var(--dt-primary); }
+.dt-switch-thumb { position: absolute; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: var(--dt-shadow-sm); transition: transform var(--dt-duration-standard) var(--dt-ease-emphasized); }
+.dt-switch.dt-on .dt-switch-thumb { transform: translateX(18px); }
+.dt-switch:focus-visible { outline: none; box-shadow: var(--dt-focus-halo); }
+.dt-switch.dt-disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Toggle button / SelectButton ──────────────────────────────────── */
+.dt-togglebtn-group { display: inline-flex; background: var(--dt-surface-sunken); border: 1px solid var(--dt-border-default); border-radius: var(--dt-radius-md); padding: 3px; gap: 3px; }
+.dt-togglebtn { border: none; background: transparent; color: var(--dt-text-secondary); font: var(--dt-weight-semibold) var(--dt-body-s-size)/1 var(--dt-font-ui); padding: 8px 14px; border-radius: 7px; cursor: pointer; transition: all var(--dt-duration-fast) var(--dt-ease-standard); }
+.dt-togglebtn:hover { color: var(--dt-text-primary); }
+.dt-togglebtn.dt-on { background: var(--dt-surface); color: var(--dt-primary); box-shadow: var(--dt-shadow-xs); }
+.dt-dark .dt-togglebtn.dt-on { background: var(--dt-navy-700); }
+
+/* ── Slider ────────────────────────────────────────────────────────── */
+.dt-slider { position: relative; height: 6px; border-radius: 999px; background: var(--dt-border-default); width: 100%; cursor: pointer; }
+.dt-slider-range { position: absolute; height: 100%; border-radius: 999px; background: var(--dt-primary); }
+.dt-slider-handle { position: absolute; top: 50%; width: 20px; height: 20px; border-radius: 50%; background: var(--dt-surface); border: 3px solid var(--dt-primary); transform: translate(-50%, -50%); box-shadow: var(--dt-shadow-sm); transition: box-shadow var(--dt-duration-fast); }
+.dt-slider-handle:hover, .dt-slider-handle.dt-active { box-shadow: var(--dt-focus-halo); }
+
+/* ── Rating ────────────────────────────────────────────────────────── */
+.dt-rating { display: inline-flex; gap: 4px; color: var(--dt-border-strong); font-size: 20px; }
+.dt-rating .dt-icon { cursor: pointer; transition: color var(--dt-duration-fast), transform var(--dt-duration-fast); }
+.dt-rating .dt-on { color: var(--dt-warning-400); }
+.dt-rating .dt-icon:hover { transform: scale(1.12); }
+
+/* ── Chips ─────────────────────────────────────────────────────────── */
+.dt-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 44px; padding: 6px 10px; background: var(--dt-surface); border: 1px solid var(--dt-border-default); border-radius: var(--dt-radius-input); }
+.dt-chips:focus-within { border-color: var(--dt-primary); box-shadow: var(--dt-focus-halo); }
+.dt-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 12px; background: var(--dt-primary-soft); color: var(--dt-primary); border-radius: 999px; font-size: var(--dt-body-s-size); font-weight: var(--dt-weight-medium); }
+.dt-chip-x { display: inline-flex; width: 18px; height: 18px; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer; font-size: 11px; background: color-mix(in srgb, var(--dt-primary) 20%, transparent); }
+.dt-chip-x:hover { background: var(--dt-primary); color: #fff; }
+.dt-chips-input { flex: 1; min-width: 60px; border: none; outline: none; background: transparent; font-family: var(--dt-font-ui); font-size: var(--dt-body-size); color: var(--dt-text-primary); }
+
+/* ── Select / dropdown trigger ─────────────────────────────────────── */
+.dt-select { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; padding: 0 14px; background: var(--dt-surface); border: 1px solid var(--dt-border-default); border-radius: var(--dt-radius-input); color: var(--dt-text-primary); font-family: var(--dt-font-ui); font-size: var(--dt-body-size); cursor: pointer; transition: border-color var(--dt-duration-fast), box-shadow var(--dt-duration-fast); }
+.dt-select:hover { border-color: var(--dt-border-strong); }
+.dt-select.dt-open, .dt-select:focus-visible { outline: none; border-color: var(--dt-primary); box-shadow: var(--dt-focus-halo); }
+.dt-select-placeholder { color: var(--dt-text-muted); }
+.dt-select-caret { color: var(--dt-text-muted); transition: transform var(--dt-duration-fast); }
+.dt-select.dt-open .dt-select-caret { transform: rotate(180deg); }
+.dt-select.dt-invalid { border-color: var(--dt-error); }
+
+/* overlay panel of options (Select/MultiSelect/AutoComplete/Listbox) */
+.dt-listbox { background: var(--dt-surface); border: 1px solid var(--dt-border-default); border-radius: var(--dt-radius-lg); box-shadow: var(--dt-shadow-lg); padding: 6px; overflow: auto; }
+.dt-option { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: var(--dt-radius-sm); font-size: var(--dt-body-size); color: var(--dt-text-primary); cursor: pointer; }
+.dt-option:hover { background: var(--dt-surface-hover); }
+.dt-option.dt-selected { background: var(--dt-primary-soft); color: var(--dt-primary); font-weight: var(--dt-weight-medium); }
+.dt-option.dt-disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ── FileUpload ────────────────────────────────────────────────────── */
+.dt-fileupload { border: 1.5px dashed var(--dt-border-strong); border-radius: var(--dt-radius-panel); background: var(--dt-surface-sunken); padding: var(--dt-space-8); text-align: center; color: var(--dt-text-secondary); transition: border-color var(--dt-duration-fast), background var(--dt-duration-fast); }
+.dt-fileupload.dt-drag, .dt-fileupload:hover { border-color: var(--dt-primary); background: var(--dt-primary-soft); }
+.dt-fileupload-icon { font-size: 32px; color: var(--dt-primary); }
+
+/* ── Calendar / DatePicker ─────────────────────────────────────────── */
+.dt-calendar { width: 280px; background: var(--dt-surface); border: 1px solid var(--dt-border-default); border-radius: var(--dt-radius-lg); box-shadow: var(--dt-shadow-lg); padding: 14px; }
+.dt-cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font: var(--dt-weight-bold) var(--dt-body-size)/1 var(--dt-font-display); color: var(--dt-text-primary); }
+.dt-cal-nav { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: none; background: transparent; border-radius: var(--dt-radius-sm); color: var(--dt-text-secondary); cursor: pointer; }
+.dt-cal-nav:hover { background: var(--dt-surface-hover); color: var(--dt-primary); }
+.dt-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.dt-cal-dow { text-align: center; font: var(--dt-weight-semibold) var(--dt-caption-size)/28px var(--dt-font-ui); color: var(--dt-text-muted); }
+.dt-cal-day { height: 34px; border: none; background: transparent; border-radius: var(--dt-radius-sm); font: var(--dt-weight-medium) var(--dt-body-s-size)/1 var(--dt-font-ui); color: var(--dt-text-primary); cursor: pointer; transition: background var(--dt-duration-fast); }
+.dt-cal-day:hover { background: var(--dt-surface-hover); }
+.dt-cal-day.dt-today { box-shadow: inset 0 0 0 1px var(--dt-border-strong); }
+.dt-cal-day.dt-selected { background: var(--dt-primary); color: #fff; }
+
+/* ── ColorPicker ───────────────────────────────────────────────────── */
+.dt-colorpicker-trigger { width: 40px; height: 40px; padding: 4px; border: 1px solid var(--dt-border-default); border-radius: var(--dt-radius-md); background: var(--dt-surface); cursor: pointer; }
+.dt-colorpicker-trigger > span { display: block; width: 100%; height: 100%; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08); }
+.dt-color-panel { position: absolute; top: calc(100% + 6px); left: 0; z-index: 40; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 12px; width: 200px; background: var(--dt-surface); border: 1px solid var(--dt-border-default); border-radius: var(--dt-radius-lg); box-shadow: var(--dt-shadow-lg); }
+.dt-swatch { width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.1); cursor: pointer; transition: transform var(--dt-duration-fast); }
+.dt-swatch:hover { transform: scale(1.1); }
+.dt-swatch.dt-selected { box-shadow: 0 0 0 2px var(--dt-surface), 0 0 0 4px var(--dt-primary); }

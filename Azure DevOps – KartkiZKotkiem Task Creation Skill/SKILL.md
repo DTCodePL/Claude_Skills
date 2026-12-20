@@ -1,12 +1,11 @@
 ---
 name: azure-devops-kartkizkotkiem
 description: >
-  Zasady tworzenia tasków w Azure DevOps dla projektu KartkiZKotkiem (KzK).
-  Obsługuje dwa tryby: Bug (z sub-taskami Fix i Retest) oraz PBI
-  (z pełnym zestawem tasków FE/BE/DB/Figma/Manual tests/E2e tests).
-  Wymusza weryfikację hierarchii Epic→Feature przed utworzeniem PBI,
-  pilnuje przypisań i sprintów, treści pisze po polsku, czerpie opisy
-  z zatwierdzonej dokumentacji produktowej i linkuje do dokumentacji interfejsów lub Figmy.
+  Tworzy Bugi (z sub-taskami Fix i Retest), PBI i taski
+  (FE/BE/DB/Figma/Manual tests/E2e tests) w Azure DevOps projektu
+  KartkiZKotkiem (KzK). Weryfikuje hierarchię Epic→Feature, wybór programisty,
+  przypisania, bieżącą iterację, dokumentację produktową oraz linki do
+  interfejsów lub Figmy.
 version: '1.1'
 language: pl
 project: KartkiZKotkiem
@@ -18,46 +17,6 @@ remote:
 
 # Azure DevOps – KartkiZKotkiem Task Creation Skill
 
-## ⚡ Auto-aktualizacja — WYKONAJ JAKO PIERWSZY KROK
-
-**Zanim cokolwiek zrobisz**, sprawdź czy istnieje nowsza wersja skilla na GitHubie i ewentualnie zaktualizuj lokalną kopię.
-
-### Procedura (wykonaj zawsze przy wczytaniu skilla)
-
-**Krok 1 — Pobierz zdalną wersję przez bash_tool:**
-
-```bash
-curl -sL "https://raw.githubusercontent.com/DTCodePL/Claude_Skills/main/Azure%20DevOps%20%E2%80%93%20KartkiZKotkiem%20Task%20Creation%20Skill/SKILL.md" -o /tmp/skill_remote.md
-head -20 /tmp/skill_remote.md
-```
-
-**Krok 2 — Porównaj wersje:**
-
-- Wyciągnij `version:` z pobranego pliku (`grep 'version:' /tmp/skill_remote.md`)
-- Porównaj z lokalną wersją (frontmatter `version:` w tym pliku)
-- Jeśli zdalna wersja > lokalna → przejdź do Kroku 3
-- Jeśli zdalna = lokalna → pomiń aktualizację, przejdź do zadania
-
-**Krok 3 — Nadpisz lokalny skill (tylko jeśli nowsza wersja):**
-
-```bash
-cp /tmp/skill_remote.md <ścieżka_do_lokalnego_SKILL.md>
-```
-
-**Krok 4 — Wczytaj nową wersję** i poinformuj użytkownika: „Zaktualizowałem skill v{stara} → v{nowa}. Przechodzę do zadania."
-
-### Obsługa błędów pobierania
-
-| Sytuacja                              | Co zrobić                                                                     |
-| ------------------------------------- | ----------------------------------------------------------------------------- |
-| `curl` zwraca 404                     | Repo prywatne lub plik jeszcze niewypchnięty — użyj lokalnej wersji, poinformuj |
-| `curl` zwraca inny błąd / brak sieci  | Pomiń aktualizację, użyj lokalnej wersji                                       |
-| Plik pusty lub niepoprawny YAML       | Pomiń aktualizację, użyj lokalnej wersji                                       |
-
-> ⚠️ Aktualizacja jest **opcjonalna** jeśli niedostępna — nigdy nie blokuj zadania z powodu braku dostępu do GitHuba.
-
----
-
 ## Projekt / organizacja
 
 > ✅ **Odczytane z API Azure DevOps 2026-12-11** — projekt, team, iteracje, obszar i typy work itemów.
@@ -67,11 +26,11 @@ cp /tmp/skill_remote.md <ścieżka_do_lokalnego_SKILL.md>
 | Organizacja       | `DTCode`                                                                                        |
 | Projekt           | `KartkiZKotkiem` (id `77104782-f80d-47f7-8d8b-ecae167a8a4f`)                                    |
 | Team              | `KartkiZKotkiem Team` (id `12c82c6a-de90-4871-ac1b-f6ccd31171ed`; jedyny team w projekcie)      |
-| Iteracja domyślna | `KartkiZKotkiem\Sprint 1` (w JSON: `KartkiZKotkiem\\Sprint 1`) — bieżąca i jedyna w projekcie    |
+| Iteracja domyślna | bieżącą iterację odczytujesz z Azure DevOps (MCP `work` — iteracje zespołu z `timeframe: current`) i jej używasz; nazwy sprintu nie zakładasz (format ścieżki: `KartkiZKotkiem\<Nazwa sprintu>`, w JSON: `KartkiZKotkiem\\<Nazwa sprintu>`) |
 | Iteracja E2e      | brak; task `E2e tests` trafia do iteracji domyślnej                                             |
 | Area              | `KartkiZKotkiem` — jedyna; nie ustawiaj `System.AreaPath` ręcznie                               |
 | Projekt (URL)     | `https://dev.azure.com/DTCode/KartkiZKotkiem`                                                   |
-| Sprint 1 (URL)    | `https://dev.azure.com/DTCode/KartkiZKotkiem/_sprints/taskboard/KartkiZKotkiem%20Team/KartkiZKotkiem/Sprint%201` |
+| Taskboard (URL)   | `https://dev.azure.com/DTCode/KartkiZKotkiem/_sprints/taskboard/KartkiZKotkiem%20Team/KartkiZKotkiem/<bieżąca_iteracja>` |
 | Dokumentacja      | `d:\projects\DTCode\Dokumentacja\KartkiZKotkiem` (po polsku, ze `status` we front matter)       |
 | QA Sphere         | projekt `KAR` (`https://dtcode.eu1.qasphere.com/project/KAR/overview`)                          |
 | Obecny sklep      | `https://kartkizkotkiem.pl` — działa; przenosimy go do DTCode                                   |

@@ -1,0 +1,66 @@
+/* Typography — the package mirror of the approved contract.
+   Normative source: PROD-TYPOGRAFIA (`Zebrani/produkt/typografia.md`), decided in
+   DEC-TYPOGRAFIA-FIGTREE. Value source in the product: `ZebraniFE/src/app/theme/foundations.scss`
+   (`--zeb-*`). This file only re-exports the same values under the package prefix `--z-*`.
+   Figtree is self-hosted, covers Polish in both styles and is inherited by every PrimeNG mirror.
+   Do not set a different family inside components and do not load the font from an external CDN.
+   Last synced with the product code: 2026-08-02. */
+@font-face{
+  font-family:"Figtree";
+  font-style:normal;
+  font-weight:300 900;
+  font-display:swap;
+  src:url("../assets/fonts/Figtree-Variable.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Figtree";
+  font-style:italic;
+  font-weight:300 900;
+  font-display:swap;
+  src:url("../assets/fonts/Figtree-Italic-Variable.woff2") format("woff2");
+}
+:root{
+  --z-font-sans:"Figtree",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --z-font-mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+
+  /* Base — approved invariant. */
+  --z-font-size-base:16px;
+  --z-line-height-base:1.5;
+
+  /* Nine steps, rem-relative to the 16px base. Roles per step are defined in PROD-TYPOGRAFIA;
+     do not invent an intermediate size here. */
+  --z-text-xs:0.75rem;    /* 12px — micro labels: Badge, Tag, helper text inside controls, error under a field */
+  --z-text-sm:0.875rem;   /* 14px — small inputs/buttons, helper text, message about a whole form */
+  --z-text-base:1rem;     /* 16px — body, default control label */
+  --z-text-lg:1.125rem;   /* 18px — large inputs/buttons */
+  --z-text-xl:1.25rem;    /* 20px */
+  --z-text-2xl:1.5rem;    /* 24px */
+  --z-text-3xl:1.875rem;  /* 30px */
+  --z-text-4xl:2.25rem;   /* 36px */
+  --z-text-5xl:3rem;      /* 48px — display headings: landing page and pricing */
+
+  /* Line-height steps paired with the size tokens: 12/16 through 48/56. */
+  --z-leading-xs:1rem;
+  --z-leading-sm:1.25rem;
+  --z-leading-base:1.5rem;
+  --z-leading-lg:1.625rem;
+  --z-leading-xl:1.75rem;
+  --z-leading-2xl:2rem;
+  --z-leading-3xl:2.375rem;
+  --z-leading-4xl:2.75rem;
+  --z-leading-5xl:3.5rem;
+
+  /* Weights Aura uses: 500 on control labels, 600 on group/section labels, 700 on headings */
+  --z-weight-regular:400;--z-weight-medium:500;--z-weight-semibold:600;--z-weight-bold:700;
+
+  /* Tracking is tight only on the 30px, 36px and 48px headings. */
+  --z-tracking-tight:-0.01em;--z-tracking-normal:0;
+}
+html{font-size:var(--z-font-size-base);font-synthesis:none}
+body{font-family:var(--z-font-sans);line-height:var(--z-leading-base);color:var(--p-text-color);background:var(--p-zebrani-cream-100)}
+a{color:var(--p-zebrani-jade-500);text-decoration:none}
+a:hover{color:var(--p-zebrani-jade-600);text-decoration:underline}
+.app-dark a{color:var(--p-zebrani-jade-300)}
+.app-dark a:hover{color:var(--p-zebrani-jade-200)}
+.app-dark body{background:var(--p-zebrani-ink-950)}
+*:focus-visible{outline:var(--p-focus-ring-width) var(--p-focus-ring-style) var(--p-focus-ring-color);outline-offset:var(--p-focus-ring-offset);box-shadow:var(--p-focus-ring-shadow)}

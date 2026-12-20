@@ -1,0 +1,20 @@
+/* DTCode — motion. Restrained; communicates state & hierarchy, never decoration.
+   Always honor prefers-reduced-motion. */
+:root {
+  --dt-duration-fast: 140ms; /* @kind other */
+  --dt-duration-standard: 200ms; /* @kind other */
+  --dt-duration-emphasized: 300ms; /* @kind other */
+
+  --dt-ease-standard: cubic-bezier(0.2, 0, 0, 1);    /* @kind other */
+  --dt-ease-emphasized: cubic-bezier(0.3, 0, 0, 1);  /* @kind other */
+  --dt-ease-out: cubic-bezier(0.16, 1, 0.3, 1);      /* @kind other */
+  --dt-ease-in: cubic-bezier(0.4, 0, 1, 1);          /* @kind other */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dt-duration-fast: 0ms; /* @kind other */
+    --dt-duration-standard: 0ms; /* @kind other */
+    --dt-duration-emphasized: 0ms; /* @kind other */
+  }
+}

@@ -1,0 +1,96 @@
+/* DTCode — primitive color ramps.
+   Brand values extracted from DTCode Digital Brand Guidelines v2.0 + logo assets.
+   Navy + Blue are the UI system; Beaver + Cream belong to the mascot / illustration. */
+:root {
+  /* Brand blue — electric, high-energy. Anchors 400/500/600 are from the guide. */
+  --dt-blue-50: #eaf3ff;
+  --dt-blue-100: #cfe5ff;
+  --dt-blue-200: #a3d0ff;
+  --dt-blue-300: #63b6ff;
+  --dt-blue-400: #23a7ff;  /* glow / focus */
+  --dt-blue-500: #0289f8;  /* CTA / hover */
+  --dt-blue-600: #006ae9;  /* primary */
+  --dt-blue-700: #0056c7;
+  --dt-blue-800: #06429b;
+  --dt-blue-900: #0a3172;
+  --dt-blue-950: #07204a;
+
+  /* Navy — dark backgrounds, surfaces & panels. */
+  --dt-navy-400: #2c4e78;
+  --dt-navy-500: #1f3e63;
+  --dt-navy-600: #163050;
+  --dt-navy-700: #10233f;
+  --dt-navy-800: #0b1b33;  /* panels */
+  --dt-navy-900: #061126;  /* surface */
+  --dt-navy-950: #01091a;  /* page bg (dark) */
+
+  /* Slate — cool neutral grays for text, borders, muted UI. */
+  --dt-slate-50: #f5f7fb;
+  --dt-slate-100: #e8edf4;
+  --dt-slate-200: #d8e4f5;  /* light border */
+  --dt-slate-300: #b8c6d9;
+  --dt-slate-400: #8e929e;  /* muted */
+  --dt-slate-500: #5e6a7a;
+  --dt-slate-600: #384558;  /* secondary text */
+  --dt-slate-700: #29323f;
+  --dt-slate-800: #1a2230;
+  --dt-slate-900: #0f1621;
+
+  /* Paper — light page background. */
+  --dt-paper: #f8faff;
+
+  /* Beaver + Cream — mascot & illustrative accents only. Never core UI. */
+  --dt-cream-100: #fdeccf;
+  --dt-cream-300: #f9ce96;  /* highlight */
+  --dt-beaver-300: #c6844a;
+  --dt-beaver-500: #8f4918;
+  --dt-beaver-700: #612e10;
+
+  /* Success — green */
+  --dt-success-50: #ecfdf3;
+  --dt-success-100: #d1fadf;
+  --dt-success-200: #a6f4c5;
+  --dt-success-300: #6ce9a6;
+  --dt-success-400: #32d583;
+  --dt-success-500: #22c55e;
+  --dt-success-600: #16a34a;
+  --dt-success-700: #15803d;
+  --dt-success-800: #166534;
+  --dt-success-900: #14532d;
+
+  /* Warning — amber */
+  --dt-warning-50: #fffaeb;
+  --dt-warning-100: #fef0c7;
+  --dt-warning-200: #fedf89;
+  --dt-warning-300: #fec84b;
+  --dt-warning-400: #fdb022;
+  --dt-warning-500: #f59e0b;
+  --dt-warning-600: #dc6803;
+  --dt-warning-700: #b45309;
+  --dt-warning-800: #92400e;
+  --dt-warning-900: #78350f;
+
+  /* Error — red */
+  --dt-error-50: #fef3f2;
+  --dt-error-100: #fee4e2;
+  --dt-error-200: #fecdca;
+  --dt-error-300: #fda29b;
+  --dt-error-400: #f97066;
+  --dt-error-500: #ef4444;
+  --dt-error-600: #dc2626;
+  --dt-error-700: #b91c1c;
+  --dt-error-800: #991b1b;
+  --dt-error-900: #7f1d1d;
+
+  /* Information — sky */
+  --dt-info-50: #f0f9ff;
+  --dt-info-100: #e0f2fe;
+  --dt-info-200: #bae6fd;
+  --dt-info-300: #7dd3fc;
+  --dt-info-400: #38bdf8;
+  --dt-info-500: #0ea5e9;
+  --dt-info-600: #0284c7;
+  --dt-info-700: #0369a1;
+  --dt-info-800: #075985;
+  --dt-info-900: #0c4a6e;
+}

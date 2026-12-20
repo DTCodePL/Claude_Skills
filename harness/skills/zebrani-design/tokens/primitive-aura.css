@@ -1,0 +1,69 @@
+/* Aura 3.0.0 primitive colour palettes — all 242 colour primitives of
+   the INSTALLED `@primeuix/themes@3.0.0`, read from `Aura.primitive` at generation time.
+   Provenance: dist/aura/index.mjs of that package, sha256
+   dacb61274aa467e759f0ba4dd8854df5852ad3e2d014060e6f27bf9e3b6f96b8.
+
+   #######################################################################
+   ##  GENERATED FILE — DO NOT EDIT BY HAND.                            ##
+   ##  Any manual change is silently overwritten on the next run.       ##
+   ##  Regenerate in the ZebraniFE repository with:  npm run ds:tokens  ##
+   #######################################################################
+
+   The Zebrani preset does NOT remove these: Aura’s functional and state components reference
+   red, green, blue, sky, yellow, orange, amber and purple directly, so the package has to ship
+   them next to the brand palette. Only colour families live here — Aura’s non-colour
+   primitives (borderRadius) belong to `tokens/aura-base.css`.
+
+   Families: 22 × 11 shades. Last regenerated from the installed package: 2026-12-20.
+   Bumping `@primeuix/themes` and not re-running the generator is exactly the drift this
+   header exists to make visible.
+
+   Why a value is what it is: the rationale lives in the code comments of
+   `ZebraniFE/src/app/theme/semantic-colors.ts` and in the rule sections of this package's
+   `readme.md` and `SKILL.md` — it is deliberately not duplicated here. */
+:root{
+  /* amber */
+  --p-amber-50:#FFFBEB;--p-amber-100:#FEF3C7;--p-amber-200:#FDE68A;--p-amber-300:#FCD34D;--p-amber-400:#FBBF24;--p-amber-500:#F59E0B;--p-amber-600:#D97706;--p-amber-700:#B45309;--p-amber-800:#92400E;--p-amber-900:#78350F;--p-amber-950:#451A03;
+  /* blue */
+  --p-blue-50:#EFF6FF;--p-blue-100:#DBEAFE;--p-blue-200:#BFDBFE;--p-blue-300:#93C5FD;--p-blue-400:#60A5FA;--p-blue-500:#3B82F6;--p-blue-600:#2563EB;--p-blue-700:#1D4ED8;--p-blue-800:#1E40AF;--p-blue-900:#1E3A8A;--p-blue-950:#172554;
+  /* cyan */
+  --p-cyan-50:#ECFEFF;--p-cyan-100:#CFFAFE;--p-cyan-200:#A5F3FC;--p-cyan-300:#67E8F9;--p-cyan-400:#22D3EE;--p-cyan-500:#06B6D4;--p-cyan-600:#0891B2;--p-cyan-700:#0E7490;--p-cyan-800:#155E75;--p-cyan-900:#164E63;--p-cyan-950:#083344;
+  /* emerald */
+  --p-emerald-50:#ECFDF5;--p-emerald-100:#D1FAE5;--p-emerald-200:#A7F3D0;--p-emerald-300:#6EE7B7;--p-emerald-400:#34D399;--p-emerald-500:#10B981;--p-emerald-600:#059669;--p-emerald-700:#047857;--p-emerald-800:#065F46;--p-emerald-900:#064E3B;--p-emerald-950:#022C22;
+  /* fuchsia */
+  --p-fuchsia-50:#FDF4FF;--p-fuchsia-100:#FAE8FF;--p-fuchsia-200:#F5D0FE;--p-fuchsia-300:#F0ABFC;--p-fuchsia-400:#E879F9;--p-fuchsia-500:#D946EF;--p-fuchsia-600:#C026D3;--p-fuchsia-700:#A21CAF;--p-fuchsia-800:#86198F;--p-fuchsia-900:#701A75;--p-fuchsia-950:#4A044E;
+  /* gray */
+  --p-gray-50:#F9FAFB;--p-gray-100:#F3F4F6;--p-gray-200:#E5E7EB;--p-gray-300:#D1D5DB;--p-gray-400:#9CA3AF;--p-gray-500:#6B7280;--p-gray-600:#4B5563;--p-gray-700:#374151;--p-gray-800:#1F2937;--p-gray-900:#111827;--p-gray-950:#030712;
+  /* green */
+  --p-green-50:#F0FDF4;--p-green-100:#DCFCE7;--p-green-200:#BBF7D0;--p-green-300:#86EFAC;--p-green-400:#4ADE80;--p-green-500:#22C55E;--p-green-600:#16A34A;--p-green-700:#15803D;--p-green-800:#166534;--p-green-900:#14532D;--p-green-950:#052E16;
+  /* indigo */
+  --p-indigo-50:#EEF2FF;--p-indigo-100:#E0E7FF;--p-indigo-200:#C7D2FE;--p-indigo-300:#A5B4FC;--p-indigo-400:#818CF8;--p-indigo-500:#6366F1;--p-indigo-600:#4F46E5;--p-indigo-700:#4338CA;--p-indigo-800:#3730A3;--p-indigo-900:#312E81;--p-indigo-950:#1E1B4B;
+  /* lime */
+  --p-lime-50:#F7FEE7;--p-lime-100:#ECFCCB;--p-lime-200:#D9F99D;--p-lime-300:#BEF264;--p-lime-400:#A3E635;--p-lime-500:#84CC16;--p-lime-600:#65A30D;--p-lime-700:#4D7C0F;--p-lime-800:#3F6212;--p-lime-900:#365314;--p-lime-950:#1A2E05;
+  /* neutral */
+  --p-neutral-50:#FAFAFA;--p-neutral-100:#F5F5F5;--p-neutral-200:#E5E5E5;--p-neutral-300:#D4D4D4;--p-neutral-400:#A3A3A3;--p-neutral-500:#737373;--p-neutral-600:#525252;--p-neutral-700:#404040;--p-neutral-800:#262626;--p-neutral-900:#171717;--p-neutral-950:#0A0A0A;
+  /* orange */
+  --p-orange-50:#FFF7ED;--p-orange-100:#FFEDD5;--p-orange-200:#FED7AA;--p-orange-300:#FDBA74;--p-orange-400:#FB923C;--p-orange-500:#F97316;--p-orange-600:#EA580C;--p-orange-700:#C2410C;--p-orange-800:#9A3412;--p-orange-900:#7C2D12;--p-orange-950:#431407;
+  /* pink */
+  --p-pink-50:#FDF2F8;--p-pink-100:#FCE7F3;--p-pink-200:#FBCFE8;--p-pink-300:#F9A8D4;--p-pink-400:#F472B6;--p-pink-500:#EC4899;--p-pink-600:#DB2777;--p-pink-700:#BE185D;--p-pink-800:#9D174D;--p-pink-900:#831843;--p-pink-950:#500724;
+  /* purple */
+  --p-purple-50:#FAF5FF;--p-purple-100:#F3E8FF;--p-purple-200:#E9D5FF;--p-purple-300:#D8B4FE;--p-purple-400:#C084FC;--p-purple-500:#A855F7;--p-purple-600:#9333EA;--p-purple-700:#7E22CE;--p-purple-800:#6B21A8;--p-purple-900:#581C87;--p-purple-950:#3B0764;
+  /* red */
+  --p-red-50:#FEF2F2;--p-red-100:#FEE2E2;--p-red-200:#FECACA;--p-red-300:#FCA5A5;--p-red-400:#F87171;--p-red-500:#EF4444;--p-red-600:#DC2626;--p-red-700:#B91C1C;--p-red-800:#991B1B;--p-red-900:#7F1D1D;--p-red-950:#450A0A;
+  /* rose */
+  --p-rose-50:#FFF1F2;--p-rose-100:#FFE4E6;--p-rose-200:#FECDD3;--p-rose-300:#FDA4AF;--p-rose-400:#FB7185;--p-rose-500:#F43F5E;--p-rose-600:#E11D48;--p-rose-700:#BE123C;--p-rose-800:#9F1239;--p-rose-900:#881337;--p-rose-950:#4C0519;
+  /* sky */
+  --p-sky-50:#F0F9FF;--p-sky-100:#E0F2FE;--p-sky-200:#BAE6FD;--p-sky-300:#7DD3FC;--p-sky-400:#38BDF8;--p-sky-500:#0EA5E9;--p-sky-600:#0284C7;--p-sky-700:#0369A1;--p-sky-800:#075985;--p-sky-900:#0C4A6E;--p-sky-950:#082F49;
+  /* slate */
+  --p-slate-50:#F8FAFC;--p-slate-100:#F1F5F9;--p-slate-200:#E2E8F0;--p-slate-300:#CBD5E1;--p-slate-400:#94A3B8;--p-slate-500:#64748B;--p-slate-600:#475569;--p-slate-700:#334155;--p-slate-800:#1E293B;--p-slate-900:#0F172A;--p-slate-950:#020617;
+  /* stone */
+  --p-stone-50:#FAFAF9;--p-stone-100:#F5F5F4;--p-stone-200:#E7E5E4;--p-stone-300:#D6D3D1;--p-stone-400:#A8A29E;--p-stone-500:#78716C;--p-stone-600:#57534E;--p-stone-700:#44403C;--p-stone-800:#292524;--p-stone-900:#1C1917;--p-stone-950:#0C0A09;
+  /* teal */
+  --p-teal-50:#F0FDFA;--p-teal-100:#CCFBF1;--p-teal-200:#99F6E4;--p-teal-300:#5EEAD4;--p-teal-400:#2DD4BF;--p-teal-500:#14B8A6;--p-teal-600:#0D9488;--p-teal-700:#0F766E;--p-teal-800:#115E59;--p-teal-900:#134E4A;--p-teal-950:#042F2E;
+  /* violet */
+  --p-violet-50:#F5F3FF;--p-violet-100:#EDE9FE;--p-violet-200:#DDD6FE;--p-violet-300:#C4B5FD;--p-violet-400:#A78BFA;--p-violet-500:#8B5CF6;--p-violet-600:#7C3AED;--p-violet-700:#6D28D9;--p-violet-800:#5B21B6;--p-violet-900:#4C1D95;--p-violet-950:#2E1065;
+  /* yellow */
+  --p-yellow-50:#FEFCE8;--p-yellow-100:#FEF9C3;--p-yellow-200:#FEF08A;--p-yellow-300:#FDE047;--p-yellow-400:#FACC15;--p-yellow-500:#EAB308;--p-yellow-600:#CA8A04;--p-yellow-700:#A16207;--p-yellow-800:#854D0E;--p-yellow-900:#713F12;--p-yellow-950:#422006;
+  /* zinc */
+  --p-zinc-50:#FAFAFA;--p-zinc-100:#F4F4F5;--p-zinc-200:#E4E4E7;--p-zinc-300:#D4D4D8;--p-zinc-400:#A1A1AA;--p-zinc-500:#71717A;--p-zinc-600:#52525B;--p-zinc-700:#3F3F46;--p-zinc-800:#27272A;--p-zinc-900:#18181B;--p-zinc-950:#09090B;
+}

@@ -1,0 +1,13 @@
+- [Playwright --isolated](spark-playwright-rownolegle.md) — all lines run Playwright MCP isolated since 2026-10-07: parallel OK, log in per browser session
+- [Gemini directory lock](gemini-blokada-katalogu.md) — Gemini escalates to system handle hacks when its own process locks a dir; forbid in briefs, architect deletes after run
+- [DomSztuki = process + quality only](domsztuki-tylko-proces-i-poziom.md) — BeautyEffect look: visual-preview picking + fancy/modern bar, never a story/concept or plain-named options
+- [Media in colour, autoplay](beautyeffect-media-kolor-autoplay.md) — no black-and-white photos/videos, no manual-start video; autoplay muted on view
+- [PrimeUI key from sibling projects](primeui-klucz-z-innych-projektow.md) — shared key in DTCodeFE/DomSztukiFE/ZebraniFE .env.local; copy without printing
+- [Gemini MCP needs write](gemini-mcp-wymaga-write.md) — agy -Access read auto-denies MCP calls (Playwright); use write + no-changes brief
+- [SSR checks on 127.0.0.1](ssr-check-127-0-0-1.md) — a background ng serve on [::1]:4200 answers "localhost"; check the built app via 127.0.0.1
+- [Spark takes simple work](spark-przejmuje-prosta-prace.md) — prefer Spark over Codex for simple briefs; Codex pool for reviews/gate; Power only after High limit hits
+- [browser-check time and buttons](browser-check-czas-i-przyciski.md) — ~40 s per full-page shot, never run two at once; identically named buttons → matrix click step, not a Jev flow
+- [Briefs ban printing secrets](brief-zakaz-wypisywania-sekretow.md) — forbid cat/quote of .env.local and secret-generated files; no leftover processes after mutation runs
+- [Claude money pools](extra-usage-claude.md) — Max-plan API credits $100/mo (Console, claimed by user) ≠ extra usage €20/mo cap; how to read each
+- [Simple structural fixes first](proste-poprawki-strukturalne.md) — visual glitch: check whose background shows through before measuring pixels
+- [Mikrus SSH: password + key](mikrus-ssh-haslo-i-klucz.md) — "PasswordAuthentication no" yet root password works (keyboard-interactive); deploy via per-repo key

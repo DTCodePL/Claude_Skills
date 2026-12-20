@@ -1,0 +1,16 @@
+/* Iconography — PrimeIcons, the icon font that ships with PrimeNG.
+   The approved rule is: icons come from PrimeIcons only, never redrawn. PrimeIcons is an icon FONT,
+   so it is loaded from its published package rather than copied glyph by glyph — that is the same
+   set the Angular app uses (`primeicons/primeicons.css`), at the version PrimeNG 22 pairs with.
+   Version `8.0.0` is pinned to the version installed in ZebraniFE (`primeicons@^8.0.0`, wired
+   locally through `angular.json` › `styles`). Bumping the app must bump this line — a package
+   that ships a different icon set than the product is a silent lie about what a prototype shows.
+   OPEN DECISION — icons are the only thing this package still loads from a CDN. Figtree is
+   self-hosted in `assets/fonts/` and `tokens/typography.css` forbids loading it from a CDN;
+   the same argument applies to an icon font, but self-hosting PrimeIcons means adding its
+   stylesheet and font files to the package, and that is a change to package composition,
+   not a token fix. Recorded here rather than decided unilaterally.
+   Usage: <i class="pi pi-check"></i> — or the Icon component, which is a typed wrapper over it. */
+@import url("https://cdn.jsdelivr.net/npm/primeicons@8.0.0/primeicons.css");
+:root{--z-icon-sm:0.875rem;--z-icon-md:1rem;--z-icon-lg:1.25rem;--z-icon-xl:1.5rem}
+.pi{font-size:var(--z-icon-md);line-height:1}

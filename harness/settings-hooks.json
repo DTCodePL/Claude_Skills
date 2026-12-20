@@ -1,0 +1,94 @@
+{
+  "UserPromptSubmit": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node \"C:/Users/Damian/.claude/bin/limity-hook.mjs\"",
+          "timeout": 10
+        }
+      ]
+    }
+  ],
+  "PreToolUse": [
+    {
+      "matcher": "Agent|Task|Workflow",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node \"C:/Users/Damian/.claude/bin/limity-hook.mjs\"",
+          "timeout": 10
+        }
+      ]
+    },
+    {
+      "matcher": "Agent|Task",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node \"C:/Users/Damian/.claude/bin/brief-hook.mjs\""
+        }
+      ]
+    }
+  ],
+  "PostToolUse": [
+    {
+      "matcher": "*",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node \"C:/Users/Damian/.claude/bin/kontekst-hook.mjs\"",
+          "timeout": 5
+        }
+      ]
+    },
+    {
+      "matcher": "Read|Grep|Glob|Bash|PowerShell",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node \"C:/Users/Damian/.claude/bin/czytanie-hook.mjs\""
+        }
+      ]
+    }
+  ],
+  "SessionStart": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node \"C:/Users/Damian/.claude/bin/sprzatanie-robocze.mjs\"",
+          "timeout": 30
+        }
+      ]
+    },
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node \"C:/Users/Damian/.claude/bin/pomiar-tygodnia-hook.mjs\"",
+          "timeout": 90
+        }
+      ]
+    },
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node \"C:/Users/Damian/.claude/bin/harness-hook.mjs\"",
+          "timeout": 15
+        }
+      ]
+    }
+  ],
+  "PreCompact": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "node \"C:/Users/Damian/.claude/bin/kompakcja-hook.mjs\""
+        }
+      ]
+    }
+  ]
+}

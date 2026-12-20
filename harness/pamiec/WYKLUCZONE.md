@@ -1,0 +1,28 @@
+# Pliki pamięci pominięte w kopii
+
+Zawierają dane wyglądające na sekrety. Treści tu nie ma, tylko ścieżki i rodzaje trafień.
+
+- `pamiec/d--projects-DTCode-DTCodeFE/MEMORY.md` (email)
+- `pamiec/d--projects-DTCode-DTCodeFE/dofinansowania-stan.md` (email)
+- `pamiec/d--projects-DTCode-DTCodeFE/odbicia-maili-zgody.md` (email)
+- `pamiec/d--projects-DTCode-DTCodeFE/panel-logowania-stan.md` (email)
+- `pamiec/d--projects-DTCode-TachoPingFE/MEMORY.md` (email)
+- `pamiec/d--projects-DTCode-TachoPingFE/feedback_ado_pbi_handoff_piotr_ready_for_test.md` (email)
+- `pamiec/d--projects-DTCode-TachoPingFE/project_admin_panel_callback_requests.md` (email)
+- `pamiec/d--projects-DTCode-TachoPingFE/project_articles_system.md` (email)
+- `pamiec/d--projects-DTCode-TachoPingFE/project_cloudflare_email_obfuscation_hydration.md` (email)
+- `pamiec/d--projects-DTCode-TachoPingFE/project_company_data_centralization.md` (email)
+- `pamiec/d--projects-DTCode-TachoPingFE/project_dedup_qodana_refactor.md` (email)
+- `pamiec/d--projects-DTCode-TachoPingFE/project_inapp_notification_center.md` (email)
+- `pamiec/d--projects-DTCode-TachoPingFE/project_mcp_db_is_local_not_live.md` (email)
+- `pamiec/d--projects-DTCode-TachoPingFE/project_selfhosted_runner_fallback.md` (email)
+- `pamiec/d--projects-DTCode-TachoPingFE/reference_e2e_standard_password.md` (email)
+- `pamiec/d--projects-DTCode-TachoPingFE/reference_test_owner_account.md` (email)
+- `pamiec/d--projects-DTCode-UstawoZercaFE/MEMORY.md` (email)
+- `pamiec/d--projects-DTCode-UstawoZercaFE/email-notifications-scan-hits-pending.md` (email)
+- `pamiec/d--projects-DTCode-UstawoZercaFE/local-dev-login.md` (email, przypisanie_sekretu)
+- `pamiec/d--projects-DTCode-UstawoZercaFE/mikrus-prod-db-access.md` (email, przypisanie_sekretu)
+- `pamiec/d--projects-DTCode-UstawoZercaFE/ustawozerca-deploy-mikrus.md` (email)
+- `pamiec/d--projects-DTCode-ZebraniFE/dtcode-to-nie-podmiot-prawny.md` (email)
+- `pamiec/d--projects-DTCode-ZebraniFE/gemini-recenzent-zmysla-testy-i-linie.md` (email)
+- `pamiec/d--projects-DTCode-ZebraniFE/zebrani-ado-wzorzec-pomyslu.md` (email)

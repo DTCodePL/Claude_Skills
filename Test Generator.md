@@ -1,6 +1,6 @@
 ---
 name: qasphere-test-generator
-description: Generuje kompletny zestaw test case'ów (happy + negative paths, dążąc do 100% pokrycia przypadków użycia) na podstawie wykonanego zadania/feature'a i tworzy je bezpośrednio w QA Sphere przez REST API. Test casy są po polsku, standalone, z pełnymi repro stepami (dane wejściowe, wyjściowe, instrukcje konfiguracji) tak, by wykonała je osoba widząca aplikację pierwszy raz. Skill sam mapuje repozytorium na właściwy projekt w QA Sphere. UŻYWAJ ZAWSZE, gdy user prosi o wygenerowanie test case'ów, pokrycie testowe, "testy do tego feature'a", "pokryj testami", "wrzuć testy do QA Sphere", "test casy z tego co zrobiliśmy" — nawet jeśli nie padnie słowo "skill" ani "QA Sphere" wprost, a kontekstem jest ukończone zadanie deweloperskie.
+description: Używaj na „pokryj testami", „wrzuć testy do QA Sphere" i prośby o test case'y z wykonanej pracy. Generuje zestaw przypadków testowych QA Sphere dla ukończonego zadania: przegląda istniejące test case'y w obszarze zmiany i dopisuje brakujące, po polsku, jako standalone.
 user-invocable: true
 version: loader
 mode: remote-loader
@@ -20,16 +20,16 @@ Zanim wygenerujesz lub utworzysz jakikolwiek test case w QA Sphere:
 
 **1. Pobierz pełny skill przez bash_tool:**
 ```bash
-curl -sL "https://raw.githubusercontent.com/DTCodePL/Claude_Skills/main/QA%20Sphere%20%E2%80%94%20Test%20Generator/SKILL.md" \
+curl -fsSL "https://raw.githubusercontent.com/DTCodePL/Claude_Skills/main/QA%20Sphere%20%E2%80%94%20Test%20Generator/SKILL.md" \
   -o /tmp/qasphere_test_generator_skill.md
 cat /tmp/qasphere_test_generator_skill.md
 ```
 
-**2. Zastosuj pobraną treść ściśle** — to ona zawiera aktualne:
-- konfigurację (BASE_URL, klucz API, wartości pola `automation`),
-- przebieg: mapowanie repo→projekt, enumerację przypadków (100% pokrycia), reguły pisania standalone test case'ów po polsku,
-- mapowanie na pola QA Sphere i endpointy REST API (foldery bulk-upsert, tworzenie test case'a),
-- krok podglądu/potwierdzenia przed wysłaniem do API.
+**2. Zastosuj pobraną treść ściśle.** `SKILL.md` to rdzeń: twarde zasady, przebieg krok po kroku i odsyłacze do plików `reference/*.md`. Każdy wskazany plik pobierz przed krokiem, który go wymaga:
+```bash
+curl -fsSL "https://raw.githubusercontent.com/DTCodePL/Claude_Skills/main/QA%20Sphere%20%E2%80%94%20Test%20Generator/reference/<plik>.md"
+```
+Szczegóły (mapowanie repo→projekt, zasady przypadków, format treści, transport REST, `qas.py`) są tylko w tych plikach.
 
 **3. Obsługa błędu pobierania** — jeśli `curl` zwróci błąd, plik jest pusty lub niedostępny:
 - poinformuj użytkownika, że nie udało się pobrać aktualnej wersji z GitHuba,

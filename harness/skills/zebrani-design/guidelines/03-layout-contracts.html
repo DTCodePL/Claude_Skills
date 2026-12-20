@@ -1,0 +1,83 @@
+<!-- @dsCard group="System pages" viewport="1000x620" name="03 Layout Contracts" subtitle="Rules for the future layout components — deliberately not recreated" -->
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>03 Layout Contracts · Zebrani.pl</title><link rel="stylesheet" href="../styles.css">
+<style>body{margin:0;background:var(--p-zebrani-cream-100);font-family:var(--z-font-sans);color:var(--p-text-color)}
+.pg{max-width:1000px;margin:0 auto;padding:34px 32px 60px}
+h1{font-size:1.875rem;font-weight:700;letter-spacing:-.01em;margin:0 0 6px}
+.sub{color:var(--p-text-muted-color);font-size:.9375rem;margin:0 0 28px;line-height:1.6;max-width:72ch}
+h2{font-size:1.25rem;font-weight:600;margin:34px 0 12px;padding-top:18px;border-top:1px solid var(--p-content-border-color)}
+h3{font-size:1rem;font-weight:600;margin:20px 0 8px}
+p,li{font-size:.875rem;line-height:1.65}p{max-width:78ch}
+.mono{font-family:var(--z-font-mono);font-size:.8125rem}
+code{font-family:var(--z-font-mono);font-size:.8125rem;background:var(--p-surface-0);border:1px solid var(--p-content-border-color);border-radius:4px;padding:1px 5px}
+table{width:100%;border-collapse:collapse;font-size:.8125rem;margin:10px 0}
+th{text-align:left;padding:9px 10px;font-weight:600;border-bottom:1px solid var(--p-content-border-color);background:var(--p-surface-0)}
+td{padding:9px 10px;border-bottom:1px solid var(--p-content-border-color);vertical-align:top}
+tr:nth-child(even) td{background:var(--p-surface-0)}
+.flag{display:inline-flex;align-items:center;gap:5px;font-size:.6875rem;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.f-ok{background:color-mix(in srgb,var(--p-green-500),transparent 86%);color:var(--p-green-700)}
+.f-prop{background:color-mix(in srgb,var(--p-sky-500),transparent 86%);color:var(--p-sky-700)}
+.f-miss{background:color-mix(in srgb,var(--p-orange-500),transparent 86%);color:var(--p-orange-700)}
+.f-gap{background:color-mix(in srgb,var(--p-red-500),transparent 86%);color:var(--p-red-700)}
+.f-block{background:var(--p-surface-950);color:var(--p-zebrani-cream-100)}
+.note{border:1px solid var(--p-content-border-color);border-radius:8px;padding:14px 16px;background:var(--p-surface-0);margin:14px 0}
+.note.warn{border-color:var(--p-orange-500);background:color-mix(in srgb,var(--p-orange-500),transparent 93%)}
+.note.block{border:1px dashed var(--p-surface-950);background:color-mix(in srgb,var(--p-surface-950),transparent 96%)}
+ul{padding-left:19px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px;margin:14px 0}
+.kpi div{background:var(--p-surface-0);border:1px solid var(--p-content-border-color);border-radius:8px;padding:13px 14px}
+.kpi b{display:block;font-size:1.75rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.75rem;color:var(--p-text-muted-color);line-height:1.35;display:block;margin-top:3px}
+.brandbar{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+</style></head><body><div class="pg">
+<div class="brandbar"><img src="../assets/logo/zebrani-logo-on-light.svg" alt="Zebrani.pl" style="height:26px;width:auto">
+<span style="font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--p-text-muted-color);font-weight:600">Design System</span></div>
+<h1>03 Layout Contracts</h1>
+<p class="sub">Każdy przyszły ekran musi powstawać <strong>wewnątrz dostarczonej instancji komponentu layoutu</strong>. Komponenty layoutów zostaną dodane później, dlatego ta strona zapisuje wyłącznie reguły użycia i miejsce na przyszłe odwołanie. Layouty nie są tu projektowane, nie mają lokalnych zamienników i nie zgadujemy ich wymiarów ani szczegółowej nawigacji.</p>
+
+<div class="note block"><span class="flag f-block">BLOCKED — MISSING LAYOUT COMPONENT</span>
+<p style="margin:9px 0 0">Dopóki komponent layoutu nie zostanie dostarczony, ekran korzystający z niego jest zablokowany. Nie odtwarzaj layoutu, nie twórz zamiennika i nie odłączaj przyszłej instancji. Oznacz ekran tą flagą i przejdź dalej.</p></div>
+
+<h2>Reguła wyboru layoutu</h2>
+<table><thead><tr><th style="width:26%">Kontekst</th><th style="width:30%">Layout</th><th>Zasada</th></tr></thead><tbody>
+<tr><td>Strony publiczne</td><td><code>Public Layout</code></td><td>Strona publiczna zawsze używa layoutu publicznego, <strong>również gdy odwiedza ją użytkownik z aktywną sesją</strong>.</td></tr>
+<tr><td>Klient, właściciel, administrator</td><td><code>Authenticated Layout</code></td><td>Jeden wspólny layout, niezależnie od liczby posiadanych ról. Role zmieniają <strong>wyłącznie widoczne grupy lewego menu</strong>.</td></tr>
+<tr><td>Sprzedawca (personel)</td><td>odrębny interfejs</td><td>Sprzedawca <strong>nie korzysta</strong> z <code>Authenticated Layout</code>. Jego widoki operacyjne są całkowicie odrębne, a ich lista i układ pozostają nieustalone.</td></tr>
+</tbody></table>
+<p>Layout publiczny i layout zalogowanego konta mogą istotnie różnić się strukturą. Nie przenoś elementów jednego do drugiego bez osobnego ustalenia.</p>
+
+<h2>Authenticated Layout — kontrakt</h2>
+<table><thead><tr><th style="width:18%">Slot</th><th>Zawartość potwierdzona</th><th style="width:20%">Status</th></tr></thead><tbody>
+<tr><td><code>header</code></td><td>Nazwa aktualnie otwartej podstrony · wybór języka. Header jest taki sam niezależnie od posiadanych ról.</td><td><span class="flag f-ok">POTWIERDZONE</span></td></tr>
+<tr><td><code>lewe menu</code></td><td>Grupy odpowiadające rolom konta. Zatwierdzone nazwy: <strong>Moje karty</strong> (klient), <strong>Mój biznes</strong> (właściciel), <strong>Administracja</strong> (administrator). Grupa jest widoczna tylko wtedy, gdy konto ma odpowiednią rolę; konto z kilkoma rolami widzi kilka grup w jednym menu.</td><td><span class="flag f-ok">POTWIERDZONE</span></td></tr>
+<tr><td><code>lewe menu — stopka</code></td><td>Nazwa użytkownika albo nazwa zalogowanej firmy · działanie wylogowania.</td><td><span class="flag f-miss">MISSING SPEC</span> kryterium wyboru między nazwą użytkownika a nazwą firmy</td></tr>
+<tr><td><code>body</code></td><td><strong>Jedyne miejsce na treść widoku.</strong> Layout nie definiuje jej lokalnej zawartości.</td><td><span class="flag f-ok">POTWIERDZONE</span></td></tr>
+<tr><td><code>footer</code></td><td><strong>Nie istnieje.</strong> Layout zalogowanego konta nie zawiera footera.</td><td><span class="flag f-ok">POTWIERDZONE</span></td></tr>
+</tbody></table>
+<p>Potwierdzone podstrony: klient — Karty; właściciel — Dashboard, Ustawienia, Sprzedawcy; administrator — Dashboard, Użytkownicy. <strong>Kolejność grup i pozycji nie jest zatwierdzona</strong> (<code>KO-WIDOKI-APLIKACJI</code>) — nie prezentuj żadnej kolejności jako obowiązującej. Podstrona Statystyki właściciela jest jedynie rozważanym wariantem i nie należy do listy.</p>
+
+<h2>Public Layout — kontrakt</h2>
+<table><thead><tr><th style="width:18%">Slot</th><th>Zawartość potwierdzona</th></tr></thead><tbody>
+<tr><td><code>navbar</code></td><td>Logo prowadzące do strony głównej · „Strona główna” · „FAQ” (sekcja strony głównej) · „Dla firm”, prowadzące do strony dla firm — cennik jest jej sekcją, nie osobną pozycją nawigacji · „Zaloguj” i „Zarejestruj się”, widoczne wyłącznie bez aktywnej sesji: „Zaloguj” — <strong>zwykły link do jednego wspólnego logowania, nie dropdown typów konta</strong> · sekcja zalogowanego użytkownika, widoczna wyłącznie przy aktywnej sesji — zastępuje „Zaloguj” i „Zarejestruj się”, pokazuje nazwę zalogowanego użytkownika i otwiera menu z „Przejdź do aplikacji” i „Wyloguj” · wybór języka: <strong>bez flag</strong> — zamknięty pokazuje ikonę globusa i dwuliterowy kod aktywnego języka (<span class="mono">PL</span> albo <span class="mono">EN</span>), otwarty samonazwę każdego języka; lista jest zamknięta i ma dokładnie dwa języki — <span class="mono">Polski</span> (domyślny) i <span class="mono">English</span> · przełącznik motywu jasnego i ciemnego: przycisk ikonowy bez etykiety tekstowej, sąsiadujący z wyborem języka, widoczny niezależnie od stanu sesji — ikona wskazuje motyw, który zostanie włączony (księżyc w jasnym, słońce w ciemnym).</td></tr>
+<tr><td><code>navbar — wąski ekran</code></td><td>Navbar zamienia się w pasek górny: przycisk otwierający menu przy <strong>lewej</strong> krawędzi, za nim zmniejszony logotyp, a po prawej jedno wejście do konta — „Zarejestruj się” bez aktywnej sesji, awatar użytkownika przy aktywnej sesji. Pozostała zawartość — nawigacja, wybór języka, przełącznik motywu i pełne menu konta — przenosi się do szuflady wsuwanej <strong>z lewej</strong>, pełnej wysokości okna, z przyciemnioną treścią pod nią.</td></tr>
+<tr><td><code>body</code></td><td>Zawartość bieżącego widoku. Layout nie definiuje stałej treści.</td></tr>
+<tr><td><code>footer</code></td><td>Dane firmy (nazwa, NIP, REGON, adres) · dane kontaktowe (telefon, e-mail) · „Regulamin”, „Polityka prywatności”, „Polityka cookies”, „O nas”, „Kontakt” · „Ustawienia cookies” otwierające modal bez opuszczania strony · „Umów rozmowę” otwierające dialog z polem numeru telefonu · klikalna linia <span class="mono">© {rok} DTCode · Wszelkie prawa zastrzeżone</span> prowadząca do <span class="mono">dtcode.pl</span>. Kompozycja: rząd trzech grup — marka (logotyp, opis produktu, „Umów rozmowę”), „Zebrani.pl” („O nas”, „Kontakt”, telefon, e-mail) i „Dokumenty” (Regulamin, Polityka prywatności, Polityka cookies, Ustawienia cookies) — oraz oddzielony linią dolny pasek: po lewej klikalna linia copyright, po prawej dane firmy złożone w jedną linię rozdzieloną środkową kropką.</td></tr>
+</tbody></table>
+<p>Dane firmy i kontaktu pochodzą z jednego wspólnego źródła — <span class="mono">WP-DANE-OPERATORA</span> — i <strong>nie są tu wpisywane</strong>.</p>
+<p>Dropdown języka obsługuje kliknięcie, dotyk i klawiaturę, otwiera się po hoverze na urządzeniu, które go obsługuje, i zamyka się po wyborze pozycji, kliknięciu poza kontrolką, opuszczeniu fokusu przez całą kontrolkę albo <code>Escape</code>. Przejście fokusu z przycisku wywołującego do menu nie zamyka dropdownu.</p>
+
+<h2>Interfejs sprzedawcy</h2>
+<div class="note block"><span class="flag f-block">BLOCKED — MISSING LAYOUT COMPONENT</span>
+<p style="margin:9px 0 0">Lista widoków, ich układ i wspólne elementy interfejsu sprzedawcy są <strong>nieustalone</strong> (<code>UI-LAYOUT-SPRZEDAWCA</code>, status <code>szkic</code>). Znane możliwości obszaru — dodawanie pieczątek skanem karty, dodawanie po numerze telefonu, wyszukiwanie klienta, sprawdzanie liczby pieczątek i poziomu, potwierdzanie wydania nagrody — nie są jeszcze przypisane do ekranów. Nie projektuj tego obszaru.</p></div>
+
+<h2>Jak używać layoutu, gdy już będzie</h2>
+<ul>
+<li>Wstaw <strong>instancję</strong> komponentu layoutu i umieść treść wyłącznie w przeznaczonym do tego slocie.</li>
+<li><strong>Nie odłączaj instancji layoutu</strong> i nie modyfikuj jego wnętrza w obrębie ekranu.</li>
+<li>Nie dodawaj footera do ekranu zalogowanego — layout go nie ma.</li>
+<li>Nie duplikuj nawigacji wewnątrz body.</li>
+<li>Jeżeli wymagany layout nie został dostarczony, oznacz ekran <span class="flag f-block">BLOCKED — MISSING LAYOUT COMPONENT</span> zamiast go wymyślać.</li>
+</ul>
+<div class="note"><h3 style="margin-top:0">Miejsce na przyszłe odwołanie</h3>
+<p style="margin:0"><code>Public Layout</code> — <span class="mono">TBD</span> · <code>Authenticated Layout</code> — <span class="mono">TBD</span> · <code>Seller interface</code> — <span class="mono">TBD</span>.<br>
+Po dostarczeniu komponentów wpisz tutaj ich identyfikatory i zaktualizuj <a href="99-audit.html">99 Audit</a>.</p></div>
+</div></body></html>

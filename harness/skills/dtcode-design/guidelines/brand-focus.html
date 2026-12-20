@@ -1,0 +1,12 @@
+<!-- @dsCard group="Brand" viewport="700x160" name="Focus & Glow" subtitle="2px ring + 4px halo — visible on both themes" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>body{margin:0;padding:0;font-family:var(--dt-font-ui)}
+.wrap{display:flex}
+.pane{flex:1;padding:24px;display:flex;gap:16px;align-items:center;justify-content:center;min-height:112px}
+.demo{background:var(--dt-primary);color:#fff;border:none;border-radius:999px;padding:11px 22px;font:600 15px var(--dt-font-ui);box-shadow:var(--dt-focus-halo)}
+.chip{width:64px;height:44px;border-radius:12px;background:var(--dt-blue-500);box-shadow:var(--dt-glow)}
+.t{font:600 10px var(--dt-font-mono);color:var(--dt-text-muted)}</style></head>
+<body><div class="wrap">
+<div class="pane" style="background:var(--dt-bg-base)"><span class="demo">Focus ring</span><span class="chip"></span><span class="t">light</span></div>
+<div class="pane dt-dark" style="background:var(--dt-bg-base);border-left:1px solid var(--dt-border-default)"><span class="demo">Focus ring</span><span class="chip"></span><span class="t">dark</span></div>
+</div></body></html>

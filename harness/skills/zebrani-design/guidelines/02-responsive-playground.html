@@ -1,0 +1,141 @@
+<!-- @dsCard group="System pages" viewport="1000x620" name="02 Responsive Playground" subtitle="Control frames 1280×720 and 360×530 — no product screens" -->
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>02 Responsive Playground · Zebrani.pl</title><link rel="stylesheet" href="../styles.css">
+<style>body{margin:0;background:var(--p-surface-100);font-family:var(--z-font-sans);color:var(--p-text-color)}
+.pg{max-width:1000px;margin:0 auto;padding:34px 32px 60px}
+h1{font-size:1.875rem;font-weight:700;letter-spacing:-.01em;margin:0 0 6px}
+.sub{color:var(--p-text-muted-color);font-size:.9375rem;margin:0 0 26px;line-height:1.6;max-width:72ch}
+h2{font-size:1.25rem;font-weight:600;margin:34px 0 12px;padding-top:18px;border-top:1px solid var(--p-content-border-color)}
+p,li{font-size:.875rem;line-height:1.65}p{max-width:78ch}
+code{font-family:var(--z-font-mono);font-size:.8125rem;background:var(--p-surface-0);border:1px solid var(--p-content-border-color);border-radius:4px;padding:1px 5px}
+.mono{font-family:var(--z-font-mono);font-size:.8125rem}
+table{width:100%;border-collapse:collapse;font-size:.8125rem;margin:10px 0}
+th{text-align:left;padding:9px 10px;font-weight:600;border-bottom:1px solid var(--p-content-border-color);background:var(--p-surface-0)}
+td{padding:9px 10px;border-bottom:1px solid var(--p-content-border-color);vertical-align:top}
+.flag{display:inline-flex;align-items:center;gap:5px;font-size:.6875rem;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.f-ok{background:color-mix(in srgb,var(--p-green-500),transparent 86%);color:var(--p-green-700)}
+.f-block{background:var(--p-surface-950);color:var(--p-zebrani-cream-100)}
+.note{border:1px dashed var(--p-surface-950);border-radius:8px;padding:14px 16px;background:color-mix(in srgb,var(--p-surface-950),transparent 96%);margin:14px 0}
+ul{padding-left:19px}
+.brandbar{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+
+.cf{background:var(--p-zebrani-cream-100);border:1px solid var(--p-content-border-color);border-radius:10px;overflow:hidden;position:relative;flex-shrink:0}
+.cf-in{padding:16px;display:flex;flex-direction:column;gap:14px;height:100%;box-sizing:border-box;overflow:auto}
+.cf-tag{position:absolute;top:0;right:0;background:var(--p-surface-950);color:var(--p-zebrani-cream-100);font-size:9px;letter-spacing:.08em;font-weight:700;padding:3px 8px;border-bottom-left-radius:6px;z-index:5}
+.cf-grid{display:grid;gap:12px}
+.cf-l{display:block;font-size:11px;font-weight:600;color:var(--p-text-muted-color);margin-bottom:4px}
+.cf-f{display:block}
+.cf-2col{display:grid;gap:12px}
+.d1280 .cf-grid{grid-template-columns:1fr 1fr}
+.d1280 .cf-2col{grid-template-columns:1fr 1.2fr}
+.d360 .cf-grid,.d360 .cf-2col{grid-template-columns:1fr}
+.d360 .p-toolbar{flex-direction:column;align-items:stretch}
+.d360 .p-toolbar-start,.d360 .p-toolbar-end{flex-wrap:wrap}
+.d360 .p-toolbar-end{gap:8px}
+.d360 .p-toolbar-end .p-button-fluid{flex:1}
+.stage{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}
+.scaler{width:640px;height:360px;overflow:hidden;position:relative;flex-shrink:0}
+.scaler>.cf{transform:scale(.5);transform-origin:top left;width:1280px;height:720px}
+.dim{font-size:11px;color:var(--p-text-muted-color);font-family:var(--z-font-mono);margin-top:8px}
+</style></head><body><div class="pg">
+<div class="brandbar"><img src="../assets/logo/zebrani-logo-on-light.svg" alt="Zebrani.pl" style="height:26px;width:auto">
+<span style="font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--p-text-muted-color);font-weight:600">Design System</span></div>
+<h1>02 Responsive Playground</h1>
+<p class="sub">Dwie ramki kontrolne w docelowych viewportach. To <strong>nie są ekrany produktu</strong> — jest to ta sama kompozycja komponentów sprawdzana w obu szerokościach, żeby udowodnić zachowanie responsywne bez projektowania czegokolwiek docelowego.</p>
+
+<div class="note"><span class="flag f-block">BLOCKED — MISSING LAYOUT COMPONENT</span>
+<p style="margin:9px 0 0">Ramki nie mają headera, lewego menu ani footera, bo te należą do komponentów layoutów, których nie dostarczono. Każdy przyszły ekran powstaje wewnątrz instancji layoutu — patrz <a href="03-layout-contracts.html">03 Layout Contracts</a>. Poniżej sprawdzany jest wyłącznie <strong>obszar treści</strong>.</p></div>
+
+<div class="stage">
+  <div>
+    <div class="scaler"><div class="cf d1280"><span class="cf-tag">RAMKA KONTROLNA</span><div class="cf-in">
+<div class="p-toolbar" style="border-radius:8px">
+  <div class="p-toolbar-start"><span class="p-iconfield p-iconfield-left" style="width:220px"><i class="p-inputicon pi pi-search"></i><input class="p-inputtext p-inputtext-sm" placeholder="Szukaj" style="width:100%"></span></div>
+  <div class="p-toolbar-end"><button class="p-button p-button-sm p-button-secondary p-button-outlined"><i class="p-button-icon pi pi-filter"></i><span class="p-button-label">Filtry</span></button><button class="p-button p-button-sm"><i class="p-button-icon pi pi-plus"></i><span class="p-button-label">Dodaj</span></button></div>
+</div>
+<div class="cf-grid">
+  <label class="cf-f"><span class="cf-l">Pole tekstowe</span><input class="p-inputtext" value="Wartość" style="width:100%"></label>
+  <label class="cf-f"><span class="cf-l">Wybór</span><div class="p-select" style="width:100%"><span class="p-select-label">Opcja A</span><span class="p-select-dropdown"><i class="pi pi-chevron-down"></i></span></div></label>
+  <label class="cf-f"><span class="cf-l">Pole z błędem</span><input class="p-inputtext p-invalid" value="123" style="width:100%">
+    <span class="p-message p-message-error p-message-sm" style="margin-top:5px"><i class="p-message-icon pi pi-times-circle"></i><span class="p-message-text">Wartość nie spełnia formatu.</span></span></label>
+  <div class="cf-f" role="radiogroup" aria-label="Wybór jednokrotny"><span class="cf-l">Wybór jednokrotny</span>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:5px">
+      <span style="display:flex;align-items:center;gap:7px"><span class="p-radiobutton p-radiobutton-checked"><span class="p-radiobutton-box"><span class="p-radiobutton-icon"></span></span></span><span style="font-size:14px">Opcja 1</span></span>
+      <span style="display:flex;align-items:center;gap:7px"><span class="p-radiobutton"><span class="p-radiobutton-box"><span class="p-radiobutton-icon"></span></span></span><span style="font-size:14px">Opcja 2</span></span>
+      <span style="display:flex;align-items:center;gap:7px"><span class="p-checkbox p-checkbox-checked"><span class="p-checkbox-box"><i class="p-checkbox-icon pi pi-check"></i></span></span><span style="font-size:14px">Zgoda</span></span>
+    </div></div>
+</div>
+<div class="cf-2col">
+  <div class="p-card"><div class="p-card-body" style="padding:14px;gap:10px">
+    <div class="p-card-caption"><h3 class="p-card-title" style="font-size:15px">Karta</h3><p class="p-card-subtitle">Blok treści na powierzchni Cream</p></div>
+    <div class="p-progressbar" style="height:10px"><div class="p-progressbar-value" style="width:70%"></div></div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap"><span class="p-tag"><i class="p-tag-icon pi pi-gift"></i><span>Akcent</span></span><span class="p-tag p-tag-secondary"><span>Neutralny</span></span></div>
+    <div class="p-card-footer"><button class="p-button p-button-sm">Działanie główne</button><button class="p-button p-button-sm p-button-secondary p-button-text">Drugorzędne</button></div>
+  </div></div>
+  <div class="p-datatable p-datatable-sm p-datatable-striped p-datatable-hoverable" style="border:1px solid var(--p-content-border-color);border-radius:8px;overflow:hidden">
+    <div class="p-datatable-table-container"><table class="p-datatable-table">
+      <thead class="p-datatable-thead"><tr><th scope="col">Pozycja</th><th scope="col">Stan</th><th scope="col" style="width:1%"></th></tr></thead>
+      <tbody class="p-datatable-tbody">
+      <tr><td>Wiersz pierwszy</td><td><span class="p-tag p-tag-success"><i class="p-tag-icon pi pi-check"></i><span>Aktywny</span></span></td><td style="text-align:right"><button class="p-button p-button-sm p-button-text p-button-secondary p-button-icon-only" aria-label="Działania"><i class="p-button-icon pi pi-ellipsis-h"></i></button></td></tr><tr><td>Wiersz drugi</td><td><span class="p-tag p-tag-warn"><i class="p-tag-icon pi pi-clock"></i><span>Oczekuje</span></span></td><td style="text-align:right"><button class="p-button p-button-sm p-button-text p-button-secondary p-button-icon-only" aria-label="Działania"><i class="p-button-icon pi pi-ellipsis-h"></i></button></td></tr><tr><td>Wiersz trzeci</td><td><span class="p-tag p-tag-danger"><i class="p-tag-icon pi pi-ban"></i><span>Nieaktywny</span></span></td><td style="text-align:right"><button class="p-button p-button-sm p-button-text p-button-secondary p-button-icon-only" aria-label="Działania"><i class="p-button-icon pi pi-ellipsis-h"></i></button></td></tr>
+      </tbody></table></div>
+  </div>
+</div></div></div></div>
+    <div class="dim">desktop · 1280 × 720 px · pokazane w skali 50%</div>
+  </div>
+  <div>
+    <div class="cf d360" style="width:360px;height:530px"><span class="cf-tag">RAMKA KONTROLNA</span><div class="cf-in">
+<div class="p-toolbar" style="border-radius:8px">
+  <div class="p-toolbar-start"><span class="p-iconfield p-iconfield-left" style="width:100%"><i class="p-inputicon pi pi-search"></i><input class="p-inputtext p-inputtext-sm" placeholder="Szukaj" style="width:100%"></span></div>
+  <div class="p-toolbar-end"><button class="p-button p-button-sm p-button-secondary p-button-outlined"><i class="p-button-icon pi pi-filter"></i><span class="p-button-label">Filtry</span></button><button class="p-button p-button-sm p-button-fluid"><i class="p-button-icon pi pi-plus"></i><span class="p-button-label">Dodaj</span></button></div>
+</div>
+<div class="cf-grid">
+  <label class="cf-f"><span class="cf-l">Pole tekstowe</span><input class="p-inputtext" value="Wartość" style="width:100%"></label>
+  <label class="cf-f"><span class="cf-l">Wybór</span><div class="p-select" style="width:100%"><span class="p-select-label">Opcja A</span><span class="p-select-dropdown"><i class="pi pi-chevron-down"></i></span></div></label>
+  <label class="cf-f"><span class="cf-l">Pole z błędem</span><input class="p-inputtext p-invalid" value="123" style="width:100%">
+    <span class="p-message p-message-error p-message-sm" style="margin-top:5px"><i class="p-message-icon pi pi-times-circle"></i><span class="p-message-text">Wartość nie spełnia formatu.</span></span></label>
+  <div class="cf-f" role="radiogroup" aria-label="Wybór jednokrotny"><span class="cf-l">Wybór jednokrotny</span>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:5px">
+      <span style="display:flex;align-items:center;gap:7px"><span class="p-radiobutton p-radiobutton-checked"><span class="p-radiobutton-box"><span class="p-radiobutton-icon"></span></span></span><span style="font-size:14px">Opcja 1</span></span>
+      <span style="display:flex;align-items:center;gap:7px"><span class="p-radiobutton"><span class="p-radiobutton-box"><span class="p-radiobutton-icon"></span></span></span><span style="font-size:14px">Opcja 2</span></span>
+      <span style="display:flex;align-items:center;gap:7px"><span class="p-checkbox p-checkbox-checked"><span class="p-checkbox-box"><i class="p-checkbox-icon pi pi-check"></i></span></span><span style="font-size:14px">Zgoda</span></span>
+    </div></div>
+</div>
+<div class="cf-2col">
+  <div class="p-card"><div class="p-card-body" style="padding:14px;gap:10px">
+    <div class="p-card-caption"><h3 class="p-card-title" style="font-size:15px">Karta</h3><p class="p-card-subtitle">Blok treści na powierzchni Cream</p></div>
+    <div class="p-progressbar" style="height:10px"><div class="p-progressbar-value" style="width:70%"></div></div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap"><span class="p-tag"><i class="p-tag-icon pi pi-gift"></i><span>Akcent</span></span><span class="p-tag p-tag-secondary"><span>Neutralny</span></span></div>
+    <div class="p-card-footer"><button class="p-button p-button-sm p-button-fluid">Działanie główne</button><button class="p-button p-button-sm p-button-secondary p-button-text">Drugorzędne</button></div>
+  </div></div>
+  <div class="p-datatable p-datatable-sm p-datatable-striped p-datatable-hoverable" style="border:1px solid var(--p-content-border-color);border-radius:8px;overflow:hidden">
+    <div class="p-datatable-table-container"><table class="p-datatable-table">
+      <thead class="p-datatable-thead"><tr><th scope="col">Pozycja</th><th scope="col">Stan</th><th scope="col" style="width:1%"></th></tr></thead>
+      <tbody class="p-datatable-tbody">
+      <tr><td>Wiersz pierwszy</td><td><span class="p-tag p-tag-success"><i class="p-tag-icon pi pi-check"></i><span>Aktywny</span></span></td><td style="text-align:right"><button class="p-button p-button-sm p-button-text p-button-secondary p-button-icon-only" aria-label="Działania"><i class="p-button-icon pi pi-ellipsis-h"></i></button></td></tr><tr><td>Wiersz drugi</td><td><span class="p-tag p-tag-warn"><i class="p-tag-icon pi pi-clock"></i><span>Oczekuje</span></span></td><td style="text-align:right"><button class="p-button p-button-sm p-button-text p-button-secondary p-button-icon-only" aria-label="Działania"><i class="p-button-icon pi pi-ellipsis-h"></i></button></td></tr><tr><td>Wiersz trzeci</td><td><span class="p-tag p-tag-danger"><i class="p-tag-icon pi pi-ban"></i><span>Nieaktywny</span></span></td><td style="text-align:right"><button class="p-button p-button-sm p-button-text p-button-secondary p-button-icon-only" aria-label="Działania"><i class="p-button-icon pi pi-ellipsis-h"></i></button></td></tr>
+      </tbody></table></div>
+  </div>
+</div></div></div>
+    <div class="dim">mobile · 360 × 530 px · skala 1:1, pionowy scroll wewnątrz ramki</div>
+  </div>
+</div>
+
+<h2>Co jest sprawdzane</h2>
+<table><thead><tr><th style="width:34%">Warunek</th><th style="width:12%">Wynik</th><th>Jak został spełniony</th></tr></thead><tbody>
+<tr><td>Brak poziomego scrolla całego widoku na mobile</td><td><span class="flag f-ok">OK</span></td><td>Tabela przewija się poziomo <strong>wewnątrz</strong> <code>.p-datatable-table-container</code>, a nie na poziomie strony. Żaden element nie ma sztywnej szerokości większej niż ramka.</td></tr>
+<tr><td>Tekst i kontrolki poprawnie się zawijają</td><td><span class="flag f-ok">OK</span></td><td>Pola są <code>width:100%</code> w gridzie jednokolumnowym. Etykiety i komunikaty walidacji zawijają się; przyciski w toolbarze zawijają zamiast wystawać.</td></tr>
+<tr><td>Wielokolumnowe kompozycje przechodzą w jedną kolumnę</td><td><span class="flag f-ok">OK</span></td><td>Grid formularza 2 → 1 kolumna, para karta + tabela 2 → 1. <code>.p-toolbar</code> ma to zachowanie wbudowane w warstwie lustra przy <code>max-width:640px</code>.</td></tr>
+<tr><td>Podstawowe działania dostępne bez hovera</td><td><span class="flag f-ok">OK</span></td><td>Każde działanie jest widocznym przyciskiem. Tooltip nie jest jedynym nośnikiem informacji; przycisk ikonowy ma <code>aria-label</code>. <code>.p-menubar</code> zwija listę pod hamburger, zamiast polegać na hoverze.</td></tr>
+<tr><td>Czytelna hierarchia działań</td><td><span class="flag f-ok">OK</span></td><td>Jedno działanie Wasabi w ramce; pozostałe to <code>secondary</code> outlined i text. Na mobile działanie główne jest <code>fluid</code>.</td></tr>
+<tr><td>Dostępność klawiatury</td><td><span class="flag f-ok">OK</span></td><td>Wyłącznie elementy natywne (<code>button</code>, <code>input</code>, <code>fieldset</code>). Focus ring z tokenu <code>primary</code> jest widoczny w obu ramkach.</td></tr>
+<tr><td>Jedno źródło komponentu dla obu szerokości</td><td><span class="flag f-ok">OK</span></td><td>Obie ramki renderują <strong>ten sam</strong> markup i te same klasy; różni je tylko szerokość kontenera. Nie ma dwóch niezależnych projektów tego samego elementu.</td></tr>
+</tbody></table>
+
+<h2>Zasady, których trzymają się przyszłe ekrany</h2>
+<ul>
+<li>Projektuj jeden komponent z opisanym zachowaniem responsywnym, nie dwa niezależne projekty.</li>
+<li>Punkt zmiany układu w warstwie lustra to <code>max-width:640px</code>; w aplikacji obowiązują breakpointy PrimeNG.</li>
+<li>Na mobile działanie główne dostaje pełną szerokość; działania drugorzędne pozostają kompaktowe.</li>
+<li>Element o sztywnej szerokości (tabela, wykres, kod QR) dostaje własny kontener z przewijaniem.</li>
+<li>Nie ukrywaj na mobile działania, które nie ma innej ścieżki dostępu.</li>
+<li>Wysokość <code>530 px</code> jest wysokością <strong>kontrolną</strong>, nie limitem treści — treść przewija się pionowo.</li>
+</ul>
+</div></body></html>

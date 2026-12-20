@@ -50,9 +50,10 @@ i odbierasz niezależną recenzję z Fazy 4b.
 
 **Raport przekazania zamiast raportu końcowego** (reguła 15, strażnik
 kontekstu od 2026-09-28). Hook `~/.claude/bin/kontekst-hook.mjs` każe
-subagentowi Claude'a przy 300 tys. kontekstu (Haiku 4.5: 120 tys.) domknąć
-bieżącą jednostkę pracy i oddać raport przekazania, a przy 450 tys. (Haiku
-4.5: 160 tys.; Haiku 5.5 ma okno 1M i progi domyślne) nie zaczynać nowej. Taki raport walidujesz jak każdy wynik — diff
+subagentowi Claude'a przy 300 tys. kontekstu domknąć bieżącą jednostkę
+pracy i oddać raport przekazania, a przy 450 tys. nie zaczynać nowej.
+Haiku 5.5 (`claude-haiku-5-5`) ma okno 1 mln tokenów i progi domyślne.
+Taki raport walidujesz jak każdy wynik — diff
 tego, co zrobione — a resztę zlecasz **świeżemu agentowi tej samej linii**:
 pierwotny brief + raport przekazania (decyzje i pułapki dosłownie) + „nie
 powtarzaj zrobionego, zacznij od sprawdzenia stanu poleceniem X”. Nie
@@ -77,7 +78,20 @@ kontrastu ani interakcji nakładek.
 
 ### Bug: test first — czerwony test przed łatką, ten sam test zielony po niej
 
-Gdy work item to **Bug**, kolejność jest obowiązkowa i niezmienna:
+Gdy work item to **Bug**, najpierw porównaj zgłoszenie z obowiązującą
+dokumentacją produktową.
+
+- Dokument opisuje zachowanie, którego oczekuje zgłoszenie, a kod od niego
+  odbiega. To błąd. Poprawka przywraca zachowanie opisane w dokumencie.
+- Zgłoszenie żąda zachowania innego niż dokument albo nazywa błędem to,
+  co dokument opisuje. To zmiana wymagania. **STOP przed czerwonym testem
+  i łatką.** Zapytaj właściciela o decyzję i przytocz fragmenty zgłoszenia
+  oraz dokumentu.
+- Dokumentacja nie opisuje zachowania. Po potwierdzeniu błędu stosuj
+  poniższą procedurę, a brak opisu wpisz do dziennika rozbieżności zgodnie
+  z sekcją „Dokumentacja produktowa” w `rdzen.md`.
+
+Jeśli zgłoszenie dotyczy błędu, obowiązuje poniższa kolejność.
 
 1. **Najpierw test, który udowadnia błąd — osobny brief testowy.**
    Czerwony test Buga pisze zawsze nazwany agent `tester` (reguła 3).
@@ -131,18 +145,22 @@ gwarancjami co test:
   scenariuszu: skrót (`Get-FileHash -Algorithm SHA256`) zapisujesz przy
   BEFORE i porównujesz przed uznaniem AFTER — rozjazd unieważnia dowód
   i wracasz do BEFORE. Dane z BEFORE nie mogą z góry spełniać asercji AFTER
-  (osobne `testData` albo sprzątnięcie).
-- **Błąd czysto wizualny** (np. odcień koloru — asercje `browser-check` nie
-  sprawdzają stylu): worker przeglądarkowy (narzędzie jak w Fazie 3: CLI
-  w linii Muse, MCP w Gemini i Codexie) wykonuje **wyłącznie kroki 3
-  (BEFORE) i 6 (AFTER)** procedury `fix-devops-bug-<projekt>` (patrz Fakty
-  projektu, «Skille i loadery») — zrzuty na ekranach odniesienia projektu
-  (patrz Fakty projektu, «Ekrany odniesienia»),
-  mierzalna asercja przez `--raw eval` w CLI albo `browser_evaluate` w MCP
-  (wyliczony styl wobec tokenu), spisane wartości i sparowane zrzuty
-  (`screenshot --filename` / `browser_take_screenshot`) — na `baseUrl`
-  podanym w briefie, bez
-  jej kroków 5, 7 i 8 (`lint:fix`, `format`, commit, deploy); BEFORE i AFTER
-  z tymi samymi asercjami.
+  (osobne `testData` albo sprzątnięcie). Zapisz wartości `actual` asercji
+  z obu przebiegów do komentarza pieczętującego Buga (Faza 6, pkt 4).
+- **Błąd czysto wizualny.** Worker przeglądarkowy otwiera tę samą trasę
+  na `baseUrl` z briefu przed łatką i po niej. Ustawia rozmiar okna
+  zgodnie z każdym viewportem z tabeli (Fakty projektu, «Ekrany odniesienia»).
+  Używa przełącznika motywu w interfejsie aplikacji. Gdy na ekranie go brak,
+  dodaje lub usuwa klasę motywu na elemencie wskazanym w tym samym wierszu
+  tabeli. Po przeładowaniu w razie potrzeby ustawia motyw ponownie. Po
+  przełączeniu motywu i po przeładowaniu czeka na przerysowanie, zanim
+  odczyta styl. Porównuje wyliczony styl z oczekiwaną wartością tokenu
+  przez `browser_evaluate` w MCP albo
+  `--raw eval` w CLI. Zapisuje pary wartości i zrzutów BEFORE/AFTER osobno
+  dla każdej kombinacji viewport × motyw. W BEFORE zapisuje też błędy
+  konsoli do porównania. Łatka rusza po potwierdzeniu rozbieżności w BEFORE.
+  W AFTER worker powtarza te same asercje, potwierdza
+  zgodność stylu z tokenem w każdej kombinacji i sprawdza, czy w konsoli
+  nie ma nowych błędów względem BEFORE.
 - Część błędu, którą da się złapać testem jednostkowym, nadal dostaje
   czerwony test w repo.

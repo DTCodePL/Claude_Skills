@@ -1,0 +1,22 @@
+/* DTCode — elevation & focus. Restrained: prefer borders + surface contrast
+   over heavy shadows. Blue glow is reserved for focus, hero & brand highlights. */
+:root {
+  --dt-shadow-xs: 0 1px 2px rgba(6, 17, 38, 0.05);
+  --dt-shadow-sm: 0 1px 3px rgba(6, 17, 38, 0.08), 0 1px 2px rgba(6, 17, 38, 0.04);
+  --dt-shadow-md: 0 4px 14px rgba(6, 17, 38, 0.09);
+  --dt-shadow-lg: 0 12px 32px rgba(6, 17, 38, 0.12);
+  --dt-shadow-xl: 0 24px 56px rgba(6, 17, 38, 0.16);
+
+  /* Focus: 2px ring + soft 4px halo (per the guide). Not a hover substitute. */
+  --dt-focus-shadow: 0 0 0 2px var(--dt-bg-base), 0 0 0 4px var(--dt-focus-ring);
+  --dt-focus-halo: 0 0 0 2px rgba(35, 167, 255, 0.9), 0 0 0 6px rgba(35, 167, 255, 0.22);
+}
+
+.dt-dark, [data-theme="dark"] {
+  /* Dark shadows stay subtle; lean on borders + a faint blue cast. */
+  --dt-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --dt-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --dt-shadow-md: 0 6px 18px rgba(0, 0, 0, 0.5);
+  --dt-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --dt-shadow-xl: 0 28px 64px rgba(0, 0, 0, 0.6);
+}

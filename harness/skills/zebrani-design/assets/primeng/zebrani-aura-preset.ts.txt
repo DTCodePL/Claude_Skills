@@ -1,0 +1,1635 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Zebrani.pl — PrimeNG 22 / Aura preset, VERBATIM COPY of the product code.
+//
+// #######################################################################
+// ##  GENERATED FILE — DO NOT EDIT BY HAND.                            ##
+// ##  Any manual change is silently overwritten on the next run.       ##
+// ##  Regenerate in the ZebraniFE repository with:  npm run ds:tokens  ##
+// #######################################################################
+//
+// Source of truth: `ZebraniFE/src/app/theme/` (five files). This is a faithful copy,
+// not a paraphrase — the product code wins on every disagreement.
+// Last synced: 2026-12-20.
+//
+// The product splits the preset across five files (one public declaration per file,
+// per the frontend standard). They are concatenated below in dependency order, each
+// under its original filename. To use it in an Angular app, split it back into the
+// five files, or keep it as one module and drop the intra-package imports.
+//
+//   theme/palette.ts           — colour primitives (the ONLY raw colour values)
+//   theme/semantic-colors.ts   — primitives → Aura semantic tokens
+//   theme/component-tokens.ts  — PrimeNG component-token overrides
+//   theme/extended-tokens.ts   — Zebrani's own tokens, added through `extend`
+//   theme/app.preset.ts        — definePreset(...) wiring the four together
+//
+// Why a value is what it is: the rationale lives in the code comments of
+// `ZebraniFE/src/app/theme/semantic-colors.ts` and in the rule sections of this package's
+// `readme.md` and `SKILL.md` — it is deliberately not duplicated here.
+// ─────────────────────────────────────────────────────────────────────────────
+
+// ═══ theme/palette.ts ══════════════════════════════════════════════
+
+/**
+ * Prymitywy kolorystyczne marki Zebrani.pl — JEDYNE miejsce z surowymi wartościami kolorów.
+ *
+ * Źródło: `Dokumentacja/Zebrani/architektura-techniczna/system-kolorow-ui.md`
+ * (kierunek Ink + Cream + Wasabi + Jade).
+ *
+ * Nigdzie indziej w aplikacji nie wolno zapisać wartości koloru wprost — kolory
+ * pobiera się przez `var(--p-*)` albo `dt('…')`. Patrz AGENTS.md · FE · Styling & Colors.
+ */
+export const zebraniPalette = {
+  zebraniInk: {
+    50: '#F2F7F7',
+    100: '#DDE9E8',
+    200: '#BCD2D0',
+    300: '#91B3B0',
+    400: '#628E8A',
+    500: '#426F6B',
+    600: '#335854',
+    700: '#2B4845',
+    800: '#253B39',
+    900: '#1F3231',
+    // Przeliczony 2026-08-05 z #122126. Dwa defekty naraz, jedna wartość:
+    //  1) KROK W DARK BYŁ ODWRÓCONY. Pasmo (Ink 950) wobec treści (Ink 900) dawało 1,226:1,
+    //     czyli MNIEJ niż ten sam krok w Light (1,277:1). Material 3 i Linear robią odwrotnie —
+    //     ciemny motyw potrzebuje większego rozstawu, bo oko słabiej różnicuje ciemne tony.
+    //     L* 11,7 → 8,9 podnosi krok do 1,301:1, czyli powyżej Light.
+    //  2) NIECIĄGŁOŚĆ ODCIENIA. Cała rampa Ink siedzi na 187–199°, a 950 wypadało na 229° —
+    //     skok o 36° w jednym kroku, przez co w Dark pasmo było chłodniejsze od treści.
+    //     Nowa wartość ma 198°, czyli 5° od Ink 900 — w rytmie reszty rampy.
+    // Chroma bez zmian (7,1 → 7,0). Wszystkie kontrasty, w których Ink 950 jest TEKSTEM,
+    // rosną: na Wasabi 11,09 → 11,77, na Cream 100 15,74 → 16,69.
+    // ROZJAZD Z LOGOTYPEM JEST ŚWIADOMY — decyzja właściciela z 2026-08-05.
+    // `public/brand/*.svg` (favicon, logo-mono-ink, logo-on-light, symbol-on-light) oraz
+    // `theme-color` w index.html zostają na #122126. Logotyp to zatwierdzone krzywe marki
+    // i nie idzie za tokenem interfejsu. Różnica to 2,8 L* między dwiema prawie-czerniami,
+    // które nigdzie nie stykają się na granicy — w praktyce niewidoczna.
+    // NIE „naprawiaj" tego, zrównując SVG z tokenem ani tokenu z SVG.
+    950: '#0C1C1C',
+  },
+  // Rampa przeliczona 2026-08-05: obniżone nasycenie przy ZACHOWANEJ jasności i odcieniu.
+  // Powód: pasmo stało na C* 14,5, a karta na 6,4 — obie płaszczyzny niosły ten sam mocny
+  // odcień, więc adaptacja chromatyczna zjadała różnicę jasności i ekran czytał się jako
+  // jeden beż. Ciepłe produkty referencyjne trzymają duże wypełnienia na C* 1,2–2,6
+  // (Ramp, Mercury, Notion, Superhuman, Claude). Nowe wartości: pasmo 3,9 · karta 2,3.
+  //
+  // Każdy krok zachowuje L* i kąt odcienia sprzed zmiany, więc luminancja względna — a z nią
+  // KAŻDY kontrast WCAG — jest nietknięta (zweryfikowane na czwartym miejscu po przecinku:
+  // pasmo→karta 1,278 → 1,277; tekst Ink 950 na karcie 15,752 → 15,739).
+  // Źródło prawdy dla Figmy: biblioteka „Primeng Design system – Zebrani”, kolekcja Zebrani PrimeNG.
+  zebraniCream: {
+    50: '#FFFDF9',
+    100: '#FCF9F5',
+    200: '#F2EFE9',
+    300: '#E2DED7',
+    400: '#C7C0B5',
+    500: '#A59D90',
+    600: '#827B6F',
+    700: '#645D52',
+    800: '#443E37',
+    900: '#2B2722',
+    950: '#171411',
+  },
+  zebraniWasabi: {
+    50: '#F8FDE8',
+    100: '#EFFAC6',
+    200: '#E0F490',
+    300: '#CCEB61',
+    400: '#B7E34B',
+    500: '#95C51F',
+    600: '#74A20F',
+    700: '#587D0E',
+    800: '#466312',
+    900: '#3B5413',
+    950: '#1D2F06',
+  },
+  zebraniJade: {
+    50: '#EFF8F6',
+    100: '#D9EEEA',
+    200: '#B5DDD6',
+    300: '#86C4BB',
+    400: '#56A59B',
+    500: '#2F6F68',
+    600: '#2B625D',
+    700: '#27514E',
+    800: '#234340',
+    900: '#1E3836',
+    950: '#0F201F',
+  },
+} as const;
+
+// ═══ theme/semantic-colors.ts ══════════════════════════════════════════════
+
+/**
+ * Mapowanie prymitywów Zebrani → tokeny semantyczne PrimeNG.
+ *
+ * Kluczowe reguły marki (AGENTS.md · FE · Figma Design System & Brand Assets):
+ * - `primary` to Wasabi, a jego kolorem kontrastu jest **Ink** — biały tekst na Wasabi
+ *   daje 1.49:1 i łamie WCAG AA. Nigdy nie zestawiaj bieli z Wasabi.
+ * - Jasne powierzchnie budujemy na Cream (nie na bieli), ciemne na Ink (nie na czerni).
+ *
+ * Źródło prawdy dla wartości: ten katalog (`src/app/theme/`). Zasady normatywne opisuje
+ * `Dokumentacja/Zebrani/architektura-techniczna/system-kolorow-ui.md` (`AT-SYSTEM-KOLOROW-UI`).
+ */
+export const zebraniSemanticColors = {
+  // Focus musi mieć min. 3:1 wobec tła (WCAG 1.4.11). `primary.color` (Wasabi 400)
+  // daje na NAJGORSZEJ jasnej powierzchni — paśmie chrome (`content.chromeBackground`,
+  // Cream 300) — 1,11:1, a nawet na najkorzystniejszej (`raised`, Cream 50) tylko 1,47:1.
+  // Liczba 1,46:1 z poprzedniej wersji tego zdania była pomiarem z powierzchni
+  // najkorzystniejszej. Dlatego wskaźnik focusu jest Jade — tak jak linki.
+  //
+  // ZOSTAJE NA JADE 500, choć `zebrani.accentTextColor` zszedł 2026-08-24 na Jade 600.
+  // To nie jest rozjazd przez przeoczenie: pierścień focusu podlega progowi 3,0
+  // (WCAG 1.4.11), a Jade 500 daje na paśmie chrome 4,36:1, czyli przechodzi z zapasem
+  // 1,36. Zejście akcentu o stopień wymusił próg TEKSTOWY 4,5, którego ten token nie ma.
+  focusRing: {
+    color: 'light-dark({zebrani.jade.500}, {zebrani.jade.300})',
+    shadow:
+      '0 0 0 3px color-mix(in srgb, light-dark({zebrani.jade.500}, {zebrani.jade.300}), transparent 72%)',
+  },
+  primary: {
+    50: '{zebrani.wasabi.50}',
+    100: '{zebrani.wasabi.100}',
+    200: '{zebrani.wasabi.200}',
+    300: '{zebrani.wasabi.300}',
+    400: '{zebrani.wasabi.400}',
+    500: '{zebrani.wasabi.500}',
+    600: '{zebrani.wasabi.600}',
+    700: '{zebrani.wasabi.700}',
+    800: '{zebrani.wasabi.800}',
+    900: '{zebrani.wasabi.900}',
+    950: '{zebrani.wasabi.950}',
+    color: 'light-dark({zebrani.wasabi.400}, {zebrani.wasabi.300})',
+    contrastColor: '{zebrani.ink.950}',
+    hoverColor: 'light-dark({zebrani.wasabi.500}, {zebrani.wasabi.400})',
+    activeColor: 'light-dark({zebrani.wasabi.600}, {zebrani.wasabi.500})',
+  },
+  formField: {
+    focusRing: {
+      color: 'light-dark({zebrani.jade.500}, {zebrani.jade.300})',
+      shadow:
+        '0 0 0 3px color-mix(in srgb, light-dark({zebrani.jade.500}, {zebrani.jade.300}), transparent 72%)',
+    },
+    background: 'light-dark({zebrani.cream.50}, {zebrani.ink.900})',
+    disabledBackground: 'light-dark({zebrani.cream.200}, {zebrani.ink.700})',
+    filledBackground: 'light-dark({zebrani.cream.100}, {zebrani.ink.800})',
+    filledHoverBackground: 'light-dark({zebrani.cream.200}, {zebrani.ink.700})',
+    filledFocusBackground: 'light-dark({zebrani.cream.50}, {zebrani.ink.900})',
+    // Obramowanie pola to JEDYNY wyróżnik inputa — tło pola jest identyczne z tłem
+    // strony — więc obowiązuje próg 3:1 (WCAG 1.4.11). Cream 400 / Ink 600 dawały
+    // 1,78:1 i 1,71:1. Cream 600 (4,13:1) i Ink 400 (3,69:1) to najjaśniejsze
+    // odcienie w swoich rodzinach, które ten próg przechodzą.
+    borderColor: 'light-dark({zebrani.cream.600}, {zebrani.ink.400})',
+    hoverBorderColor: 'light-dark({zebrani.jade.500}, {zebrani.jade.300})',
+    focusBorderColor: 'light-dark({zebrani.jade.500}, {zebrani.jade.300})',
+    invalidBorderColor: 'light-dark({red.500}, {red.400})',
+    color: 'light-dark({zebrani.ink.950}, {zebrani.cream.50})',
+    disabledColor: 'light-dark({zebrani.ink.500}, {zebrani.ink.300})',
+    placeholderColor: 'light-dark({zebrani.ink.500}, {zebrani.ink.300})',
+    invalidPlaceholderColor: 'light-dark({red.600}, {red.400})',
+    floatLabelColor: 'light-dark({zebrani.ink.500}, {zebrani.ink.300})',
+    // Wszystkie stany float-label są albo w rodzinie Jade (focus), albo Ink (reszta).
+    // Wcześniejsze Wasabi 300 w Dark mieszało rodziny bez powodu — focus pola jest
+    // drugorzędną akcją, czyli Jade, dokładnie jak `focusBorderColor` obok.
+    floatLabelFocusColor: 'light-dark({zebrani.jade.600}, {zebrani.jade.300})',
+    floatLabelActiveColor: 'light-dark({zebrani.ink.600}, {zebrani.ink.300})',
+    floatLabelInvalidColor: '{form.field.invalid.placeholder.color}',
+    iconColor: 'light-dark({zebrani.jade.500}, {zebrani.jade.300})',
+    shadow: '0 1px 2px 0 rgba(18, 33, 38, 0.08)',
+  },
+  list: {
+    option: {
+      focusBackground: 'light-dark({zebrani.cream.100}, {zebrani.ink.800})',
+      selectedBackground: '{highlight.background}',
+      selectedFocusBackground: '{highlight.focus.background}',
+      color: '{text.color}',
+      focusColor: '{text.hover.color}',
+      selectedColor: '{highlight.color}',
+      selectedFocusColor: '{highlight.focus.color}',
+      icon: {
+        color: 'light-dark({zebrani.ink.500}, {zebrani.ink.300})',
+        focusColor: 'light-dark({zebrani.ink.700}, {zebrani.ink.200})',
+      },
+    },
+    optionGroup: {
+      background: 'transparent',
+      color: '{text.muted.color}',
+    },
+  },
+  content: {
+    // Powierzchnia STRONY — tło treści między navbarem a stopką.
+    // 2026-08-04: w Light było tu Cream 50, czyli NAJJAŚNIEJSZY krok całego zestawu. Skutek:
+    // strona była jaśniejsza niż stojąca na niej karta, więc głębia szła w Light w drugą
+    // stronę niż w Dark, a tło czytało się jako białe wbrew zasadzie „w Light powierzchnie
+    // są Cream, nie białe". Zamienione miejscami z `raisedBackground` — wyłącznie w Light.
+    background: 'light-dark({zebrani.cream.100}, {zebrani.ink.900})',
+    // Cream 200 odróżnia stan hover od tła Cream 100, a Ink 800 pozostaje krokiem hover nad Ink 900; zatwierdzenie właściciela 2026-08-28.
+    hoverBackground: 'light-dark({zebrani.cream.200}, {zebrani.ink.800})',
+    // Powierzchnia WYNIESIONA — karta, dialog, popover, select, toast. Musi być o krok
+    // DALEJ od tła strony niż samo tło: w Dark jaśniejsza od niego, w Light również —
+    // dlatego stoi na Cream 50, najjaśniejszym kroku. Wcześniej karta stała na `background`,
+    // czyli na kolorze tła strony — w Dark trzymał ją wyłącznie obrys i cała płaszczyzna
+    // zlewała się w jedną.
+    raisedBackground: 'light-dark({zebrani.cream.50}, {zebrani.ink.800})',
+    // Powierzchnia CHROME — navbar, menu boczne i stopka. Cream 200 dawało wobec tła
+    // treści 1,10:1, czyli granicę, której oko nie widzi — nagłówek, menu i płótno
+    // czytały się jako jedna płaszczyzna. Cream 300 podnosi ten krok do 1,28:1.
+    // AKTUALIZACJA 2026-08-05: krok w Dark wynosił 1,23:1, czyli MNIEJ niż w Light —
+    // odwrotnie, niż wymaga tego percepcja ciemnych tonów. Przyciemnienie Ink 950
+    // (patrz palette.ts) podniosło go do 1,30:1, więc Dark jest teraz o krok dalej niż Light.
+    // Głębiej w Light zejść nie można: na Cream 400 etykieta wyciszona (Ink 600)
+    // spada do 4,37:1 i łamie WCAG 1.4.3. Patrz DEC-MIGRACJA-TOKENOW-FIGMA.
+    chromeBackground: 'light-dark({zebrani.cream.300}, {zebrani.ink.950})',
+    // Obrys karty i kreska rozdzielająca pasma. Cream 300 przestało działać w momencie,
+    // w którym chrome zeszło na Cream 300 — kreska i pasmo miałyby 1,00:1. Cream 400 daje
+    // 1,35:1 na chrome, 1,72:1 na tle strony i 1,78:1 na powierzchni wyniesionej, czyli
+    // zakres porównywalny z trybem ciemnym (po przyciemnieniu Ink 950: 1,51–2,22).
+    // UWAGA — te 1,35:1 w Light jest NOŚNE. DEC-PRZEWIJANIE-ZALOGOWANY pkt 5 przykleja
+    // header na stałe, a pkt 10 zabrania, by oddzielenie zależało od skryptu. To wyklucza
+    // wypełnienie paska przy scrollu (wzorzec Material 3), więc w Light kreska jest
+    // JEDYNYM separatorem między chrome a przesuwającą się pod nim treścią.
+    // Patrz DEC-MIGRACJA-TOKENOW-FIGMA.
+    borderColor: 'light-dark({zebrani.cream.400}, {zebrani.ink.600})',
+    color: '{text.color}',
+    hoverColor: '{text.hover.color}',
+  },
+  mask: {
+    background: 'light-dark(rgba(18, 33, 38, 0.45), rgba(18, 33, 38, 0.72))',
+    color: '{zebrani.cream.200}',
+  },
+  navigation: {
+    item: {
+      focusBackground: 'light-dark({zebrani.cream.100}, {zebrani.ink.800})',
+      activeBackground: 'light-dark({zebrani.cream.100}, {zebrani.ink.800})',
+      color: '{text.color}',
+      focusColor: '{text.hover.color}',
+      activeColor: '{text.hover.color}',
+      icon: {
+        color: 'light-dark({zebrani.ink.500}, {zebrani.ink.300})',
+        focusColor: 'light-dark({zebrani.ink.700}, {zebrani.ink.200})',
+        activeColor: 'light-dark({zebrani.ink.700}, {zebrani.ink.200})',
+      },
+    },
+    submenuLabel: {
+      background: 'transparent',
+      color: '{text.muted.color}',
+    },
+    submenuIcon: {
+      color: 'light-dark({zebrani.ink.500}, {zebrani.ink.300})',
+      focusColor: 'light-dark({zebrani.ink.700}, {zebrani.ink.200})',
+      activeColor: 'light-dark({zebrani.ink.700}, {zebrani.ink.200})',
+    },
+  },
+  overlay: {
+    select: {
+      background: 'light-dark({zebrani.cream.50}, {zebrani.ink.900})',
+      borderColor: 'light-dark({zebrani.cream.300}, {zebrani.ink.700})',
+      color: '{text.color}',
+      shadow: '0 10px 24px -8px rgba(18, 33, 38, 0.22), 0 2px 6px -2px rgba(18, 33, 38, 0.12)',
+    },
+    popover: {
+      background: 'light-dark({zebrani.cream.50}, {zebrani.ink.900})',
+      borderColor: 'light-dark({zebrani.cream.300}, {zebrani.ink.700})',
+      color: '{text.color}',
+      shadow: '0 12px 28px -8px rgba(18, 33, 38, 0.24), 0 2px 8px -2px rgba(18, 33, 38, 0.12)',
+    },
+    modal: {
+      background: 'light-dark({zebrani.cream.50}, {zebrani.ink.900})',
+      borderColor: 'light-dark({zebrani.cream.300}, {zebrani.ink.700})',
+      color: '{text.color}',
+      shadow: '0 24px 48px -12px rgba(18, 33, 38, 0.32), 0 8px 16px -8px rgba(18, 33, 38, 0.18)',
+    },
+    navigation: {
+      shadow: '0 10px 24px -8px rgba(18, 33, 38, 0.22), 0 2px 6px -2px rgba(18, 33, 38, 0.12)',
+    },
+  },
+  surface: {
+    // `surface.0` to najjaśniejsza powierzchnia presetu i jednocześnie kolor etykiety
+    // wariantu `contrast` przycisku. Aura wpisuje tu czystą biel, co było naraz surową
+    // wartością w presecie i złamaniem reguły „jasne powierzchnie budujemy na Cream,
+    // nie na bieli". Cream 50 (#FFFDF9) to praktycznie biel — na Ink 900 daje 13,25:1
+    // zamiast 13,47:1.
+    0: '{zebrani.cream.50}',
+    50: 'light-dark({zebrani.cream.50}, {zebrani.ink.50})',
+    100: 'light-dark({zebrani.cream.100}, {zebrani.ink.100})',
+    200: 'light-dark({zebrani.cream.200}, {zebrani.ink.200})',
+    300: 'light-dark({zebrani.cream.300}, {zebrani.ink.300})',
+    400: 'light-dark({zebrani.cream.400}, {zebrani.ink.400})',
+    500: 'light-dark({zebrani.cream.500}, {zebrani.ink.500})',
+    600: 'light-dark({zebrani.cream.600}, {zebrani.ink.600})',
+    700: 'light-dark({zebrani.cream.700}, {zebrani.ink.700})',
+    800: 'light-dark({zebrani.cream.800}, {zebrani.ink.800})',
+    900: 'light-dark({zebrani.cream.900}, {zebrani.ink.900})',
+    950: 'light-dark({zebrani.ink.950}, {zebrani.ink.950})',
+  },
+  highlight: {
+    // TRYB JASNY BEZ ZMIAN. Poniższe dotyczy wyłącznie trybu ciemnego.
+    //
+    // Tint zaznaczenia zszedł z Wasabi 300 @ 0,18 na Wasabi 900 @ 0,42 — parytet z
+    // biblioteką Figmy (`Semantic/utility/primary-transparent`). Powód: tekst wyciszony
+    // (`text.muted.color` = Ink 300) na starym tincie dawał 3,31:1 na powierzchni
+    // wyniesionej przy progu 4,5:1. Nowa wartość podnosi to do 4,61:1 na `raised`,
+    // 4,97:1 na `content` i 5,96:1 na `chrome`.
+    //
+    // KIERUNEK JEST CELOWY I NIE WOLNO GO „UPROŚCIĆ". Obniżenie alfy na Wasabi 300 też
+    // podniosłoby kontrast (alfa 0,052 dla tych samych 4,61:1), ale zostawiłoby 30%
+    // dzisiejszej siły sygnału w ΔE CIELAB. Zejście niżej po rampie przy wyższej alfie
+    // zachowuje 88–91%. WCAG mierzy samą luminancję i jest ślepy na barwę — w tej mierze
+    // oba rozwiązania wyglądają identycznie, a nie są.
+    background:
+      'light-dark({zebrani.wasabi.100}, color-mix(in srgb, {zebrani.wasabi.900}, transparent 58%))',
+    // Alfa 0,49 (100 − 51) to SUFIT, nie preferencja: to najmocniejszy stan skupienia na
+    // tej rampie, przy którym tekst wyciszony (Ink 300) nadal trzyma 4,50:1 na najgorszej
+    // powierzchni. Powyżej — 0,52 → 4,46:1, 0,58 → 4,37:1 — próg pada.
+    //
+    // Wcześniej stało tu Wasabi 300 @ 0,28, czyli JAŚNIEJSZY odcień przy NIŻSZEJ alfie niż
+    // nowy stan bazowy. Po zmianie powyżej byłaby to inwersja: element zaznaczony i skupiony
+    // czytałby się słabiej niż tylko zaznaczony. Teraz oba stany są na jednym prymitywie,
+    // a skupienie różni się wyłącznie ilością tintu — ΔE baza→skupienie 2,7–3,1, czyli
+    // powyżej progu dostrzegalności (~2,3), ale poniżej dzisiejszego kroku (10,2–11,4).
+    // Ta różnica to koszt nowej bazy, która zjadła margines do progu (4,61 wobec 4,50).
+    // Kolor nie niesie tu stanu sam — skupienie ma dodatkowo pierścień `focusRing` (Jade).
+    //
+    // REGUŁA NA PRZYSZŁOŚĆ — w trybie ciemnym stan skupienia skaluje ALFĘ, nie stopień rampy.
+    // W Light idzie 100 → 200, czyli krok po prymitywach przy stałym kryciu, i kusi, żeby
+    // „dokończyć symetrię", przesuwając Dark na 900 → 800. NIE RÓB TEGO: Wasabi 800 jest
+    // jaśniejszy, więc już przy alfie bazowej zbija tekst wyciszony do 4,22:1, czyli poniżej
+    // progu. Oba stany zostają na Wasabi 900 — różni je wyłącznie krycie.
+    focusBackground:
+      'light-dark({zebrani.wasabi.200}, color-mix(in srgb, {zebrani.wasabi.900}, transparent 51%))',
+    color: 'light-dark({zebrani.ink.950}, {zebrani.cream.50})',
+    focusColor: 'light-dark({zebrani.ink.950}, {zebrani.cream.50})',
+  },
+  text: {
+    color: 'light-dark({zebrani.ink.900}, {zebrani.cream.50})',
+    hoverColor: 'light-dark({zebrani.ink.950}, {zebrani.cream.100})',
+    mutedColor: 'light-dark({zebrani.ink.600}, {zebrani.ink.300})',
+    hoverMutedColor: 'light-dark({zebrani.ink.700}, {zebrani.ink.200})',
+  },
+} as const;
+
+// ═══ theme/component-tokens.ts ══════════════════════════════════════════════
+
+/**
+ * Nadpisania tokenów komponentowych PrimeNG.
+ *
+ * ROLE KOLORÓW WG ROZPISKI MARKI („System kolorów marki")
+ * | Kolor  | Rola                                |
+ * | ------ | ----------------------------------- |
+ * | Ink    | logo · tekst · dark mode            |
+ * | Cream  | tło · powierzchnie · oddech         |
+ * | Wasabi | CTA · nagroda · wyróżnik            |
+ * | Jade   | **drugorzędne akcje · linki**       |
+ *
+ * 1. SECONDARY = JADE.
+ *    Aura domyślnie robi z `secondary` przycisk w odcieniach szarości/powierzchni.
+ *    Rozpiska przypisuje drugorzędne akcje do Jade, więc mapujemy je jawnie.
+ *
+ *    Odcień Jade w trybie ciemnym to decyzja UŻYTECZNOŚCIOWA, a nie naprawa naruszenia.
+ *    Wcześniejsze `jade.700` na Ink 900 dawało zaledwie **1,52:1** i przycisk realnie
+ *    ginął w powierzchni — ale etykieta Cream 50 na Jade 700 przechodziła próg tekstowy,
+ *    więc WCAG 1.4.11 naruszone NIE było: kontrolkę identyfikowała etykieta.
+ *    „Da się przeczytać" to jednak nie to samo co „da się znaleźć" — drugorzędna akcja
+ *    ma być widoczna jako przycisk, zanim ktokolwiek zacznie czytać. Dlatego w trybie
+ *    ciemnym schodzimy na jasny odcień Jade z ciemnym tekstem, dokładnie tak jak Aura
+ *    robi to dla wariantów funkcjonalnych.
+ *
+ *    | Motyw | Tło        | Tekst      | Tło vs powierzchnia | Tekst vs tło |
+ *    | ----- | ---------- | ---------- | ------------------- | ------------ |
+ *    | Light | `jade.500` | `cream.50` | 5,75:1              | 5,75:1       |
+ *    | Dark  | `jade.300` | `ink.950`  | 6,82:1              | 8,36:1       |
+ *
+ *    Stany hover/active przesuwają się w stronę większego kontrastu, nie mniejszego:
+ *    Light `jade.600` / `jade.700`, Dark `jade.200` / `jade.100` (wszystkie ≥ 6,87:1).
+ *
+ *    Rodzina `secondary` jest Jade CAŁA, łącznie z pierścieniem focusu (punkt 6) — do
+ *    2026-08-24 był on aurowym szarym. Etykieta wariantów `outlined`/`text` idzie o stopień
+ *    dalej niż obrys, na `zebrani.accent.text.color` — patrz punkt 8.
+ *
+ * 2. PRIMARY W WARIANCIE OUTLINED / TEXT = CIEMNIEJSZE WASABI.
+ *    `primary.color` to Wasabi 400 — kolor pomyślany jako TŁO z tekstem Ink. Aura używa go
+ *    także jako KOLORU TEKSTU wariantów `outlined` i `text`. Na NAJGORSZEJ powierzchni
+ *    trybu jasnego — paśmie `chrome` (`content.chromeBackground`, Cream 300) — daje to
+ *    **1,11:1**; nawet na najkorzystniejszej (`raised`, Cream 50) tylko 1,47:1. Liczba
+ *    1,46:1, którą niosła poprzednia wersja tego zdania, była pomiarem z powierzchni
+ *    NAJKORZYSTNIEJSZEJ podanym jako właściwość tokenu (tekst praktycznie niewidoczny). Zostajemy w rodzinie CTA, ale schodzimy na odcień
+ *    czytelny — wartość żyje w jednym miejscu, w tokenie `zebrani.readable.primary.color`
+ *    (patrz `extended-tokens.ts`), bo ten sam odcień jest potrzebny także poza przyciskiem.
+ *    Rozpiska nie opisuje wprost tego przypadku — to świadoma decyzja techniczna,
+ *    żeby przycisk primary pozostał Wasabi, a nie stał się Jade.
+ *
+ * 3. WARIANTY FUNKCJONALNE = PALETY AURY, SCHEMAT **ZALEŻNY OD TRYBU**.
+ *    Palet funkcjonalnych NIE brandujemy — zostają na paletach Aury (`success`→green,
+ *    `info`→sky, `warn`→**orange**, `danger`→red, `help`→**indigo**). Sterujemy wyłącznie
+ *    stopniem tła i kolorem etykiety.
+ *
+ *    `help` TO INDIGO, NIE PURPLE — `DEC-RAMPA-TEKSTU-SEVERITY`, decyzja właściciela
+ *    z 2026-08-24. Domyślna Aura maluje tę rolę na purple; rozstrzygnięciem jest Indigo,
+ *    a rodzina przechodzi na nią **w całości**: wypełnienie i jego stany, obrys wariantu
+ *    `outlined`, tinty stanów `outlined`/`text`, kolor etykiety i pierścień focusu.
+ *    Rozjechana rodzina jest gorsza niż spójna — nie zostawiaj tu ani jednego `purple`.
+ *    Po tej zmianie żaden token presetu nie ma już WARTOŚCI z rodziny purple (audyt odwrotny
+ *    po zainstalowanej Aurze: purple występuje w niej wyłącznie w `base` jako prymityw
+ *    palety oraz w `button`, czyli w miejscach, które nadpisujemy tutaj).
+ *
+ *    DLACZEGO SCHEMAT MUSI BYĆ ZALEŻNY OD TRYBU
+ *    Powodem głównym i SAMOWYSTARCZALNYM jest próg 4,5 dla ETYKIETY (WCAG 1.4.3, tekst).
+ *    Poprzedni schemat (stopień 400 + ciemna etykieta w OBU trybach) łamał go w Light:
+ *    hover 500 i active 600 pod ciemnym tekstem schodziły do 3,07–4,39:1, czyli im
+ *    mocniejszy stan, tym gorzej się czytało. Ciemniejące tło pod ciemnym tekstem to ruch
+ *    w złą stronę i żadne dobranie stopnia tego nie ratuje, dopóki etykieta zostaje ciemna —
+ *    w paletach Tailwinda, na których stoi Aura, nie ma stopnia utrzymującego 4,5 dla
+ *    ciemnej etykiety we wszystkich trzech stanach w Light.
+ *
+ *    Osobno i WYŁĄCZNIE jako jakość percepcji: tło stopnia 400 miało na Cream 50 tylko
+ *    1,71–2,72:1, więc wypełniony przycisk słabo odcinał się od powierzchni. To NIE jest
+ *    wymóg WCAG (patrz reguła rozgraniczająca na końcu nagłówka) — przycisk z czytelną
+ *    etykietą identyfikuje się etykietą. To argument za wybranym schematem, a nie
+ *    naruszenie, które trzeba było naprawić.
+ *
+ *    Dlatego każdy tryb idzie w swoją stronę, a oba stany (hover, active) POPRAWIAJĄ
+ *    czytelność etykiety, zamiast ją psuć:
+ *    - **Light**: ciemne tło (700 → 800 → 900) + JASNA etykieta. Im ciemniejsze tło, tym
+ *      lepiej dla jasnej etykiety — i przy okazji tym mocniej odcina się ono od Cream.
+ *    - **Dark**: jasne tło (400 → 300 → 200) + etykieta Ink 950. Im jaśniejsze tło, tym
+ *      lepiej dla ciemnej etykiety — i tak samo robi domyślna Aura w trybie ciemnym.
+ *
+ *    | Severity | Light rest / hover / active | Dark rest / hover / active |
+ *    | -------- | --------------------------- | -------------------------- |
+ *    | success  | 4,93 / 7,01 / 8,96          | 9,48 / 11,76 / 13,63       |
+ *    | info     | 5,84 / 7,44 / 9,30          | 7,71 / 9,91 / 12,45        |
+ *    | warn     | 5,09 / 7,19 / 9,22          | 7,30 / 9,80 / 12,20        |
+ *    | danger   | 6,36 / 8,17 / 9,86          | 5,97 / 8,70 / 11,42        |
+ *    | help     | 7,78 / 9,78 / 11,24         | 5,87 / 8,79 / 11,75        |
+ *
+ *    (etykieta vs tło, próg 4,5 — najniższa wartość w tabeli to 4,93. Wiersz `help` jest
+ *    liczony dla Indigo; purple dawał 6,87 / 8,58 / 10,70 w Light i 6,63 / 9,91 / 12,87
+ *    w Dark, czyli przejście na Indigo poprawia Light i pogarsza Dark, zostając daleko
+ *    nad progiem w obu.)
+ *    Te same liczby opisują przy okazji odcięcie tła od powierzchni w Light, bo etykietą
+ *    jest tam Cream 50, czyli dokładnie kolor powierzchni. W Dark tło vs Ink 900 to
+ *    4,52–11,12 (dolny kraniec to `help` w stanie spoczynku, Indigo 400). To obserwacja o jakości percepcji, nie druga kontrola zgodności.
+ *
+ *    ETYKIETA W LIGHT: nie ma tokenu czystej bieli — ani w palecie marki, ani w prymitywach
+ *    Aury. Używamy `{zebrani.cream.50}` (#FFFDF9), zgodnie z regułą „jasne powierzchnie
+ *    budujemy na Cream, nie na bieli". Różnica wobec #FFFFFF to poniżej 0,3 pkt kontrastu.
+ *
+ * 4. OBRYS WARIANTU `outlined` DLA WARIANTÓW FUNKCJONALNYCH.
+ *    Do 2026-08-23 nadpisany był tylko `primary` i `secondary`, a pozostałych PIĘĆ
+ *    spadało na domyślną Aurę: `light-dark({X.200}, {X.700})`. To był defekt w OBU trybach,
+ *    a nie kwestia estetyki — w wariancie `outlined` tło jest przezroczyste, więc obrys
+ *    JEST jedyną krawędzią kontrolki i podlega progowi 3,0 (WCAG 1.4.11) bezwarunkowo.
+ *
+ *    Naprawa to stopień `700` w Light i `400` w Dark, uzgodniony z biblioteką Figmy.
+ *    Zmierzone na PEŁNYM zbiorze powierzchni (patrz akapit „ZBIÓR POWIERZCHNI" niżej;
+ *    wiersz `help` po przejściu rodziny na Indigo — patrz punkt 3):
+ *
+ *    | Severity | Light przed → po (najgorsza: chrome) | Dark przed → po (najgorsza: highlight nad raised) |
+ *    | -------- | ------------------------------------ | ------------------------------------------------- |
+ *    | success  | 1,11 → **3,74**                      | 2,08 → **5,99**                                   |
+ *    | info     | 1,01 → **4,43**                      | 1,76 → **4,87**                                   |
+ *    | warn     | 1,01 → **3,86**                      | 2,01 → **4,61**                                   |
+ *    | danger   | 1,08 → **4,83**                      | 1,61 → **3,77**                                   |
+ *    | help     | 1,02 → **5,89**                      | 1,49 → **3,50**                                   |
+ *
+ *    (najgorsza powierzchnia, próg 3,0 — OBOWIĄZUJE; najniższa wartość po naprawie to 3,74
+ *    w Light i 3,77 w Dark)
+ *
+ *    STOPIEŃ 700 W LIGHT JEST MINIMALNY, NIE „BEZPIECZNY Z ZAPASEM". Stopień 600 daje na
+ *    chrome 2,46–4,01 i łamie próg dla trzech severity (success 2,46, warn 2,65, info 3,05
+ *    jest na granicy). Stopień 500 nie przechodzi dla żadnego. W Dark analogicznie: `400`
+ *    to najciemniejszy stopień, który przechodzi (`500` daje 2,64–4,58 i łamie próg dla
+ *    czterech). Nie „porządkuj" tego, zrównując oba tryby na jednym stopniu.
+ *
+ *    OBRYS ZOSTAJE NA `700`/`400`, ETYKIETA IDZIE NA `800`/`300` — to nie jest niespójność.
+ *    Obrys podlega progowi 3,0, etykieta progowi 4,5, a stopień dobiera się do progu, nie
+ *    do sąsiada. Etykieta (`outlined.<sev>.color`) była do 2026-08-24 długiem opisanym tu
+ *    jako TODO(severity-text); dziś stoi na tokenach rodziny „severity w roli tekstu" —
+ *    patrz punkt 5.
+ *
+ * 5. SEVERITY W ROLI TEKSTU = TOKENY `zebrani.<sev>.text.color`, RAMPA 800/300.
+ *    Wszędzie, gdzie wariant funkcjonalny NIE stoi na własnym, nasyconym wypełnieniu,
+ *    kolor pierwszego planu bierze się z jednego z pięciu tokenów warstwy `extend`
+ *    (`extended-tokens.ts`): `successTextColor`, `infoTextColor`, `warnTextColor`,
+ *    `helpTextColor`, `dangerTextColor` = `light-dark({X.800}, {X.300})`.
+ *    Decyzja właściciela `DEC-RAMPA-TEKSTU-SEVERITY` z 2026-08-24; wartość uzgodniona
+ *    z biblioteką Figmy (`Semantic/text/{severity}-text`).
+ *
+ *    STAN PRZED: aurowe `light-dark({X.500}, {X.400})` — SIEDEM par z dziesięciu poniżej
+ *    progu 4,5. Light @chrome: success 1,70 · info 2,07 · warn 2,09 · danger 2,81 ·
+ *    help 2,95. Dark @tint highlight nad raised: danger 3,77 · help 3,95.
+ *    STAN PO (najgorsza powierzchnia każdego trybu): success 5,32/7,43 · info 5,64/6,26 ·
+ *    warn 5,45/6,19 · help 7,41/5,23 · danger 6,20/5,50.
+ *
+ *    KONSUMENCI — WYLICZENI PO AUDYCIE ODWROTNYM PO KODZIE AURY, nie z pamięci. Przy każdym
+ *    podane jest tło, na którym ten kolor realnie stoi, bo NIE jest ono wszędzie takie samo:
+ *
+ *    a) `button.outlined.<sev>.color` i `button.text.<sev>.color` — tło przezroczyste,
+ *       więc kolor stoi na POWIERZCHNI STRONY. Liczby jak w tabeli wyżej.
+ *    b) `tag.<sev>.color` — stoi na WŁASNYM tle plakietki (`{X.100}` w Light, `{X.500}`
+ *       @ 16% w Dark). Aura dawała tu `light-dark({X.700}, {X.300})`, czyli tryb ciemny
+ *       BYŁ JUŻ na docelowym stopniu i się nie zmienia. Zmienia się wyłącznie Light:
+ *       success 4,57 → 6,49 · info 5,17 → 6,59 · warn 4,52 → 6,38 · danger 5,30 → 6,80.
+ *       Dwa z czterech przechodziły próg o mniej niż 0,08 punktu — to ta sama klasa
+ *       „przechodzi o pięć setnych", którą `DEC-TOKEN-TEKSTU-BLEDU` odrzuciła jako wariant.
+ *       Dark bez zmian: 5,72 · 5,08 · 5,16 · 5,00 (na tle plakietki nad tintem highlight).
+ *       `Tag` NIE MA wariantu `help` — cztery severity, nie pięć.
+ *    c) `message.<sev>.color`, `.simple.color`, `.outlined.color` oraz `toast.<sev>.color`.
+ *       `color` stoi na WŁASNYM, tintowanym tle komunikatu; `simple` i `outlined` stoją
+ *       bezpośrednio na powierzchni strony. Aura dawała tu `light-dark({X.600}, {X.500})`
+ *       i łamała próg w OBU trybach: na własnym tle info 4,70/2,43 · success 3,11/3,53 ·
+ *       warn 2,81/4,06 · error 4,37/2,52; na powierzchni strony info 3,86/2,84 ·
+ *       success 2,46/4,58 · warn 2,19/5,44 · error 3,60/2,77.
+ *
+ *       RAMPA 800/300 OBOWIĄZUJE, ALE W RODZINIE, KTÓRĄ KOMPONENT FAKTYCZNIE MALUJE —
+ *       rozstrzygnięcie właściciela z 2026-08-24, patrz akapit o pułapkach nazw niżej.
+ *       `success` i `error` trafiają tu w swoje tokeny bez żadnej zmiany, bo
+ *       `zebrani.success.text.color` JEST Green 800/300, a `dangerTextColor` JEST Red 800/300,
+ *       czyli dokładnie rodziny tła Aury (sprawdzone porównaniem wartości ROZWIĄZANYCH
+ *       w przeglądarce: `rgb(22, 101, 52)` i `rgb(153, 27, 27)` po obu stronach — nie
+ *       wnioskowane z nazwy). `info` i `warn` idą na blue i yellow wprost.
+ *
+ *       Po zmianie na własnym tle komunikatu: info 7,93 · success 6,73 · warn 6,54 ·
+ *       error 7,52 w Light (@chrome) i 4,96 · 5,72 · 5,90 · 5,00 w Dark (@tint highlight
+ *       nad raised). Na powierzchni strony (`simple`/`outlined`): info 6,51 · success 5,32 ·
+ *       warn 5,11 · error 6,20 w Light (@chrome) i 5,79 · 7,43 · 7,91 · 5,50 w Dark.
+ *       KIERUNEK ZMIANY NIE JEST JEDNAKOWY I NIE UDAWAJMY, ŻE JEST: `warn` zyskuje tam,
+ *       gdzie było najciaśniej (Dark, tło komunikatu: 4,61 → **5,90**, zapas z +0,11 na
+ *       +1,40), a `info` zyskuje w Light (6,88 → 7,93) i TRACI w Dark (5,36 → **4,96**).
+ *       4,96 to po tej zmianie najcieńszy zapas w całej rodzinie severity (+0,46, wcześniej
+ *       najcieńszy był `help` z +0,73). Próg jest domknięty, ale margines jest wąski —
+ *       jeśli kiedykolwiek zmieni się tint tła `message`/`toast` w trybie ciemnym, TA para
+ *       pęknie pierwsza.
+ *
+ *    DWIE PUŁAPKI NAZW W `Message`/`Toast`, KTÓRE ŁATWO PRZEOCZYĆ:
+ *    — te komponenty NIE MAJĄ severity `danger` ani `help`. Mają `info`, `success`, `warn`,
+ *      `error`, `secondary`, `contrast`; rolę „danger" pełni `error` (`MessageSeverity`).
+ *    — ich rodziny kolorystyczne RÓŻNIĄ SIĘ od rodzin przycisku i plakietki: `info` to
+ *      w Aurze **blue**, a `warn` to **yellow** (nie sky i nie orange). `Tag` ma z kolei
+ *      sky i orange, a `button` — sky i orange. Zweryfikowane odczytem z
+ *      `node_modules/@primeuix/themes/dist/aura/{message,toast,tag}/index.mjs`:
+ *      `message` i `toast` używają WYŁĄCZNIE blue · green · yellow · red, `tag` —
+ *      green · sky · orange · red.
+ *
+ *      DO 2026-08-24 STAŁ TU TOKEN `zebrani.{info,warn}.text.color`, CZYLI SKY 800 NA TLE
+ *      BLUE I ORANGE 800 NA TLE YELLOW. Uzasadniano to tym, żeby „kolor tekstu info" był
+ *      w całym produkcie JEDEN — ale jeden być nie może, bo dostawca maluje tło z dwóch
+ *      różnych rodzin i nasza decyzja tego nie zmienia. Właściciel rozstrzygnął: rampa
+ *      zostaje (800 w Light, 300 w Dark), rodzina idzie za komponentem. Tło, obrys i cień
+ *      komunikatu ZOSTAJĄ na rodzinie dostawcy: żaden próg ich nie dotyczy, a migracja
+ *      palety tła nie jest przedmiotem żadnej decyzji.
+ *
+ *      WARTOŚĆ JEST TU WPISANA WPROST, BEZ NOWEGO TOKENU `--p-zebrani-*`. Powód nie jest
+ *      oszczędnością: `zebrani.info.text.color` jest z definicji Sky, bo taką rolę wystawia
+ *      biblioteka Figmy (`Semantic/text/info-text`), a `FIGMA_TOKEN_MAP` opisuje wyłącznie
+ *      role, które biblioteka realnie ma — wiersz bez odpowiednika byłby „fałszywym tropem"
+ *      (patrz komentarz nad mapą w `scripts/design-system/mirror-tokens.ts`). Dołożenie
+ *      `--p-zebrani-notice-info-text-color` wystawiłoby w PUBLICZNYM API design systemu
+ *      drugi „kolor tekstu info", którego strona projektowa nie umie honorować. Zapis
+ *      wprost jest tu tą samą klasą co `outlined.<sev>.borderColor` i
+ *      `root.<sev>.focusRing.color`: wspólna liczba, która NIE nazywa roli systemowej.
+ *      Dlatego `FIGMA_TOKEN_MAP` nie dostaje z tej zmiany ani jednego wiersza.
+ *
+ * 6. PIERŚCIEŃ FOCUSU WARIANTÓW = STOPIEŃ 700/400; `primary` = `readablePrimaryColor`.
+ *    `button.root.<sev>.focusRing.color` stało na aurowym `light-dark({X.500}, {X.400})`
+ *    i w trybie JASNYM nie osiągało progu 3,0 (WCAG 1.4.11) dla ŻADNEGO z pięciu wariantów:
+ *    @chrome success 1,70 · info 2,07 · warn 2,09 · danger 2,81 · help 2,95.
+ *    Pierścień focusu IDENTYFIKUJE stan kontrolki, więc próg obowiązuje bezwarunkowo —
+ *    to nie jest ten sam przypadek co wypełnienie przycisku (patrz reguła rozgraniczająca).
+ *
+ *    Szósty wariant był gorszy od wszystkich pięciu i nie miał własnego zgłoszenia:
+ *    `button.root.primary.focusRing.color` bierze w Aurze `{primary.color}`, czyli Wasabi
+ *    400 w roli obrysu — **1,11:1** na paśmie chrome. Idzie na `{zebrani.readable.primary.color}`,
+ *    czyli tam, gdzie już stoją `outlined.primary`, `text.primary` i `link`.
+ *
+ *    WYBRANY STOPIEŃ TO NAJNIŻSZY, KTÓRY PRZECHODZI NA NAJGORSZEJ POWIERZCHNI W OBU TRYBACH,
+ *    a nie „ten sam, co etykieta". Zapas nad progiem 3,0 (Light @chrome / Dark @tint
+ *    highlight nad raised):
+ *
+ *    | Wariant   | Light      | zapas  | Dark       | zapas  |
+ *    | --------- | ---------- | ------ | ---------- | ------ |
+ *    | success   | 3,74       | +0,74  | 5,99       | +2,99  |
+ *    | info      | 4,43       | +1,43  | 4,87       | +1,87  |
+ *    | warn      | 3,86       | +0,86  | 4,61       | +1,61  |
+ *    | help      | 5,89       | +2,89  | 3,50       | +0,50  |
+ *    | danger    | 4,83       | +1,83  | 3,77       | +0,77  |
+ *    | primary   | 5,13       | +2,13  | 7,76       | +4,76  |
+ *
+ *    Stopień 600 w Light łamie próg dla `success` (2,46) i `warn` (2,65), a `info` daje
+ *    3,05, czyli pięć setnych zapasu. Stopień 500 w Dark łamie go dla `help` (2,34)
+ *    i `danger` (2,77). Nie „porządkuj" tego, zrównując oba tryby na jednym stopniu.
+ *    Wartość jest CELOWO ta sama co `outlined.<sev>.borderColor` — obrys i pierścień to
+ *    ta sama rola (krawędź identyfikująca kontrolkę) i ten sam próg.
+ *
+ *    TA SAMA KLASA DEFEKTU W `Message` I `Toast`: `<sev>.closeButton.focusRing.color`
+ *    stało na `light-dark({X.600}, {X.500})` i mierzone na tle komunikatu łamało próg 3,0
+ *    w trzech przypadkach z czterech (Light / Dark): info 4,70 / 2,43 — łamie w Dark;
+ *    success 3,11 / 3,53 — przechodzi; warn 2,81 / 4,06 — łamie w Light; error 4,37 / 2,52
+ *    — łamie w Dark. Idzie na dokładnie ten sam kolor co tekst komunikatu (punkt 5c), czyli
+ *    7,93 / 6,73 / 6,54 / 7,52 w Light i 4,96 / 5,72 / 5,90 / 5,00 w Dark. Osobny stopień
+ *    byłby tu wartością bez roli.
+ *
+ *    `button.root.secondary.focusRing.color` — PRZEPIĘTY NA JADE 2026-08-24, DECYZJĄ
+ *    WŁAŚCICIELA, A NIE JAKO NAPRAWA NARUSZENIA. Aurowy `light-dark({surface.600},
+ *    {surface.300})` (Cream 600 / Ink 300) dawał **3,13** @chrome i 4,61 @tint highlight
+ *    nad raised, więc próg 3,0 PRZECHODZIŁ — zapasem 0,13. Powodem zmiany są dwie rzeczy
+ *    naraz: ten zapas jest cieńszy niż u któregokolwiek z sześciu pozostałych pierścieni,
+ *    a kolor był szary, choć cała reszta rodziny `secondary` jest u nas Jade.
+ *
+ *    WYBRANY STOPIEŃ TO JADE 500/300, czyli DOKŁADNIE ta sama wartość co
+ *    `root.secondary.borderColor` i `outlined.secondary.borderColor` — ta sama zasada, którą
+ *    stosują warianty funkcjonalne: obrys i pierścień to jedna rola (krawędź identyfikująca
+ *    kontrolkę) i jeden próg. Zmierzone: **4,36** @chrome w Light (zapas +1,36) i **5,28**
+ *    @tint highlight nad raised w Dark (zapas +2,28).
+ *
+ *    NIE „OPTYMALIZUJ" TEGO NA NAJNIŻSZY PRZECHODZĄCY STOPIEŃ. W Light Jade 500 nim jest
+ *    (Jade 400 daje 2,16 i łamie próg), ale w Dark najniższym przechodzącym byłoby Jade 400
+ *    (3,60, zapas +0,60) — a zejście z 5,28 na 3,60 odtworzyłoby dokładnie ten cienki
+ *    margines, dla którego usunięcia ta zmiana powstała. Regułę „najniższy przechodzący"
+ *    stosujemy tam, gdzie wybór jest wolny; tutaj wybór jest związany parytetem z obrysem.
+ *
+ * 7. WARIANT `link` = CZYTELNE WASABI, NIE JADE.
+ *    Aura wiąże `button.link.{color,hoverColor,activeColor}` z `{primary.color}`, czyli
+ *    z Wasabi 400 — kolorem pomyślanym jako TŁO. W Light dawało to 1,11:1 na chrome
+ *    (1,47:1 nawet na najjaśniejszej powierzchni) przy progu 4,5 (WCAG 1.4.3, tekst).
+ *
+ *    Kandydat odrzucony: `{zebrani.accent.text.color}` (Jade 500 / Jade 300). Rozpiska marki
+ *    przypisuje „linki" do Jade, ale ta pozycja opisuje HIPERŁĄCZE (`<a>`, alias
+ *    `--zeb-accent-text`), a nie wariant przycisku. Rozstrzyga POMIAR, nie nazwa:
+ *    Jade 500 na chrome daje **4,36:1** i progu tekstowego NIE domyka.
+ *
+ *    | Kandydat                            | Light najgorsza (chrome) | Dark najgorsza (hl/raised) |
+ *    | ----------------------------------- | ------------------------ | -------------------------- |
+ *    | `{primary.color}` (stan przed)      | **1,11** ✗               | 7,76                       |
+ *    | `{zebrani.accent.text.color}` (Jade)  | **4,36** ✗               | 5,28                       |
+ *    | `{zebrani.readable.primary.color}`    | **5,13** ✓               | **7,76** ✓                 |
+ *
+ *    Drugi, niezależny powód: `link` nie ma w Aurze osi `severity` — jest zawsze rodziną
+ *    primary. Pomalowanie go na Jade zrównałoby go wizualnie z `secondary` (który JEST Jade)
+ *    i rozjechało z sąsiednimi `outlined.primary` / `text.primary`, które już niosą
+ *    `readablePrimaryColor`. Te trzy warianty to jeden przypadek: primary w roli tekstu.
+ *
+ * 8. ETYKIETA `secondary` W WARIANTACH `outlined` I `text` = `zebrani.accent.text.color`.
+ *    Znalezione 2026-08-24 przy przepinaniu pierścienia focusu (punkt 6), NIE zgłoszone
+ *    w żadnym briefie. `button.outlined.secondary.color` i `button.text.secondary.color`
+ *    miały wpisane wprost `light-dark({zebrani.jade.500}, {zebrani.jade.300})`. Jade 500 jako
+ *    TEKST daje na paśmie chrome **4,36:1** przy progu 4,5 (WCAG 1.4.3) — czyli naruszenie,
+ *    i to DOKŁADNIE ta sama liczba, dla której `DEC-RAMPA-TEKSTU-SEVERITY` zepchnęła tego
+ *    samego dnia `zebrani.accent.text.color` z Jade 500 na Jade 600. Naprawiono tam token,
+ *    ale dwie kopie tej wartości wpisane wprost w blok komponentu zostały niezmienione —
+ *    to jest cena wpisywania wartości zamiast odwołania do tokenu, gdy rola JEST systemowa.
+ *
+ *    Po zmianie (Light @chrome / Dark @tint highlight nad raised): **5,21** / **5,28**.
+ *    Żadna z par tego wariantu nie była wcześniej mierzona na paśmie chrome — jedyna
+ *    istniejąca para stała na `content.background` (5,57) i defektu nie widziała. Dołożone
+ *    zostały dwie pary na chrome, po jednej na wariant.
+ *
+ *    OBRYS (`outlined.secondary.borderColor`) ZOSTAJE NA JADE 500/300 — tak samo jak przy
+ *    wariantach funkcjonalnych obrys ma próg 3,0, etykieta 4,5, a stopień dobiera się do
+ *    progu, nie do sąsiada. Jade 500 na chrome to dla obrysu zapas +1,36.
+ *
+ *    WYPEŁNIONY `root.secondary` NIE JEST TYM PRZYPADKIEM: jego etykieta stoi na własnym
+ *    tle Jade (Cream 50 na Jade 500 — 5,75:1), a nie na powierzchni strony.
+ *
+ * ZBIÓR POWIERZCHNI PRZYJĘTY DO POMIARÓW WE WSZYSTKICH PUNKTACH
+ * Light: `raised` (Cream 50), `content` (Cream 100), `chrome` (Cream 300) oraz
+ * `highlight` (Wasabi 100, nieprzezroczysty). Dark: `raised` (Ink 800), `content` (Ink 900),
+ * `chrome` (Ink 950) oraz `highlight` (Wasabi 900 @ 42%) SPŁASZCZONY nad każdą z tych
+ * trzech — tint zależy od podłoża, więc daje trzy różne wyniki i to on wypada najgorzej.
+ * `Semantic/surfaces/band` pominięte: ma `kod: null`, a jego wartości (Cream 200 / Ink 950)
+ * i tak leżą między pozostałymi, więc nigdy nie jest przypadkiem najgorszym.
+ *
+ * ZBIÓR JEST CELOWO SZERSZY, NIŻ WYMAGA DZISIEJSZY KOD. Żaden layout nie maluje jeszcze
+ * `content.chromeBackground` — powłoki są szkieletowe. Ale `UI-LAYOUT-ZALOGOWANY`
+ * i `DEC-PRZEWIJANIE-ZALOGOWANY` stawiają na chrome nagłówek, menu boczne i stopkę, czyli
+ * dokładnie te miejsca, w których stoją przyciski (przełącznik motywu, wylogowanie, CTA).
+ * Mierzenie wyłącznie na `content` dałoby wynik o ~1,3× wyższy i przepuściłoby `link`
+ * w wersji Jade. Lepiej naprawić z zapasem niż uznać za zdane coś, co stanie w navbarze.
+ *
+ * REGUŁA ROZGRANICZAJĄCA — KIEDY PRÓG 3,0 NAPRAWDĘ OBOWIĄZUJE
+ * Próg 3,0 (WCAG 1.4.11) obowiązuje obrys/kształt tylko wtedy, gdy to ON identyfikuje
+ * kontrolkę albo jej stan: pierścień focusu, obramowanie pola formularza, warianty
+ * `outlined`/`text`. Wypełniony przycisk z czytelną etykietą identyfikuje się etykietą —
+ * jego wypełnienie NIE podlega progowi 3,0 wobec tła strony.
+ *
+ * WYPEŁNIENIE przycisku primary nie ma tu własnych nadpisań i zostaje na domyślnej Aurze:
+ * Wasabi jako tło, Ink jako etykieta (11,09:1 w Light, 12,29:1 w Dark), a obrys równy
+ * wypełnieniu (`{primary.color}`), czyli niewidoczny. (Od 2026-08-24 nadpisany jest jego
+ * PIERŚCIEŃ FOCUSU — to inna rola i inna reguła, patrz punkt 6.) 2026-08-02 dostał obrys
+ * w `readablePrimaryColor` „pod 1.4.11"; cofnięto to — reguła powyżej mówi,
+ * dlaczego nigdy nie było to naruszeniem. Dodatkowy dowód, że była to łatka: w Dark
+ * `primary.color` i `readablePrimaryColor` to ten sam Wasabi 300, więc obrys istniał
+ * WYŁĄCZNIE w Light, a anatomia komponentu nie może zależeć od motywu.
+ * Wszystkie pary są pilnowane automatycznie na `/design/kolory`.
+ */
+export const zebraniComponentTokens = {
+  button: {
+    // UWAGA NA ŚCIEŻKĘ: w Aurze warianty WYPEŁNIONE siedzą pod `button.root.<severity>`,
+    // a nie `button.<severity>`. Wpis w złym miejscu nie powoduje błędu — jest po prostu
+    // po cichu ignorowany. Nazwa zmiennej CSS pomija segment `root`
+    // (`button.root.secondary.background` → `--p-button-secondary-background`).
+    root: {
+      primary: {
+        // Wypełnienie i etykieta zostają na domyślnej Aurze (patrz reguła rozgraniczająca
+        // w nagłówku). Nadpisany jest WYŁĄCZNIE pierścień focusu: Aura bierze tam
+        // `{primary.color}`, czyli Wasabi 400 w roli krawędzi — 1,11:1 na paśmie chrome
+        // przy progu 3,0. Patrz punkt 6 w nagłówku pliku.
+        focusRing: {
+          color: '{zebrani.readable.primary.color}',
+        },
+      },
+      secondary: {
+        background: 'light-dark({zebrani.jade.500}, {zebrani.jade.300})',
+        hoverBackground: 'light-dark({zebrani.jade.600}, {zebrani.jade.200})',
+        activeBackground: 'light-dark({zebrani.jade.700}, {zebrani.jade.100})',
+        borderColor: 'light-dark({zebrani.jade.500}, {zebrani.jade.300})',
+        hoverBorderColor: 'light-dark({zebrani.jade.600}, {zebrani.jade.200})',
+        activeBorderColor: 'light-dark({zebrani.jade.700}, {zebrani.jade.100})',
+        color: 'light-dark({zebrani.cream.50}, {zebrani.ink.950})',
+        hoverColor: 'light-dark({zebrani.cream.50}, {zebrani.ink.950})',
+        activeColor: 'light-dark({zebrani.cream.50}, {zebrani.ink.950})',
+        // Pierścień był do 2026-08-24 aurowym szarym (`light-dark({surface.600},
+        // {surface.300})`) — próg 3,0 przechodził, ale zapasem 0,13. Decyzja właściciela:
+        // rodzina `secondary` jest u nas Jade w całości, więc pierścień też. Wartość jest
+        // CELOWO identyczna z `root.secondary.borderColor` i `outlined.secondary.borderColor`
+        // — obrys i pierścień to ta sama rola i ten sam próg. Patrz punkt 6 w nagłówku.
+        focusRing: {
+          color: 'light-dark({zebrani.jade.500}, {zebrani.jade.300})',
+        },
+      },
+      // Warianty funkcjonalne — palety Aury, schemat zależny od trybu (patrz punkt 3
+      // w nagłówku pliku). Light: ciemne tło 700/800/900 + etykieta Cream.
+      // Dark: jasne tło 400/300/200 + etykieta Ink 950.
+      // `focusRing` — patrz punkt 6: najniższy stopień przechodzący próg 3,0 w obu trybach.
+      success: {
+        background: 'light-dark({green.700}, {green.400})',
+        hoverBackground: 'light-dark({green.800}, {green.300})',
+        activeBackground: 'light-dark({green.900}, {green.200})',
+        borderColor: 'light-dark({green.700}, {green.400})',
+        hoverBorderColor: 'light-dark({green.800}, {green.300})',
+        activeBorderColor: 'light-dark({green.900}, {green.200})',
+        color: 'light-dark({zebrani.cream.50}, {zebrani.ink.950})',
+        hoverColor: 'light-dark({zebrani.cream.50}, {zebrani.ink.950})',
+        activeColor: 'light-dark({zebrani.cream.50}, {zebrani.ink.950})',
+        focusRing: {
+          color: 'light-dark({green.700}, {green.400})',
+        },
+      },
+      info: {
+        background: 'light-dark({sky.700}, {sky.400})',
+        hoverBackground: 'light-dark({sky.800}, {sky.300})',
+        activeBackground: 'light-dark({sky.900}, {sky.200})',
+        borderColor: 'light-dark({sky.700}, {sky.400})',
+        hoverBorderColor: 'light-dark({sky.800}, {sky.300})',
+        activeBorderColor: 'light-dark({sky.900}, {sky.200})',
+        color: 'light-dark({zebrani.cream.50}, {zebrani.ink.950})',
+        hoverColor: 'light-dark({zebrani.cream.50}, {zebrani.ink.950})',
+        activeColor: 'light-dark({zebrani.cream.50}, {zebrani.ink.950})',
+        focusRing: {
+          color: 'light-dark({sky.700}, {sky.400})',
+        },
+      },
+      warn: {
+        background: 'light-dark({orange.700}, {orange.400})',
+        hoverBackground: 'light-dark({orange.800}, {orange.300})',
+        activeBackground: 'light-dark({orange.900}, {orange.200})',
+        borderColor: 'light-dark({orange.700}, {orange.400})',
+        hoverBorderColor: 'light-dark({orange.800}, {orange.300})',
+        activeBorderColor: 'light-dark({orange.900}, {orange.200})',
+        color: 'light-dark({zebrani.cream.50}, {zebrani.ink.950})',
+        hoverColor: 'light-dark({zebrani.cream.50}, {zebrani.ink.950})',
+        activeColor: 'light-dark({zebrani.cream.50}, {zebrani.ink.950})',
+        focusRing: {
+          color: 'light-dark({orange.700}, {orange.400})',
+        },
+      },
+      danger: {
+        background: 'light-dark({red.700}, {red.400})',
+        hoverBackground: 'light-dark({red.800}, {red.300})',
+        activeBackground: 'light-dark({red.900}, {red.200})',
+        borderColor: 'light-dark({red.700}, {red.400})',
+        hoverBorderColor: 'light-dark({red.800}, {red.300})',
+        activeBorderColor: 'light-dark({red.900}, {red.200})',
+        color: 'light-dark({zebrani.cream.50}, {zebrani.ink.950})',
+        hoverColor: 'light-dark({zebrani.cream.50}, {zebrani.ink.950})',
+        activeColor: 'light-dark({zebrani.cream.50}, {zebrani.ink.950})',
+        focusRing: {
+          color: 'light-dark({red.700}, {red.400})',
+        },
+      },
+      // `help` = INDIGO, nie purple — patrz punkt 3 w nagłówku pliku.
+      help: {
+        background: 'light-dark({indigo.700}, {indigo.400})',
+        hoverBackground: 'light-dark({indigo.800}, {indigo.300})',
+        activeBackground: 'light-dark({indigo.900}, {indigo.200})',
+        borderColor: 'light-dark({indigo.700}, {indigo.400})',
+        hoverBorderColor: 'light-dark({indigo.800}, {indigo.300})',
+        activeBorderColor: 'light-dark({indigo.900}, {indigo.200})',
+        color: 'light-dark({zebrani.cream.50}, {zebrani.ink.950})',
+        hoverColor: 'light-dark({zebrani.cream.50}, {zebrani.ink.950})',
+        activeColor: 'light-dark({zebrani.cream.50}, {zebrani.ink.950})',
+        focusRing: {
+          color: 'light-dark({indigo.700}, {indigo.400})',
+        },
+      },
+    },
+    outlined: {
+      primary: {
+        color: '{zebrani.readable.primary.color}',
+        borderColor: '{zebrani.readable.primary.color}',
+      },
+      // ETYKIETA IDZIE NA `accentTextColor` (Jade 600/300), OBRYS ZOSTAJE NA JADE 500/300 —
+      // dokładnie ta sama zasada co przy wariantach funkcjonalnych: etykieta ma próg 4,5,
+      // obrys 3,0, a stopień dobiera się do progu, nie do sąsiada. Jade 500 jako TEKST daje
+      // na paśmie chrome 4,36:1, czyli łamie próg tekstowy — to ta sama liczba, która
+      // 2026-08-24 zepchnęła `zebrani.accent.text.color` z Jade 500 na Jade 600. Patrz punkt 8.
+      secondary: {
+        color: '{zebrani.accent.text.color}',
+        borderColor: 'light-dark({zebrani.jade.500}, {zebrani.jade.300})',
+      },
+      // Warianty funkcjonalne: `color` z rodziny „severity w roli tekstu" (punkt 5),
+      // `borderColor` na stopniu 700/400 (punkt 4). Dwa różne progi, dwa różne stopnie —
+      // to nie jest niespójność. `hoverBackground`/`activeBackground` zostają na Aurze
+      // (`definePreset` scala głęboko), bo są tintami stanu bez własnego progu — poza
+      // rodziną `help`, gdzie zmienia się sama paleta.
+      success: {
+        color: '{zebrani.success.text.color}',
+        borderColor: 'light-dark({green.700}, {green.400})',
+      },
+      info: {
+        color: '{zebrani.info.text.color}',
+        borderColor: 'light-dark({sky.700}, {sky.400})',
+      },
+      warn: {
+        color: '{zebrani.warn.text.color}',
+        borderColor: 'light-dark({orange.700}, {orange.400})',
+      },
+      danger: {
+        color: '{zebrani.danger.text.color}',
+        borderColor: 'light-dark({red.700}, {red.400})',
+      },
+      help: {
+        color: '{zebrani.help.text.color}',
+        borderColor: 'light-dark({indigo.700}, {indigo.400})',
+        hoverBackground:
+          'light-dark({indigo.50}, color-mix(in srgb, {indigo.400}, transparent 96%))',
+        activeBackground:
+          'light-dark({indigo.100}, color-mix(in srgb, {indigo.400}, transparent 84%))',
+      },
+    },
+    text: {
+      primary: {
+        color: '{zebrani.readable.primary.color}',
+      },
+      // Ten sam defekt i ta sama naprawa co w `outlined.secondary.color` — patrz punkt 8.
+      secondary: {
+        color: '{zebrani.accent.text.color}',
+      },
+      // Ten sam przypadek co `outlined.<sev>.color`: tło jest przezroczyste, więc kolor
+      // stoi na powierzchni strony i podlega progowi tekstowemu. Patrz punkt 5.
+      success: {
+        color: '{zebrani.success.text.color}',
+      },
+      info: {
+        color: '{zebrani.info.text.color}',
+      },
+      warn: {
+        color: '{zebrani.warn.text.color}',
+      },
+      danger: {
+        color: '{zebrani.danger.text.color}',
+      },
+      help: {
+        color: '{zebrani.help.text.color}',
+        hoverBackground:
+          'light-dark({indigo.50}, color-mix(in srgb, {indigo.400}, transparent 96%))',
+        activeBackground:
+          'light-dark({indigo.100}, color-mix(in srgb, {indigo.400}, transparent 84%))',
+      },
+      // `plain` to neutralny przycisk tekstowy powłok: nawigacja publiczna, szuflady,
+      // menu konta, przełącznik języka. Aura wiąże go z `light-dark({surface.700},
+      // {surface.0})`, czyli w LIGHT z ciepłą szarością Cream 700 — na paśmie chrome
+      // daje ona 4,85:1, podczas gdy kolor tekstu z makiety (Ink 900) daje tam 10,0:1.
+      //
+      // Wartość wraca TUTAJ, bo siedmiu niezależnych konsumentów w trzech obszarach
+      // (`logged`, `public`, `shared`) nadpisywało u siebie dokładnie to samo
+      // (`--p-button-text-plain-color: var(--zeb-text)`) z tym samym uzasadnieniem.
+      // Siedem identycznych korekt tej samej domyślnej wartości jest definicją złej
+      // wartości domyślnej, a nie powodem do napisania wspólnego mixinu — mixin
+      // zakonserwowałby obejście w siedmiu miejscach zamiast je usunąć.
+      //
+      // W trybie CIEMNYM ta zmiana jest ZEROWA i to jest sprawdzone, nie założone:
+      // aurowy `{surface.0}` to w `semantic-colors.ts` stałe `{zebrani.cream.50}`,
+      // czyli dokładnie ta sama wartość, którą niesie tam `{text.color}`.
+      plain: {
+        color: '{text.color}',
+      },
+    },
+    // Wariant `link` — patrz punkt 7 w nagłówku pliku. Aura wiąże wszystkie trzy stany
+    // z `{primary.color}`, czyli z Wasabi w roli TŁA. Zostajemy w rodzinie CTA i schodzimy
+    // na odcień czytelny, dokładnie tak jak `outlined.primary` i `text.primary` obok.
+    // Trzy stany mają ten sam kolor celowo: stan najechania niesie podkreślenie etykiety
+    // (`.p-button-link:hover .p-button-label { text-decoration: underline }`), więc kolor
+    // nie jest tu jedynym nośnikiem stanu i nie musi się zmieniać.
+    link: {
+      color: '{zebrani.readable.primary.color}',
+      hoverColor: '{zebrani.readable.primary.color}',
+      activeColor: '{zebrani.readable.primary.color}',
+    },
+  },
+  // `Badge` BEZ `severity` (rodzina `primary` w Aurze — `.p-badge` bez klasy modyfikatora
+  // czyta wprost `badge.primary.background`/`.color`, zweryfikowane w
+  // `node_modules/@primeuix/themes/dist/aura/badge/index.mjs`: struktura jest PŁASKA,
+  // bez segmentu `root` jak w `button`/`card`/`togglebutton` — tu pułapki ścieżki nie ma).
+  //
+  // Domyślnie Aura maluje tę tarczę kolorem `{primary.color}`, czyli Wasabi 400 — tłem
+  // pomyślanym jako CTA, nie jako powierzchnia znaczników. Zmierzone wobec NAJGORSZEGO
+  // pasma, na którym plakietka faktycznie stoi (`content.chromeBackground`, Cream 300
+  // w Light; powierzchnia `raised`/Ink 950 w Dark), próg elementu graficznego 3,0
+  // (WCAG 1.4.11):
+  //
+  // | Tło                          | Light @chrome | Dark @Ink 950 |
+  // | ----------------------------- | -------------- | ------------- |
+  // | Wasabi 400 (Aura, stan przed) | **1,11 ❌**     | 11,77 ✅      |
+  // | Jade 500                      | 4,36 ✅         | 3,00 (na styk)|
+  // | Jade 300                      | 1,47 ❌         | 8,87 ✅       |
+  // | `light-dark(jade.500, jade.300)` (stan po) | **4,36 ✅** | **8,87 ✅** |
+  //
+  // Biblioteka Figmy rozstrzygnęła to 2026-08-05: opis komponentu `Badge` mówi wprost,
+  // że tarcza wariantu Default bierze paletę Secondary (Jade), a nie Primary (Wasabi),
+  // bo Wasabi 400 na Cream łamie próg 3:1. `DEC-BIBLIOTEKA-PRZED-DOKUMENTACJA` mówi, że
+  // przy rozjeździe WARTOŚCI wygrywa biblioteka — ta naprawa domyka dług, który nigdy
+  // nie trafił do kodu.
+  //
+  // ETYKIETA: próg tekstowy 4,5 (WCAG 1.4.3). Nie ma w `semantic-colors.ts` ani
+  // `extended-tokens.ts` gotowego tokenu „tekst na powierzchni Jade" — `zebrani.accent.text.color`
+  // to Jade w roli TEKSTU NA INNYCH powierzchniach (linki), odwrotna rola. Wartość idzie więc
+  // aliasami palety w tej samej konwencji `light-dark(...)`, jaką już niesie
+  // `button.root.secondary.color` obok — DOKŁADNIE to samo tło (Jade 500/300), więc
+  // dokładnie ta sama etykieta: biel (Cream 50) na Jade 500 = 5,84:1, Ink 950 na Jade 300
+  // = 8,87:1. Obie ≥ 4,5.
+  //
+  // ZASIĘG JEST GLOBALNY I ZAMIERZONY: każda `<p-badge>` bez `severity` (plakietka rabatu
+  // w `public/buy-subscription/.../program-configurator/`, galeria `/design/komponenty`,
+  // wejście do kreatora Owner Onboarding w powłoce) przechodzi z Wasabi na Jade. Zaakceptowane
+  // przez właściciela produktu — nie obchodź tego lokalnym `severity="secondary"`.
+  badge: {
+    primary: {
+      background: 'light-dark({zebrani.jade.500}, {zebrani.jade.300})',
+      color: 'light-dark({zebrani.cream.50}, {zebrani.ink.950})',
+    },
+  },
+  // Etykieta plakietki stoi na WŁASNYM tle plakietki, nie na powierzchni strony —
+  // patrz punkt 5b w nagłówku. `Tag` nie ma wariantu `help`; `primary` i `contrast`
+  // zostają na Aurze, bo nie należą do rodziny severity. `secondary` dostaje własny
+  // kolor etykiety, bo Aura maluje ją w jasnym motywie Cream 600 na Cream 100 (3,99:1,
+  // poniżej 4,5:1 z WCAG 1.4.3); Cream 700 daje ok. 6,2:1. W ciemnym zostaje wartość Aury.
+  tag: {
+    success: {
+      color: '{zebrani.success.text.color}',
+    },
+    info: {
+      color: '{zebrani.info.text.color}',
+    },
+    warn: {
+      color: '{zebrani.warn.text.color}',
+    },
+    danger: {
+      color: '{zebrani.danger.text.color}',
+    },
+    secondary: {
+      color: 'light-dark({zebrani.cream.700}, {zebrani.ink.300})',
+    },
+  },
+  // `Message` i `Toast` — patrz punkt 5c oraz akapit o pierścieniu zamknięcia w punkcie 6.
+  // DWIE PUŁAPKI NAZW: rolę „danger" pełni tu severity `error`, a rodziny Aury to
+  // `info` → **blue** i `warn` → **yellow**, nie sky i orange. Nadpisujemy WYŁĄCZNIE kolory
+  // pierwszego planu i pierścień focusu przycisku zamknięcia; tło, obrys i cień zostają
+  // na rodzinie dostawcy.
+  //
+  // DLACZEGO `info` I `warn` MAJĄ TU WARTOŚĆ WPROST, A NIE TOKEN `zebrani.<sev>.text.color`.
+  // Rampa 800/300 obowiązuje, ale W RODZINIE, KTÓRĄ KOMPONENT FAKTYCZNIE MALUJE — decyzja
+  // właściciela z 2026-08-24, patrz punkt 5c. `success` i `error` trafiają w swoje tokeny
+  // bez zmiany, bo `zebrani.success.text.color` TO Green 800/300, a `dangerTextColor` TO
+  // Red 800/300 — czyli dokładnie rodziny, z których Aura maluje tu tło (zweryfikowane
+  // porównaniem wartości rozwiązanych w przeglądarce, nie z nazwy). Dla `info` i `warn`
+  // takiego tokenu NIE MA i nie powstaje: `zebrani.info.text.color` jest z definicji Sky,
+  // bo taką rolę wystawia biblioteka Figmy (`Semantic/text/info-text`). Osobny token
+  // `--p-zebrani-*` dla blue/yellow byłby DRUGIM „kolorem tekstu info" w publicznym API
+  // design systemu, bez odpowiednika po stronie Figmy — a `FIGMA_TOKEN_MAP` wprost zabrania
+  // wierszy bez odpowiednika w bibliotece („fałszywy trop"). Wartość wprost jest tu tym
+  // samym zapisem co `outlined.<sev>.borderColor` obok: wspólna liczba, która nie nazywa
+  // roli systemowej.
+  message: {
+    info: {
+      color: 'light-dark({blue.800}, {blue.300})',
+      closeButton: {
+        focusRing: {
+          color: 'light-dark({blue.800}, {blue.300})',
+        },
+      },
+      outlined: {
+        color: 'light-dark({blue.800}, {blue.300})',
+      },
+      simple: {
+        color: 'light-dark({blue.800}, {blue.300})',
+      },
+    },
+    success: {
+      color: '{zebrani.success.text.color}',
+      closeButton: {
+        focusRing: {
+          color: '{zebrani.success.text.color}',
+        },
+      },
+      outlined: {
+        color: '{zebrani.success.text.color}',
+      },
+      simple: {
+        color: '{zebrani.success.text.color}',
+      },
+    },
+    warn: {
+      color: 'light-dark({yellow.800}, {yellow.300})',
+      closeButton: {
+        focusRing: {
+          color: 'light-dark({yellow.800}, {yellow.300})',
+        },
+      },
+      outlined: {
+        color: 'light-dark({yellow.800}, {yellow.300})',
+      },
+      simple: {
+        color: 'light-dark({yellow.800}, {yellow.300})',
+      },
+    },
+    error: {
+      color: '{zebrani.danger.text.color}',
+      closeButton: {
+        focusRing: {
+          color: '{zebrani.danger.text.color}',
+        },
+      },
+      outlined: {
+        color: '{zebrani.danger.text.color}',
+      },
+      simple: {
+        color: '{zebrani.danger.text.color}',
+      },
+    },
+  },
+  // `Toast` powiela anatomię `Message` co do rodziny: `info` → blue, `warn` → yellow.
+  // Uzasadnienie wartości wprost — w komentarzu nad `message` wyżej.
+  toast: {
+    info: {
+      color: 'light-dark({blue.800}, {blue.300})',
+      closeButton: {
+        focusRing: {
+          color: 'light-dark({blue.800}, {blue.300})',
+        },
+      },
+    },
+    success: {
+      color: '{zebrani.success.text.color}',
+      closeButton: {
+        focusRing: {
+          color: '{zebrani.success.text.color}',
+        },
+      },
+    },
+    warn: {
+      color: 'light-dark({yellow.800}, {yellow.300})',
+      closeButton: {
+        focusRing: {
+          color: 'light-dark({yellow.800}, {yellow.300})',
+        },
+      },
+    },
+    error: {
+      color: '{zebrani.danger.text.color}',
+      closeButton: {
+        focusRing: {
+          color: '{zebrani.danger.text.color}',
+        },
+      },
+    },
+  },
+  // TA SAMA PUŁAPKA ŚCIEŻKI CO W `button`: cień karty siedzi pod `card.root.shadow`,
+  // a nie `card.shadow` (zweryfikowane w node_modules/@primeuix/themes/dist/aura/card/index.mjs).
+  //
+  // Aura nie daje karcie własnego cienia widocznego na naszych powierzchniach, a w trybie
+  // jasnym karta stoi na tle strony w odległości 1,03:1 (Cream 50 na Cream 100) — kolor jej
+  // nie oderwie, bo wyżej w palecie jest już tylko biel, której system kolorów zabrania jako
+  // powierzchni. Trzyma ją krawędź: obrys i cień. Poprzednia wartość Aury (y1 / rozmycie 2 /
+  // alfa 0,06) była niewidoczna w obu motywach — `DEC-TOKENY-POWIERZCHNI` opisywał to wprost
+  // jako dług.
+  //
+  // Wartość o stopień niżej niż `overlay.select.shadow` (patrz `semantic-colors.ts`),
+  // identyczna ze stylem `Shadow/card` w Figmie. Patrz DEC-MIGRACJA-TOKENOW-FIGMA.
+  // Sama wartość mieszka w tokenie rozszerzeń `zebrani.cardShadow` (`extended-tokens.ts`),
+  // bo własne kontenery kart potrzebują jej także bez `p-card` na stronie.
+  card: {
+    root: {
+      shadow: '{zebrani.card.shadow}',
+    },
+  },
+  // TA SAMA PUŁAPKA ŚCIEŻKI CO W `button` I `toggleswitch`: tło segmentu siedzi pod
+  // `togglebutton.root.background`, a chip zaznaczonego pod `togglebutton.content.checkedBackground`.
+  // Wpis bez segmentu `root` / `content` jest po cichu ignorowany — build przechodzi, token nie działa.
+  //
+  // DLACZEGO W OGÓLE NADPISUJEMY. Aura stawia całą kontrolkę na `surface.100` (Cream 100)
+  // z obrysem w tym samym kolorze, a chip zaznaczonego na `surface.0` (Cream 50). W Light
+  // karta stoi na `content.raisedBackground`, czyli też na Cream 50 — więc tor miał wobec karty
+  // 1,03:1, chip wobec toru 1,03:1, a obrysu nie było żadnego. Kontrolka zlewała się z kartą.
+  // Osobno, i gorzej: etykieta nieaktywna stała na `surface.500` (Cream 500) i dawała na torze
+  // 2,56:1 przy progu 4,5 — złamane WCAG 1.4.3, nie sama estetyka.
+  //
+  // ROZWIĄZANIE NIE WPROWADZA ŻADNEGO NOWEGO TOKENU. Głębia idzie językiem systemu:
+  // karta `raised` → tor wpuszczony na `chrome` → chip z powrotem na `raised`. Rola pasma
+  // WEWNĄTRZ karty jest już przypisana do `content.chromeBackground` — patrz komentarz przy
+  // `FIGMA_TOKEN_MAP` w `scripts/design-system/mirror-tokens.ts`. Każda z trzech warstw ma
+  // odpowiednik w bibliotece Figmy: `Semantic/surfaces/chrome`, `/border`, `/raised`.
+  //
+  // Zmierzone (WCAG 2.x, luminancja względna sRGB), pary STYKAJĄCE SIĘ na ekranie:
+  //
+  // | para                          | Light przed | Light po | Dark przed | Dark po |
+  // | ----------------------------- | ----------- | -------- | ---------- | ------- |
+  // | tor ↔ karta                    | 1,03        | 1,32     | 1,47       | 1,47    |
+  // | chip ↔ tor                     | 1,03        | 1,32     | 1,47       | 1,47    |
+  // | obrys ↔ karta                  | brak        | brak     | brak       | brak    |
+  // | etykieta nieaktywna ↔ tor      | 2,56        | 5,88     | 4,80       | 7,74    |
+  // | etykieta aktywna ↔ chip        | 13,26       | 13,26    | 9,77       | 9,77    |
+  //
+  // Krok tor↔karta 1,32 nie jest wzięty z sufitu: to ten sam krok, który system uznaje za
+  // widoczną granicę między `content` a `chrome` (1,28 — patrz `semantic-colors.ts`).
+  // Cream 200 dawał tu 1,13 i był odrzucony jako niedostrzegalny. Ten krok jest jedynym
+  // nośnikiem granicy kontrolki, odkąd obrys odpadł — patrz komentarz przy `borderColor`.
+  // Cream 400 jako tor nie wchodzi w grę: etykieta wyciszona (Ink 600) spada na nim do 4,37:1.
+  //
+  // PARY chip ↔ karta NIE MIERZYMY ŚWIADOMIE: `root.padding` (0,25rem) zawsze zostawia między
+  // nimi 4px toru, więc te płaszczyzny się nie stykają. W Dark obie mają Ink 800 (1,00:1)
+  // i wygląda to na defekt w tabeli, której nie ma — nie „naprawiaj" tego, rozjeżdżając chip
+  // z powierzchnią wyniesioną.
+  //
+  // Wartości w Dark są IDENTYCZNE z domyślnymi Aury (`surface.950` / `surface.800`) — wpisujemy
+  // je jawnie, bo dopiero nazwane role mają odpowiednik w Figmie i przenoszą się do lustra.
+  togglebutton: {
+    root: {
+      // Tor. Hover CELOWO nie zmienia tła — następny krok rampy (Cream 400) jest kolorem obrysu,
+      // więc najechanie zjadałoby własną krawędź kontrolki. Hover niesie sam kolor tekstu.
+      background: '{content.chrome.background}',
+      hoverBackground: '{content.chrome.background}',
+      checkedBackground: '{content.chrome.background}',
+      // OBRYS CELOWO ZRÓWNANY Z TOREM, czyli praktycznie go nie ma. To nie przeoczenie:
+      // `p-selectbutton` NIE rysuje osobnego separatora — składa obrys grupy z krawędzi
+      // poszczególnych przycisków (`border-width: 1px 1px 1px 0`, pierwszy dostaje jeszcze
+      // `border-inline-start`). Pionowa kreska między opcjami to po prostu PRAWA KRAWĘDŹ
+      // lewego przycisku, więc obrys grupy i kreska są jedną i tą samą wartością: albo są
+      // oba, albo nie ma żadnego. Wycięcie samej kreski wymagałoby nadpisania `.p-*`, czego
+      // AGENTS.md · FE · Styling & Colors zabrania. Decyzja właściciela z 2026-09-09:
+      // kreska ma zniknąć, więc separację niesie sam wpuszczony tor (1,32:1 wobec karty).
+      // NIE „przywracaj" tu `content.borderColor` w ramach porządków — wróci z nią kreska.
+      borderColor: '{content.chrome.background}',
+      checkedBorderColor: '{content.chrome.background}',
+      color: '{text.muted.color}',
+      hoverColor: '{text.hover.muted.color}',
+      checkedColor: '{text.color}',
+    },
+    content: {
+      // Chip zaznaczonego wraca na powierzchnię wyniesioną — tę samą, na której stoi karta.
+      // Cień chipa zostaje aurowy (`content.checkedShadow`): jest zbudowany na czarnej alfie,
+      // więc działa na obu motywach i nie wnosi surowego koloru do presetu.
+      checkedBackground: '{content.raised.background}',
+    },
+    icon: {
+      color: '{text.muted.color}',
+      hoverColor: '{text.hover.muted.color}',
+      checkedColor: '{text.color}',
+    },
+  },
+  // TA SAMA PUŁAPKA ŚCIEŻKI CO W `button`: tor przełącznika siedzi pod
+  // `toggleswitch.root.background`, a gałka pod `toggleswitch.handle.background`.
+  // Wpis bez segmentu `root` jest po cichu ignorowany.
+  //
+  // Powód nadpisania i zmierzone kontrasty opisuje `extended-tokens.ts`
+  // przy `switchTrackColor`. Krótko: domyślny tor Aury wypada na odcieniu
+  // sąsiadującym z naszą powierzchnią i wyłączony przełącznik znika.
+  toggleswitch: {
+    root: {
+      // Hover celowo nie zmienia koloru toru. Domyślne `surface.400` / `surface.600`
+      // Aury są JAŚNIEJSZE od stanu spoczynkowego na naszych powierzchniach, więc
+      // najechanie pogarszałoby widoczność zamiast ją podbijać. Odrębny odcień hover
+      // wymaga własnego pomiaru i jest zadaniem na osobne przejście.
+      background: '{zebrani.switch.track.color}',
+      hoverBackground: '{zebrani.switch.track.color}',
+    },
+    handle: {
+      // Gałka musi iść w parze z torem — w Dark tor jest jaśniejszy od powierzchni,
+      // więc gałka schodzi w ciemny Ink. Domyślna `surface.300` w stanie hover
+      // zrównałaby się z nowym torem i gałka zniknęłaby przy najechaniu.
+      background: '{zebrani.switch.handle.color}',
+      hoverBackground: '{zebrani.switch.handle.color}',
+    },
+  },
+} as const;
+
+// ═══ theme/extended-tokens.ts ══════════════════════════════════════════════
+
+/**
+ * Tokeny własne Zebrani, dokładane do presetu przez `extend`.
+ *
+ * `accentTextColor` to kolor LINKÓW i focus ringu. Rozpiska marki przypisuje
+ * „drugorzędne akcje · linki" do **Jade**, więc akcent tekstowy jest Jade, a nie Wasabi.
+ * Wasabi jest kolorem CTA i sprawdza się jako TŁO — jako tekst wypada 1,11:1 na najgorszej
+ * powierzchni (`content.chromeBackground`, Cream 300); nawet na najjaśniejszej
+ * (`content.raisedBackground`, Cream 50) to 1,47:1.
+ *
+ * ZEJŚCIE NA JADE 600 W LIGHT — `DEC-RAMPA-TEKSTU-SEVERITY`, decyzja właściciela 2026-08-24.
+ * Jade 500 domykał próg tekstowy tylko na trzech z czterech powierzchni trybu jasnego.
+ * Pełny pomiar w przeglądarce (`/design/kolory`, wartości rozwiązane przez przeglądarkę,
+ * tint spłaszczony nad podłożem):
+ *
+ * | Odcień w Light | raised | content | highlight | **chrome** (najgorsza) |
+ * | -------------- | ------ | ------- | --------- | ---------------------- |
+ * | `jade.500`     | 5,75   | 5,57    | 5,33      | **4,36** — poniżej 4,5 |
+ * | `jade.600`     | 6,87   | 6,65    | 6,37      | **5,21** — przechodzi  |
+ *
+ * Tryb ciemny zostaje na `jade.300`: najgorsza powierzchnia to tint `highlight` spłaszczony
+ * nad `raised` — **5,28:1**, czyli próg był tam domknięty i nie ma czego naprawiać.
+ *
+ * DLACZEGO NIE „ZAWĘZIĆ REGUŁY" ZAMIAST ZMIENIAĆ ODCIEŃ. Odrzucony wariant „Jade 500
+ * zostaje, ale zakazujemy tekstu akcentu na paśmie chrome" przenosi koszt defektu na układy,
+ * które dopiero powstaną — a to właśnie w powłokach (nagłówek, menu boczne, stopka) stoją
+ * linki. Poprzednia wersja tego bloku deklarowała „5,75:1 na tle treści" — to był pomiar
+ * z powierzchni NAJKORZYSTNIEJSZEJ (`raised`), podany jako właściwość tokenu.
+ *
+ * `jade.500` (#2F6F68) to wartość, którą rozpiska podaje jako bazową dla Jade; `jade.600`
+ * (#2B625D) jest o jeden stopień dalej i zostaje w tej samej rodzinie.
+ *
+ * KONSUMENCI: hiperłącza (alias `--zeb-accent-text`) oraz — od 2026-08-24 — ETYKIETA
+ * wariantów `outlined` i `text` przycisku `secondary`. Te dwa miejsca miały wpisane wprost
+ * Jade 500 i przez to niosły dalej dokładnie ten defekt, który zepchnął ten token na Jade 600
+ * (4,36:1 na paśmie chrome przy progu tekstowym 4,5). Patrz punkt 8 w nagłówku
+ * `component-tokens.ts`. OBRYS tego wariantu zostaje na Jade 500/300 — inna rola, próg 3,0.
+ *
+ * Generuje zmienną CSS `--p-zebrani-accent-text-color`, wystawianą dalej
+ * jako alias `--zeb-accent-text` w `foundations.scss`.
+ *
+ * ---
+ *
+ * `readablePrimaryColor` to Wasabi w roli TEKSTU, OBRYSU albo GRAFIKI — czyli wszędzie
+ * tam, gdzie CTA ma zostać w rodzinie Wasabi, ale nie jest wypełnionym tłem: warianty
+ * `outlined`, `text` i `link` przycisku primary, wskaźnik aktywnej pozycji nawigacji,
+ * ikony akcentu.
+ * `primary.color` (Wasabi 400) nadaje się wyłącznie na tło — jako tekst daje **1,11:1** na
+ * najgorszej powierzchni (`content.chromeBackground`, Cream 300). Liczba 1,46:1, którą
+ * niosła poprzednia wersja tego zdania, jest pomiarem z powierzchni NAJKORZYSTNIEJSZEJ
+ * (`content.raisedBackground`, Cream 50) — pełny zbiór to raised 1,47 · content 1,42 ·
+ * highlight 1,36 · chrome 1,11 (przeglądarka, 2026-08-23).
+ *
+ * Nie dotyczy WYPEŁNIONEGO przycisku primary: ten zostaje na domyślnej Aurze, gdzie obrys
+ * równa się wypełnieniu. Wypełniona kontrolka identyfikuje się etykietą, nie krawędzią.
+ *
+ * PRÓG: 4,5:1 (WCAG 1.4.3), bo token jest w roli TEKSTU. W roli OBRYSU (`borderColor`
+ * wariantu `outlined`) obowiązuje 3,0:1 (WCAG 1.4.11) — obrys identyfikuje tam kontrolkę.
+ * Każda liczba poniżej jest ZMIERZONA W PRZEGLĄDARCE na `/design/kolory` (rozwiązane
+ * wartości tokenów, tint spłaszczony nad powierzchnią), nie wywnioskowana z nazwy odcienia.
+ *
+ * | Powierzchnia                                    | Light `wasabi.800` | Dark `wasabi.300` |
+ * | ----------------------------------------------- | ------------------ | ----------------- |
+ * | `content.raisedBackground` / `overlay.*`         | 6,77:1             | 8,86:1            |
+ * | `content.background`                             | 6,55:1             | 10,02:1           |
+ * | `highlight.background` (nad `raised`)            | 6,27:1             | **7,76:1**        |
+ * | `Semantic/surfaces/band` (rola tylko w Figmie)   | 5,99:1             | 13,04:1           |
+ * | `content.chromeBackground`                       | **5,13:1**         | 13,04:1           |
+ *
+ * NAJGORSZA POWIERZCHNIA: w Light `chrome` (5,13:1), w Dark `highlight` (7,76:1).
+ * Obie przechodzą 4,5:1 — i tym bardziej 3,0:1 dla roli obrysu.
+ *
+ * W Light `highlight` jest NIEPRZEZROCZYSTY (Wasabi 100), więc daje 6,27:1 nad każdą
+ * powierzchnią. W Dark jest tintem (Wasabi 900 @ 42%), więc zależy od podłoża:
+ * 10,04:1 nad `chrome`, 8,37:1 nad `content`, 7,76:1 nad `raised` — stąd `raised`
+ * jako przypadek najgorszy.
+ *
+ * DLACZEGO 800, A NIE 700 (2026-08-21, parytet z biblioteką Figmy).
+ * `wasabi.700` przechodził próg tekstowy WYŁĄCZNIE na dwóch najjaśniejszych
+ * powierzchniach (`raised` 4,75:1, `content` 4,59:1). Na trzech pozostałych łamał go:
+ * `highlight` 4,40:1, `band` 4,20:1, `chrome` **3,60:1**. Poprzednia wersja tego bloku
+ * podawała jedną liczbę — 4,74:1 — czyli pomiar z NAJKORZYSTNIEJSZEJ powierzchni,
+ * przedstawiony jako kontrast tokenu. To była właśnie ta pomyłka: token wędrujący po
+ * pięciu powierzchniach opisuje się najgorszą z nich, nie najlepszą.
+ * Biblioteka Figmy zmieniła `Semantic/text/primary-text` na `Zebrani/Wasabi/800`
+ * w trybie jasnym; tryb ciemny został na `Wasabi/300`.
+ *
+ * Rozpiska marki nie opisuje wprost tego przypadku — to świadoma decyzja techniczna,
+ * żeby akcent primary pozostał Wasabi, a nie zsunął się w Jade (`accentTextColor`).
+ *
+ * Generuje zmienną CSS `--p-zebrani-readable-primary-color`, wystawianą dalej
+ * jako alias `--zeb-primary-readable` w `foundations.scss`.
+ *
+ * ---
+ *
+ * `successTextColor`, `infoTextColor`, `warnTextColor`, `helpTextColor` i `dangerTextColor`
+ * to SEVERITY W ROLI TEKSTU — kolor pierwszego planu wszędzie tam, gdzie wariant funkcjonalny
+ * nie stoi na własnym, nasyconym wypełnieniu: warianty `outlined` i `text` przycisku oraz
+ * etykieta `Tag`. Decyzja właściciela `DEC-RAMPA-TEKSTU-SEVERITY` z 2026-08-24.
+ *
+ * `Message` I `TOAST` KORZYSTAJĄ Z TYCH TOKENÓW TYLKO W POŁOWIE — i to nie jest niedbałość.
+ * Aura maluje te dwa komponenty z rodzin **blue · green · yellow · red**, a nie
+ * sky · green · orange · red (odczytane z `dist/aura/{message,toast}/index.mjs`). `success`
+ * i `error` trafiają więc w `successTextColor` i `dangerTextColor` bez zmiany, bo te tokeny
+ * SĄ Green 800/300 i Red 800/300. Dla `info` i `warn` rampa 800/300 obowiązuje dalej, ale
+ * w rodzinie blue i yellow — i te dwie wartości są wpisane wprost w `component-tokens.ts`,
+ * bez nowego tokenu `--p-zebrani-*`. Powód: biblioteka Figmy wystawia dokładnie jeden
+ * `Semantic/text/info-text` (Sky) i jeden `Semantic/text/warning-text` (Orange), więc drugi
+ * token tej samej roli nie miałby po stronie projektowej czego oznaczać. Pełne uzasadnienie
+ * i pomiary: punkt 5c w nagłówku `component-tokens.ts`.
+ *
+ * JEDNOLITA RAMPA: **stopień 800 w trybie jasnym, stopień 300 w ciemnym**, w rodzinie
+ * kolorystycznej właściwej dla roli. Wartość uzgodniona z biblioteką Figmy
+ * (`Semantic/text/{severity}-text`); rozjazd, który ta zmiana zamyka, był po stronie kodu.
+ *
+ * Rodziny są rodzinami AURY, nie marki: `success` → Green, `info` → Sky, `warn` → Orange,
+ * `danger` → Red i `help` → **Indigo**. Indigo, a nie purple, którego używa domyślna Aura —
+ * rozstrzygnięcie tej samej decyzji, przeprowadzone przez CAŁĄ rodzinę `help` w presecie
+ * (patrz punkt 3 w nagłówku `component-tokens.ts`).
+ *
+ * PRÓG 4,5:1 (WCAG 2.2 SC 1.4.3) — token jest w roli TEKSTU. Każda liczba niżej jest
+ * ZMIERZONA W PRZEGLĄDARCE na `/design/kolory`, na PEŁNYM zbiorze powierzchni, z wartości
+ * rozwiązanych przez przeglądarkę i z tintem spłaszczonym nad podłożem.
+ *
+ * | Rola      | Light (800) | najgorsza w Light | Dark (300) | najgorsza w Dark    |
+ * | --------- | ----------- | ----------------- | ---------- | ------------------- |
+ * | `success` | Green 800   | **5,32** @chrome  | Green 300  | **7,43** @hl/raised |
+ * | `info`    | Sky 800     | **5,64** @chrome  | Sky 300    | **6,26** @hl/raised |
+ * | `warn`    | Orange 800  | **5,45** @chrome  | Orange 300 | **6,19** @hl/raised |
+ * | `help`    | Indigo 800  | **7,41** @chrome  | Indigo 300 | **5,23** @hl/raised |
+ * | `danger`  | Red 800     | **6,20** @chrome  | Red 300    | **5,50** @hl/raised |
+ *
+ * (`@chrome` = `content.chromeBackground`, Cream 300; `@hl/raised` = tint `highlight`
+ * spłaszczony nad `content.raisedBackground`, Ink 800. Najmniejszy zapas nad progiem to
+ * **+0,73** — `help` w trybie ciemnym.)
+ *
+ * STAN PRZED ZMIANĄ był aurowym `light-dark({X.500}, {X.400})` i ŁAMAŁ PRÓG W SIEDMIU
+ * PARACH Z DZIESIĘCIU: Light @chrome success 1,70 · info 2,07 · warn 2,09 · danger 2,81 ·
+ * help 2,95; Dark @hl/raised danger 3,77 · help 3,95 (purple).
+ *
+ * DLACZEGO TE TOKENY MIESZKAJĄ TUTAJ, A NIE W `component-tokens.ts`.
+ * `resolveTokenTreePath` (lustro paczki design systemu) przeszukuje wyłącznie warstwy
+ * `semantic` i `extend` — wartość wpisana wprost w token komponentowy byłaby dla lustra
+ * NIEWIDOCZNA, a `FIGMA_TOKEN_MAP` nie miałaby na co wskazać. `DEC-TOKEN-TEKSTU-BLEDU`
+ * dopuszcza oba pliki warstwy tokenowej; wybrana została warstwa `extend`, bo mieszka
+ * w niej dokładnie ta sama klasa tokenu — kolor w roli TEKSTU, którego Aura nie ma
+ * (`accentTextColor`, `readablePrimaryColor`). Dopisanie kluczy do aurowej grupy
+ * `semantic.text` dałoby nazwy nieodróżnialne od dostawcy (`--p-text-success-color`)
+ * w grupie, którą dostawca może rozszerzyć w swojej wersji — kolizja byłaby cicha.
+ *
+ * KONSUMENCI SĄ WYLICZENI, NIE DOMYŚLNI. Każde użycie jest wypisane w `component-tokens.ts`
+ * razem z pomiarem na WŁAŚCIWYM dla niego tle — `Tag`, `Message` i `Toast` stawiają kolor
+ * severity na SWOIM, tintowanym tle, a nie na powierzchni strony, więc tabela wyżej ich
+ * NIE opisuje.
+ *
+ * Generuje `--p-zebrani-success-text-color`, `--p-zebrani-info-text-color`,
+ * `--p-zebrani-warn-text-color`, `--p-zebrani-help-text-color`
+ * i `--p-zebrani-danger-text-color`.
+ *
+ * ---
+ *
+ * `dangerFillColor`, `warnFillColor` i `successFillColor` to SEVERITY W ROLI WYPEŁNIENIA
+ * GRAFICZNEGO — plama koloru malująca segment miernika. Pierwszy konsument: wskaźnik siły
+ * hasła na ekranie rejestracji. To NIE jest ta sama rola co `dangerTextColor`,
+ * `warnTextColor` i `successTextColor`: tamte są TEKSTEM, zostają na rampie 800/300
+ * i ta zmiana ich nie dotyczy w ogóle.
+ *
+ * WARTOŚCI POCHODZĄ Z BIBLIOTEKI FIGMY, NIE Z NASZEGO DOBORU ODCIENIA.
+ * `Semantic/utility/{danger,warning,success}-background`, odczytane z pliku produktu
+ * `2026-09-03` w OBU trybach (węzeł zestawu wariantów wskaźnika i trzy warianty ciemne).
+ * Prymitywy Aury zainstalowanej w projekcie są z nimi zgodne co do bajtu:
+ *
+ * | Rola      | Light            | Dark             |
+ * | --------- | ---------------- | ---------------- |
+ * | `danger`  | Red 700 #B91C1C  | Red 400 #F87171  |
+ * | `warn`    | Orange 700 #C2410C | Orange 400 #FB923C |
+ * | `success` | Green 700 #15803D | Green 400 #4ADE80 |
+ *
+ * DLACZEGO RAMPA 700/400, A NIE 800/300. Rampa tekstowa jest w trybie jasnym celowo
+ * ciemna, bo ma domykać 4,5:1 jako litera na powierzchni. Jako PLAMA wypełnienia wychodzi
+ * mroczna i rozjeżdża się z biblioteką. Biblioteka przypisuje wypełnieniu 700/400 i to ona
+ * rozstrzyga — rozjazd z nią jest błędem do zgłoszenia, nie do naprawiania w kodzie.
+ *
+ * DLACZEGO NIE ISTNIEJĄCE TOKENY KOMPONENTOWE. `--p-message-error-background` i pokrewne
+ * to TINTY tła komunikatu — jasne i częściowo przezroczyste, pomyślane jako podkład pod
+ * tekst. Miernik potrzebuje odwrotności: nasyconej plamy, która sama niesie sygnał.
+ * Użycie tintu dałoby segment nieodróżnialny od toru.
+ *
+ * PRÓG 3,0 JEST TU WSKAŹNIKIEM JAKOŚCI, NIE WYMOGIEM NORMY (`DEC-MIERNIK-SILY-HASLA-POZA-NORMA`,
+ * 2026-09-03). WCAG 2.2 SC 1.4.11 obejmuje „części grafiki WYMAGANE do zrozumienia treści";
+ * z tego paska nie da się odczytać niczego, czego nie ma obok w tekście — poziom niesie
+ * nazwę tekstową, a warunki przyjęcia hasła listę pięciu pozycji z oznaczeniem spełnienia
+ * czytelnym w skali szarości. Pasek jest wzmocnieniem redundantnym, nie nośnikiem. Mierzymy
+ * go mimo to, bo „segment ginie w torze" jest realną regresją odbioru.
+ *
+ * REGUŁA OBEJMUJE WSZYSTKIE CZTERY SEGMENTY, RÓWNIEŻ TE, KTÓRE PRÓG PRZECHODZĄ — inaczej
+ * jedna kontrolka miałaby dwie miary naraz. Osiem par na `/design/kolory` nosi z tego
+ * powodu `ContrastRequirement.PerceptionQuality`.
+ *
+ * POMIAR W PRZEGLĄDARCE (`/design/kolory`, wartości rozwiązane przez przeglądarkę,
+ * 2026-09-03). Wzór: relatywna luminancja WCAG 2.x, kontrast = (L_jaśniejsza + 0,05) /
+ * (L_ciemniejsza + 0,05). Każda liczba ma przy sobie powierzchnię, na której powstała —
+ * żadna z nich nie opisuje tokenu „w ogóle" i żadnej nie wolno awansować na regułę.
+ *
+ * Tor miernika = `content.borderColor` (Cream 400 / Ink 600), wystawiony dalej jako
+ * `--zeb-border`. Karta = `content.raisedBackground` (Cream 50 #FFFDF9 / Ink 800 #253B39).
+ *
+ * | Segment            | tor (Light) | tor (Dark) | karta (Light) | karta (Dark) |
+ * | ------------------ | ----------- | ---------- | ------------- | ------------ |
+ * | `danger`           | 3,58        | 2,85       | 6,37          | 4,31         |
+ * | `warn`             | 2,87        | 3,48       | 5,10          | 5,26         |
+ * | `success`          | 2,78        | 4,52       | 4,94          | 6,83         |
+ * | `primary` (Wasabi) | 1,21        | 5,86       | **1,47**      | 8,86         |
+ *
+ * NAJNIŻSZA WARTOŚĆ W TABELI TO WASABI NA KARCIE W TRYBIE JASNYM — 1,47:1. Wcześniejsze
+ * wersje tego bloku podawały tu 1,43; to była liczba z briefu, nie z pomiaru. Tego samego
+ * rodzaju poprawki wymagała nazwa poziomu: `readablePrimaryColor` (Wasabi 800) daje na tej
+ * samej powierzchni **6,77:1**, a nie 6,47. To właśnie ta liczba czyni redundancję realną,
+ * a nie deklarowaną — nazwa poziomu jest czytelna niezależnie od paska.
+ *
+ * Segment poziomu najwyższego maluje `primary.color`, bo dokumentacja produktowa przypisuje
+ * najwyższemu poziomowi barwę działania głównego. Nie podmieniaj tego tokenu „dla kontrastu":
+ * przy poziomie najwyższym wypełnione są WSZYSTKIE cztery segmenty, więc toru i tak nie widać.
+ *
+ * Generuje `--p-zebrani-danger-fill-color`, `--p-zebrani-warn-fill-color`
+ * i `--p-zebrani-success-fill-color`.
+ *
+ * ---
+ *
+ * `switchTrackColor` i `switchHandleColor` to WYŁĄCZONY stan przełącznika.
+ *
+ * Domyślna Aura maluje tor kolorem `surface.300` w Light i `surface.700` w Dark, czyli
+ * odcieniem sąsiadującym z powierzchnią. Na naszych powierzchniach to znaczy, że tor
+ * ZNIKA: `surface.300` wypada na Cream 300, a powierzchnia chrome na Cream 200 —
+ * zmierzone 1,16:1, przy progu 3:1 z WCAG 1.4.11 dla elementu interfejsu. W Dark jest
+ * niewiele lepiej (`surface.700` na Ink 950 to 1,66:1). Wyłączony przełącznik jest
+ * wtedy niewidoczny, dopóki nie wie się, że tam jest.
+ *
+ * Skala powierzchni nie jest symetryczna między motywami, więc żaden pojedynczy krok
+ * nie przechodzi w obu naraz — stąd własna para.
+ *
+ * | Motyw | Tor          | Kontrast na chrome / treści | Gałka         | Gałka na torze |
+ * | ----- | ------------ | --------------------------- | ------------- | -------------- |
+ * | Light | `cream.600`  | 3,64 / 4,00                 | `cream.50`    | 4,13           |
+ * | Dark  | `ink.300`    | 7,30 / 5,95                 | `ink.900`     | 5,89           |
+ *
+ * Gałka musi iść w parze z torem: w Dark tor jest JAŚNIEJSZY od powierzchni, więc gałka
+ * schodzi w ciemny Ink. Zostawienie domyślnej gałki (`surface.400`) dałoby 1,6:1 wobec
+ * nowego toru — naprawilibyśmy kontrolkę wobec tła, psując ją wewnątrz.
+ *
+ * Stan WŁĄCZONY zostaje na Aurze (`primary.color`), bo Wasabi na obu powierzchniach
+ * przechodzi z zapasem.
+ *
+ * Generuje `--p-zebrani-switch-track-color` i `--p-zebrani-switch-handle-color`.
+ *
+ * ---
+ *
+ * `scanPlateColor` i `scanPlateInkColor` to JASNA PŁYTKA — powierzchnia okazywana
+ * czytnikowi: pole kodu QR karty oraz znak lokalu (AT-ZNAK-LOKALU § „Jasna płytka",
+ * niezmiennik 3). Tło bierze Cream 50, treść — moduły kodu i tekst — Ink 950.
+ *
+ * | Motyw | Płytka       | Treść na płytce | Kontrast |
+ * | ----- | ------------ | --------------- | -------- |
+ * | Light | `cream.50`   | `ink.950`       | 17,25:1  |
+ * | Dark  | `cream.50`   | `ink.950`       | 17,25:1  |
+ *
+ * TA SAMA WARTOŚĆ W OBU MOTYWACH JEST CELOWA — to jedyna taka para w systemie.
+ * Zapis jest dlatego zwykłym odwołaniem do prymitywu, a nie `light-dark(X, X)`:
+ * dwa identyczne argumenty wyglądałyby jak pomyłka i ktoś by je „naprawił".
+ *
+ * Powód jest funkcjonalny, nie estetyczny. Czytniki kodów oczekują CIEMNYCH MODUŁÓW
+ * NA JASNYM POLU; kod odwrócony w motywie ciemnym bywa odrzucany, a odrzucony kod to
+ * nienaliczona pieczątka przy ladzie. Płytka jest więc powierzchnią FUNKCJI, nie motywu:
+ * motyw zmienia wszystko wokół niej, nie ją samą. Drugi, niezależny powód dotyczy znaku
+ * lokalu — logo właściciela z ciemnym rysunkiem na przezroczystym tle znika na powierzchni
+ * Ink, a o zawartości wgranego pliku nic nie wiemy.
+ *
+ * NIE DORABIAJ TEJ PARZE WARTOŚCI DLA DARK. Kontrast 17,25:1 jest niezależny od motywu
+ * i to jest tu zaleta, nie przeoczenie — odwrócenie płytki w trybie ciemnym psuje
+ * odczyt kodu, czyli funkcję produktu, żeby uzyskać spójność wizualną, której nikt
+ * nie wymaga. Powód i odrzucone warianty: DEC-WIDOK-PROGRAMY-KLIENTA, aneks drugi.
+ *
+ * Płytka jest odcinana od powierzchni karty obrysem `content.borderColor`, więc nie
+ * potrzebuje własnego kontrastu wobec tła — i celowo go nie ma w trybie ciemnym.
+ *
+ * Generuje `--p-zebrani-scan-plate-color` i `--p-zebrani-scan-plate-ink-color`,
+ * wystawiane dalej jako aliasy `--zeb-scan-plate` i `--zeb-scan-plate-ink`.
+ *
+ * ---
+ *
+ * `chartMorningColor` … `chartEveningColor` to RAMPA SEKWENCYJNA pór dnia w bloku
+ * „Kiedy przychodzą" na Pulpicie właściciela (PBI #1634; UI-WLASCICIEL-DASHBOARD ›
+ * „Kiedy przychodzą"; mechanizm rampy z UI-ADMINISTRATOR-DASHBOARD › „Wykresy i barwy"):
+ * rano → wieczór, w Light coraz ciemniej (Jade 500 · 700 · 900 · 950), w Dark coraz
+ * jaśniej (Jade 50 · 200 · 300 · 400).
+ *
+ * `chartShareFillColor` to WYPEŁNIENIE PASKA w wierszach udziałów „Którą drogą" —
+ * „jedna seria = jedna barwa": Jade 500 w Light, Jade 300 w Dark. Wiersz rozkładu po
+ * poziomach przebija go barwą poziomu przez `[style.background-color]` — barwy poziomów
+ * to dane z bazy, nie token marki.
+ *
+ * PRÓG: 3:1 (WCAG 1.4.11, część grafiki potrzebna do zrozumienia treści). Rampa stoi na
+ * karcie bloku — tło `content.raisedBackground`; wypełnienie stoi na torze w barwie
+ * `content.chromeBackground`. Wiążący pomiar to pary na `/design/kolory`
+ * (`contrast-pairs.ts`); do 2026-11-04 te kolory zmierzył jednorazowo skrypt (wobec
+ * karty: Light 5,75–16,58:1, Dark 4,11–11,02:1).
+ *
+ * Sąsiednie pory nie mają par między sobą — rozróżnialność odcieni (najmniej 1,34:1,
+ * Light 900/950) właściciel zaakceptował na bramie PBI #1634, bo kolor nie jest jedynym
+ * nośnikiem pory: kolejność w słupku jest stała (od dołu rano), segmenty rozdziela
+ * odstęp, jest legenda i ukryta wizualnie tabela.
+ *
+ * Do PBI #2892 te wartości stały wprost w SCSS komponentów; przeniesienie do presetu
+ * nie zmieniło żadnej wartości.
+ *
+ * Generuje `--p-zebrani-chart-morning-color`, `--p-zebrani-chart-midday-color`,
+ * `--p-zebrani-chart-afternoon-color`, `--p-zebrani-chart-evening-color`
+ * i `--p-zebrani-chart-share-fill-color`, wystawiane dalej jako aliasy `--zeb-chart-morning`,
+ * `--zeb-chart-midday`, `--zeb-chart-afternoon`, `--zeb-chart-evening`
+ * i `--zeb-chart-share-fill` w `foundations.scss`.
+ */
+export const zebraniExtendedTokens = {
+  zebrani: {
+    accentTextColor: 'light-dark({zebrani.jade.600}, {zebrani.jade.300})',
+    readablePrimaryColor: 'light-dark({zebrani.wasabi.800}, {zebrani.wasabi.300})',
+    successTextColor: 'light-dark({green.800}, {green.300})',
+    infoTextColor: 'light-dark({sky.800}, {sky.300})',
+    warnTextColor: 'light-dark({orange.800}, {orange.300})',
+    helpTextColor: 'light-dark({indigo.800}, {indigo.300})',
+    dangerTextColor: 'light-dark({red.800}, {red.300})',
+    dangerFillColor: 'light-dark({red.700}, {red.400})',
+    warnFillColor: 'light-dark({orange.700}, {orange.400})',
+    successFillColor: 'light-dark({green.700}, {green.400})',
+    switchTrackColor: 'light-dark({zebrani.cream.600}, {zebrani.ink.300})',
+    switchHandleColor: 'light-dark({zebrani.cream.50}, {zebrani.ink.900})',
+    scanPlateColor: '{zebrani.cream.50}',
+    scanPlateInkColor: '{zebrani.ink.950}',
+    chartMorningColor: 'light-dark({zebrani.jade.500}, {zebrani.jade.50})',
+    chartMiddayColor: 'light-dark({zebrani.jade.700}, {zebrani.jade.200})',
+    chartAfternoonColor: 'light-dark({zebrani.jade.900}, {zebrani.jade.300})',
+    chartEveningColor: 'light-dark({zebrani.jade.950}, {zebrani.jade.400})',
+    chartShareFillColor: 'light-dark({zebrani.jade.500}, {zebrani.jade.300})',
+    // Cień karty stoi tutaj, a nie tylko w tokenie komponentu `card.root.shadow`, bo PrimeNG
+    // wstrzykuje zmienne komponentu dopiero, gdy `p-card` jest na stronie. Własne kontenery kart
+    // (logowanie, zakup, onboarding, pulpity) czytają `--p-zebrani-card-shadow`, emitowany zawsze.
+    // Wartość to styl Figmy `Shadow/card`.
+    cardShadow: '0 4px 12px -4px rgba(18, 33, 38, 0.16), 0 1px 3px -1px rgba(18, 33, 38, 0.10)',
+  },
+} as const;
+
+// ═══ theme/app.preset.ts ══════════════════════════════════════════════
+
+import { definePreset } from '@primeuix/themes';
+import Aura from '@primeuix/themes/aura';
+import type { Preset } from '@primeuix/themes/types';
+
+import { zebraniComponentTokens } from './component-tokens';
+import { zebraniExtendedTokens } from './extended-tokens';
+import { zebraniPalette } from './palette';
+import { zebraniSemanticColors } from './semantic-colors';
+
+/**
+ * Preset PrimeNG dla Zebrani.pl — bazuje na Aura (16px, nie `aura-compat`).
+ *
+ * Rejestracja (kontrakt z dokumentacji, patrz `app.config.ts`):
+ *
+ * ```ts
+ * providePrimeNG({
+ *   theme: {
+ *     preset: appPreset,
+ *     options: { darkModeSelector: '.app-dark', cssVariables: true },
+ *   },
+ * })
+ * ```
+ *
+ * Tryb ciemny włącza wyłącznie selektor `.app-dark` na elemencie głównym —
+ * nigdy równoległy zestaw reguł CSS.
+ *
+ * `Aura as Preset` jest konieczne: `definePreset` wiąże typ rozszerzenia z zamkniętym
+ * interfejsem `Primitive` Aury, który zna tylko własne skale (`blue`, `emerald`, …).
+ * Własne skale marki (`zebraniInk`, `zebraniWasabi`, …) są wtedy odrzucane
+ * strukturalnie, mimo że runtime obsługuje je poprawnie. Rzutowanie na luźny
+ * `Preset` przywraca sygnaturę `primitive?: TokenSection`, czyli tę udokumentowaną
+ * przez PrimeUI dla własnych palet.
+ */
+export const appPreset = definePreset(Aura as Preset, {
+  primitive: {
+    ...zebraniPalette,
+    // Aura kończy skalę promieni na `xl` (12px). Powłoka zalogowanego konta stawia
+    // treść na wpuszczonym płótnie o szerokości ponad tysiąca pikseli, gdzie 12px
+    // przestaje być czytelne jako zaokrąglenie panelu — patrz UI-LAYOUT-ZALOGOWANY.
+    // Krok `2xl` istnieje wyłącznie dla dużych powierzchni; kontrolki zostają na skali Aury.
+    borderRadius: { '2xl': '1rem' },
+  },
+  semantic: zebraniSemanticColors,
+  components: zebraniComponentTokens,
+  extend: zebraniExtendedTokens,
+});

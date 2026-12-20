@@ -25,9 +25,9 @@ DomSztukiFE ×2) wspierał recenzje Spark/Gemini.
 
 ### Bramka końcowa — warunek (początek akapitu, przed słowami «**po** recenzjach etapów»)
 
-Gdy feature dotyka uwierzytelniania i sesji, płatności (Stripe), PIN-u
-sprzedawcy, migracji danych, naliczania pieczątek i nagród, jednorazowych
-kodów albo limitów prób,
+Gdy feature dotyka uwierzytelniania i sesji, płatności Stripe, PIN-u
+sprzedawcy, migracji danych, naliczania pieczątek, punktów i nagród, kodów
+jednorazowych albo limitów prób,
 
 ### Bramka końcowa — przebiegi sekwencyjne (zamiast zdania o sekwencyjności)
 

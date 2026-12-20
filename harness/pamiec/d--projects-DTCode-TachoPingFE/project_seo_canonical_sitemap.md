@@ -1,0 +1,48 @@
+---
+name: project_seo_canonical_sitemap
+description: "SEO baseline (canonical/sitemap/robots/meta) fixing GSC \"Duplicate, no user-selected canonical\"; root / is a 302→/public so canonical = /public (the 200 page), not /"
+metadata: 
+  node_type: memory
+  type: project
+  originSessionId: b8e407c4-6e72-4d39-9aaa-29a65ceaf52b
+---
+
+Naprawa zgłoszenia Google Search Console „Duplikat, użytkownik nie oznaczył strony kanonicznej" dla `https://tachoping.pl/public` (8 cze 2026). Przyczyna: brak `<link rel=canonical>`, brak sitemap/robots, brak meta/OG — `/` i `/public` serwują tę samą treść.
+
+**Kluczowe, nieoczywiste odkrycie:** korzeń `/` w runtime (SSR server.mjs) zwraca **302 → /public**, a tylko `/public` zwraca **200** (mimo że w `app.routes.ts` redirect jest zdefiniowany jako client-side `redirectTo`). Google wymaga, by canonical wskazywał stronę 200 → wybrany canonical strony głównej = **`https://tachoping.pl/public`** (NIE `/`). Wszystkie sygnały spójne: 302→/public, /public self-canonical.
+
+**Co zrobione (FE, working tree — NIE zacommitowane):**
+- `src/app/shared/seo/seo.service.ts` — `SeoService` (providedIn root): `update({titleKey,descriptionKey,path,noindex})` ustawia Title/meta description/OG/canonical/robots; canonical przez DOCUMENT (upsert `link[rel=canonical]`). WAŻNE: wołać synchronicznie w **konstruktorze**, nie w afterNextRender, żeby trafiło do prerenderu (Googlebot czyta prerenderowany HTML). `translate.instant` działa w SSR bo app initializer awaituje `translate.use`.
+- Landing ([landing-page.ts]) canonical `/public`; buy/privacy/terms/cookies self-canonical (`/public/...`); login/register/forgot-password/verify-otp/error404/500/maintenance/restore-account/public payment-return → `noindex:true`.
+- `public/robots.txt` + `public/sitemap.xml` (folder `public/` jest serwowany w web-root; sitemap listuje /public + 4 podstrony, lastmod 2026-06-14).
+- `src/index.html` — domyślne meta description + OG + twitter:card + default canonical `/public`.
+- i18n klucze `SEO.LANDING/BUY/PRIVACY/TERMS/COOKIES .TITLE/.DESCRIPTION` w pl/en/uk/ru (dodane jako 1. top-level klucz przed BUYER). Format i18n robiony ręcznie (prettier pominięty), bo `npm run format` zwija MONTHS/WEEKDAYS — patrz [[project_format_collapses_i18n_arrays]].
+- Build prerender zweryfikowany: `dist/TachoPing/browser/public/index.html` ma canonical=/public; robots.txt+sitemap skopiowane; lint+prettier czyste.
+
+**Quirk weryfikacji SSR:** uruchomienie `node dist/TachoPing/server/server.mjs` i curl z `Host: 127.0.0.1`/`localhost` daje **400 „Header host not allowed"** (Angular SSR SSRF allowlist) — trzeba `curl -H "Host: tachoping.pl"`.
+
+**Pending:** brak `og:image` 1200×630 (pominięte, brak assetu); po deployu w GSC „Sprawdź URL → Poproś o indeksowanie" dla /public + zgłosić sitemap.xml. og:image i commit do zrobienia.
+
+---
+
+**UPDATE 19 cze 2026 — rozszerzony audyt SEO „jak najlepsze" (working tree, NIE zacommitowane):**
+- **Structured data (JSON-LD):** `SeoService` dostał `setStructuredData(id, schema)` (upsert `<script type=application/ld+json id="seo-jsonld-{id}">` na DOCUMENT) + `clearStructuredData()` wołane na starcie `update()` (reset między trasami SPA). Metody: `setOrganizationSchema()` (dane z `CompanyConfigService`, vatID=`PL`+nip, split „75-367 Koszalin"→postalCode+locality, `logo`=logo-big.png, `image`=og-default.png), `setWebsiteSchema()`, `setSoftwareApplicationSchema(monthlyPrice)` (cena z `BUY_PRICING.monthlyRate`=15, przekazywana z feature'a by shared nie zależał od public; `image`=og-default.png; offers tylko `price`+`priceCurrency`), `setFaqSchema(entries)`. Buildery (czyste funkcje) w `src/app/shared/seo/structured-data/*` + barrel. Wpięte: landing=Org+WebSite+SoftwareApp+FAQPage, buy=Org+SoftwareApp, privacy/terms/cookies/dpa=Org.
+- **GOTCHA Rich Results Test (zweryfikowane na żywo 19 cze):** wykryte i PRAWIDŁOWE: Organizacja, „Firmy lokalne" (Google sam wnioskuje z Org+adres+tel — OK), Aplikacje (SoftwareApplication z ceną). FAQPage/WebSite się NIE pokazują jako rich result (FAQ od 2023 tylko gov/health; WebSite to nie rich-result type) — markup i tak ważny. NAPRAWIONE po teście: (1) `offers.priceSpecification`=`UnitPriceSpecification` Google odrzucał „nieprawidłowy typ obiektu" → USUNIĘTE (został sam price+priceCurrency), klucz i18n `SEO.SCHEMA.PRICE_UNIT` też usunięty; (2) brak `image` w Org → dodany. ZOSTAWIONE świadomie: `aggregateRating`/`review` (brak realnych ocen — fałszowanie łamie politykę Google).
+- FAQ pozycje wydzielone do `…/faq/faq-items.ts` (`FAQ_ITEMS`) — landing buduje FAQPage niezależnie od komponentu (gdyby kiedyś był odraczany).
+- `index.html`: dodane `og:image`+width/height/alt, `twitter:card=summary_large_image`+`twitter:image`, `theme-color #09090b`, `apple-touch-icon`, `og:locale:alternate` en_US/uk_UA/ru_RU (PL-only indexing — to tylko hinty).
+- **Assety wygenerowane lokalnie przez System.Drawing (NIE ImageMagick/NIE Playwright — pewniejsze na Windows):** `public/images/og-default.png` (1200×630, ciemne tło + `logo-dark-big.png` + tagline PL z diakrytykami via plik UTF-8) oraz `public/apple-touch-icon.png` (180×180, znaczek `lg.png` na białym tle). Logo: `logo-small`=ciemne (na jasne tła), `logo-dark-*`=jasne (na ciemne).
+- sitemap: dodane `/public/dpa`, lastmod→2026-06-19. reset-password dostał `noindex`. Logosy płatności na buy: `src`→`ngSrc`.
+- **DECYZJA `@defer` — ŚWIADOMIE POMINIĘTE:** standardowy `@defer` przy `provideClientHydration(withEventReplay())` (bez incremental hydration) renderuje na SSR tylko placeholder → **usuwa treść sekcji z prerenderowanego HTML = szkodzi SEO** (treść landingu to wartość SEO). Wersja SEO-safe = `withIncrementalHydration()` + placeholdery dla nawigacji SPA = ryzykowna globalna zmiana w projekcie z historią problemów hydratacji. Hero LCP = czysty tekst (brak obrazu do `priority`). Reveal-on-scroll już odracza animacje.
+- Weryfikacja: `npm run lint:fix`+`format`+`tsc --noEmit` zielone; JSON-LD potwierdzony na żywo Rich Results Testem (3 prawidłowe typy). Plan: `C:\Users\Damian\.claude\plans\przeprowadz-audyt-naszej-aplikacji-floofy-spark.md`.
+- **Stan git:** 1. wersja auto-zacommitowana przez IDE/GitKraken jako `6a4d25d` (komplet: assety+buildery+komponenty); poprawki po Rich Results (usun. priceSpecification + PRICE_UNIT, dod. image) WISZĄ w working tree — do commitu. Uwaga: IDE re-stage'uje/commituje samo (patrz [[feedback_partial_commit_pathspec]]).
+
+---
+
+**UPDATE 26 cze 2026 — runda „audyt SEO dla PL" (working tree, NIEzacommitowane; PBI ADO #944 „SEO dla PL — dane strukturalne, mapa witryny i strona O nas", Feature #68 Public; taski FE #945/BE #946/DB #947/Figma #948/Manual #949/E2e #950 — commity z #944):**
+- **Decyzje usera:** (1) indeksujemy TYLKO PL — zostajemy przy 1 URL + cookie, BEZ hreflang/URL-i per-język; (2) zbudować realną stronę „O nas" (martwy link `href="#"` w `public-footer.html`) — Figma-first, jeszcze NIE zrobione.
+- **FE zrobione:** w `SeoService` (a) reset OG `applyDefaultOpenGraphType()` (og:type=website + usuwa article:* ) na starcie `update()`/`updateRaw()`, (b) `setArticleOpenGraph({publishedAt,authorName,section})` → og:type=article + article:published_time/author/section, (c) `setBreadcrumbSchema(items {name,path})` + builder `structured-data/breadcrumb-list-schema.ts` (BreadcrumbList JSON-LD), (d) `setRobots` indeksowalne: zamiast removeTag → `index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1`. Wpięte: article-detail (OG article + breadcrumb Home›Artykuły›tytuł), article-list (breadcrumb Home›Artykuły). i18n `SEO.BREADCRUMB.HOME/ARTICLES` ×4. `public/sitemap.xml`: dodane `/public/articles` + `/public/contact`, lastmod→2026-06-26.
+- **BE zrobione:** sitemap artykułów dostał `<lastmod>` = `COALESCE(UpdatedAt,PublishedAt)`; nowy `ArticleSitemapEntryDAO`, zmiana `GetPublishedSlugsAsync` (zwraca DAO), `ArticleSitemapBuilder.Build(entries)`. Bez zmiany schematu (tylko SELECT) → bez Script.
+- **Pakiet 3 ZROBIONE (strona „O nas"):** Figma przeprojektowana 1:1 (desktop `375:518`/mobile `378:558`, sekcja `368:158`; 7 sekcji: hero+staty, historia, misja-navy, 3 karty, 6 checków, karta firmy `</>`+chipy+kontakt z ikonami, CTA). Kod: `public/components/about/` (about.ts/html/scss, OnPush, `tp-about`), trasa `o-nas` w app.routes.ts (wpada w `**` Prerender), `SeoService.update(SEO.ABOUT…)`+`setOrganizationSchema()`+`setBreadcrumbSchema([HOME,ABOUT])`, i18n `PUBLIC.ABOUT.*`+`SEO.ABOUT`+`SEO.BREADCRUMB.ABOUT` ×4 (czyste dodania, bez churnu tablic), stopka `href="#"`→`routerLink="/public/o-nas"`, sitemap `/public/o-nas`. Ikony=FontAwesome (faCode/faCalendarCheck/faBell/faVanShuttle/faCircleCheck/faLocationDot/faEnvelope/faPhone), nie surowe SVG. Dane firmy z CompanyConfigService.
+- **ZACOMMITOWANE i WYPUSHOWANE na main: FE `5325ff4` (15 plików) + BE `4495099` (8 plików), oba z `#944`** (push main→ pipeline preprod/prod). E2E lokalny (FE:4300+BE:7233) ZIELONY: O nas desktop+mobile (1×h1+5×h2, 7 sekcji, JSON-LD Org+Breadcrumb, robots max-image-preview, dane firmy z konfigu, footer→/public/o-nas); artykuł og:type=article+article:*+Article/Breadcrumb; reset SPA (artykuł→o-nas: og:type→website, article:* znikają); sitemap FE(o-nas/articles/contact)+BE(lastmod×7). ADO PBI #944: taski FE/BE/DB/Figma → Done; Manual #949/E2e #950 zostają dla testera. **TODO: push do main** (przed testami na preprodzie) + GSC.
+- **TODO/opcjonalne:** teaser artykułów na landingu, og:image per-artykuł (DTO bez obrazka). Po deployu: GSC re-submit sitemap + „Poproś o indeksowanie" `/public/o-nas`.
+- Lint czysty, prettier czysty (i18n bez churnu tablic), JSON ×4 OK.

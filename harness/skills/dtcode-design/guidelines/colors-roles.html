@@ -1,0 +1,27 @@
+<!-- @dsCard group="Colors" viewport="700x200" name="Semantic Roles" subtitle="Design with roles, not raw hex — light & dark" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>body{margin:0;padding:0;font-family:var(--dt-font-ui)}
+.wrap{display:flex}
+.pane{flex:1;padding:16px}
+.pane h4{margin:0 0 10px;font:700 11px var(--dt-font-ui);text-transform:uppercase;letter-spacing:.06em;color:var(--dt-text-muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.item{display:flex;align-items:center;gap:8px;font:500 11px var(--dt-font-ui);color:var(--dt-text-secondary)}
+.chip{width:22px;height:22px;border-radius:6px;border:1px solid var(--dt-border-default);flex:0 0 auto}</style></head>
+<body><div class="wrap">
+<div class="pane" style="background:var(--dt-bg-base)"><h4>Light</h4><div class="grid">
+<div class="item"><span class="chip" style="background:var(--dt-primary)"></span>primary</div>
+<div class="item"><span class="chip" style="background:var(--dt-surface)"></span>surface</div>
+<div class="item"><span class="chip" style="background:var(--dt-bg-base)"></span>bg-base</div>
+<div class="item"><span class="chip" style="background:var(--dt-border-default)"></span>border</div>
+<div class="item"><span class="chip" style="background:var(--dt-text-primary)"></span>text</div>
+<div class="item"><span class="chip" style="background:var(--dt-focus-ring)"></span>focus</div>
+</div></div>
+<div class="pane dt-dark" style="background:var(--dt-bg-base)"><h4>Dark</h4><div class="grid">
+<div class="item"><span class="chip" style="background:var(--dt-primary)"></span>primary</div>
+<div class="item"><span class="chip" style="background:var(--dt-surface)"></span>surface</div>
+<div class="item"><span class="chip" style="background:var(--dt-bg-base)"></span>bg-base</div>
+<div class="item"><span class="chip" style="background:var(--dt-border-default)"></span>border</div>
+<div class="item"><span class="chip" style="background:var(--dt-text-primary)"></span>text</div>
+<div class="item"><span class="chip" style="background:var(--dt-focus-ring)"></span>focus</div>
+</div></div>
+</div></body></html>

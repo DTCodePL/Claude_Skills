@@ -1,0 +1,100 @@
+/* DTCode — semantic color aliases. Design with ROLES, not raw hex.
+   :root = light theme (default). .dt-dark = dark theme (PrimeNG darkModeSelector).
+   Also honors [data-theme="dark"] for host/preview toggling. */
+:root {
+  /* Backgrounds & surfaces */
+  --dt-bg-base: var(--dt-paper);          /* page background */
+  --dt-bg-elevated: #ffffff;
+  --dt-surface: #ffffff;                  /* cards, panels */
+  --dt-surface-hover: #f1f5fd;
+  --dt-surface-selected: #eaf3ff;
+  --dt-surface-sunken: #f2f5fb;
+
+  /* Borders */
+  --dt-border-subtle: #eaeff7;
+  --dt-border-default: #d8e4f5;
+  --dt-border-strong: #b8c6d9;
+
+  /* Text */
+  --dt-text-primary: #061126;             /* navy-900 — not pure black */
+  --dt-text-secondary: #384558;           /* slate-600 */
+  --dt-text-muted: #8e929e;               /* slate-400 */
+  --dt-text-inverse: #ffffff;
+  --dt-text-link: var(--dt-blue-600);
+  --dt-text-link-hover: var(--dt-blue-500);
+
+  /* Brand / interactive */
+  --dt-primary: var(--dt-blue-600);
+  --dt-primary-hover: var(--dt-blue-500);
+  --dt-primary-active: var(--dt-blue-700);
+  --dt-primary-contrast: #ffffff;
+  --dt-primary-soft: var(--dt-blue-50);
+  --dt-secondary: #eef2f9;
+  --dt-secondary-hover: #e3e9f4;
+  --dt-secondary-contrast: var(--dt-text-primary);
+  --dt-focus-ring: var(--dt-blue-400);
+
+  /* Status (text/icon-safe values on light surfaces) */
+  --dt-success: var(--dt-success-600);
+  --dt-success-surface: var(--dt-success-50);
+  --dt-success-border: var(--dt-success-200);
+  --dt-warning: var(--dt-warning-600);
+  --dt-warning-surface: var(--dt-warning-50);
+  --dt-warning-border: var(--dt-warning-200);
+  --dt-error: var(--dt-error-600);
+  --dt-error-surface: var(--dt-error-50);
+  --dt-error-border: var(--dt-error-200);
+  --dt-info: var(--dt-info-600);
+  --dt-info-surface: var(--dt-info-50);
+  --dt-info-border: var(--dt-info-200);
+
+  /* Glow — brand halo used sparingly (hero, focus, highlights) */
+  --dt-glow: 0 0 40px rgba(2, 137, 248, 0.28);
+  color-scheme: light;
+}
+
+.dt-dark, [data-theme="dark"] {
+  --dt-bg-base: var(--dt-navy-950);        /* #01091a */
+  --dt-bg-elevated: var(--dt-navy-900);    /* #061126 */
+  --dt-surface: var(--dt-navy-900);        /* cards */
+  --dt-surface-hover: var(--dt-navy-800);  /* #0b1b33 */
+  --dt-surface-selected: #10263f;
+  --dt-surface-sunken: #030d1f;
+
+  --dt-border-subtle: #12233d;
+  --dt-border-default: #1b3055;
+  --dt-border-strong: #294372;
+
+  --dt-text-primary: #f1f5fb;              /* near-white */
+  --dt-text-secondary: #b8c6d9;            /* cool gray */
+  --dt-text-muted: #8494a8;
+  --dt-text-inverse: #061126;
+  --dt-text-link: var(--dt-blue-400);
+  --dt-text-link-hover: var(--dt-blue-300);
+
+  --dt-primary: var(--dt-blue-600);
+  --dt-primary-hover: var(--dt-blue-500);
+  --dt-primary-active: var(--dt-blue-700);
+  --dt-primary-contrast: #ffffff;
+  --dt-primary-soft: rgba(35, 167, 255, 0.12);
+  --dt-secondary: #10233f;
+  --dt-secondary-hover: #163050;
+  --dt-secondary-contrast: var(--dt-text-primary);
+  --dt-focus-ring: var(--dt-blue-400);
+
+  --dt-success: var(--dt-success-400);
+  --dt-success-surface: rgba(34, 197, 94, 0.12);
+  --dt-success-border: rgba(34, 197, 94, 0.32);
+  --dt-warning: var(--dt-warning-400);
+  --dt-warning-surface: rgba(245, 158, 11, 0.12);
+  --dt-warning-border: rgba(245, 158, 11, 0.32);
+  --dt-error: var(--dt-error-400);
+  --dt-error-surface: rgba(239, 68, 68, 0.12);
+  --dt-error-border: rgba(239, 68, 68, 0.34);
+  --dt-info: var(--dt-info-400);
+  --dt-info-surface: rgba(14, 165, 233, 0.12);
+  --dt-info-border: rgba(14, 165, 233, 0.32);
+
+  --dt-glow: 0 0 48px rgba(35, 167, 255, 0.35);
+  color-scheme: dark;
+}

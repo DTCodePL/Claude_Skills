@@ -1,0 +1,376 @@
+{
+  "id": "ZEBRANI-LOGO-A1-ASSETS-1.0",
+  "status": "do-weryfikacji",
+  "sourceVariant": "A1 — Z z wyciętymi pasami",
+  "colors": {
+    "ink": "#122126",
+    "cream": "#FFF9ED",
+    "wasabi": "#B7E34B"
+  },
+  "sourceHashes": {
+    "logo-a1-z-pasy.png": "3e8b92a5f809d9d9b88bc07e550358da712d400164e8e3842ef5f016ab974bf1",
+    "logo-a1-z-pasy-ikona.png": "c0fdd9394a17145d2441d01652ad085c87ce051236c36c1dc88b86c1f7841cf4"
+  },
+  "exports": {
+    "fullLogoHeights": [
+      24,
+      32,
+      40,
+      48,
+      64,
+      96,
+      128,
+      256
+    ],
+    "monochromeLogoHeights": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "symbolSizes": [
+      16,
+      24,
+      32,
+      48,
+      64,
+      96,
+      128,
+      180,
+      192,
+      256,
+      512,
+      1024
+    ],
+    "appIconSizes": [
+      16,
+      32,
+      48,
+      180,
+      192,
+      512
+    ]
+  },
+  "files": [
+    {
+      "path": "favicon.ico",
+      "bytes": 2521,
+      "sha256": "6a04b65e1d683a2d5f560f75726506ec639785bc596ee560d370e25a556c86b8"
+    },
+    {
+      "path": "png/zebrani-app-icon-16.png",
+      "bytes": 450,
+      "sha256": "da8a1ded4d710041b0c6be217acecfdb6f1008b15ae234f5cf9f7ded7b1ec640"
+    },
+    {
+      "path": "png/zebrani-app-icon-180.png",
+      "bytes": 4201,
+      "sha256": "d88fa13686830534dd3ffa5744e496a5d158a99761eea52d6da770b8ae29c13f"
+    },
+    {
+      "path": "png/zebrani-app-icon-192.png",
+      "bytes": 4568,
+      "sha256": "382ef2fbf65e64cbe1224a3cec806750be5978d7cd0e056431dc13b80ef2ddf4"
+    },
+    {
+      "path": "png/zebrani-app-icon-32.png",
+      "bytes": 841,
+      "sha256": "b80087210c8552344506bdef4b1d7f53827666ec154bacfed52dbff70fbece8b"
+    },
+    {
+      "path": "png/zebrani-app-icon-48.png",
+      "bytes": 1176,
+      "sha256": "18545266ce9f3272d2f77d0094929f6fc291107aad89c08f36008ff1cf54651a"
+    },
+    {
+      "path": "png/zebrani-app-icon-512.png",
+      "bytes": 13268,
+      "sha256": "7a56fcbc3412ee4d43a1f628a13cc834d0daf29f1ccc5cf64d67fa5449092d63"
+    },
+    {
+      "path": "png/zebrani-logo-mono-cream-h128.png",
+      "bytes": 11420,
+      "sha256": "d50c2f3dfec7c23354a47df4d1115e9918158f2e82f4eabb388efb4391c540da"
+    },
+    {
+      "path": "png/zebrani-logo-mono-cream-h256.png",
+      "bytes": 23928,
+      "sha256": "92dac37e8e545823a733a2c357df894dca0180c52e30362689b83599927afe8a"
+    },
+    {
+      "path": "png/zebrani-logo-mono-cream-h32.png",
+      "bytes": 2556,
+      "sha256": "0526cd9fe390ee67f2af1b64bb1f4b8f35da0e70a771954b9a3bc5dba8ad182c"
+    },
+    {
+      "path": "png/zebrani-logo-mono-cream-h64.png",
+      "bytes": 5018,
+      "sha256": "daa415836eaa252749086c0ece991f3d9a0dee774500306e0d43dbaf013b4ed7"
+    },
+    {
+      "path": "png/zebrani-logo-mono-ink-h128.png",
+      "bytes": 10949,
+      "sha256": "326e923247f0fcb97d33b4813df20d89b99d147a393c04d3858e734c2f9c2264"
+    },
+    {
+      "path": "png/zebrani-logo-mono-ink-h256.png",
+      "bytes": 23481,
+      "sha256": "96adeadbca26bec9bf034133b5ff8a724e6173260c5bd4e5d540a1ffcc3dc18b"
+    },
+    {
+      "path": "png/zebrani-logo-mono-ink-h32.png",
+      "bytes": 2599,
+      "sha256": "7700e197f09ac13c340448b974eb90143e4e9789c817e6abc037fa5796ac50fa"
+    },
+    {
+      "path": "png/zebrani-logo-mono-ink-h64.png",
+      "bytes": 4940,
+      "sha256": "6ecf6a555b2d8997a17775a185bf23bc228983cdc9e984c386a11fad1fa751c6"
+    },
+    {
+      "path": "png/zebrani-logo-on-dark-h128.png",
+      "bytes": 11580,
+      "sha256": "28d1b80215eae91e33a1fedf9b1455b38b80d06d77a09bf1be362f973a706d1e"
+    },
+    {
+      "path": "png/zebrani-logo-on-dark-h24.png",
+      "bytes": 1971,
+      "sha256": "d16885eee111cdca64e3c39c53b8dba28ddc8e5219a4841efaa187b13aac0d6e"
+    },
+    {
+      "path": "png/zebrani-logo-on-dark-h256.png",
+      "bytes": 24196,
+      "sha256": "3bd92eed52af6241ba6dda4298966b2fbacd71d591446c5e64cafb2f1cc7fe2f"
+    },
+    {
+      "path": "png/zebrani-logo-on-dark-h32.png",
+      "bytes": 2608,
+      "sha256": "3124b62dff7eb4ee13dba13d1dd1eb32ba2b4ba67a5ef91d2e53fcd9f833258f"
+    },
+    {
+      "path": "png/zebrani-logo-on-dark-h40.png",
+      "bytes": 3186,
+      "sha256": "148f0459a031c303ef7a4a860fd62b6a7b664f752358e729190f76e1ae9d6182"
+    },
+    {
+      "path": "png/zebrani-logo-on-dark-h48.png",
+      "bytes": 3930,
+      "sha256": "1e335287eee519cd860139ef7058d66321667ff0a22055f330879f53440acb0c"
+    },
+    {
+      "path": "png/zebrani-logo-on-dark-h64.png",
+      "bytes": 5131,
+      "sha256": "bc7a710c1c78110a8499c0321d86c80ce0ba784268d07cb2f0abde5ac75e054c"
+    },
+    {
+      "path": "png/zebrani-logo-on-dark-h96.png",
+      "bytes": 8041,
+      "sha256": "4e469c6c95cca6a444c36ad65fd49146389ced537257534dfc76498c38e606dd"
+    },
+    {
+      "path": "png/zebrani-logo-on-light-h128.png",
+      "bytes": 11093,
+      "sha256": "a0a205e65332ae942bf1501f7946b9e1bb449986eb587a4101d7808c4e837518"
+    },
+    {
+      "path": "png/zebrani-logo-on-light-h24.png",
+      "bytes": 2019,
+      "sha256": "f63bd1b235a05ab756ef671f9b86365d5848d85deda21c4fd810c106f6f4e133"
+    },
+    {
+      "path": "png/zebrani-logo-on-light-h256.png",
+      "bytes": 23738,
+      "sha256": "e1b328802b36eac16c6f512c40444015a18b15ed9f73df0666e32b39262428a0"
+    },
+    {
+      "path": "png/zebrani-logo-on-light-h32.png",
+      "bytes": 2636,
+      "sha256": "d5712ca856c3deed5719f5521265a3fd66900cecbdeabf855f4a4a44ef0d2e7b"
+    },
+    {
+      "path": "png/zebrani-logo-on-light-h40.png",
+      "bytes": 3268,
+      "sha256": "0cc4575dfbe1e77de6223794522aac8f38bbff3a59b167522ea0b28fffa6f062"
+    },
+    {
+      "path": "png/zebrani-logo-on-light-h48.png",
+      "bytes": 3916,
+      "sha256": "ee54c99f5c8f11c687efd7d7b318b224143431e322c4d47c847bfdc1439e587f"
+    },
+    {
+      "path": "png/zebrani-logo-on-light-h64.png",
+      "bytes": 5034,
+      "sha256": "892b17cf571868cebf50639b4564f45dbfae05d4a46ee5f4e59f3a7ea9b1a185"
+    },
+    {
+      "path": "png/zebrani-logo-on-light-h96.png",
+      "bytes": 7786,
+      "sha256": "113d278d44cc7c5362076d80570d6fb6679b7d770e61cddb9b0bca327679cce4"
+    },
+    {
+      "path": "png/zebrani-symbol-on-dark-1024.png",
+      "bytes": 24174,
+      "sha256": "6872fa32be32a82aa81458dcfd463e4f927bdb8266176d5e8ea51eda066cfa13"
+    },
+    {
+      "path": "png/zebrani-symbol-on-dark-128.png",
+      "bytes": 2207,
+      "sha256": "30f60a02c1d078aaa065e41e21c65b8ac6214a09b0b310956e58e6177da08bb6"
+    },
+    {
+      "path": "png/zebrani-symbol-on-dark-16.png",
+      "bytes": 368,
+      "sha256": "c3afb1ad086c9d111a46361fbc3f00f8a22361685539924dcdb5fb5d96f82480"
+    },
+    {
+      "path": "png/zebrani-symbol-on-dark-180.png",
+      "bytes": 3173,
+      "sha256": "c3bfbe3bbc1617a3fca2f7519a4d4bd97630ad096b31832b864ddfc18d8d98fd"
+    },
+    {
+      "path": "png/zebrani-symbol-on-dark-192.png",
+      "bytes": 3410,
+      "sha256": "bd7aa822586d53bd459c491034bda4f5902530abbef0e56f9c78a7d192d22043"
+    },
+    {
+      "path": "png/zebrani-symbol-on-dark-24.png",
+      "bytes": 533,
+      "sha256": "3077b2cba2efa438ba10e703e5aba19938ca0dce05fa7f911611b28c9f438bf2"
+    },
+    {
+      "path": "png/zebrani-symbol-on-dark-256.png",
+      "bytes": 4555,
+      "sha256": "f99e0e05c7a65883ce12d75f2731c7d657264dd63d62faa5bbd9860f9e9a5fb7"
+    },
+    {
+      "path": "png/zebrani-symbol-on-dark-32.png",
+      "bytes": 649,
+      "sha256": "ec99e813403c677d2c9a3cd09d156aa750901245ba8bb6d1c26b26116d7f7707"
+    },
+    {
+      "path": "png/zebrani-symbol-on-dark-48.png",
+      "bytes": 923,
+      "sha256": "a039e4e0d2cabf2c9062c74f707845c0de985f63cc5d72bceeb18011579995c3"
+    },
+    {
+      "path": "png/zebrani-symbol-on-dark-512.png",
+      "bytes": 10003,
+      "sha256": "742766002e09bccd45a489dbfcc39cd642e6a110f93f4d027ff760e49450925f"
+    },
+    {
+      "path": "png/zebrani-symbol-on-dark-64.png",
+      "bytes": 1232,
+      "sha256": "967a74f710306294e34fd5c441c9ba427de449f0738f9c6ab21ceeada68c6a09"
+    },
+    {
+      "path": "png/zebrani-symbol-on-dark-96.png",
+      "bytes": 1718,
+      "sha256": "20bddac336345a076474b7f153ea7ce4f222913a99ba33c88bf2742904df6db7"
+    },
+    {
+      "path": "png/zebrani-symbol-on-light-1024.png",
+      "bytes": 25076,
+      "sha256": "0b6c492581c3d28053ba3ffb6dc50ae09a2dec4a4941729399b3b3f32b7fbb05"
+    },
+    {
+      "path": "png/zebrani-symbol-on-light-128.png",
+      "bytes": 2269,
+      "sha256": "f60a4732c0d76cf07619267103e60f3edb8480305467405adb5e8c65e8884065"
+    },
+    {
+      "path": "png/zebrani-symbol-on-light-16.png",
+      "bytes": 408,
+      "sha256": "07b96c6f1aa9df6021b8e72a5f40241c51d2ded8f65ad53d380e0d7baa310b38"
+    },
+    {
+      "path": "png/zebrani-symbol-on-light-180.png",
+      "bytes": 3214,
+      "sha256": "99c1957aa23526db87cbb7763c5f0511e6e4b63c95dee03c0e9f2ea01ea25a2e"
+    },
+    {
+      "path": "png/zebrani-symbol-on-light-192.png",
+      "bytes": 3519,
+      "sha256": "6279343a4d7871d226fc69712feba979206d42ae94123e7908bb1b1d2258383e"
+    },
+    {
+      "path": "png/zebrani-symbol-on-light-24.png",
+      "bytes": 574,
+      "sha256": "dd9df6e3a8de5745ddec4d8a62301773ffc57dbc30740eb8e4d05521c466a5be"
+    },
+    {
+      "path": "png/zebrani-symbol-on-light-256.png",
+      "bytes": 4697,
+      "sha256": "3a5863fcd75b46a5267bae3831ac1e6b951105974ccdaf611ab35ed621180c68"
+    },
+    {
+      "path": "png/zebrani-symbol-on-light-32.png",
+      "bytes": 701,
+      "sha256": "65430734ca3cfd6aa6020a138956d66f571e489caee00cfa3b271dbeb97f168f"
+    },
+    {
+      "path": "png/zebrani-symbol-on-light-48.png",
+      "bytes": 995,
+      "sha256": "d88ecab1b24b4c77904dffcf9791b532cadfc69a75a7b285e70bffdaa7c41f42"
+    },
+    {
+      "path": "png/zebrani-symbol-on-light-512.png",
+      "bytes": 10083,
+      "sha256": "ef170af5e1e87ea3cc0ff32b9c48d88341f1f9690052039eac5e87a4e8a21167"
+    },
+    {
+      "path": "png/zebrani-symbol-on-light-64.png",
+      "bytes": 1292,
+      "sha256": "d4aca0527db687787ae1d7d874ea62e53b59ef9ce34b34a9144e6369c854515f"
+    },
+    {
+      "path": "png/zebrani-symbol-on-light-96.png",
+      "bytes": 1769,
+      "sha256": "cd091a36e3bb811d3c97a8cbeb1c76a785fcbfa91e286f3823a5313ad281c87e"
+    },
+    {
+      "path": "svg/zebrani-favicon.svg",
+      "bytes": 1718,
+      "sha256": "fc30db725be538b280c9364cda957b813461f3ba472d509d7bd8c14850704718"
+    },
+    {
+      "path": "svg/zebrani-logo-mono-cream.svg",
+      "bytes": 7156,
+      "sha256": "d80f94b4b1f50671d6a1385f2885b3af51c18d7f0e81ed414ece32608086b90b"
+    },
+    {
+      "path": "svg/zebrani-logo-mono-ink.svg",
+      "bytes": 7154,
+      "sha256": "21e458a6bfd7f249096ad056bd6f408222f28691c8dc33b0f2ee267f4c4d2dd9"
+    },
+    {
+      "path": "svg/zebrani-logo-on-dark.svg",
+      "bytes": 7148,
+      "sha256": "a24f6ba64ec40f6e7d60868a6a636bc31593375c85dfc4677560fa024bf2d410"
+    },
+    {
+      "path": "svg/zebrani-logo-on-light.svg",
+      "bytes": 7147,
+      "sha256": "7ac22bf18080afe717d31dd8f4dfbcb076d0eb89340d89d476ef6c78191f8f37"
+    },
+    {
+      "path": "svg/zebrani-symbol-on-dark.svg",
+      "bytes": 1630,
+      "sha256": "6c7739746c1ec3d482ad403a204dffe62127997753ef24e0e002692b7279fee6"
+    },
+    {
+      "path": "svg/zebrani-symbol-on-light.svg",
+      "bytes": 1629,
+      "sha256": "4ec24b96c8a477e025f37a6ba152622c9b707b9d7518b048aac02d4c937bb9a5"
+    },
+    {
+      "path": "zebrani-logo-warianty.png",
+      "bytes": 65619,
+      "sha256": "fc02a00be46d61be792d5b520ed771b9eeb7f962f8bafc03dc6275b649ac2b9b"
+    },
+    {
+      "path": "zebrani-logo-warianty.svg",
+      "bytes": 17459,
+      "sha256": "e90c889731891346acd13269acf8d79b2a5e866abc5642c3d8929bc1d8e37881"
+    }
+  ]
+}

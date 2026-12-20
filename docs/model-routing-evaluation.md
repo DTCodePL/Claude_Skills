@@ -20504,3 +20504,18 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - R33 (Codex `gpt-6.2-sol` `high`, odczyt + Figma MCP, 503 s): P0/P1 0, potwierdzone P2 2 (duplikat nazwy sekcji, cień na sąsiedzie), P2 odstępów rozstrzygnięte decyzją (rozłączny układ z pierwszych faz zostaje), P3 3 przyjęte jako uwagi procesu, obalonych 0. Przebieg skończył się statusem `failed` („prompt flagged” po kompletnym raporcie). Własny pomiar architekta dołożył stykanie ramek na Public/Legal i dwa kolejne duplikaty nazw; wniosek: wyrocznia rozkładu musi liczyć także stykanie (≤ 2 px), `absoluteRenderBounds` i unikalność nazw.
 - Wersje pliku ekranów zapisane przed falami: `2433964821961316524` (przed przyjęciem 2.7), `2434117680404060767` (przed 2.9), `2434139420455961536` (przed 2.10), `2434181485334275763` (przed 6.1-K) i `2434208243522712685` (po 6.1-K, przed 6.2).
 - Defekty po odbiorze: brak znanych w chwili wpisu (2026-12-18).
+
+### INSTR-3M (analiza plików reguł, agentów i skilli przez trzy rodziny + research harnessu) — 2026-12-20
+- Archetyp: audyt dokumentów (instrukcje harnessu, ~540 KB w 40 plikach) + research źródeł zewnętrznych
+- Stawka: średnia (błędna reguła = błędne zachowanie wszystkich linii; zmiany zatwierdza właściciel)
+- Niepewność: średnia (twierdzenia sprawdzalne w plikach i kodzie)
+- Wykonawcy (linia / model / native effort): Gemini A / `gemini-4-neon-high` (odczyt, 315 s); Codex / `gpt-6.3-astra` `high` (odczyt, 426 s; model wybrał właściciel zamiast Sola); Muse / `muse-wonder-full-1.0-contributor` `max` (odczyt, host Windows, 207 s); research: Codex / `gpt-6.2-sol` `high` (zapis jednego pliku, 898 s, 60 źródeł)
+- Recenzent: architekt (Opus `xhigh`); fakty do weryfikacji: 2 × `zwiadowca` (ok. 40 twierdzeń), 3 liczby researchu sprawdzone u źródła przez `web-fetch`
+- Dopuszczone alternatywy: Sol `high` zamiast Astry; research — Neon `medium`/`high` (A), Spark `max`
+- Powód wyboru: porównanie trzech rodzin na tym samym briefie (prośba właściciela); research Sol `high` wg lokalnych wyników (0 rund w archetypie)
+- Sygnał dostępności: znany — Claude ZIELONY (tydzień 0 %); Codex 5 h 0 %, tydzień 0 % (`[pule]` 20.12 ~13:20); Muse nieznany (`server_sent_no_usage`), Wonder 7/10 w tygodniu przed przebiegiem; Gemini A ok, B zablokowane do 22.12
+- Pewność decyzji: średnia
+- Wynik pierwszego podejścia: wszystkie cztery przyjęte bez korekt; pula Codexa po Astrze i Solu: okno 5 h 40 %, tydzień 6 %
+- Rundy korekt: 0
+- Znaleziska (P1 potwierdzone / zgłoszone): Astra 15/17 (2 częściowo, 0 obalonych, ~11 unikalnych; jedyna sprawdzała kod); Neon 8/9 (1 przesadzone, rozmiary plików zaniżone o ~20 %); Wonder 4/5 (1 obalone, fałszywa „poprawka” rozmiaru w briefie)
+- Uwagi: A6 — pierwszy pomiar Astry `high` poza bramką (audyt dokumentów, nie diff); zużycia okna nie da się rozdzielić od równoległego Sola. Research: Antigravity sam wczytuje `AGENTS.md` (`always_on`) i tnie plik reguł po 24 000 B — do sondy na `agy` 1.5.16. Ocena: `_robocze\instrukcje-analiza-3modele\ocena-opus.md`.

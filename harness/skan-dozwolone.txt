@@ -1,0 +1,14 @@
+# Wyjątki skanu sekretów (harness.py --skanuj i --zbierz).
+# Format wiersza: ścieżka względem harness | rodzaj | fragment wiersza
+# Fragment jest obowiązkowy: wyjątek obejmuje tylko dopasowania, których tekst go zawiera.
+# Wiersz z adresem *.demo@zebrani.pl i hasłem przechodzi skan bez wpisu (hasła kont demo).
+#
+# Hasła kont demo PRE są dozwolone (decyzja właściciela 2026-12-20). Atrapy i przykłady, które nie są danymi osób ani sekretami, dopisuje architekt; każdy inny wyjątek — po decyzji właściciela.
+# Atrapa tokenu Turnstile w przykładzie logowania (nie jest sekretem).
+pamiec/d--projects-DTCode-ZebraniFE/zebrani-konta-demo-w-skryptach-seed.md | przypisanie_sekretu | XXXX.DUMMY.TOKEN.XXXX
+
+# Atrapa w teście jednostkowym, wartość nie jest prawdziwym tokenem.
+bin/test_ado_wi.py | przypisanie_sekretu | FAKE_TOKEN
+
+# Przykładowy adres w placeholderze komponentu (nie należy do osoby).
+skills/zebrani-design/components/forms/InputText.prompt.md | email | @firma.pl

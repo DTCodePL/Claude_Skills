@@ -1,0 +1,20 @@
+- [Pasu.je — prosty projekt](pasuje-prosty-projekt.md) — bez Figmy, ADO i QAS; migracja PHP pasu-je → Angular + .NET
+- [Pasu.je — nocna autonomia 2026-11-18](pasuje-nocna-autonomia.md) — migracja bez pytań, decyzje w docs/migracja/decyzje.md
+- [FE testy z PowerShell](fe-testy-z-powershell.md) — ng test z Git Bash: „Vitest failed to find the runner”; uruchamiaj z PowerShell
+- [Pasuje CI na lokalnym runnerze](pasuje-ci-lokalny-runner.md) — runnery WSL label local, CI_RUNNER=local; pushować partiami
+- [Claude — darmowy reset 2026-11-18](claude-budzet-darmowy-reset.md) — właściciel: używaj Claude na maksa tej nocy
+- [Codex — brak darmowych resetów](codex-darmowy-reset-98.md) — resetów nie ma; pula odnowiona 25.11, zapas z [pule]
+- [Junction node_modules a worktree remove](worktree-junction-node-modules.md) — przed remove zdejmij junction, inaczej git kasuje zawartość celu
+- [Odpowiedzi po polsku](odpowiedzi-po-polsku.md) — wszystkie odpowiedzi i statusy po polsku (prośba 2026-11-20)
+- [Kod dla człowieka, układ jak TachoPing](pasuje-uklad-jak-tachoping.md) — czytelność ponad agentów; GRUPUJ w foldery, NIE scalaj klas w plik; złoty środek: spójna klasa zamiast mikroplików
+- [Wdrożenie pasu.je: PreProd i Prod](pasuje-wdrozenie-pre-i-prod.md) — od razu PreProd+Prod, bez pytania; Prod nie czeka na oględziny PreProd
+- [Gemini a redakcja komentarzy](gemini-redakcja-komentarzy.md) — Flash przepisuje komentarze i zgaduje fakty; wysoka stawka → Sonnet, plus wykrywacz przepisanych hunków
+- [DNS blokuje Google Analytics](dns-blokuje-google-analytics.md) — na tym PC gtag/GA rozwiązują się na 0.0.0.0; testy GA przez DoH + --host-resolver-rules
+- [Teksty — bezbłędna polszczyzna](teksty-poprawna-polszczyzna.md) — korekta gramatyki i interpunkcji przed oddaniem, bez maniery AI; EN naturalnie
+- [AmmoBox — ammobox.pasu.je](pasuje-ammobox.md) — witryna skrzynek na amunicję na zapleczu korków; kody w CRM, druga sztuka taniej, fakty w sesji Desktop
+- [AmmoBox — autonomia 22.11](ammobox-autonomia-2026-11-22.md) — wszystkie etapy bez pytań i bez akceptacji planów; klucz = maksymalna sprzedaż; stop przy 99 % tygodnia
+- [Piotr — własny agent na repo](pasuje-piotr-wlasny-agent.md) — reguły styli jawnie w AGENTS.md i .claude/CLAUDE.md, żeby jego agent nie robił bałaganu
+- [Licencja PrimeUI w worktree](pasuje-licencja-primeui-worktree.md) — npm run build/start w worktree nadpisuje klucz → baner „Invalid PrimeUI License”; używaj npx ng, kopiuj plik
+- [Wdrożenie przez SSH, nie GHCR](pasuje-ghcr-push-zablokowany.md) — GHCR odrzuca push (od 26.11); deploy.yml domyślnie transport ssh z lokalnego runnera
+- [Tricount — autonomia 26.11](tricount-autonomia-2026-11-26.md) — dokończ integrację sam, na pytania rekomendowane odpowiedzi; bez podłączania prawdziwej grupy
+- [Recenzent dodatkowy bez czekania](recenzent-dodatkowy-bez-czekania.md) — limit → od razu inny recenzent (drugie konto Gemini albo Sol), nie czekaj na reset

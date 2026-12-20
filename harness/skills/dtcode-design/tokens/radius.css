@@ -1,0 +1,22 @@
+/* DTCode — radius. Moderately rounded, controlled. Pills ONLY for buttons,
+   tags & status. Inputs 12, cards 20, dialogs 24 (from the guide's preset). */
+:root {
+  --dt-radius-xs: 6px;
+  --dt-radius-sm: 8px;
+  --dt-radius-md: 10px;
+  --dt-radius-lg: 12px;
+  --dt-radius-xl: 16px;
+  --dt-radius-2xl: 20px;
+  --dt-radius-3xl: 24px;
+  --dt-radius-pill: 999px;
+  --dt-radius-circle: 50%;
+
+  /* Component radii */
+  --dt-radius-button: var(--dt-radius-pill);
+  --dt-radius-input: var(--dt-radius-lg);   /* 12 */
+  --dt-radius-card: var(--dt-radius-2xl);   /* 20 */
+  --dt-radius-panel: var(--dt-radius-xl);   /* 16 */
+  --dt-radius-dialog: var(--dt-radius-3xl); /* 24 */
+  --dt-radius-tag: var(--dt-radius-pill);
+  --dt-radius-chip: var(--dt-radius-sm);
+}

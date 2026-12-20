@@ -15,7 +15,7 @@ Po kompakcji kontekstu przeczytaj ponownie `rdzen.md` i plik bieżącej fazy.
 
 ## Wstęp
 
-Pliki procedury (`SKILL.md` projektu, `rdzen.md`, pliki faz i `fazy-projektu.md`) są **źródłem prawdy** — repozytoria projektu trzymają wyłącznie cienki loader `implement-ado-feature-<projekt>` (nazwy loaderów: patrz Fakty projektu, «Skille i loadery»), który pobiera `SKILL.md` z GitHuba, a `SKILL.md` dociąga resztę w Kroku 0 (tak samo `azure-devops-<projekt>` / `fix-devops-bug-<projekt>` / `qasphere-test-generator`). Zmiany w procedurze rób w tych plikach, nigdy w loaderze.
+Pliki procedury (`SKILL.md` projektu, `rdzen.md`, pliki faz i `fazy-projektu.md`) są **źródłem prawdy** — repozytoria projektu trzymają wyłącznie cienki loader `implement-ado-feature-<projekt>` (nazwy loaderów: patrz Fakty projektu, «Skille i loadery»), który pobiera `SKILL.md` z GitHuba, a `SKILL.md` dociąga resztę w Kroku 0 (tak samo `azure-devops-<projekt>` / `qasphere-test-generator`). Zmiany w procedurze rób w tych plikach, nigdy w loaderze.
 Loader jest celowo **neutralny silnikowo** — nie wymienia silników, modeli ani effortów, bo streszczenie routingu w loaderze rozjeżdża się ze źródłem przy każdej zmianie. Zmiana routingu = pliki procedury + globalny `~/.claude/CLAUDE.md`; loadera nie ruszasz.
 Skill zakłada, że w repo projektu obowiązuje `AGENTS.md` (pełne reguły repo
 i standard stosu; czytają go wszyscy wykonawcy), a `.claude/CLAUDE.md` jest od
@@ -63,10 +63,13 @@ co worker ma przeczytać sam (diff, `context.json`, plik podglądu, scenariusz
 — `agy` czyta wyłącznie `D:\projects\DTCode`, scratchpad na C: jest dla niego
 niewidoczny), oraz to, co musi przeżyć sesję. **Nigdy osobny folder
 w korzeniu `D:\projects\DTCode`** — katalogi bez kroku sprzątania zostają
-na zawsze. Katalogi zadania usuwa Faza 6
-(pkt 9); przerwane przed nią usuwa hook sesji
-`~/.claude/bin/sprzatanie-robocze.mjs` po 14 dniach bez zmian, chyba że
-w korzeniu folderu leży plik `.zachowaj`. Workerzy nie sprzątają — hook
+na zawsze. W chwili utworzenia każdego katalogu `_robocze` dopisujesz jego
+pełną ścieżkę w osobnym wierszu pliku
+`~/.claude/worker-status/tasks/<numer>-robocze.md` obok dziennika rozbieżności
+(`<numer>-dokumentacja.md`). Ewidencja obejmuje wszystkie sesje zadania.
+Architekt sprząta według tej listy w Fazie 6 (pkt 9). Katalogi przerwanej
+sesji usuwa hook `~/.claude/bin/sprzatanie-robocze.mjs` po 14 dniach bez
+zmian, chyba że w korzeniu folderu leży plik `.zachowaj`. Workerzy nie sprzątają — hook
 `dtcode-guard` blokuje im rekursywne usuwanie.
 
 ## Dokumentacja produktowa — źródło prawdy, nigdy pomijana
@@ -100,8 +103,8 @@ nie jest dowodem.
    plik `~/.claude/worker-status/tasks/<numer>-dokumentacja.md`: nagłówek
    z numerem i tytułem work itemu, mapa dokumentacji z planu i pusta tabela
    dziennika (format niżej). Plik leży poza repozytoriami i przeżywa `/clear`
-   oraz wznowienie zadania w nowej sesji — przy wznowieniu czytasz go
-   jako pierwszy, przed briefami kolejnej fali.
+   oraz wznowienie zadania w nowej sesji. Przy wznowieniu najpierw czytasz
+   dziennik, razem z `<numer>-robocze.md`, jeśli ewidencja już istnieje.
 3. **Fazy 2–4 — dziennik na bieżąco.** Wpis dostaje każda z tych sytuacji:
    - decyzja podjęta po zatwierdzeniu planu (korekta briefu, nowy przypadek
      brzegowy, inny kształt API, inny napis);
@@ -167,17 +170,20 @@ wszystkich kroków, a każda wiadomość mówi, na którym z nich jesteś.
    - dla każdej fali trzy kroki: **wykonanie** (briefy fali z liniami oraz
      tory poboczne — dokumentacja, Figma — wypisane w tym kroku),
      **walidacja** (diff, lint, testy, build, `browser-check`) i **recenzja
-     niezależna z poprawkami**; kroki się nakładają — recenzja jednostki
-     (brief niezmiennika albo komplet fali jednej rodziny autora) rusza
+     niezależna z poprawkami**; kroki się nakładają — recenzja jednostki rusza
      zaraz po jej odbiorze, a krok recenzji zamyka komplet recenzji
-     i pełna walidacja fali;
+     i pełna walidacja fali.
+     Jednostkę recenzji, recenzenta, próbę G4 i recenzję zastępczą bierzesz z reguły 13 globalnego `CLAUDE.md`; nie streszczasz jej tutaj.
    - dla Buga zamiast pierwszej fali: czerwony test → odbiór czerwieni →
      łatka → ten sam test zielony i cały pakiet;
    - audyt SCSS (gdy diff zmienia SCSS);
    - SemVer (podgląd i zapis wersji);
-   - recenzja dodatkowa Gemini 4 Carbon `high`, potem bramka końcowa Sol
-     `max` (gdy feature jest wysokiej stawki według listy high-stakes projektu
-     — patrz Fakty projektu, «High-stakes»; FE i BE jako osobne kroki);
+   - dla feature'a wysokiej stawki (patrz Fakty projektu, «High-stakes»)
+     recenzja dodatkowa Gemini Helium `xhigh` na koncie B (`-Access read`),
+     przy blokadzie B Gemini 4 Neon `high` na koncie A. Potwierdzone
+     znaleziska poprawiasz przed bramką Sol `max`. Recenzja dodatkowa nie
+     liczy się do niezależności recenzji fal ani bramki. FE i BE jako
+     osobne kroki. Ocenę po 3 funkcjach opisuje Faza 4b;
    - przegląd zgodności dokumentacji (Faza 4c);
    - brama potwierdzenia — **czeka na właściciela**;
    - commit i push (kod, dokumentacja, wersje);
@@ -253,11 +259,7 @@ Do rzeczy, których Figma nie pokazuje
   właściciela. Przypadki brzegowe rozwiązujesz w ramach wybranego wariantu,
   bez nowej rundy wariantów.
   Uzupełnienie projektu: `SKILL.md` projektu, sekcja «Uzupełnienia projektu».
-- **PrimeNG maksymalnie, stylowania minimalnie.** Komponenty, design system
-  PrimeNG i nasze tokeny kolorów — unikaj w jak najwyższym stopniu stylowania
-  per komponent (własny CSS/SCSS). Do układu i responsywności strony używaj
-  grida Bootstrapa (`src/vendor/bootstrap-grid.min.css`) zamiast własnych
-  media query/flexboksa tam, gdzie grid wystarcza.
+- Standard stosu określa `AGENTS.md` danego repozytorium.
 - **Najpierw gotowa biblioteka** — globalny `CLAUDE.md`, sekcja
   «Najpierw gotowa biblioteka»; wynik sprawdzania zapisujesz w planie.
   Zależność instaluje architekt przed wysłaniem pierwszego briefu, który jej

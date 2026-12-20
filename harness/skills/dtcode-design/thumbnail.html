@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" class="dt-dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="./styles.css">
+<style>
+  html, body { margin: 0; }
+  .tile { width: 1280px; height: 854px; display: flex; overflow: hidden; }
+  .main { flex: 1; background: var(--dt-navy-950); display: flex; align-items: center; justify-content: center; position: relative; }
+  .main::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 42%, rgba(2,137,248,0.22), transparent 70%); }
+  .wordmark { font-family: var(--dt-font-display); font-weight: 800; font-size: 300px; letter-spacing: -0.03em; line-height: 1; position: relative; z-index: 1; }
+  .wordmark .dt { color: var(--dt-blue-500); }
+  .wordmark .code { color: #ffffff; }
+  .strip { width: 190px; display: flex; flex-direction: column; }
+  .strip > div { flex: 1; }
+</style>
+</head>
+<body>
+  <div class="tile">
+    <div class="main"><div class="wordmark"><span class="dt">DT</span><span class="code">Code</span></div></div>
+    <div class="strip">
+      <div style="background:#63b6ff"></div>
+      <div style="background:#23a7ff"></div>
+      <div style="background:#0289f8"></div>
+      <div style="background:#006ae9"></div>
+    </div>
+  </div>
+</body>
+</html>

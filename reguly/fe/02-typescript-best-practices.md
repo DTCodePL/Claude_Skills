@@ -1,0 +1,11 @@
+## FE · TypeScript Best Practices
+
+- Use strict type checking; prefer type inference when the type is obvious.
+- Avoid `any`; use `unknown` when the type is uncertain.
+- Always declare explicit access modifiers (`public` / `protected` / `private`) on **every** class member — fields, methods, constructor parameters. Never rely on the implicit `public`.
+- **One declaration per file — and that means EVERY top-level declaration, not just the exported one.** A file holds exactly one `class` / `interface` / `enum` / `type` / `function`, and the file name matches it. A component file contains the component and nothing else — same for a service, directive, pipe, guard, interceptor and resolver.
+  - **One declaration per file is not one function per file by design.** Related functions of one responsibility (e.g. cleaning analytics payloads, formatting order lines) belong as methods of one class or one object, not as a row of five-line files; a pure function stands alone only when nothing related sits next to it. See Working Mode — Executor Contract › Code for human readers.
+  - **This is the rule most often broken by copying a neighbouring file.** A module-private helper function, a `ProblemDetails` shape, a mapping table or a "just one small" `interface` above the class is a violation even though nothing exports it. Being unexported is not an exemption — it is what makes the violation invisible.
+  - Where the extracted thing goes: a helper used by one component goes next to it (`components/<parent>/`); a helper shared by two goes to their lowest common ancestor, like any other artifact (see FE · Project Structure, colocation + hoisting). Two copies of one function in two components is a defect on its own — they drift on the first change.
+  - **Constants are the single exception, and only as a group:** several related constants may share one constants file (e.g. `brand-assets.ts`, `semantic-tokens.ts`, `public-nav-items.ts`). They may **not** sit in a file that also declares a class, function, interface, type or enum. One constant per file is neither required nor wanted.
+  - A closed set of values is an `enum` in its own file, never a handful of loose `const` strings (see FE · Naming & Files).

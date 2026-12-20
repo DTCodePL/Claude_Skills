@@ -1,0 +1,83 @@
+/* DTCode — data display: table, treetable, paginator, tag, badge, avatar, skeleton, progress. */
+
+/* ── Tag ───────────────────────────────────────────────────────────── */
+.dt-tag { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: var(--dt-radius-tag); font: var(--dt-weight-semibold) var(--dt-caption-size)/1.4 var(--dt-font-ui); letter-spacing: .01em; white-space: nowrap; }
+.dt-tag .dt-icon { font-size: 0.95em; }
+.dt-tag-primary { background: var(--dt-primary-soft); color: var(--dt-primary); }
+.dt-tag-success { background: var(--dt-success-surface); color: var(--dt-success); }
+.dt-tag-warning { background: var(--dt-warning-surface); color: var(--dt-warning); }
+.dt-tag-danger { background: var(--dt-error-surface); color: var(--dt-error); }
+.dt-tag-info { background: var(--dt-info-surface); color: var(--dt-info); }
+.dt-tag-neutral { background: var(--dt-surface-hover); color: var(--dt-text-secondary); }
+.dt-tag-outlined { background: transparent; box-shadow: inset 0 0 0 1px currentColor; }
+.dt-tag-solid.dt-tag-primary { background: var(--dt-primary); color: #fff; }
+.dt-tag-solid.dt-tag-success { background: var(--dt-success-600); color: #fff; }
+.dt-tag-solid.dt-tag-danger { background: var(--dt-error-600); color: #fff; }
+.dt-tag-solid.dt-tag-warning { background: var(--dt-warning-500); color: #3a2708; }
+
+/* ── Badge ─────────────────────────────────────────────────────────── */
+.dt-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--dt-primary); color: #fff; font: var(--dt-weight-bold) 11px/1 var(--dt-font-ui); }
+.dt-badge-sm { min-width: 16px; height: 16px; font-size: 10px; }
+.dt-badge-lg { min-width: 26px; height: 26px; font-size: 13px; }
+.dt-badge-dot { min-width: 10px; width: 10px; height: 10px; padding: 0; }
+.dt-badge-success { background: var(--dt-success-600); } .dt-badge-danger { background: var(--dt-error-600); } .dt-badge-warning { background: var(--dt-warning-500); color: #3a2708; } .dt-badge-info { background: var(--dt-info-600); } .dt-badge-neutral { background: var(--dt-slate-400); }
+.dt-badge-wrap { position: relative; display: inline-flex; }
+.dt-badge-wrap > .dt-badge { position: absolute; top: -6px; right: -6px; box-shadow: 0 0 0 2px var(--dt-bg-base); }
+
+/* ── Avatar ────────────────────────────────────────────────────────── */
+.dt-avatar { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--dt-primary-soft); color: var(--dt-primary); font: var(--dt-weight-bold) 15px/1 var(--dt-font-ui); overflow: hidden; flex: 0 0 auto; user-select: none; }
+.dt-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.dt-avatar-square { border-radius: var(--dt-radius-md); }
+.dt-avatar-sm { width: 30px; height: 30px; font-size: 12px; }
+.dt-avatar-lg { width: 56px; height: 56px; font-size: 20px; }
+.dt-avatar-xl { width: 80px; height: 80px; font-size: 28px; }
+.dt-avatar-group { display: inline-flex; }
+.dt-avatar-group > .dt-avatar { box-shadow: 0 0 0 2px var(--dt-bg-base); margin-left: -10px; }
+.dt-avatar-group > .dt-avatar:first-child { margin-left: 0; }
+
+/* ── Skeleton ──────────────────────────────────────────────────────── */
+.dt-skeleton { display: block; background: linear-gradient(90deg, var(--dt-surface-hover) 25%, var(--dt-surface-sunken) 37%, var(--dt-surface-hover) 63%); background-size: 400% 100%; border-radius: var(--dt-radius-sm); animation: dt-shimmer 1.4s ease infinite; }
+.dt-skeleton-circle { border-radius: 50%; }
+.dt-skeleton-text { height: 0.8em; margin: 0.2em 0; border-radius: 4px; }
+@keyframes dt-shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+@media (prefers-reduced-motion: reduce) { .dt-skeleton { animation: none; } }
+
+/* ── ProgressBar ───────────────────────────────────────────────────── */
+.dt-progressbar { position: relative; height: 10px; border-radius: 999px; background: var(--dt-border-default); overflow: hidden; width: 100%; }
+.dt-progressbar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--dt-blue-500), var(--dt-blue-600)); transition: width var(--dt-duration-emphasized) var(--dt-ease-standard); }
+.dt-progressbar-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: var(--dt-weight-bold) 8px/1 var(--dt-font-ui); color: #fff; }
+.dt-progressbar-indeterminate .dt-progressbar-fill { width: 40% !important; animation: dt-indeterminate 1.3s var(--dt-ease-standard) infinite; }
+@keyframes dt-indeterminate { 0% { margin-left: -40%; } 100% { margin-left: 100%; } }
+
+/* ── ProgressSpinner ───────────────────────────────────────────────── */
+.dt-spinner { display: inline-block; border-radius: 50%; border: 3px solid var(--dt-border-default); border-top-color: var(--dt-primary); animation: dt-spin 0.7s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .dt-spinner { animation-duration: 2s; } }
+
+/* ── DataTable ─────────────────────────────────────────────────────── */
+.dt-table-wrap { border: 1px solid var(--dt-border-default); border-radius: var(--dt-radius-panel); overflow: hidden; background: var(--dt-surface); }
+.dt-table-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--dt-border-subtle); }
+.dt-table-title { font: var(--dt-weight-bold) var(--dt-h4-size)/1.2 var(--dt-font-display); color: var(--dt-text-primary); }
+.dt-table { width: 100%; border-collapse: collapse; font-size: var(--dt-body-s-size); }
+.dt-table thead th { text-align: left; padding: 12px 16px; font: var(--dt-weight-semibold) var(--dt-caption-size)/1.2 var(--dt-font-ui); text-transform: uppercase; letter-spacing: .05em; color: var(--dt-text-secondary); background: var(--dt-surface-sunken); border-bottom: 1px solid var(--dt-border-default); white-space: nowrap; }
+.dt-table thead th.dt-sortable { cursor: pointer; user-select: none; }
+.dt-table thead th .dt-icon { margin-left: 6px; opacity: .5; font-size: 11px; }
+.dt-table tbody td { padding: 13px 16px; color: var(--dt-text-primary); border-bottom: 1px solid var(--dt-border-subtle); }
+.dt-table tbody tr:last-child td { border-bottom: none; }
+.dt-table tbody tr { transition: background var(--dt-duration-fast); }
+.dt-table-hover tbody tr:hover { background: var(--dt-surface-hover); }
+.dt-table-striped tbody tr:nth-child(even) { background: color-mix(in srgb, var(--dt-surface-sunken) 55%, transparent); }
+.dt-table tbody tr.dt-selected { background: var(--dt-primary-soft); }
+.dt-table-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* TreeTable toggle */
+.dt-tree-toggle { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border: none; background: transparent; border-radius: 6px; color: var(--dt-text-secondary); cursor: pointer; transition: transform var(--dt-duration-fast); }
+.dt-tree-toggle:hover { background: var(--dt-surface-hover); }
+.dt-tree-toggle.dt-open { transform: rotate(90deg); }
+
+/* ── Paginator ─────────────────────────────────────────────────────── */
+.dt-paginator { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.dt-page-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 36px; padding: 0 8px; border: 1px solid var(--dt-border-default); background: var(--dt-surface); color: var(--dt-text-secondary); border-radius: var(--dt-radius-md); font: var(--dt-weight-semibold) var(--dt-body-s-size)/1 var(--dt-font-ui); cursor: pointer; transition: all var(--dt-duration-fast); }
+.dt-page-btn:hover:not(:disabled) { border-color: var(--dt-primary); color: var(--dt-primary); }
+.dt-page-btn.dt-active { background: var(--dt-primary); border-color: var(--dt-primary); color: #fff; }
+.dt-page-btn:disabled { opacity: .45; cursor: not-allowed; }
+.dt-paginator-info { font-size: var(--dt-body-s-size); color: var(--dt-text-muted); margin-right: auto; }

@@ -1,8 +1,9 @@
 # Historia routingu — archiwum globalnego CLAUDE.md
 
 > **Nie jest to plik normatywny.** Obowiązują wyłącznie reguły w `~/.claude/CLAUDE.md`
-> (oraz kontrakt wykonawcy „Working Mode — Executor Contract” w plikach reguł projektów
-> i streszczenie dla architekta w `working-mode-architekt.md`). Tutaj leżą dane
+> i protokoły prób w `routing-proby.md` (oraz kontrakt wykonawcy „Working Mode — Executor Contract”
+> w plikach reguł projektów; streszczenie dla architekta `working-mode-architekt.md` wycofano
+> 2026-12-20, architekt spoza Claude Code czyta `harness\CLAUDE.md`). Tutaj leżą dane
 > historyczne, które wcześniej zajmowały większość globalnego pliku: datowane
 > odczyty Artificial Analysis, tabele i porównania kosztu, przebiegi prób,
 > uzasadnienia dawnych decyzji i kalibracje pul. Czytasz je przy przeglądzie
@@ -11,14 +12,14 @@
 > **Część 1** to dosłowna kopia globalnego `CLAUDE.md` z 2026-11-01 sprzed diety
 > instrukcji (67 188 B, kopia też w `~/.claude/kopie/2026-11-01/CLAUDE.md`).
 > Reguły w niej zapisane są nieaktualne tam, gdzie nowy plik je zmienił —
-> rozstrzyga zawsze plik normatywny. Nowe pomiary i odczyty dopisujesz w części 2
-> (datowane, najnowsze na górze), nie w pliku normatywnym.
+> rozstrzyga zawsze plik normatywny. Nowe pomiary i odczyty dopisujesz na końcu
+> pliku (datowane), nie w pliku normatywnym.
 >
 > **Część 3** to dosłowna kopia globalnego `CLAUDE.md` z 2026-11-05 sprzed drugiej diety
 > (47 147 B; klucz API zamaskowany; kopia też w `~/.claude/kopie/2026-11-05/`). Druga dieta
 > przeniosła mechanikę wywołań do skilla `external-workers`, a pomiary i kalibracje — tutaj.
 
-## Część 2 — pomiary i odczyty od 2026-11-01 (najnowsze na górze)
+## Część 2 — pomiary i odczyty od 2026-11-01 (tu tylko wpisy z 2026-11-01 i 2026-11-05, najnowsze na górze; późniejsze wpisy dopisywano od najstarszego: do 2026-12-19 po części 1, od 2026-12-20 na końcu pliku)
 
 ### 2026-11-05 — koszt i czas sesji architekta (analiza 25.10–4.11)
 
@@ -1931,3 +1932,433 @@ potem commit i push w `Claude_Skills`. Loadery w repo projektu (wzorzec
 celowo neutralne silnikowo i przy zmianie routingu ich nie ruszam
 (od 2026-09-28 — wcześniejsze streszczenie w loaderze zostało w tyle o dwie
 wersje routingu).
+
+## external-workers — historia przeniesiona 2026-12-20
+
+Źródło: dotychczasowy `D:\projects\DTCode\Claude_Skills\harness\skills\external-workers\SKILL.md`
+(65 248 B, jeden plik, stan z 2026-12-19). Skill został rozbity na rdzeń `SKILL.md` i pliki
+`muse.md`, `codex.md`, `gemini.md`, `mcp.md`, `koszt.md` oraz `szablony\`; obecny stan
+mechaniki leży tam. Poniżej dosłownie akapity i sekcje, które są historią (dawne odczyty
+AA, sondy, opisy minionych wersji CLI, narracje regresji i napraw), z podtytułem źródła.
+Wcięcia i numery wersji bez zmian.
+
+### SKILL.md, sekcja „Muse” — akapit „Modele linii (katalog muse 1.4.8, plan Power Usage, 2026-10-14)”
+
+**Modele linii (katalog `muse` 1.4.8, plan Power Usage, 2026-10-14):**
+`muse-wonder-full-1.0-contributor`, `muse-wonder-1.0-contributor` (oba
+wydane 2026-10-12) i `muse-spark-1.3-contributor`, każdy z effortami
+`minimal`–`max` (`ultra`/`none` jak niżej). Dostęp obu Wonderów potwierdzony
+sondą przez wrapper (`model_completed.model` w `session.jsonl` sesji, tryb
+`-Access read`, effort `minimal`, ~15–30 s). Wonder i Spark to **jedna
+rodzina** (Meta) — dla rodziny recenzji to ta sama linia. **Sufiks
+`-contributor` nie obniża ceny Wondera** (cennik z 2026-10-25): tryb contributor
+ma tylko Spark (0,002 / 0,10 / 0,20 $ za 1M tokenów cache / wejście /
+wyjście, standard 0,15 / 1,25 / 4,25 $), Wonder 1.0 kosztuje zawsze
+standard 0,20 / 4,00 / 20,00 $, mimo że katalog i `model_completed.model`
+podają `-contributor`. Spark wywołuj zawsze z `-contributor`. W tekstach
+nazwa „Spark” zostaje tam, gdzie chodzi o model `muse-spark-1.3` albo
+o nazwę silnika we wrapperze/panelu/raporcie tokenów (`spark`).
+
+### SKILL.md, sekcja „Muse” — historia wartości domyślnych (fallback modelu i effortu)
+
+Technicznym fallbackiem wrappera przy pominięciu flag jest `-Model muse-spark-1.3-contributor` (od 2026-10-20; 2026-10-14…19 `muse-wonder-full-1.0-contributor`), `-Effort max` (do 2026-10-12 `xhigh`) — nadpisywalne
+parametrami i bez znaczenia routingowego. Routowany brief zawsze podaje wybór per brief jawnie (`-Model … -Effort …`). Wrapper sam załatwia cztery rzeczy, których pominięcie psuje
+przebieg po cichu (opisane tu, żeby było wiadomo, co się psuje przy obejściu
+wrappera):
+
+(oraz, z akapitu o skali effortu Muse:)
+
+Skala effortu: `minimal|low|medium|high|xhigh|max`, domyślnie `high`
+w samym CLI (wrapper nadpisuje domyślną wartością `max` — od 2026-10-12 domyślny effort Sparka wg reguły 8 globalnego `CLAUDE.md`; brief i tak podaje effort jawnie).
+
+### SKILL.md, sekcja „Narzędzia webowe Sparka (probe 2026-09-23)”
+
+### Narzędzia webowe Sparka (probe 2026-09-23)
+
+Wybór wykonawcy researchu jest per brief wg reguł routingu z globalnego `CLAUDE.md` — nie ma stałej trasy researchu (negatywna obserwacja z próby Gemini zakończonej
+2026-09-24 — źródła bez adresów — jest miękkim sygnałem jakości, nie hard gate'em; Gemini nadal kwalifikuje się per brief). Miękkim sygnałem jest też to, że na ciężkiej stronie Spark
+się urwał tam, gdzie inni doczytali treść (wersja `.md`). Spark ma
+jednak sieć i przydaje się, gdy brief implementacyjny wymaga sprawdzenia
+dokumentacji w trakcie. `muse exec` ma wbudowane `muse.web_search` i `muse.web_fetch`, włączone
+domyślnie (`--disable-web-tools` je wyłącza). Probe z 2026-09-23: wyszukiwanie
+działa, a Spark sam odróżnia źródła trzeciorzędne od producenta — nie uznał
+daty premiery za fakt bez źródła producenta. Ale **fetch ucina duże strony**:
+cennik Codexa (669 kB) urwał się na nawigacji, zanim doszedł do tabeli. W briefie
+researchu żądaj adresu przy każdym twierdzeniu i jawnej informacji o ucięciu
+strony; źródło ciężkie albo za JS-em dobieraj per brief do wymaganego źródła i sygnału live, bez stałej trasy. Własna wiedza
+Sparka kończy się (wg niego samego) na 2026-01 — wszystko nowsze musi przyjść
+z sieci.
+
+### SKILL.md, sekcja „Codex” — „Obsługiwane modele”: historyczny kontekst pomiarów (2026-09-30)
+
+  Historyczny kontekst pomiarów (2026-09-30, nie trasa): 6.1 Sol miał tę
+  samą cenę i zwięzłość co 6 Sol, a II wyżej o 4–8 pkt na każdym efforcie (historyczny odczyt AA,
+  2026-09-30; liczby nie routują wyboru).
+
+### SKILL.md, sekcja „Codex” — „GPT-6 wymaga Codex CLI ≥ 0.155” (pełny wpis z historią wersji CLI: 0.153.4, 0.156.1, 0.159.2, 0.172.0)
+
+- **GPT-6 wymaga Codex CLI ≥ 0.155.** Zmierzone 2026-09-23: na `codex-cli
+  0.153.4` (npm) API odrzuca `gpt-6-luna` komunikatem „The 'gpt-6-luna' model
+  is not supported when using Codex with a ChatGPT account" (CLI ostrzega
+  wcześniej „Model metadata for `gpt-6-luna` not found") — komunikat myli,
+  bo przyczyną jest wersja klienta, nie abonament. Ten sam brief na
+  `0.155.0-alpha.16` (binarka rozszerzenia VS Code): exit 0. Aktualizacja:
+  `npm install -g @openai/codex@latest` — **nigdy w trakcie cudzego
+  przebiegu**: Windows nie podmieni działającego `codex.exe`; najpierw
+  `Get-Process codex` i rekordy `running` w `worker-status` (jednorazowe
+  sprawdzenie przed aktualizacją, nie odpytywanie przebiegu). Stan
+  2026-09-23: npm-owe CLI na `0.156.1`, flagi wrappera (`exec -s -C -m -c
+  --skip-git-repo-check`, `review --uncommitted/--base/--commit`) bez zmian,
+  próby przez wrapper `gpt-6-sol` `medium` i `gpt-6-luna` `xhigh`: exit 0.
+  Stan 2026-09-30: CLI `0.159.2`, próba `gpt-6.1-sol` `low` przez wrapper:
+  exit 0 w 11 s (model przyszedł w katalogu klienta 0.159.2; na 0.156.1
+  nie sprawdzony). Stan 2026-11-25: CLI `0.172.0` — `gpt-6.2-sol` jest
+  w katalogu tego klienta, a 0.159.2 go nie widział (`app-server`
+  `model/list`); flagi wrappera bez zmian, sondy `gpt-6.2-sol` `low`
+  w `exec` (18 s) i `-Mode review` (22 s): exit 0.
+
+### SKILL.md, sekcja „Codex” — „Skala effortu zależy od modelu” (pełny wpis z probe z 2026-09-16)
+
+- **Skala effortu zależy od modelu** (tablica we wrapperze, z
+  `supported_reasoning_levels` nowszego klienta, 2026-09-23 i 09-30):
+  `gpt-6.3-astra`, `gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6-sol`,
+  `gpt-6-astra`, `gpt-5.6-sol`, `gpt-5.6-terra`: `low|medium|high|xhigh|max|ultra`;
+  `gpt-6-luna`, `gpt-5.6-luna`: `low|medium|high|xhigh|max` (bez `ultra`);
+  `minimal` nie ma żaden. Effort spoza listy API odrzuca dopiero **po**
+  starcie (2026-09-21: `minimal` na `gpt-5.6-luna` → HTTP 400 „Unsupported
+  value… Supported values are: 'none', 'low', 'medium', 'high', 'xhigh', and
+  'max'”, rekord `failed`), a CLI nie waliduje lokalnie. **Wrapper sprawdza
+  parę model/effort przed startem** i przerywa z listą dozwolonych wartości —
+  identycznie w `-Mode exec` i `-Mode review`, na effortcie efektywnym (po
+  nadpisaniu z `-Passthru`). Model spoza tablicy przechodzi z ostrzeżeniem:
+  tablica łapie literówkę w effortcie, nie blokuje nowych modeli — przy
+  zmianie linii modeli uzupełnij ją. Probe z 2026-09-16 pokazał `ultra`
+  „przyjęte" na Lunie 5.6 (nagłówek CLI, exit 0), ale lista API go nie
+  wymienia — wrapper trzyma się listy API. Effort jest **stosowany**, nie
+  tylko przyjmowany (2026-09-16: zadanie rozumowe bez narzędzi Luna 5.6 `low`
+  policzyła źle (11), `xhigh` dobrze (12), przy 18,8 k vs 23,9 k tokenów); na
+  GPT-6 stosowania effortu nie mierzono.
+
+### SKILL.md, sekcja „Przegląd kodu (`-Mode review`)” — uzasadnienie zmiany i pomiar na żywo
+
+`codex exec review` (przegląd kodu repozytorium przed pushem) idzie **przez
+ten sam wrapper**, parametrem `-Mode review`, a nie jako gołe wywołanie CLI
+obok niego. Powód zmiany: gołe `codex exec review` nie zostawia żadnego
+rekordu stanu — dokładnie ta sama usterka co przy gołym `muse`/`codex exec`
+opisana wyżej — więc panel VS Code "Worker Board" nie widzi w ogóle, że
+przegląd trwa. Przegląd przed pushem potrafi iść kilkanaście minut, i to
+właśnie wtedy najbardziej chce się sprawdzić, czy proces jeszcze żyje, czy już
+padł. Zmierzone na żywo: dwa procesy `codex exec review` odpalone bez
+wrappera chodziły ponad dwie minuty, a katalog stanu nie miał ani jednego
+rekordu `running` — wszystkie leżące tam rekordy były `done`/`failed` ze
+starszych, niepowiązanych przebiegów.
+
+### SKILL.md, sekcja „Przegląd kodu (`-Mode review`)” — „Kodowanie stdin (naprawione 2026-09-16)”
+
+**Kodowanie stdin (naprawione 2026-09-16):** wrapper ustawiał UTF-8 tylko dla
+stdout/stderr; `StandardInputEncoding` dziedziczył kodowanie konsoli, więc
+uruchomiony w tle (`Start-Job`, konsola Windows-1250) wysyłał brief z polskimi
+znakami jako nieprawidłowe bajty — Codex odpowiadał `Failed to read prompt
+from stdin: input is not valid UTF-8`. Teraz stdin jest jawnie UTF-8 bez BOM;
+działa w pierwszym planie i w tle. **Uwaga (2026-09-16, drugi raz tego dnia):**
+pierwsza wersja tej poprawki ustawiała `StandardInputEncoding` bezwarunkowo,
+a .NET rzuca `StandardInputEncoding is only supported when standard input is
+redirected` — Spark (brief przez `--prompt-file`, bez stdin) padał na starcie
+z exit 1, zanim cokolwiek się uruchomiło. Kodowanie stdin ustawia się dziś
+wyłącznie w gałęzi z `RedirectStandardInput = $true`.
+
+### SKILL.md, sekcja „Gemini” / „Wykonawca” — regresja strażnika `dtcode-guard` ~2026-10-20 → 2026-11-02
+
+  **Regresja ~2026-10-20 → 2026-11-02:** agy 1.4.x przemianował narzędzia,
+  matcher znał tylko stare nazwy, więc zapis plików omijał kontrolę ścieżki
+  (powłoka była pilnowana cały czas). Audyt dzienników przebiegów: poza
+  DTCode/`%TEMP%` trafiał wyłącznie własny katalog agy
+  `~/.gemini/antigravity-cli/brain/<rozmowa>/scratch`; ten katalog strażnik
+  odrzuca — tak jak przed regresją — a agy przechodzi na inne miejsce.
+
+### SKILL.md, sekcja „Gemini” / „Wykonawca” — dawne zdanie o leniwym wczytywaniu `AGENTS.md` (zastąpione sondą z 2026-12-20)
+
+- Reguły projektu: agy wczytuje `AGENTS.md`/`GEMINI.md` leniwie, idąc
+  w górę od otwieranego pliku — brief nadal każe przeczytać `AGENTS.md`
+  (ścieżka bezwzględna) na starcie.
+
+### SKILL.md, sekcja „Gemini” / „Pułapki zmierzone 2026-09-23” — dawne zdanie „`AGENTS.md` nie ładuje się sam” (sonda 2026-09-23, starsza wersja agy; zastąpione sondą z 2026-12-20 na agy 1.5.16)
+
+- **`AGENTS.md` nie ładuje się sam** w trybie bez interfejsu, także
+  w zaufanym katalogu (test: „NIE ZNAM ZASAD”). Brief każe go przeczytać
+  (ścieżka bezwzględna) albo wkleja potrzebne sekcje.
+
+### SKILL.md, sekcja „Gemini” / „Pułapki” — akapit „Pula AI Pro” w brzmieniu sprzed 2026-12-20 (z „Carbon tylko jako recenzent dodatkowy” i błędnym domyślnym modelem wrappera)
+
+- **Pula AI Pro**: dwie grupy, „Gemini Models” (Flash i Pro) oraz „Claude
+  and GPT models”, każda z oknem 5 h i tygodniem. Zużycie jest
+  proporcjonalne do kosztu tokenów. W routingu są Gemini 4 Neon
+  (`low`–`xhigh`) i Helium `low`–`high` (`medium` i `high` tylko do odczytu na B; od 2026-12-19 zamiast Hydrogena, który został w katalogu poza routingiem), którego token kosztuje połowę Neona (Carbon
+  tylko jako recenzent dodatkowy). Domyślny model wrappera to
+  `gemini-helium-low`, bo jest na obu kontach; wszystkie modele Gemini biorą z tej samej puli
+  konta (właściciel, 2026-11-01 i 2026-11-24), a konta A i B mają pule
+  osobne. Odczytu zapasu bez interfejsu dziś nie
+  ma: `agy -p="/quota"` w trybie headless nie działa (sprawdzone
+  2026-11-01). Sygnał dają tylko komunikaty wrappera.
+
+### SKILL.md, sekcja „Konto B — WSL” — zdanie o zniknięciu modeli z katalogu (2026-12-19)
+
+Innych identyfikatorów w `agy models` od 2026-12-19 nie ma: Gemini 3.x Flash,
+Gemini 3.1 Pro, Claude 4.6 i GPT-OSS 120B zniknęły z katalogu konta A.
+
+### SKILL.md, sekcja „Effort — co kosztuje na którym silniku” — odczyty AA, koszty zadań, widełki Plusa (2026-09-30), probe z 2026-09-16
+
+Historyczny kontekst pomiarów, nie trasa (Artificial Analysis, API z 2026-09-23): Spark `xhigh` CI 76,5,
+Spark `max` 75,8 — `max` nie daje nic ponad `xhigh` w kodowaniu, a kosztuje
+więcej tokenów (nieaktualne: TB 2.1 był nasycony; TB4 z 2026-10-12 daje `max` 0,333
+wobec `xhigh` 0,167 i od tego dnia `max` jest domyślnym effortem Sparka). **Coding Indexu GPT-6 Sol i Luny AA jeszcze nie policzył**
+(modele z 2026-09-22), więc Codex porównuję Intelligence Indexem (II): Sol
+`high` 42,8 vs `medium` 39,8 vs `low` 33,9; Luna `xhigh` 33,9 vs `high` 32,1
+vs `low` 20,9 — Luna `xhigh` daje II o 13 pkt wyższy niż `low`, ale **nie
+za tę samą cenę**: zużywa 69 M tokenów wyjścia na indeks zamiast 8 M, więc
+zadanie kosztuje 0,04 $ zamiast 0,0045 $ (~9×). Cena tokenu nie mówi, ile
+kosztuje zadanie — porównuj koszt zadania ze strony modelu na AA (2026-09-30:
+Sonnet 5.5 `max` ma II Opusa 5.5 `xhigh`, ale 410 M tokenów i 7,62 $ wobec
+100 M i 3,46 $). Historyczne koszty zadań indeksu AA (2026-09-30, sam koszt, nie trasa): Sol
+6.1 `high` (0,32 $ na zadanie indeksu AA), `medium` (0,21 $), `low` (0,13 $), Luna `xhigh`
+(0,04 $). Bez przypisań model-effort→rodzaj zadania — rolę wybiera per brief architekt wg reguł routingu z globalnego `CLAUDE.md`.
+Historyczny II na 1 $ kosztu zadania (ceny API, 2026-09-30, nie trasa i bez stałej kolejności silników):
+Sol 6.1 `high` 157, Spark `xhigh` 33 po cenie standardowej (tier contributor
+12–21× taniej). Z liczb nie wyciągam procentu limitu subskrypcji ani stałej kolejności silników;
+Nie ma stałej kolejności silników ani stałego przelewu na Codexa: Codex jest pełnoprawnym kandydatem per brief, którego
+wybiera architekt per brief wg reguł routingu z globalnego `CLAUDE.md`; po blokadzie hooka, komunikacie o limicie lub rzeczywistym niepowodzeniu architekt odczytuje stan artefaktów i ponownie kwalifikuje kandydatów per brief; bez stałego fallbacku, a przy braku bezpiecznej linii stop i blokada. Historyczne widełki Plusa / 5 h wg oficjalnej strony cen
+(`learn.chatgpt.com/docs/pricing`, odczyt 2026-09-30): GPT-6 Luna 350–3000 ·
+GPT-6.1 Sol 15–160 (GPT-6 Sol 15–150) · GPT-6 Astra 5–45 (GPT-5.6: Luna 250–2000 · Terra 25–200 ·
+Sol 10–100) — „depends on the model used, size and complexity of your tasks" (historyczne widełki, nie trasa; bez procentu limitu).
+
+**Probe z 2026-09-16 (7 wiadomości Codexa, linia GPT-5.6):** Plus przyjmował
+`xhigh`, `max` i `ultra` na Lunie i Terrze; effort był stosowany (Luna `low`
+→ 11, `xhigh` → 12 na zadaniu rozumowym z prawdą 12; na zadaniu w repo
+`xhigh` zrobił to samo w 3 wywołaniach narzędzi zamiast 6). Wg AA Luna 6
+`max` ma II **37,3** (≈ Sonnet 5 `max` 38,2), ale start odpowiedzi ~100 s
+wobec 9 s na `xhigh` — żaden effort nie jest stałym defaultem lekkiego wykonawcy ani masówki;
+`max` na Lunie bywa opcją per brief, gdy poprawność jest ważniejsza niż czas
+(decyzja per brief wg kanonicznego skilla, nie zmiana tabeli).
+
+### SKILL.md, sekcja „Gemini” — dawny fallback modelu wrappera (błędny od 2026-12-19: Gemini 3.x Flash zniknął z katalogu; wrapper ma `gemini-helium-low`)
+
+Technicznym fallbackiem wrappera przy pominięciu flag jest `-Model gemini-3.8-flash-high` (bez znaczenia routingowego; routowany brief zawsze podaje wybór per brief jawnie); effort jest częścią identyfikatora
+modelu (`-low|-medium|-high|-xhigh`; `xhigh` od 2026-11-24 dla Gemini 4
+
+### SKILL.md, sekcja „Muse” — „Dwa hosty (od 2026-11-01)”: dawne zdanie o domyślnym hoście (stan kodu 2026-12-20: domyślnie `wsl`, patrz `muse.md`)
+
+**Dwa hosty (od 2026-11-01), parametr `-MuseHost windows|wsl`.** `muse`
+1.4.14 jest zainstalowany natywnie (`%LOCALAPPDATA%\Programs\muse`,
+zalogowany, piaskownica `windows_elevated`) i w WSL (dystrybucja
+**Ubuntu**). Domyślną wartością parametru zostaje `windows` po sondzie
+na prawdziwym przebiegu (G4 planu routingu 2026-11-01); do tego czasu
+wrapper ma domyślnie `wsl`, a natywny host podajesz jawnie.
+
+---
+
+## 2026-12-20 — Carbon poza routingiem, recenzent dodatkowy Helium xhigh
+
+**Odczyt AA (API, 20.12), indeks / koszt zadania indeksu.** Gemini 4 Carbon `high` 55 / 8,80 $. Gemini 4 Neon `high` 57 / 4,39 $, `xhigh` 59 / 7,52 $. Gemini Helium `xhigh` 55 / 3,80 $, `high` 50 / 2,28 $. Helium `xhigh` ma indeks Carbona `high` przy mniej niż połowie kosztu zadania.
+
+**Rejestr (Carbon jako recenzent dodatkowy od 2026-11-24).** Ok. 12 planowanych przebiegów Carbona od listopada. Co najmniej 5 × 429 bez raportu. Co najmniej 4 razy właściciel go pominął, żeby nie czekać. Raz zastąpił go Opus. W przebiegach udanych: 4 potwierdzone P2 i 2 P3, żadnego potwierdzonego P0/P1.
+
+**Decyzja właściciela (20.12).** Carbon wychodzi z routingu. Recenzentem dodatkowym feature'a high-stakes jest Gemini Helium `xhigh` na koncie B (`-Access read`), a przy blokadzie B Gemini 4 Neon `high` na koncie A. Czyta raz cały diff po recenzjach fal i poprawkach, przed bramką Sol, FE i BE osobno. Pliki napisane przez Gemini są wyłączone z czytania, a lista wyłączeń trafia do raportu i rejestru. Po 3 funkcjach architekt porównuje jego potwierdzone i obalone P0/P1 z bramką Sol i decyduje o utrzymaniu. Pewność niska: to porównanie z AA, bez lokalnych wyników Helium `xhigh` w recenzji.
+
+**Zmienione:** globalny `CLAUDE.md` (twarde bramki, macierz, reguły 3 i 13).
+
+**Zmienione reguły (CLAUDE.md do 2026-12-20, dosłownie, fragmenty; numery linii pliku sprzed diety).** Stary wiersz Gemini macierzy (linia 86) i akapit pod drabiną Gemini (linia 192) są w sekcji diety niżej.
+
+>   - Gemini nigdy nie pisze plików niezmiennika; recenzuje je tylko Gemini 4 Neon `xhigh` w próbie G4 (reguła 14) i Gemini 4 Carbon `high` jako recenzent dodatkowy (reguła 13). Codex nie zastępuje tu Opusa.
+
+> - **Recenzent.** Ma zdolności odpowiednie do stawki i jest z innej rodziny niż autor (jedyny wyjątek: recenzja zastępcza Claude → Claude, reguła 13). Rodziny: Claude (Sonnet, Opus, Haiku, Fable — także uruchomione przez `agy`), Codex (Sol, Terra, Luna, Astra), Muse (Wonder Full, Wonder, Spark) i Gemini (Neon, Carbon, Helium, Hydrogen, Flash). Fable nie recenzuje. Bramkę Sol i briefy Codexa w funkcji high-stakes opisują reguły 6–7.
+
+> | Recenzent dodatkowy — Gemini 4 Carbon `high` | odczyt całego diffu feature'a high-stakes raz, przed bramką Sol, FE i BE osobno | reguła 13; nie zastępuje recenzji fal ani bramki; nie recenzuje pracy Gemini |
+
+>    - Neon `xhigh` i Carbon `high` — tylko G4, audyt a11y i recenzent dodatkowy.
+
+>     **Recenzent dodatkowy najwyższej klasy (właściciel, 2026-11-24).** Cały diff każdego feature'a high-stakes (pliki niezmiennika Opusa, kod Codexa, wyjątek CZERWONEGO Wondera) czyta dodatkowo Gemini 4 Carbon `high` (`-Access read`), raz, po recenzjach fal i poprawkach, przed bramką Sol; FE i BE osobno. Potwierdzone znaleziska poprawiasz przed bramką. Carbon nie zastępuje wymaganej recenzji ani bramki, nie liczy się do ich niezależności i nie recenzuje pracy Gemini. Daje drugą opinię modelu innego niż Neon z próby G4 (pomiar AA z 2026-11-24: archiwum). Po 3 funkcjach porównujesz jego potwierdzone i obalone P0/P1 z bramką Sol i decydujesz o utrzymaniu.
+
+---
+
+## Dieta CLAUDE.md 2026-12-20 — przeniesione fragmenty
+
+Globalny `CLAUDE.md`: 52871 → 46411 B. Dieta przeniosła tutaj instrukcję API AA, liczby pomiarów i kalibracji, daty zmian katalogów modeli, uzasadnienia historyczne, opis prób zamkniętych i powtórzenia reguł (w pliku zostały odsyłacze do reguły). Normy zostały w pliku; część z nich ma krótszą formę bez zmiany sensu. Poniżej każdy akapit, z którego coś usunięto, cytowany w całości i dosłownie (numery linii pliku sprzed diety). Pełny plik sprzed diety: `D:\projects\DTCode\_robocze\instrukcje-analiza-3modele\fala1\CLAUDE-przed.md`.
+
+### Wstęp — „Poza tym plikiem” i cztery silniki (linie 9–10, 13)
+
+> **Poza tym plikiem (diety 2026-11-01 i 2026-11-05).** Normatywny jest wyłącznie ten plik.
+> - **Archiwum** `D:\projects\DTCode\Claude_Skills\docs\routing-historia.md`: odczyty AA, kalibracje pul, tabele kosztu, przebiegi prób, uzasadnienia dawnych decyzji i dosłowne kopie tego pliku sprzed diet. Czytasz je przy przeglądzie routingu i przed zmianą reguły, nie przy zwykłym briefie. Nowe pomiary dopisujesz tam.
+>
+> […]
+>
+> Mam **cztery niezależne silniki na czterech abonamentach** (Gemini na dwóch kontach Google: A na Windows i B w WSL tylko do odczytu; konto C utracone 2026-12-02). Przy każdym zadaniu wykonawczym rozważam, **który z nich ma je wykonać**, zanim zrobię je sam albo odruchowo sięgnę po subagenta Claude'a.
+
+### Wstęp — instrukcja API Artificial Analysis (linie 15–20)
+
+> Dane do routingu: API Artificial Analysis — `GET https://artificialanalysis.ai/api/v2/language/models/free?page=N`, nagłówek `x-api-key` z `~/.claude/sekrety/artificialanalysis.env` (zmienna `AA_API_KEY`; od 2026-11-24).
+> - Lista ma strony po 200 rekordów (`pagination.has_more`). Klucz jest darmowy: endpoint Pro `…/language/models` zwraca 403. Stary `/api/v2/data/*` zwraca 410 od 2026-11-05.
+> - Każdy effort to osobny rekord; w AA kropka w nazwie modelu staje się łącznikiem (`gpt-6-2-sol-high`).
+> - Rekord bez przyrostka to najwyższy effort: `max` u Claude'a, GPT i Muse, `xhigh` u Gemini 4 Neon, Gemini Helium i Hydrogen.
+> - Terminal-Bench 4.0 i SciCode: od 2026-12-19 statyczny HTML `artificialanalysis.ai/evaluations/terminalbench-4-0` nie ma już pól `terminalBench40` i `scicode`; bez nowego źródła ich nie używasz.
+> - Koszt zadania indeksu jest w API: `artificial_analysis_intelligence_index_cost.cost_per_task.total_cost`. Coding Index ma zawsze `null`, bo AA go już nie publikuje.
+
+### Budżety — wiersze tabeli (linie 26–29)
+
+> | Claude | Ultra (200 $/mies., dawne Max 20×; właściciel 2026-12-10) | **Jeden wspólny limit tygodnia** na wszystkie modele i apki (reset w niedzielę 04:00), dwa razy większy niż na Max 5×; Fable ma w nim osobny limit 50 %. Bez okna 5 h; dopóki Anthropic automatycznie nie zweryfikuje konta, działa limit tymczasowy i hook nadal pokazuje okno. Największa pula. Odczyt: `[limity Claude]`. | Model i effort, przede wszystkim długość kontekstu (reguła 15). |
+> | Muse | ~100 $/mies. (właściciel 2026-11-04; tier Power Usage) | Okno 5 h i tydzień (reset w poniedziałek 00:00 UTC). Odczyt: `[pule]`; `allowance: null` → `nieznany`. 429 z resetem w poniedziałek 00:00Z = tydzień, z resetem za minuty–godziny = okno 5 h. | Model (Wonder ≈ 70 Sparków), potem kontekst; effort słabo. |
+> | Codex | ChatGPT Plus | Okno 5 h i tydzień; waga wiadomości rośnie z modelem, kontekstem, effortem i narzędziami. Odczyt: `[pule]` z `codex app-server` (`account/rateLimits/read`) — procent obu okien, reset, darmowe resety (rezerwa bramki, reguły 6–7). | Model i effort. |
+> | Gemini (`agy`) | Google AI Pro, dwa konta z osobnymi pulami: A na Windows (zapis i odczyt, MCP), B w WSL (tylko odczyt, bez MCP, wyłącznie Gemini Helium i Gemini 4 Hydrogen; wróciło 2026-12-02, właściciel). Konto C utracone 2026-12-02. | Okno 5 h i tydzień, osobno dla grup „Gemini” i „Claude and GPT”, per konto. Na A Gemini 4 Neon, Carbon i Helium, Claude 5.5 tylko w próbie CA (Gemini 3.8 Flash i GPT-OSS zniknęły z katalogu, 2026-12-19); wszystkie modele Gemini konta biorą z jednej puli (właściciel, 2026-11-01 i 2026-11-24). Wrapper sam wybiera B dla odczytu Helium, a A dla zapisu i modeli, których B nie ma (Neon, Carbon, Claude). Zapasu nie da się odczytać; wrapper zapisuje 429 per konto, a `[pule]` pokazuje `Gemini: A …, B …`. 429 blokuje tylko swoje konto do resetu; 503 wrapper ponawia. Pojemność: tydzień skończył się po ~50 przebiegach, głównie Neon `high` z zapisem (okno 26–29.11, jeden pomiar, pewność niska). | Model (token Helium kosztuje połowę Neona), potem effort (AA: zadanie Neona `low` ≈ ¼ `high`). |
+
+### Budżety — akapit pod tabelą (linia 31)
+
+> Limity **nie przelewają się** między silnikami. Wewnątrz Claude'a jest jedna pula: wszystkie modele, przeglądarka, apka i Claude Code. Słabszy model nie odblokowuje wyczerpanego limitu, tylko wolniej spala. Sesja architekta to ~70 % kosztu Claude'a — jej kontekst oszczędzasz najpierw.
+
+### Twarde bramki — Narzędzia i kontekst (linia 51; powtórzenie reguły 10)
+
+> - **Narzędzia i kontekst.** Repo FE/BE, uprawnienia i niezbędny kontekst są faktycznie dostępne. Wykonawca może bezpiecznie zapisać i zweryfikować własne pliki, recenzent ma tylko odczyt. Zewnętrzny worker dostaje samodzielny brief, bez dziedziczenia kontekstu sesji.
+
+### Preferencje (linia 59; powtórzenie reguł 3 i 7)
+
+> Wykonawcę i recenzenta wybierasz per brief według lokalnych wyników archetypu, spodziewanych korekt, czasu do akceptacji i wiarygodnego sygnału dostępności. Złożoność, nowość i zależności wpływają na effort. Codex jest pełnoprawnym kandydatem od planowania. Dotychczasowe wyniki Spark/Gemini w recenzji, Sola w researchu i Sparka w audycie SCSS to preferencje do ponownej oceny, nie wyłączność ani kolejność.
+
+### Macierz — wstęp, wiersze z powtórzeniami reguł i akapit pod tabelą (linie 73, 78, 80–85, 87, 89, 93)
+
+> Efforty to natywne konfiguracje linii. Przed wywołaniem potwierdzasz obsługę pary i narzędzi, bo nazwa modelu nie dowodzi dostępu. Sygnał dostępności podaje reguła 2: hook dla Claude'a, `[pule]` i komunikaty wrapperów dla reszty. Możliwość nie oznacza przydziału.
+>
+> […]
+>
+> | `koordynator-fali` — Sonnet 5.5 `high` (pilotaż D) | wykonanie pakietu fali architekta: briefy, walidacja, recenzje, obalanie P0/P1, korekty, raport | bez kodu, bez zmiany decyzji, bez fal z plikami niezmiennika; odbiór u architekta |
+>
+> […]
+>
+> | `wykonawca-sonnet-xhigh` — Sonnet 5.5 `xhigh` | pliki niezmiennika wyłącznie jako ramię próby C2, naprzemiennie z Opusem | poza próbą bez briefów |
+> | `wykonawca` — Sonnet 5.5 `high` | Figma MCP, kontekst sesji, repo FE/BE | jedna warstwa; bez niezmienników Opusa; brief bez Figmy na równi z innymi liniami (reguła 3) |
+> | `tester` — Haiku 5.5 `xhigh` | Vitest/AXE/xunit, czerwony test Buga; testy według wzorca dzieli ze Sparkiem `max` i Neonem `low`/`medium` (reguła 3) | test przed łatką w osobnym briefie; autor łatki nie edytuje testu |
+> | `mechanik` / `zwiadowca` — Haiku 5.5 `low` | mechaniczne klucze i18n, rename, przeniesienie / fakty z repo (tylko odczyt); obie role dzieli z Gemini: Helium `low`/`medium`, Neon `low` (reguła 3) | bez implementacji high-stakes; oba mają wyjątek CZERWONEGO |
+> | `audytor-a11y` — Opus `high` | delegowany audyt kontrastu, fokusu, tokenów; dzieli z Gemini 4 Neon `xhigh` (reguła 3) | audyt, nie implementacja |
+> | Muse — `muse-spark-1.3-contributor`, `muse-wonder-full-1.0-contributor`, `muse-wonder-1.0-contributor`, `minimal…max`; para wg reguły 8 | `-Access write`: Node/dotnet, własne testy, przeglądarka przez `pwcli`; `-Access read`: audyt i recenzja | bez MCP na stałe (właściciel, 2026-11-26): brief wymagający MCP (ADO, Figma, Playwright MCP, QA Sphere, Mikrus) kwalifikujesz do innej linii; bez gita i `npm install`; high-stakes tylko jako wyjątek z reguły 2; Wonder w limicie (reguła 8); Wonder i Spark to jedna rodzina |
+>
+> […]
+>
+> | Codex — `gpt-6.2-sol` (`low…ultra`), `gpt-6-luna` (`low…max`); `gpt-6.3-astra` `high` tylko w próbie A6 | implementacja, testy, research; Figma (ekran z Figmy, makieta przez `use_figma`) i Playwright po potwierdzeniu; `-Mode review` do odczytu | implementacja i testy porcjami ≤ 5 plików, recenzja w całości; bez plików niezmiennika; high-stakes wg reguły 7; research bez powłoki |
+>
+> […]
+>
+> | Bramka końcowa — `gpt-6.2-sol` `max` | odczyt całego feature'a high-stakes po recenzjach fal; FE i BE równolegle przy zapasie okna 5 h, inaczej sekwencyjnie | reguła 6; limit blokuje bramkę bez obniżania pary; w próbie A6 dodatkowo `gpt-6.3-astra` `high` na tym samym diffie |
+>
+> […]
+>
+> Agenci Claude'a nie recenzują pracy Claude'a (wyjątek: recenzja zastępcza, reguła 13). Muse nie recenzuje Muse, Gemini nie recenzuje Gemini, Codex nie recenzuje Codexa.
+
+### Macierz — wiersz Gemini (linia 86; zmieniony też decyzją z 2026-12-20 o Carbonie)
+
+> | Gemini — `agy`, konto A (Windows, zapis i odczyt) i konto B (WSL, tylko odczyt, bez MCP, wyłącznie Helium i Hydrogen; wrapper kieruje tam odczyt Helium sam): `gemini-4-neon-low/medium/high/xhigh`, `gemini-helium-low`, `gemini-helium-medium/high` (tylko odczyt na B), `claude-sonnet-5-5-high` tylko w próbie CA. Carbon `high` wyłącznie jako recenzent dodatkowy (reguła 13); Hydrogen i Orchestrator poza routingiem (AA 2026-12-19: Helium ma na każdym stopniu wyższy indeks przy tym samym albo niższym koszcie zadania); Helium `xhigh` poza routingiem do lokalnych wyników (kandydat na recenzję średniej stawki na B: AA 55 przy 3,80 $ wobec Neona `high` 57 przy 4,39 $) | zapis, własny lint/test, MCP ADO/Playwright/Angular/QA Sphere/Mikrus/Figma, odczyt `D:\projects\DTCode` i WWW. Helium i Neon to **linia balansująca z drabiną kosztu** (właściciel, 2026-12-02, Helium od 2026-12-19; reguła 3): wykonawca bez niezmiennika (także ekran z Figmy i makieta w Figmie), recenzja niskiej i średniej stawki, research, fakty z repo, mechanika, testy według wzorca, audyt dokumentów, recenzja QA Sphere — każde na najniższym stopniu, który udźwignie brief | nigdy pisanie plików niezmiennika; recenzja plików niezmiennika tylko Neon `xhigh` w próbie G4. Pula B bierze odczyt Helium (`low` proste fakty z repo, `medium`/`high` zamiast Neona `low`/`medium`); Neon, Carbon, zapis, Figma i MCP biorą z puli A; 429 blokuje tylko swoje konto. Wolumen idzie na tanie stopnie, żeby pule starczyły na G4 i Carbon |
+
+### Koszt — zasady stałe (linie 99–101)
+
+> - **Claude:** koszt to głównie ponowne czytanie kontekstu; effort działa na 9–18 % kosztu, więc jest dźwignią jakości (reguła 15). Odczyt cache Sonneta 5.5 kosztuje połowę Opusa (0,10 wobec 0,20 $ za 1M, cennik od 2026-10-07), ale główną oszczędnością jest krótszy kontekst; Haiku czyta ~20× taniej.
+> - **Muse:** dźwignią jest model, potem kontekst, effort na końcu.
+> - **Recenzja:** ~80 % kosztu to czytanie kodu, więc dźwignią jest wybór diffów.
+
+### Reguła 2 — Źródła (linia 145)
+
+>    **Źródła.** Nie pytasz o ręczne `/usage`. Hook `~/.claude/bin/limity-hook.mjs` czyta endpoint co ≤ 90 s i dopisuje `[limity Claude]` oraz `[pule]` (Codex, Muse, Gemini; `~/.claude/limity/pule.json` odświeża w tle `limity-pul.py`, najwyżej co 10 min); wrappery dostarczają rzeczywiste komunikaty i raporty.
+
+### Reguła 3 — brief bez Figmy i hook briefów (linia 176)
+
+>    **Brief bez Figmy i bez niezmiennika — Sonnet na równi z innymi liniami (właściciel, 2026-12-10, plan Ultra).** Kwalifikujesz go do `wykonawca`, Sparka `max`, Gemini 4 Neon (`medium`, złożony `high`) albo krótkiego briefu Codexa (≤ 5 plików) według lokalnych wyników archetypu, czasu do akceptacji i zapasu pul; żadna linia nie ma pierwszeństwa. Gdy Claude wyprzedza tempo tygodnia, obowiązuje reguła 2. Recenzja innej rodziny i odbiór bez zmian. Hook `~/.claude/bin/brief-hook.mjs` (od 2026-12-02) odrzuca start `wykonawca-opus` i `wykonawca-sonnet-xhigh` bez sekcji „Pliki niezmiennika” albo znacznika `[za trudny dla Sonneta: …]`; dziennik odmów `~/.claude/limity/brief-hook.jsonl`.
+
+### Reguła 3 — drabina Gemini: nagłówek i akapit pod listą (linie 184, 192)
+
+>    **Drabina Gemini (właściciel, 2026-12-02; Helium zamiast Hydrogena od 2026-12-19).** Pula Google liczy koszt tokenów: token Helium kosztuje połowę Neona, a niższy effort tnie tokeny rozumowania (pomiary AA z 2026-12-02 i 2026-12-19: archiwum). Stopień dobierasz najniższy, który udźwignie brief:
+>
+> […]
+>
+>    Tanie stopnie balansują inne pule: gdy Claude wyprzedza tempo tygodnia, przejmują najpierw jego pracę pomocniczą (`zwiadowca`, `mechanik`, `tester`, `wykonawca` bez Figmy), a przy małym zapasie Codexa jego recenzje. Mocne stopnie zostawiasz stawce, która ich wymaga, żeby pula starczyła na G4 i Carbon.
+
+### Reguła 3 — powtórzenia na końcu reguły (linia 198)
+
+>    Fale mają rozłączne pliki, jedna warstwa na brief. Wykonawca sprawdza własne pliki i raportuje zwięźle; architekt odbiera artefakty i pełne sprawdzenia fali. Koszt korekt i czas do akceptacji liczą się razem z pierwszym przebiegiem. Indeks ani cena tokenu nie są dowodem jakości.
+
+### Reguła 6 — nagłówek i przebieg bramki (linie 213, 218)
+
+> 6. **Bramka high-stakes — `gpt-6.2-sol` `max` (od 2026-10-05; Sol 6.2 od 2026-11-25, właściciel).**
+>
+> […]
+>
+>      - Przy sygnale ostrzegawczym albo bez odczytu idą **sekwencyjnie**: w 1603-G-1 dwie równoległe bramki na dużym diffie wyczerpały okno Plus.
+
+### Reguła 7 — niezależność bramki i Terra (linie 233, 240)
+
+>    Pliki niezmiennika pisze wyłącznie `wykonawca-opus` (wyjątki: CZERWONY, C2), więc bramka Sol jest wobec nich niezależna. W funkcji high-stakes Codex może pisać briefy bez niezmiennika (ekrany, szablony, style, i18n, testy); ich niezależność daje recenzja fali spoza Codexa. Limit to ponowna kwalifikacja (reguła 2).
+>
+> […]
+>
+>    **Terra poza routingiem (właściciel, 2026-11-25).** Sol 6.2 `high` i `medium` mają w AA wyższy indeks i niższy koszt zadania niż `gpt-6.1-terra` `max`. Nowy model linii Terra wraca do oceny dopiero, gdy wyjdzie.
+
+### Reguła 8 — koszt Muse i powtórzenie o plikach niezmiennika (linie 242, 259)
+
+> 8. **Muse — para per archetyp, twardy limit Wondera (od 2026-10-20; limit we wrapperze od 2026-11-01).** Spark 1.3 contributor kosztuje ≈ 0,05 % tygodnia na przebieg `max`. Wonder (Full i 1.0 po tej samej cenie, bez trybu contributor) kosztuje ≈ 3 %, czyli ≈ 70 Sparków — to Wonder wyczerpuje pulę. Spark zawsze z sufiksem `-contributor`, bez niego kosztuje 12–75× więcej.
+>
+> […]
+>
+>    Pliki niezmiennika poza wyjątkiem CZERWONEGO pisze wyłącznie `wykonawca-opus` (właściciel, 2026-10-12; próba C2); wyższy indeks Wondera nie otwiera high-stakes. Ocena po 10–15 istotnych briefach Muse w tym podziale obejmuje: czy tydzień dociąga do niedzieli, Wondery wobec limitu, rundy z wykonania per para oraz potwierdzone i obalone P0/P1 Sparka `max` w recenzjach średniej stawki i w QA Sphere.
+
+### Reguła 13 — jednostka i wybór recenzenta (linie 283, 286–287)
+
+>     Rekordy z 08–16.11 pokazują, że recenzje, korekty i kontynuacje zajmowały 2–3× więcej czasu przebiegów niż pierwsza implementacja.
+>
+> […]
+>
+>     - **Niska stawka:** preferujesz Sola `high` albo Gemini 4 Neon `medium` przed Muse (właściciel, 2026-10-12: Spark zgłaszał najwięcej P0/P1 do obalenia, a tygodniowa pula Muse jest cenna). Codexa wybierasz, gdy `[pule]` zostawia zapas na bramkę.
+>     - **Wyższa stawka:** Muse z parą z reguły 8 — Wonder Full `max` dla plików niezmiennika (w próbie G4 naprzemiennie z Neonem `xhigh`); dla średniej stawki Spark `max`, Gemini 4 Neon `high` (właściciel, 2026-11-24) albo Sol `high` przy zapasie na bramkę.
+
+### Reguła 14 — przykłady z #2913 (linie 312, 321, 334)
+
+>     - Decyzja należy do właściciela i zapada w planie. Przykład: #2913 urósł z walidatora FE do migracji 12 kolumn i trwał 10,6 h aktywnej pracy.
+>
+> […]
+>
+>     **Potok zamiast szeregu (od 2026-11-16).** W #2913 przez 75 % aktywnego czasu w tle działało dokładnie jedno zadanie.
+>
+> […]
+>
+>     - Pełnego zestawu nie uruchamia, chyba że wymaga tego oracle briefu, np. powtórzenia testu niestabilnego. W #2913 wykonawcy wywołali `dotnet test` ok. 37 razy, a pełny zestaw trwa ok. 12–13 min.
+
+### Reguła 14 — próby zamknięte i odczyt AA w próbie A6 (linie 344–346, 367)
+
+>     - **Zamknięte** (rejestr i archiwum):
+>       - Figma — zostaje `wykonawca` Sonnet `high`;
+>       - tester — Haiku 5.5 `xhigh`; dalej obserwujesz brief Buga („fałszywy czerwony”), fałszywą zieleń i przebiegi > 300 tys.
+>
+> […]
+>
+>       Po jednej funkcji wynik idzie do właściciela: zmiana bramki, przedłużenie próby albo powrót do samego Sola. AA z 2026-12-11: Astra 6.3 `high` 58 przy 2,39 $ za zadanie wobec Sola 6.2 `max` 54 przy 1,14 $ (archiwum).
+
+### Reguła 15 — pomiary kosztu i kontekstu (linie 369, 377, 383, 385)
+
+> 15. **Długość kontekstu to główny koszt Claude'a:** 54–81 % to ponowne czytanie kontekstu, wyjście tylko 9–18 %.
+>
+> […]
+>
+>     - Kontynuacja po progu to błąd podziału: zapisujesz ją w rejestrze i następny plan dzielisz drobniej. W #2913 trzy kontynuacje kosztowały ok. 1,7 h. Sprawdzenia mają ciche wyjście (same błędy), bez całych plików i logów. Raport wykonawcy jest zwięzły (co zmienione, dowody, odchylenia), bez wklejonego diffu — diff czytasz sam, tylko potrzebne pliki.
+>
+> […]
+>
+>     - kompakcja sesji głównej przy `autoCompactWindow` 300 tys. (subagenci 400 tys. we frontmatterze, żeby strażnik kontekstu zdążył przed kompakcją), a hook PreCompact `kompakcja-hook.mjs` każe zachować decyzje, briefy w toku i znaleziska, bez treści plików (od 2026-12-02; pomiar: architekt 61 pp tygodnia 22–29.11, archiwum);
+>
+> […]
+>
+>     - po resecie tygodnia hook SessionStart `pomiar-tygodnia-hook.mjs` raz podaje pp per grupa z `~/.claude/bin/pula-tygodnie.py` (stawka 24,4 $/pp od planu Ultra, do sprawdzenia po tygodniu 13–20.12; tabele w `~/.claude/limity/pomiar-tygodnia/`); porównujesz z bazą 22–29.11 (51 pp w tej stawce), dopisujesz wpis do archiwum i sprawdzasz rundy w rejestrze (od 2026-12-02);
+
+---
+
+## 2026-12-20 — protokoły prób do routing-proby.md, sekcje ogólne z projektów
+
+Protokoły prób C2, D, E3, G4, CA i A6 oraz prób zamkniętych (Figma, tester) przeszły dosłownie z reguły 14 globalnego `CLAUDE.md` do normatywnego `D:\projects\DTCode\Claude_Skills\docs\routing-proby.md` (w regule 14 został spis z jednym zdaniem na próbę), sekcje ogólne plików architekta projektów (plan po polsku, kontrakt briefu, push z numerem elementu ADO, dokumentacja jako źródło prawdy, wdrożenia i GitHub Environments, dwa stosy) — do nowej sekcji „Praca architekta we wszystkich projektach”, a akapit o `sync-routing.py` i `working-mode-architekt.md` zastąpiła sekcja „Reguły projektów — jedno źródło”.
+
+**Przeniesione liczby AA (dosłownie, reguła 13, „Recenzent dodatkowy”):**
+
+> Pewność niska (AA 2026-12-20: Helium `xhigh` 55 przy 3,80 $ za zadanie).
+
+W regule został wniosek: „Pewność niska (porównanie z AA, bez lokalnych wyników).”

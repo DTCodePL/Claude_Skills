@@ -1,0 +1,12 @@
+/* DTCode recommended web typography */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap');
+
+:root {
+  --dt-font-ui: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --dt-font-display: 'Manrope', 'Inter', system-ui, sans-serif;
+  --dt-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+body { font-family: var(--dt-font-ui); }
+h1, h2, h3, .display { font-family: var(--dt-font-display); }
+code, pre, kbd, samp { font-family: var(--dt-font-mono); }

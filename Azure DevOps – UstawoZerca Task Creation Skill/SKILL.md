@@ -1,11 +1,10 @@
 ---
 name: azure-devops-ustawozerca
 description: >
-  Zasady tworzenia tasków w Azure DevOps dla projektu UstawoŻerca.
-  Obsługuje dwa tryby: Bug (z sub-taskami Fix i Retest) oraz PBI
-  (z pełnym zestawem tasków FE/BE/DB/Figma/Manual tests/E2e tests).
-  Wymusza weryfikację hierarchii Epic→Feature przed utworzeniem PBI,
-  pilnuje przypisań i sprintów, treści pisze po polsku, linkuje do Figmy.
+  Tworzy Bugi (z sub-taskami Fix i Retest), PBI i taski
+  (FE/BE/DB/Figma/Manual tests/E2e tests) w Azure DevOps projektu UstawoŻerca.
+  Weryfikuje hierarchię Epic→Feature, przypisania, bieżącą iterację,
+  opis dla testera po polsku i linki do Figmy.
 version: "1.1"
 language: pl
 project: UstawoŻerca
@@ -17,45 +16,6 @@ remote:
 
 # Azure DevOps – UstawoŻerca Task Creation Skill
 
-## ⚡ Auto-aktualizacja — WYKONAJ JAKO PIERWSZY KROK
-
-**Zanim cokolwiek zrobisz**, sprawdź czy istnieje nowsza wersja skilla na GitHubie i ewentualnie zaktualizuj lokalną kopię.
-
-### Procedura (wykonaj zawsze przy wczytaniu skilla)
-
-**Krok 1 — Pobierz zdalną wersję przez bash_tool:**
-```bash
-curl -sL "https://raw.githubusercontent.com/DTCodePL/Claude_Skills/main/Azure%20DevOps%20%E2%80%93%20UstawoZerca%20Task%20Creation%20Skill/SKILL.md" -o /tmp/skill_remote.md
-head -10 /tmp/skill_remote.md
-```
-
-**Krok 2 — Porównaj wersje:**
-- Wyciągnij `version:` z pobranego pliku (`grep 'version:' /tmp/skill_remote.md`)
-- Porównaj z lokalną wersją (frontmatter `version:` w tym pliku)
-- Jeśli zdalna wersja > lokalna → przejdź do Kroku 3
-- Jeśli zdalna = lokalna → pomiń aktualizację, przejdź do zadania
-
-**Krok 3 — Nadpisz lokalny skill (tylko jeśli nowsza wersja):**
-```bash
-cp /tmp/skill_remote.md /mnt/skills/user/azure-devops-ustawozerca/SKILL.md
-```
-
-**Krok 4 — Wczytaj nową wersję:**
-```
-view /mnt/skills/user/azure-devops-ustawozerca/SKILL.md
-```
-Poinformuj użytkownika: „Zaktualizowałem skill v{stara} → v{nowa}. Przechodzę do zadania."
-
-### Obsługa błędów pobierania
-
-| Sytuacja | Co zrobić |
-|---|---|
-| `curl` zwraca 404 | Repo prawdopodobnie prywatne — pomiń aktualizację, użyj lokalnej wersji, poinformuj użytkownika |
-| `curl` zwraca inny błąd / brak sieci | Pomiń aktualizację, użyj lokalnej wersji |
-| Plik pusty lub niepoprawny YAML | Pomiń aktualizację, użyj lokalnej wersji |
-
-> ⚠️ Aktualizacja jest **opcjonalna** jeśli niedostępna — nigdy nie blokuj zadania z powodu braku dostępu do GitHuba.
-
 ## Projekt / organizacja
 
 | Pole | Wartość |
@@ -63,7 +23,8 @@ Poinformuj użytkownika: „Zaktualizowałem skill v{stara} → v{nowa}. Przecho
 | Organizacja | `DTCode` |
 | Projekt | `UstawoŻerca` |
 | Team | `UstawoŻerca Team` |
-| Sprint 1 URL | `https://dev.azure.com/DTCode/Ustawo%C5%BBerca/_sprints/taskboard/Ustawo%C5%BBerca%20Team/Ustawo%C5%BBerca/Sprint%201` |
+| Iteracja bieżąca | bieżącą iterację odczytujesz z Azure DevOps (MCP `work` — iteracje zespołu z `timeframe: current`) i jej używasz; nazwy sprintu nie zakładasz (format ścieżki: `UstawoŻerca\<Nazwa sprintu>`) |
+| Taskboard (URL) | `https://dev.azure.com/DTCode/Ustawo%C5%BBerca/_sprints/taskboard/Ustawo%C5%BBerca%20Team/Ustawo%C5%BBerca/<bieżąca_iteracja>` |
 | E2e Sprint URL | `https://dev.azure.com/DTCode/Ustawo%C5%BBerca/_sprints/taskboard/Ustawo%C5%BBerca%20Team/Ustawo%C5%BBerca/E2e%20Sprint` |
 
 ---
@@ -74,7 +35,7 @@ Poinformuj użytkownika: „Zaktualizowałem skill v{stara} → v{nowa}. Przecho
 
 - Typ: `Bug`
 - Przypisany do: `kontakt@DTCode.pl`
-- Iteracja (sprint): **Sprint 1**
+- Iteracja (sprint): **bieżąca iteracja** (odczytana z MCP `work`, `timeframe: current`)
 
 ### Krok 2 – Utwórz sub-task: **Fix**
 
@@ -82,7 +43,7 @@ Poinformuj użytkownika: „Zaktualizowałem skill v{stara} → v{nowa}. Przecho
 - Tytuł: `Fix`
 - Rodzic: ← ID głównego buga z kroku 1
 - Przypisany do: `kontakt@DTCode.pl`
-- Iteracja (sprint): **Sprint 1**
+- Iteracja (sprint): **bieżąca iteracja**
 
 ### Krok 3 – Utwórz sub-task: **Retest**
 
@@ -90,14 +51,14 @@ Poinformuj użytkownika: „Zaktualizowałem skill v{stara} → v{nowa}. Przecho
 - Tytuł: `Retest`
 - Rodzic: ← ID głównego buga z kroku 1
 - Przypisany do: `Piotr.Tunski@DTCode.pl`
-- Iteracja (sprint): **Sprint 1**
+- Iteracja (sprint): **bieżąca iteracja**
 
 ### Kolejność wykonania dla Buga
 
 ```
 1. Utwórz Bug → zanotuj ID
-2. Utwórz Task "Fix"   (parent = Bug ID, sprint = Sprint 1)
-3. Utwórz Task "Retest" (parent = Bug ID, sprint = Sprint 1)
+2. Utwórz Task "Fix"   (parent = Bug ID, sprint = bieżąca iteracja)
+3. Utwórz Task "Retest" (parent = Bug ID, sprint = bieżąca iteracja)
 ```
 
 ---
@@ -149,7 +110,7 @@ Tylko jeśli uzgodniono z użytkownikiem:
 - Typ: `Product Backlog Item`
 - Rodzic: ← ID Featura (z kroku 2 lub podany przez użytkownika)
 - Przypisany do: `kontakt@DTCode.pl`
-- Iteracja (sprint): **Sprint 1**
+- Iteracja (sprint): **bieżąca iteracja** (odczytana z MCP `work`, `timeframe: current`)
 
 ### Krok 4 – Utwórz 6 tasków pod PBI
 
@@ -157,11 +118,11 @@ Każdy task: Typ = `Task`, Rodzic = ID PBI z kroku 3.
 
 | # | Tytuł | Przypisany do | Sprint |
 |---|---|---|---|
-| 1 | `FE` | `kontakt@DTCode.pl` | Sprint 1 |
-| 2 | `BE` | `kontakt@DTCode.pl` | Sprint 1 |
-| 3 | `DB` | `kontakt@DTCode.pl` | Sprint 1 |
-| 4 | `Figma` | `Piotr.Tunski@DTCode.pl` | Sprint 1 |
-| 5 | `Manual tests` | `Piotr.Tunski@DTCode.pl` | Sprint 1 |
+| 1 | `FE` | `kontakt@DTCode.pl` | bieżąca iteracja |
+| 2 | `BE` | `kontakt@DTCode.pl` | bieżąca iteracja |
+| 3 | `DB` | `kontakt@DTCode.pl` | bieżąca iteracja |
+| 4 | `Figma` | `Piotr.Tunski@DTCode.pl` | bieżąca iteracja |
+| 5 | `Manual tests` | `Piotr.Tunski@DTCode.pl` | bieżąca iteracja |
 | 6 | `E2e tests` | `Piotr.Tunski@DTCode.pl` | **E2e Sprint** |
 
 ### Kolejność wykonania dla PBI
@@ -171,11 +132,11 @@ Każdy task: Typ = `Task`, Rodzic = ID PBI z kroku 3.
 1. (opcjonalnie) Utwórz Epic        → zanotuj ID
 2. (opcjonalnie) Utwórz Feature     → zanotuj ID
 3. Utwórz PBI                       → zanotuj ID
-4. Utwórz Task "FE"          (parent = PBI, sprint = Sprint 1)
-5. Utwórz Task "BE"          (parent = PBI, sprint = Sprint 1)
-6. Utwórz Task "DB"          (parent = PBI, sprint = Sprint 1)
-7. Utwórz Task "Figma"       (parent = PBI, sprint = Sprint 1)
-8. Utwórz Task "Manual tests" (parent = PBI, sprint = Sprint 1)
+4. Utwórz Task "FE"          (parent = PBI, sprint = bieżąca iteracja)
+5. Utwórz Task "BE"          (parent = PBI, sprint = bieżąca iteracja)
+6. Utwórz Task "DB"          (parent = PBI, sprint = bieżąca iteracja)
+7. Utwórz Task "Figma"       (parent = PBI, sprint = bieżąca iteracja)
+8. Utwórz Task "Manual tests" (parent = PBI, sprint = bieżąca iteracja)
 9. Utwórz Task "E2e tests"   (parent = PBI, sprint = E2e Sprint)
 ```
 
@@ -397,7 +358,7 @@ wit_work_item_write(
   fields: [
     { name: "System.Title",         value: "Landing page" },
     { name: "System.AssignedTo",    value: "kontakt@DTCode.pl" },
-    { name: "System.IterationPath", value: "UstawoŻerca\\Sprint 1" }
+    { name: "System.IterationPath", value: "<bieżąca_iteracja>" }  // z MCP work (timeframe: current), np. UstawoŻerca\\Sprint X
   ]
 )
 → zanotuj id z odpowiedzi
@@ -516,11 +477,11 @@ wit_work_item_write(
   workItemType: "Task",
   project: "UstawoŻerca",
   items: [
-    { title: "FE",           iterationPath: "UstawoŻerca\\Sprint 1",   description: "", format: "Html" },
-    { title: "BE",           iterationPath: "UstawoŻerca\\Sprint 1",   description: "", format: "Html" },
-    { title: "DB",           iterationPath: "UstawoŻerca\\Sprint 1",   description: "", format: "Html" },
-    { title: "Figma",        iterationPath: "UstawoŻerca\\Sprint 1",   description: "", format: "Html" },
-    { title: "Manual tests", iterationPath: "UstawoŻerca\\Sprint 1",   description: "", format: "Html" },
+    { title: "FE",           iterationPath: "<bieżąca_iteracja>",       description: "", format: "Html" },
+    { title: "BE",           iterationPath: "<bieżąca_iteracja>",       description: "", format: "Html" },
+    { title: "DB",           iterationPath: "<bieżąca_iteracja>",       description: "", format: "Html" },
+    { title: "Figma",        iterationPath: "<bieżąca_iteracja>",       description: "", format: "Html" },
+    { title: "Manual tests", iterationPath: "<bieżąca_iteracja>",       description: "", format: "Html" },
     { title: "E2e tests",    iterationPath: "UstawoŻerca\\E2e Sprint", description: "", format: "Html" }
   ]
 )
@@ -566,13 +527,13 @@ Przed zakończeniem sprawdź, że każde PBI ma wszystkie poniższe elementy. **
 |---|---|
 | ✅ Tytuł | `System.Title` |
 | ✅ Przypisany do: kontakt@DTCode.pl | `System.AssignedTo` |
-| ✅ Sprint 1 | `System.IterationPath` |
+| ✅ Bieżąca iteracja (z MCP `work`, `timeframe: current`) | `System.IterationPath` |
 | ✅ Rodzic (Feature) | `wit_work_item_link_write` (`action: "link"`) |
 | ✅ Opis HTML (User Story + szczegóły + Figma) | `System.Description` via `wit_work_item_write` (`action: "update"`) |
 | ✅ Kryteria akceptacji HTML | `AcceptanceCriteria` via `wit_work_item_write` (`action: "update"`) |
 | ✅ 6 tasków: FE, BE, DB, Figma, Manual tests, E2e tests | `wit_work_item_write` (`action: "add_child"`) |
-| ✅ FE/BE/DB → kontakt@DTCode.pl, Sprint 1 | `wit_work_item_write` (`action: "update_batch"`) |
-| ✅ Figma/Manual → Piotr.Tunski@DTCode.pl, Sprint 1 | `wit_work_item_write` (`action: "update_batch"`) |
+| ✅ FE/BE/DB → kontakt@DTCode.pl, bieżąca iteracja | `wit_work_item_write` (`action: "update_batch"`) |
+| ✅ Figma/Manual → Piotr.Tunski@DTCode.pl, bieżąca iteracja | `wit_work_item_write` (`action: "update_batch"`) |
 | ✅ E2e tests → Piotr.Tunski@DTCode.pl, E2e Sprint | `wit_work_item_write` (`action: "update_batch"`) |
 
 ---

@@ -1,0 +1,42 @@
+- [Indeks: pułapki Figmy](figma-indeks.md) — czytaj przed pracą w Figmie
+- [Indeks: workerzy, routing i pomiary](workerzy-indeks.md) — czytaj przed zleceniem pracy
+- [Analiza czasu sesji 16.11](analiza-czasu-sesji-2026-11-16.md) — uśpienie PC = 26 h zawieszeń; rework ≈ 2–3× pierwszego przebiegu
+- [Nie czekaj na reset — zmień silnik](nie-czekaj-na-reset-zmien-silnik.md) — linia zablokowana = kwalifikuj dostępną teraz; recenzent w tle nie blokuje bramy; „czekam do X” = uruchom niezależne kroki od razu
+- [Indeks: Angular, PrimeNG i testy FE](angular-primeng-testy-indeks.md) — czytaj przed briefem FE i walidacją
+- [Indeks: powłoka, git i BE](narzedzia-powloka-be-indeks.md) — PowerShell, Git Bash, dotnet, T-SQL
+- [Indeks: QA Sphere](qasphere-indeks.md) — czytaj przed generowaniem testów
+- [Indeks: Zebrani UI, tokeny i kontrast](zebrani-ui-tokeny-indeks.md) — czytaj przed pracą z UI, tokenami, kolorami
+- [Indeks: domena, ADO, Stripe i integracje](zebrani-domena-ado-platnosci-indeks.md) — czytaj przed ADO, płatnościami, logowaniem, PRE
+- [CLAUDE.md bywa nieaktualny](zebrani-claudemd-bywa-nieaktualny-wobec-decyzji.md) — sprawdź katalog decyzji
+- [Audyt dokumentacji: fałszywe alarmy](zebrani-audyt-dokumentacji-falszywe-alarmy.md) — odkoduj %20
+- [Dokumentacja UŻYWA numerów PBI](zebrani-pbi-tylko-w-repozytoriach-kodu.md) — od 2026-08-17
+- [TWARDE: ikony tylko z PrimeIcons](zebrani-ikony-tylko-z-primeicons-community.md) — bez wrapperów
+- [Znacznik rewizji nie zastępuje treści](zebrani-znacznik-rewizji-nie-zastepuje-tresci.md) — wraca do treści
+- [Podmiana nadmiarowa niewidoczna](podmiana-nadmiarowa-jest-niewidoczna.md) — sprawdź wstecz
+- [Równoległe sesje w jednym repo](rownolegle-sesje-w-jednym-repozytorium.md) — cudza praca = stan wyjściowy
+- [Zdania kłamiące o statusie](zdania-klamiace-o-statusie.md) — front matter przeczony prozą
+- [Instrukcje Zebrani: AGENTS.md pełny, CLAUDE.md architekta](zebrani-instrukcje-to-dwie-osobne-kopie.md) — od 20.12 AGENTS.md generowany
+- [Jedno źródło reguł i harnessu](wspolna-sekcja-routingu-we-wszystkich-projektach.md) — Claude_Skills/reguly + reguly.py; harness.py; nigdy edycja AGENTS.md
+- [Konta demo w skryptach seed](zebrani-konta-demo-w-skryptach-seed.md) — hasła w pliku seed; PRE `programy.demo`, `wlasciciel.demo`
+- [Bez diagnostyki poniżej minimum](brak-diagnostyki-ponizej-wspieranego-minimum.md) — 300 px to artefakt
+- [Parafraza PBI ≠ dokument](parafraza-pbi-nie-zastepuje-dokumentu.md) — decyzje z cytatu
+- [TWARDE: dokumentacja = źródło prawdy](dokumentacja-zrodlem-prawdy-nigdy-pomijana.md) — na bieżąco + przegląd zgodności przed bramą
+- [TWARDE: Playwright bez E2E w kodzie](playwright-tylko-reczne-odtworzenie-bez-e2e.md) — tylko ręczne odtworzenie
+- [Claude_Skills jest PUBLICZNE](claude-skills-repo-publiczne.md) — grep sekretów przed pushem
+- [Pliki pracy w _robocze](pliki-pracy-w-robocze.md) — nigdy folder w korzeniu DTCode
+- [AGENTS.md dokumentacji w Zebrani](dokumentacja-agents-md-w-podkatalogu-zebrani.md) — nie w korzeniu; §8/§10/§14 w INSTRUKCJA-DLA-AI.md
+- [Postęp „Krok X/N”](postep-krok-x-z-n.md) — lista kroków przed startem, X/N w każdej wiadomości
+- [Decyzje blokujące z góry w planie](decyzje-blokujace-z-gory-w-planie.md) — brama, push, deploy PRE, rewizje — przed ExitPlanMode
+- [BE: testy integracyjne na SQLEXPRESS](be-testy-integracyjne-lokalny-sqlexpress.md) — ZEBRANI_TEST_SQLSERVER, inaczej ~950 pominiętych
+- [Czerwony test tylko dla dowodu](brief-czerwony-test-tylko-dla-dowodu-poprawki.md) — regresja zostaje zielona
+- [Codex deleguje do `claude --print`](codex-deleguje-do-claude-cli.md) — brief: zakaz innych CLI modeli
+- [ng serve HMR: stary styl w zrzutach](ng-serve-hmr-stary-styl-w-browser-check.md) — do browser-check `--no-hmr`
+- [ng serve po TaskStop trzyma port 4200](ng-serve-po-taskstop-trzyma-port-4200.md) — kill PID z portu
+- [Skille claude.ai off w Zebrani](skille-claude-ai-wylaczone-per-projekt.md) — klucz z prefiksem anthropic-skills:
+- [Nieudane logowanie → Turnstile](browser-check-nieudane-logowanie-wlacza-turnstile.md) — nie ponawiaj; hasło z seeda, nie z transkryptu
+- [Kroki ręczne w konsolach → wdrozenie/](zebrani-dokument-wdrozeniowy-kroki-reczne.md) — Cloudflare/Google/Apple/FB/Stripe: dopisuj do konfiguracja-reczna.md
+- [Brief QAS: requirements zawsze](qas-brief-requirements-zawsze-z-work-itemem.md) — wpis Bug/PBI w każdym przypadku zestawu + hasło w warunku
+- [CI na runnerze WSL tego PC](ci-self-hosted-runner-wsl.md) — CI na `local`, deploy na `local-deploy` (od 12.12, bez kolejki); CI BE ~9 min od 14.12 (wzorzec bazy + równoległe klasy, #3625); zapas mały → PBI #3644
+- [ng test: litera dysku D:, nie d:](ng-test-wielkosc-litery-dysku.md) — „failed to find the runner” na wszystkich specach = cwd d:\
+- [PRE: fill przed hydratacją gubi tekst](browser-check-pre-wpisanie-przed-hydratacja.md) — w scenariuszu PRE `wait` 3000 przed `fill`
+- [TWARDE: junction przed worktree remove](git-worktree-remove-przechodzi-przez-junction.md) — skanuj ReparsePoint i usuń link, inaczej kasuje node_modules repo (2× do 12.12)

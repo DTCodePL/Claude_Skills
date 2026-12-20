@@ -1,0 +1,83 @@
+<!-- @dsCard group="System pages" viewport="1000x620" name="00 Foundations" subtitle="Primitive + semantic colour, Light/Dark, accessibility rules" -->
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>00 Foundations · Zebrani.pl</title><link rel="stylesheet" href="../styles.css">
+<style>body{margin:0;background:var(--p-zebrani-cream-100);font-family:var(--z-font-sans);color:var(--p-text-color)}
+.pg{max-width:1000px;margin:0 auto;padding:34px 32px 60px}
+h1{font-size:1.875rem;font-weight:700;letter-spacing:-.01em;margin:0 0 6px}
+.sub{color:var(--p-text-muted-color);font-size:.9375rem;margin:0 0 28px;line-height:1.6;max-width:72ch}
+h2{font-size:1.25rem;font-weight:600;margin:34px 0 12px;padding-top:18px;border-top:1px solid var(--p-content-border-color)}
+h3{font-size:1rem;font-weight:600;margin:20px 0 8px}
+p,li{font-size:.875rem;line-height:1.65}p{max-width:78ch}
+.mono{font-family:var(--z-font-mono);font-size:.8125rem}
+code{font-family:var(--z-font-mono);font-size:.8125rem;background:var(--p-surface-0);border:1px solid var(--p-content-border-color);border-radius:4px;padding:1px 5px}
+table{width:100%;border-collapse:collapse;font-size:.8125rem;margin:10px 0}
+th{text-align:left;padding:9px 10px;font-weight:600;border-bottom:1px solid var(--p-content-border-color);background:var(--p-surface-0)}
+td{padding:9px 10px;border-bottom:1px solid var(--p-content-border-color);vertical-align:top}
+tr:nth-child(even) td{background:var(--p-surface-0)}
+.flag{display:inline-flex;align-items:center;gap:5px;font-size:.6875rem;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.f-ok{background:color-mix(in srgb,var(--p-green-500),transparent 86%);color:var(--p-green-700)}
+.f-prop{background:color-mix(in srgb,var(--p-sky-500),transparent 86%);color:var(--p-sky-700)}
+.f-miss{background:color-mix(in srgb,var(--p-orange-500),transparent 86%);color:var(--p-orange-700)}
+.f-gap{background:color-mix(in srgb,var(--p-red-500),transparent 86%);color:var(--p-red-700)}
+.f-block{background:var(--p-surface-950);color:var(--p-zebrani-cream-100)}
+.note{border:1px solid var(--p-content-border-color);border-radius:8px;padding:14px 16px;background:var(--p-surface-0);margin:14px 0}
+.note.warn{border-color:var(--p-orange-500);background:color-mix(in srgb,var(--p-orange-500),transparent 93%)}
+.note.block{border-color:var(--p-surface-950);background:color-mix(in srgb,var(--p-surface-950),transparent 95%)}
+ul{padding-left:19px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+.kpi div{background:var(--p-surface-0);border:1px solid var(--p-content-border-color);border-radius:8px;padding:13px 14px}
+.kpi b{display:block;font-size:1.75rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.75rem;color:var(--p-text-muted-color);line-height:1.35;display:block;margin-top:3px}
+.brandbar{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.tog{display:flex;gap:8px;align-items:center;margin:14px 0}.demo{border:1px solid var(--p-content-border-color);border-radius:12px;padding:18px;background:var(--p-content-background)}</style></head><body><div class="pg">
+<div class="brandbar"><img src="../assets/logo/zebrani-logo-on-light.svg" alt="Zebrani.pl" style="height:26px;width:auto">
+<span style="font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--p-text-muted-color);font-weight:600">Design System</span></div>
+<h1>00 Foundations</h1>
+<p class="sub">Kolory primitive i semantic, tryby Light i Dark oraz zasady dostępności. Źródłem wartości jest kod produktu — <code>ZebraniFE/src/app/theme/</code>; <code>assets/primeng/zebrani-aura-preset.ts.txt</code> jest jego wierną kopią (synchronizacja: 2026-12-20). Zasady normatywne są w <code>AT-SYSTEM-KOLOROW-UI</code> i <code>PROD-TYPOGRAFIA</code>. Ten dokument nie zatwierdza niczego, czego nie zatwierdza dokumentacja — elementy niepotwierdzone są oznaczone.</p>
+
+<h2>Warstwy tokenów</h2>
+<table><thead><tr><th style="width:26%">Warstwa</th><th style="width:12%">Liczba</th><th>Plik i zasada</th></tr></thead><tbody>
+<tr><td><code>primitive</code> — Aura</td><td>242</td><td><code>tokens/primitive-aura.css</code> · pełne palety Aury przepisane 1:1 z inwentarza <span class="mono">sha256 dacb612…</span>. Preset Zebrani <strong>nie usuwa</strong> palet funkcjonalnych, bo komponenty stanów odwołują się do <code>red</code>, <code>green</code>, <code>blue</code>, <code>sky</code>, <code>yellow</code>, <code>orange</code>, <code>amber</code> i <code>purple</code>.</td></tr>
+<tr><td><code>primitive</code> — Zebrani</td><td>44</td><td><code>tokens/primitive-zebrani.css</code> · cztery rodziny marki, skale <span class="mono">50–950</span>. Nie licz nowych odcieni i nie wracaj do Emerald/Slate.</td></tr>
+<tr><td><code>semantic</code></td><td>102</td><td><code>tokens/semantic.css</code> · komplet warstwy semantycznej Aury nadpisany presetem. Preset zapisuje oba tryby przez <code>light-dark()</code>; tutaj są rozbite na <code>:root</code> i <code>.app-dark</code>, czyli selektor, który aplikacja rejestruje jako <code>darkModeSelector</code>.</td></tr>
+<tr><td><code>components</code></td><td>1374</td><td>Nie kopiowane. Dziedziczą z warstwy semantycznej, zgodnie z architekturą tokenów PrimeNG. Nadpisanie pojedynczego komponentu jest dopuszczalne dopiero wtedy, gdy test wizualny wykaże niespójność nienaprawialną semantycznie.</td></tr>
+<tr><td>non-colour Aura</td><td>—</td><td><code>tokens/aura-base.css</code> · promienie, motion, metryki pól. <span class="flag f-miss">NEEDS VERIFY</span> — dostarczony inwentarz obejmuje wyłącznie kolory, więc te wartości zostały przepisane z warstwy bazowej Aury, a nie z pliku źródłowego.</td></tr>
+<tr><td>typografia</td><td>—</td><td><code>tokens/typography.css</code> · <span class="flag f-ok">OK</span> Figtree jako lokalny font variable normal/italic, oś <span class="mono">300–900</span>, baza <span class="mono">16px</span>, dziewięć stopni skali z interliniami (<span class="mono">12/16</span> – <span class="mono">48/56</span>) i obowiązkowy test polskich znaków. Skala jest normatywna w <code>PROD-TYPOGRAFIA</code>.</td></tr>
+</tbody></table>
+
+<h2>Light i Dark z jednego źródła</h2>
+<div class="tog"><span class="mono">:root</span> <label class="p-toggleswitch" style="margin:0 4px"><input type="checkbox" id="dk" onchange="document.getElementById('dm').classList.toggle('app-dark',this.checked);this.parentElement.classList.toggle('p-toggleswitch-checked',this.checked)"><span class="p-toggleswitch-slider"><span class="p-toggleswitch-handle"></span></span></label> <span class="mono">.app-dark</span></div>
+<div id="dm"><div class="demo">
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px">
+<button class="p-button">Główne CTA</button><button class="p-button p-button-secondary">Drugorzędne</button><button class="p-button p-button-secondary p-button-text">Tekstowe</button>
+<span class="p-tag" style="margin-left:4px"><i class="p-tag-icon pi pi-gift"></i><span>Nagroda</span></span>
+<span class="p-tag p-tag-success"><i class="p-tag-icon pi pi-check"></i><span>Aktywny</span></span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start">
+<div><input class="p-inputtext" value="Adres e-mail" style="width:100%"><div class="p-progressbar" style="height:10px;margin-top:12px"><div class="p-progressbar-value" style="width:70%"></div></div></div>
+<div class="p-message p-message-info"><i class="p-message-icon pi pi-info-circle"></i><span>Ten sam zestaw tokenów obsługuje oba tryby.</span></div></div>
+</div></div>
+<p style="margin-top:12px">Light używa powierzchni Cream, Dark skali Ink. <strong>Czysta biel nie występuje w presecie</strong> — nawet <code>surface.0</code>, najjaśniejszy stopień i zarazem etykieta wariantu <code>contrast</code>, to <code>zebraniCream.50 #FFFDF9</code>. <strong>Czysta czerń nie jest tłem ciemnego motywu</strong> — najciemniejszy stopień to <code>zebraniInk.950 #0C1C1C</code>.</p>
+
+<h2>Zasady obowiązkowe</h2>
+<ul>
+<li>Główne CTA: tło Wasabi, tekst Ink. <strong>Biały tekst na Wasabi jest zabroniony</strong> — 1.49:1.</li>
+<li>Wasabi jest akcentem wskazującym najważniejsze działanie, nie kolorem zalewającym ekran.</li>
+<li>Jade to drugorzędna hierarchia marki. <strong>Jade nie oznacza sukcesu.</strong></li>
+<li><code>success</code>, <code>info</code>, <code>warning</code> i <code>danger</code> zachowują funkcjonalne kolory Aury i są niezależne od kolorów marki.</li>
+<li>Kolor nie jest jedynym nośnikiem błędu, sukcesu ani zaznaczenia — wymagany jest również tekst, ikona albo inny sygnał.</li>
+<li>Widoczny focus ring korzysta z tokenów <code>focusRing</code> i jest w rodzinie <strong>Jade</strong>, nie Wasabi — wskaźnik musi mieć 3:1 wobec tła (WCAG 1.4.11), a Wasabi 400 na Cream 100 daje 1,42:1.</li>
+<li><strong>Wasabi jest kolorem TŁA.</strong> Jako tekst, obrys albo ikonę używaj <code>--p-zebrani-accent-text-color</code> (Jade) albo <code>--p-zebrani-readable-primary-color</code>, gdy akcent ma zostać w rodzinie CTA.</li>
+<li>Kolory zmieniaj przez design tokens. Bez globalnych nadpisań <code>.p-*</code>, bez <code>::ng-deep</code>, bez surowych HEX-ów w komponentach.</li>
+</ul>
+
+<h2>Kontrast referencyjny</h2>
+<table><thead><tr><th>Pierwszy plan</th><th>Tło</th><th>Kontrast</th><th>Ocena</th></tr></thead><tbody>
+<tr><td>Ink 950 <span class="mono">#0C1C1C</span></td><td>Cream 100 <span class="mono">#FCF9F5</span></td><td><strong>16.69:1</strong></td><td><span class="flag f-ok">WCAG AAA</span></td></tr>
+<tr><td>Ink 950 <span class="mono">#0C1C1C</span></td><td>Wasabi 400 <span class="mono">#B7E34B</span></td><td><strong>11.77:1</strong></td><td><span class="flag f-ok">WCAG AAA</span></td></tr>
+<tr><td>biały <span class="mono">#FFFFFF</span></td><td>Wasabi 400 <span class="mono">#B7E34B</span></td><td><strong>1.49:1</strong></td><td><span class="flag f-gap">ZABRONIONY</span></td></tr>
+<tr><td>Cream 50 <span class="mono">#FFFDF9</span></td><td>Jade 500 <span class="mono">#2F6F68</span></td><td><strong>5.75:1</strong></td><td><span class="flag f-ok">WCAG AA</span></td></tr>
+<tr><td>Wasabi 400 <span class="mono">#B7E34B</span> jako <em>tekst</em></td><td>Cream 100 <span class="mono">#FCF9F5</span> — powierzchnia <em>karty</em></td><td><strong>1.42:1</strong></td><td><span class="flag f-gap">ZABRONIONY</span></td></tr>
+<tr><td>Wasabi 800 <span class="mono">#466312</span> jako <em>tekst</em></td><td>Cream 300 <span class="mono">#E2DED7</span> — powierzchnia <em>chrome</em>, NAJGORSZA z pięciu</td><td><strong>5.13:1</strong></td><td><span class="flag f-ok">WCAG AA</span></td></tr>
+<tr><td>Jade 500 <span class="mono">#2F6F68</span> jako <em>tekst</em></td><td>Cream 50 <span class="mono">#FFFDF9</span></td><td><strong>5.75:1</strong></td><td><span class="flag f-ok">WCAG AA</span></td></tr>
+</tbody></table>
+<p>Weryfikacja dotyczy wskazanych par, a nie dowolnych połączeń wszystkich stopni skal. Każdy nowy wariant komponentu wymaga sprawdzenia kontrastu we wszystkich stanach.</p>
+</div></body></html>

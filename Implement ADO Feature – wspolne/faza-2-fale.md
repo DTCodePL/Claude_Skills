@@ -23,6 +23,10 @@ Główny wątek nigdy nie jest wykonawcą tego, co da się zlecić:
    sekcję raportu: **„Odchylenia od dokumentacji”** — zachowania, napisy
    i reguły wdrożone inaczej, niż mówi brief albo dokument, oraz te, których
    żaden dokument nie opisuje, z `plik:linia` — albo jawnie „brak”.
+   Każdy brief BE zawiera pole `Jedyny wykonawca BE w fali: tak/nie`.
+   Przy „tak” wykonawca uruchamia `dotnet build` i `dotnet test --filter
+   <klasy testów briefu>`. Przy „nie” pomija oba polecenia. Pełny zestaw
+   uruchamia architekt raz po każdej fali BE poleceniem `fala-odbior --pelny`.
 3. **Walidujesz raz na falę** — nigdy na słowo wykonawcy. Dowodem zamykającym
    zadanie jest diff, lint, testy, build, zrzut ekranu — nie deklaracja
    sukcesu. Odbiór robi jedno polecenie (od 2026-11-05):
@@ -60,19 +64,9 @@ Główny wątek nigdy nie jest wykonawcą tego, co da się zlecić:
    i logi poleceń) czytasz przy błędzie albo werdykcie niejasnym lub uciętym. Przy walidacji fali przenosisz do dziennika rozbieżności każdą
    przyjętą pozycję z obu sekcji raportu i każdą decyzję podjętą po planie,
    a briefy dokumentacji dla nowych wpisów wysyłasz z kolejną porcją pracy.
-4. **Zlecasz recenzję od razu po odbiorze jej jednostki** (od 2026-11-16,
-   reguła 13; Faza 4b) niezależnemu recenzentowi z innej rodziny niż autor.
+4. **Zlecasz recenzję od razu po odbiorze jej jednostki.**
+   Jednostkę recenzji, recenzenta, próbę G4 i recenzję zastępczą bierzesz z reguły 13 globalnego `CLAUDE.md`; nie streszczasz jej tutaj.
    Uzupełnienie projektu: `fazy-projektu.md`, sekcja «Faza 2».
-   Jednostki recenzji:
-   - **brief z plikami niezmiennika** — recenzja per brief (Wonder Full
-     `max`);
-   - **briefy bez niezmiennika** — jedna recenzja na falę i rodzinę autora,
-     czyli cały diff fali tej rodziny w jednym przebiegu, po odbiorze
-     ostatniego briefu tej rodziny w fali;
-   - **feature bez niezmiennika mieszczący się w jednej fali** — jedna
-     recenzja na cały feature, gdy recenzent jest z innej rodziny niż
-     każdy autor. W pozostałych mieszanych falach dzielisz zmiany według
-     autora i każdemu zbiorowi dajesz recenzenta innej rodziny.
 
    Recenzja biegnie równolegle z następną niezależną falą; czeka na nią
    tylko fala zależna od recenzowanych plików. Nie zastępujesz jej okresową

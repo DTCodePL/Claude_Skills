@@ -2,14 +2,11 @@
 
 Czytasz ten plik przy pierwszej odebranej jednostce recenzji, razem z sekcją «Faza 4b» z `fazy-projektu.md`.
 
-**Recenzję uruchamiasz od razu po odbiorze jej jednostki** (brief
-z plikiem niezmiennika albo ostatni brief danej rodziny w fali), przed
-zależną falą i bramą potwierdzenia. Przegląd niescommitowanego diffu
-zlecasz recenzentowi **z innej rodziny modeli niż autor diffu** (reguła 13
-globalnego `CLAUDE.md`). Po audycie SCSS zachowujesz kontrolę kompletności
-recenzji przed bramą. Okresowa ocena routingu nie zastępuje recenzji fali.
-
-Jednostkę recenzji i dobór recenzenta określa reguła 13 globalnego `CLAUDE.md`; ustalasz je już w planie (`rdzen.md`, Faza 1 i Krok 2 Fazy 2).
+**Recenzję uruchamiasz od razu po odbiorze jej jednostki**, przed zależną
+falą i bramą potwierdzenia.
+Jednostkę recenzji, recenzenta, próbę G4 i recenzję zastępczą bierzesz z reguły 13 globalnego `CLAUDE.md`; nie streszczasz jej tutaj.
+Recenzję zastępczą oznaczasz w rejestrze routingu. Po audycie SCSS
+sprawdzasz kompletność recenzji przed bramą.
 
 Ponownej recenzji poprawki nie zlecasz po drobnej korekcie z Fazy 2 (krok 4b),
 chyba że poprawka zmienia logikę poza wskazanym miejscem.
@@ -74,6 +71,16 @@ wrapper odmówi startu, więc kwalifikujesz inną linię albo czekasz na reset.
 
 **Lokalny sygnał jakości** wspiera recenzje Spark/Gemini. To preferencja do
 weryfikowania w rejestrze, nie wyłączność ani warunek limitu dla Sola.
+
+**Recenzent dodatkowy (feature high-stakes):** Gemini Helium `xhigh` na
+koncie B (`-Access read`), przy blokadzie B Gemini 4 Neon `high` na koncie A.
+Czyta raz cały diff po recenzjach fal i poprawkach, przed bramką Sol `max`,
+FE i BE osobno, z wyłączeniem plików napisanych przez Gemini (lista
+wyłączeń w raporcie i rejestrze). Potwierdzone znaleziska poprawiasz przed
+bramką Sol. Recenzja dodatkowa nie zastępuje recenzji fal ani bramki,
+a recenzent dodatkowy nie liczy się do ich niezależności. Po 3 funkcjach
+porównujesz w rejestrze routingu potwierdzone i obalone P0/P1 obu recenzji
+i decydujesz o utrzymaniu recenzenta dodatkowego.
 
 **Bramka końcowa — `gpt-6.2-sol` `max`, raz na feature wysokiej stawki
 (od 2026-10-05; wcześniej Astra).** Gdy feature dotyka pozycji z listy

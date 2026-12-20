@@ -1,0 +1,33 @@
+/* DTCode — spacing. 4px base unit. Marketing sections breathe (64–96px);
+   micro spacing (4–8px) lives only inside components. */
+:root {
+  --dt-space-0: 0;
+  --dt-space-px: 1px;
+  --dt-space-0-5: 2px;
+  --dt-space-1: 4px;
+  --dt-space-2: 8px;
+  --dt-space-3: 12px;
+  --dt-space-4: 16px;
+  --dt-space-5: 20px;
+  --dt-space-6: 24px;
+  --dt-space-8: 32px;
+  --dt-space-10: 40px;
+  --dt-space-12: 48px;
+  --dt-space-16: 64px;
+  --dt-space-20: 80px;
+  --dt-space-24: 96px;
+
+  /* Semantic spacing */
+  --dt-gap-inline: var(--dt-space-2);       /* icon↔label, chips */
+  --dt-gap-stack: var(--dt-space-3);        /* small vertical rhythm */
+  --dt-control-pad-x: var(--dt-space-4);    /* input / button horizontal */
+  --dt-control-pad-y: var(--dt-space-3);
+  --dt-card-pad: var(--dt-space-6);         /* card / panel padding (24–32) */
+  --dt-form-gap: var(--dt-space-5);         /* between form fields (16–24) */
+  --dt-section-y: var(--dt-space-24);       /* marketing section vertical */
+  --dt-page-x-mobile: var(--dt-space-4);
+  --dt-page-x-tablet: var(--dt-space-8);
+  --dt-page-x-desktop: var(--dt-space-12);
+  --dt-container-max: 1320px;               /* xxl container */
+  --dt-content-narrow: 720px;               /* articles / forms */
+}

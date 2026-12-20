@@ -1,32 +1,13 @@
 ---
 name: implement-ado-feature-zebrani
 description: >
-  Planowanie i pełna implementacja feature'a / PBI / taska Zebrani.pl na
-  podstawie linku lub numeru Azure DevOps — od Plan Mode z makietami Figmy,
-  przez rozłączne fale wykonania w potoku, audyt i niezależną recenzję
-  (per brief dla plików niezmiennika, per fala i rodzina autora dla reszty),
-  aż po bramę potwierdzenia i domknięcie w ADO. Claude Opus xhigh pozostaje
-  architektem, dyspozytorem i walidatorem w pilotażu; sesja główna nie pisze
-  kodu ani testów. Dla każdego briefu najpierw kwalifikuje pary model–native
-  effort według twardych ograniczeń, potem wybiera wykonawcę i recenzenta
-  na podstawie lokalnych wyników, przewidywanych korekt, czasu do akceptacji
-  i wiarygodnego sygnału dostępności. Codex jest pełnoprawnym kandydatem
-  bez czekania na limit innej linii. Zachowuje ograniczenia high-stakes,
-  dostęp do Figmy, reguły skilli pomocniczych, niezależność rodziny recenzenta
-  i końcową bramkę Sol `max`. Dokumentację produktową (źródło prawdy)
-  aktualizuje na bieżąco w trakcie fal i przed bramą sprawdza jej zgodność
-  z tym, co faktycznie zaimplementowano. Plan kończy się listą kroków 1…N,
-  a każda wiadomość w trakcie wykonania mówi, na którym kroku z ilu jest.
-  Na starcie, po zatwierdzeniu planu, PBI/Bug i taski do wykonania idą
-  na In Progress. Na końcu, po pushu i przed przekazaniem testerowi,
-  uzgadnia przypadki testowe w QA Sphere skillem `qasphere-test-generator`:
-  przegląda istniejące w obszarze zmiany (zostaje / aktualizacja / `[Removed]`)
-  i dodaje brakujące.
-  Obejmuje też Bugi — test-first:
-  czerwony test, łatka, ten sam test zielony. UŻYWAJ ZAWSZE, gdy user
-  poda link lub numer Epic/Feature/PBI/Task/Bug z Azure DevOps projektu
-  Zebrani.pl i poprosi o zaplanowanie, zaimplementowanie i/lub naprawienie go
-  — nawet jeśli nie padnie słowo "skill".
+  UŻYWAJ ZAWSZE, gdy użytkownik poda link lub numer Epic/Feature/PBI/Task/Bug
+  z Azure DevOps projektu Zebrani.pl i poprosi o zaplanowanie, zaimplementowanie
+  lub naprawienie go. Prowadzi od Plan Mode z makietami Figmy, przez delegowane
+  fale, audyt, niezależną recenzję (high-stakes i bramka Sol max), dokumentację
+  i QA Sphere po domknięcie w ADO; obsługuje też Bugi (test-first, dowód
+  BEFORE/AFTER). Nie tworzy nowych work itemów ADO — tworzenie:
+  `azure-devops-zebrani`.
 version: '5.33'
 language: pl
 project: Zebrani.pl
@@ -40,6 +21,8 @@ remote:
 
 Ten plik jest punktem wejścia procedury dla projektu Zebrani.pl. Loader w repo projektu pobiera go z GitHuba; Krok 0 dociąga resztę plików tej samej wersji. Procedurę niosą `rdzen.md` i pliki faz (mapa niżej); ten plik podaje fakty projektu, SemVer i uzupełnienia potrzebne już w planie.
 
+Skill obsługuje również **Bugi** (test-first: najpierw czerwony test odtwarzający błąd, potem łatka, na końcu ten sam test zielony; dowód BEFORE/AFTER według `faza-3-etap.md` wspólnej procedury).
+
 Loader (wzorzec: `implement-ado-feature-loader Zebrani.md`) jest celowo
 **neutralny silnikowo** — nie wymienia silników, modeli ani effortów, bo jego
 streszczenie routingu rozjeżdżało się z tym plikiem przy każdej zmianie
@@ -49,21 +32,33 @@ routingu = ten plik + globalny `~/.claude/CLAUDE.md`; loadera nie ruszasz.
 
 ## Krok 0 — pobierz pliki procedury
 
-Przed planowaniem pobierz wszystkie pliki procedury naraz, żeby pochodziły z tej samej wersji:
+Przed planowaniem ustal raz SHA gałęzi `main` repozytorium `DTCodePL/Claude_Skills` i pobierz wszystkie pliki procedury z tego jednego SHA, żeby pochodziły z tej samej wersji:
 
 ```bash
 D="${TMPDIR:-/tmp}/implement-ado-zebrani"; mkdir -p "$D"
-B="https://raw.githubusercontent.com/DTCodePL/Claude_Skills/main"
+SHA="$(git ls-remote https://github.com/DTCodePL/Claude_Skills.git refs/heads/main | awk '{print $1}')"
+if [ -z "$SHA" ]; then
+  echo "STOP: nie udało się ustalić SHA gałęzi main repozytorium DTCodePL/Claude_Skills." >&2
+  exit 1
+fi
+echo "$SHA" > "$D/sha.txt"
+B="https://raw.githubusercontent.com/DTCodePL/Claude_Skills/$SHA"
 W="$B/Implement%20ADO%20Feature%20%E2%80%93%20wspolne"
 P="$B/Implement%20ADO%20Feature%20%E2%80%93%20Zebrani"
 for f in rdzen faza-2-fale faza-3-etap faza-4-audyt-scss faza-4b-recenzja faza-4c-zgodnosc-dokumentacji faza-5-brama faza-6-domkniecie; do
-  curl -sfL "$W/$f.md" -o "$D/$f.md" || echo "BLAD pobierania: $f.md"
+  if ! curl -sfL "$W/$f.md" -o "$D/$f.md"; then
+    echo "STOP: błąd pobierania $f.md z SHA $SHA — nie pracuj na części plików." >&2
+    exit 1
+  fi
 done
-curl -sfL "$P/fazy-projektu.md" -o "$D/fazy-projektu.md" || echo "BLAD pobierania: fazy-projektu.md"
+if ! curl -sfL "$P/fazy-projektu.md" -o "$D/fazy-projektu.md"; then
+  echo "STOP: błąd pobierania fazy-projektu.md z SHA $SHA — nie pracuj na części plików." >&2
+  exit 1
+fi
 cat "$D/rdzen.md"
 ```
 
-Gdy którykolwiek plik się nie pobierze, zatrzymaj się i zapytaj właściciela, czy kontynuować; procedury nie odtwarzasz z pamięci. Pliki faz czytasz z katalogu `$D` dopiero przy wejściu w fazę (`cat "$D/<plik>"`) i nie pobierasz ich ponownie w trakcie zadania. Po kompakcji kontekstu przeczytaj ponownie `rdzen.md` i plik bieżącej fazy.
+Przy błędzie ustalenia SHA albo pobrania któregokolwiek pliku **STOP z komunikatem**, bez pracy na części plików i bez odtwarzania procedury z pamięci. Ustalony SHA zapisz w notatkach zadania. Pliki faz czytasz z katalogu `$D` dopiero przy wejściu w fazę (`cat "$D/<plik>"`) i nie pobierasz ich ponownie w trakcie zadania. Po kompakcji kontekstu przeczytaj ponownie `rdzen.md` i plik bieżącej fazy.
 
 ## Mapa czytania
 
@@ -87,16 +82,16 @@ Gdy którykolwiek plik się nie pobierze, zatrzymaj się i zapytaj właściciela
 | Repozytoria | FE `D:\projects\DTCode\ZebraniFE`, BE `D:\projects\DTCode\ZebraniBE`; manifest BE: `ZebraniBE/ZebraniBE.csproj` |
 | Dokumentacja | `d:\projects\DTCode\Dokumentacja\Zebrani`; reguły: `AGENTS.md`, `INSTRUKCJA-DLA-AI.md` w tym katalogu |
 | Figma | makiety pod linkami z opisu PBI; warianty: Desktop/Mobile × Light/Dark, koperta |
-| High-stakes | uwierzytelnianie i sesja, płatności (Stripe), PIN sprzedawcy, migracje danych, naliczanie pieczątek i nagród, jednorazowe kody, limity prób |
+| High-stakes | uwierzytelnianie i sesja, płatności Stripe, PIN sprzedawcy, migracje danych, naliczanie pieczątek, punktów i nagród, kody jednorazowe i limity prób |
 | Tester | Piotr Tuński, `Piotr.Tunski@DTCode.pl` |
 | QA Sphere | projekt `ZEB`; adresy: `https://dtcode.eu1.qasphere.com/project/ZEB/tcase/<seq>` |
 | Środowiska i PRE | PRE FE `https://pre.zebrani.pl/version.json`; PRE BE `https://pre.zebrani.pl/api/version`; w UI pasek/stopka FE · BE, jeśli to miejsce pokazuje wersje; wdrożenie wyłącznie ręczne: `.github\workflows\deploy-preprod.yml` przez `workflow_dispatch` (za zgodą właściciela) |
 | Porty lokalne | FE `npx ng serve --port 4300`; BE `dotnet run --launch-profile http` w `ZebraniBE\ZebraniBE` (port z profilu `http` w `launchSettings.json`) |
 | Testy BE | zmienna `ZEBRANI_TEST_SQLSERVER` → `localhost\SQLEXPRESS`, `Integrated Security=true`, `TrustServerCertificate=true`; README: `D:\projects\DTCode\ZebraniBE\README.md`; bez zmiennej testy SQL są pomijane; pełny zestaw ok. 12–13 min |
 | Testy E2E | prowadzi kto inny (decyzja użytkownika z 2026-10-04); taski `Manual tests` / `E2e tests` zostają otwarte dla testera |
-| Ekrany odniesienia | macierz 2×2 — 360×530 i 1280×720 × Light/Dark |
+| Ekrany odniesienia | macierz 2×2 — 360×530 i 1280×720 × Light/Dark; ciemny motyw = klasa `.app-dark` na `<html>` (serwis `ThemeMode`, `core/theme/`); SSR zawsze renderuje Light, motyw z pamięci wraca po hydracji |
 | i18n | `pl.json` / `en.json` |
-| Skille i loadery | `azure-devops-zebrani`, `fix-devops-bug-zebrani`, `implement-ado-feature-zebrani` (wzorzec loadera: `implement-ado-feature-loader Zebrani.md`); wspólny: `qasphere-test-generator` |
+| Skille i loadery | `azure-devops-zebrani`, `implement-ado-feature-zebrani` (wzorzec loadera: `implement-ado-feature-loader Zebrani.md`); wspólny: `qasphere-test-generator` |
 | Logowanie scenariusza | konta demo `BC_LOGIN`/`BC_PASSWORD`, gdy scenariusz loguje; `TYPESAFE_API_KEY` ze zmiennych użytkownika, gdy scenariusz ma `flows` |
 | Inne stałe | — |
 
@@ -135,8 +130,8 @@ małą zmianą.
 ### Routing (Faza 2, Krok 1) — high-stakes
 
 - high-stakes: pliki niosące niezmiennik (uwierzytelnianie i sesja, płatności
-  Stripe, PIN sprzedawcy, migracje danych, naliczanie pieczątek i nagród,
-  jednorazowe kody, limity prób) oraz briefy za trudne dla Sonneta
+  Stripe, PIN sprzedawcy, migracje danych, naliczanie pieczątek, punktów
+  i nagród, kody jednorazowe i limity prób) oraz briefy za trudne dla Sonneta
   (współbieżność, niezmienniki bezpieczeństwa, logika przekrojowa z cichym
   błędem) — przydział według «Twardych bramek» globalnego `CLAUDE.md`:
   `wykonawca-opus`, z wyjątkami CZERWONEGO (reguła 2) i ramienia próby C2

@@ -1,0 +1,19 @@
+<!-- @dsCard group="Accessibility" viewport="700x195" name="Colour is never the only signal" subtitle="Every state carries text or an icon as well" -->
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>body{margin:0;padding:14px;background:var(--p-zebrani-cream-100);font-family:var(--z-font-sans);color:var(--p-text-color)}
+.scale{display:grid;grid-template-columns:repeat(11,1fr);gap:0;border-radius:6px;overflow:hidden}
+.scale i{display:block;height:52px}.scale span{font-size:9px;color:var(--p-text-muted-color);text-align:center;padding-top:5px;font-variant-numeric:tabular-nums}
+.mono{font-family:var(--z-font-mono);font-size:10px}
+.lbl{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color);font-weight:600}
+</style></head><body><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div><div class="lbl" style="color:var(--p-green-700)">Tak</div>
+<div style="margin-top:7px;display:flex;flex-direction:column;gap:7px">
+<div><input class="p-inputtext p-invalid" value="1234" style="width:100%"><div class="p-message p-message-error p-message-sm" style="margin-top:5px"><i class="p-message-icon pi pi-times-circle"></i><span>NIP musi mieć 10 cyfr.</span></div></div>
+<span class="p-tag p-tag-success" style="align-self:flex-start"><i class="p-tag-icon pi pi-check"></i><span>Aktywny dostęp</span></span>
+<div style="display:flex;align-items:center;gap:8px;font-size:12px"><i class="pi pi-check" style="font-size:11px"></i><span style="background:#EFFAC6;padding:2px 6px;border-radius:4px">Wybrana pozycja</span></div></div></div>
+<div><div class="lbl" style="color:#B91C1C">Nie</div>
+<div style="margin-top:7px;display:flex;flex-direction:column;gap:7px">
+<input class="p-inputtext p-invalid" value="1234" style="width:100%">
+<span class="p-tag p-tag-success" style="align-self:flex-start"><span>Aktywny dostęp</span></span>
+<div style="font-size:12px"><span style="background:#EFFAC6;padding:2px 6px;border-radius:4px">Wybrana pozycja</span></div>
+<p style="font-size:11px;color:var(--p-text-muted-color);margin:2px 0 0;line-height:1.45">Czerwona ramka bez komunikatu, zielony tag bez ikony i zaznaczenie tylko tłem — trzy razy kolor jako jedyny nośnik znaczenia.</p></div></div></div></body></html>

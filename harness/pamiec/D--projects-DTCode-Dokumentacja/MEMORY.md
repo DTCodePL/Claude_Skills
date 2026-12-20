@@ -1,0 +1,30 @@
+- [Odpowiedzi po polsku](odpowiedzi-po-polsku.md) — do Damiana zawsze po polsku, także po kompakcji; po angielsku tylko commity
+- [Lokalne runnery GitHub Actions](lokalne-runnery-github.md) — WSL self-hosted runners per repo, CI_RUNNER=local, user systemd units; wspólny docker config: MPLRT ma osobny DOCKER_CONFIG na job (FE+BE naraz OK), inne repo jeszcze nie
+- [Wygląd najpierw na makiecie HTML](wyglad-najpierw-makieta-html.md) — każdy wybór wyglądu: min. 3 warianty w HTML do podglądu i od razu obrazki PNG w czacie, nigdy opis ani szkic ASCII; dopiero potem Figma
+- [Opisy ADO tylko na PBI](ado-opisy-tylko-pbi.md) — Epic i Feature MPLRT bez opisów, praca na poziomie PBI
+- [Projektowanie bez manier AI](projektowanie-bez-manier-ai.md) — bez „—” i strzałek-znaków w UI; komunikaty, oko hasła i błąd pola jak w PrimeNG; stała treść bez kolorowych ramek p-message
+- [MPLRT: porządkowanie automatyczne](mplrt-porzadkowanie-automatyczne.md) — nikt nie ma czasu zarządzać; panel porządkuje sam, ręcznie tylko opcjonalna poprawka
+- [MPLRT panel z Zebrani](mplrt-panel-z-zebrani.md) — logowanie, konta, layout i FE panelu: okroić, przenieść i dostosować rozwiązania z ZebraniBE/FE, nie pisać od zera
+- [Nazwy zmiennych kontenera](nazwy-zmiennych-kontenera.md) — tylko docker inspect z split; printenv|cut wypuszcza wielowierszowe sekrety
+- [Vitest: wielka litera dysku](vitest-wielka-litera-dysku.md) — ng test pada w całości „failed to find the runner” przy cwd d:\; fala-odbior --repo z D:\
+- [MPLRT preprod: konto redaktora](mplrt-preprod-konto-redaktora.md) — dane logowania w ~/.claude/sekrety/mplrt-preprod-redaktor.env; hasła nigdy w briefach ani QA Sphere
+- [MPLRT preprod: zaproszenia i dane testowe](mplrt-preprod-zaproszenia-i-dane.md) — zaproszenia wysyła Damian; tester może czyścić zastane dane do pustego stanu
+- [MPLRT preprod na jan211](mplrt-preprod-jan211.md) — kontenery FE 40011 / BE 40012 i SQL na jan211 (srv37), dostęp przez MCP Mikrusa; wdrożenie FE i BE tylko ręczne (workflow_dispatch), push go nie robi
+- [DomSztuki: nie ruszać](domsztuki-nie-ruszac.md) — bez zmian, wdrożeń i propozycji w DomSztukiFE, chyba że Damian sam o to poprosi
+- [Gemini-architekt: workerzy w tle giną](gemini-architekt-workerzy-w-tle.md) — worker z sesji agy ginie z jej końcem; recenzje uruchamia sesja Claude'a
+- [Gemini B bez wyszukiwania](gemini-b-bez-wyszukiwania.md) — konto B nie ma search_web (exit 3); research z wyszukiwaniem → Codex, Spark albo A
+- [Retest techniczny bez testera](retest-techniczny-bez-testera.md) — Bug tylko CI/testy/narzędzia: retest robię sam na CI, Retest i Bug → Done, bez Piotra
+- [Nie pytać ponownie o wybrany wygląd](nie-pytac-ponownie-o-wybrany-wyglad.md) — przypadek brzegowy rozwiązuję w ramach wyboru, bez nowej rundy wariantów
+- [Częściowy commit JSON: sprawdź indeks](czesciowy-commit-json-sprawdz-indeks.md) — commit wybranych fragmentów pl.json: klucze sprawdzaj na `git show :plik`, nie na drzewie
+- [Flow: filmy w 720p, upscale lokalnie](flow-filmy-720p-lokalny-upscale.md) — 1080p z Flow migocze; H.264 przed VP9; strzał sprawdzać na stykówce
+- [MPLRT to dawne Long Range Competition](mplrt-to-long-range-competition.md) — rename; fakty i dane organizatora brać z lrctorun.pl, nie z pplrs.pl
+- [Stan ADO przed zapisem](ado-stan-przed-zapisem.md) — Piotrek retestuje zaraz po wdrożeniu; przed „Ready for tests” odczytać stan i pisać z test /rev
+- [Projekt bieżącej sesji](projekt-biezacej-sesji.md) — polecenie bez nazwy projektu = projekt, nad którym pracujemy (teraz MPLRT); wynik z innego projektu najpierw pytanie
+- [QA Sphere: zepsute polskie znaki](qa-sphere-zepsute-polskie-znaki.md) — plik od Muse bywa w złym kodowaniu, lint tego nie łapie; sprawdzić przed push
+- [Figma u Piotrka: nie eksportować](figma-limit-piotrka-srodowisko.md) — QA Blocked przez limit odczytu Figmy to jego środowisko; makiet nie eksportuję ani nie proponuję
+- [Wizualizacja ma sprzedawać](wizualizacja-ma-sprzedawac.md) — klasyczna, bogata strona usługowa ze zdjęciem i motywem z logo; bez eksperymentów 3D i stron z samego tekstu
+- [Ochrona projektu w podglądzie](wizualizacja-ochrona-projektu.md) — znak wodny, zastrzeżenie dla AI, stopka DTCode z logo, blokada narzędzi AI na /wizualizacje
+- [MPLRT BE: testy na lokalnym SQL](mplrt-testy-be-lokalny-sql.md) — MPLRT_TEST_SQLSERVER nieustawiona; lokalny SQLEXPRESS z Integrated Security, inaczej testy SQL po cichu pominięte
+- [MPLRT: atrapy API a SSR](mplrt-atrapy-api-ssr.md) — route na listy tylko przy nawigacji klienckiej; błąd mapy przez zawieszone żądanie, nie abort
+- [MPLRT bez testów E2E](mplrt-bez-testow-e2e.md) — nie zakładać tasków „E2e tests”; 58 otwartych odrzucone 16.12
+- [Python: zapis bez CRLF](python-zapis-lf-windows.md) — write_text na Windows przepisuje plik na CRLF; edytuj przez write_bytes

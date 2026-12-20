@@ -1,0 +1,28 @@
+/* Zebrani.pl brand primitives — the four approved families, verbatim from
+   `ZebraniFE/src/app/theme/palette.ts` (`zebraniPalette`). Single source of truth.
+   Never compute new shades and never fall back to Aura's default Emerald/Slate.
+
+   #######################################################################
+   ##  GENERATED FILE — DO NOT EDIT BY HAND.                            ##
+   ##  Any manual change is silently overwritten on the next run.       ##
+   ##  Regenerate in the ZebraniFE repository with:  npm run ds:tokens  ##
+   #######################################################################
+
+   Last synced with the product code: 2026-12-20.
+
+   Why a value is what it is: the rationale lives in the code comments of
+   `ZebraniFE/src/app/theme/semantic-colors.ts` and in the rule sections of this package's
+   `readme.md` and `SKILL.md` — it is deliberately not duplicated here. */
+:root{
+  /* zebraniInk */
+  --p-zebrani-ink-50:#F2F7F7;--p-zebrani-ink-100:#DDE9E8;--p-zebrani-ink-200:#BCD2D0;--p-zebrani-ink-300:#91B3B0;--p-zebrani-ink-400:#628E8A;--p-zebrani-ink-500:#426F6B;--p-zebrani-ink-600:#335854;--p-zebrani-ink-700:#2B4845;--p-zebrani-ink-800:#253B39;--p-zebrani-ink-900:#1F3231;--p-zebrani-ink-950:#0C1C1C;
+  /* zebraniCream */
+  --p-zebrani-cream-50:#FFFDF9;--p-zebrani-cream-100:#FCF9F5;--p-zebrani-cream-200:#F2EFE9;--p-zebrani-cream-300:#E2DED7;--p-zebrani-cream-400:#C7C0B5;--p-zebrani-cream-500:#A59D90;--p-zebrani-cream-600:#827B6F;--p-zebrani-cream-700:#645D52;--p-zebrani-cream-800:#443E37;--p-zebrani-cream-900:#2B2722;--p-zebrani-cream-950:#171411;
+  /* zebraniWasabi */
+  --p-zebrani-wasabi-50:#F8FDE8;--p-zebrani-wasabi-100:#EFFAC6;--p-zebrani-wasabi-200:#E0F490;--p-zebrani-wasabi-300:#CCEB61;--p-zebrani-wasabi-400:#B7E34B;--p-zebrani-wasabi-500:#95C51F;--p-zebrani-wasabi-600:#74A20F;--p-zebrani-wasabi-700:#587D0E;--p-zebrani-wasabi-800:#466312;--p-zebrani-wasabi-900:#3B5413;--p-zebrani-wasabi-950:#1D2F06;
+  /* zebraniJade */
+  --p-zebrani-jade-50:#EFF8F6;--p-zebrani-jade-100:#D9EEEA;--p-zebrani-jade-200:#B5DDD6;--p-zebrani-jade-300:#86C4BB;--p-zebrani-jade-400:#56A59B;--p-zebrani-jade-500:#2F6F68;--p-zebrani-jade-600:#2B625D;--p-zebrani-jade-700:#27514E;--p-zebrani-jade-800:#234340;--p-zebrani-jade-900:#1E3836;--p-zebrani-jade-950:#0F201F;
+
+  /* Named brand anchors — the four colours the brand is described by. Aliases of the scales above. */
+  --z-ink:var(--p-zebrani-ink-950);--z-cream:var(--p-zebrani-cream-100);--z-wasabi:var(--p-zebrani-wasabi-400);--z-jade:var(--p-zebrani-jade-500);
+}

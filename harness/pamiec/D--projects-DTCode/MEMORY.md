@@ -1,0 +1,3 @@
+- [Szablon premium wizualizacji](feedback-szablon-premium-wizualizacji.md) — nie powtarzaj szkieletu eyebrow+szeryf/kursywa+2 przyciski+łuk (kopia beautyeffect.pl)
+- [AI slop według DTCode](dtcode-ai-slop-definicja.md) — definicja i ścieżka do instrukcji; czytaj przed projektowaniem dla klienta
+- [Proces wizualizacji](proces-wizualizacji.md) — skill `/wizualizacja`, 5 kierunków w podglądzie HTML, PrimeNG, mini Angular, obowiązkowa kontrola polszczyzny; ścieżka do instrukcji

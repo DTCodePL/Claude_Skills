@@ -1,0 +1,99 @@
+<!-- @dsCard group="System pages" viewport="1000x620" name="99 Audit" subtitle="Counts, exceptions, library gaps, PROPOSAL and MISSING SPEC items" -->
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>99 Audit · Zebrani.pl</title><link rel="stylesheet" href="../styles.css">
+<style>body{margin:0;background:var(--p-zebrani-cream-100);font-family:var(--z-font-sans);color:var(--p-text-color)}
+.pg{max-width:1000px;margin:0 auto;padding:34px 32px 60px}
+h1{font-size:1.875rem;font-weight:700;letter-spacing:-.01em;margin:0 0 6px}
+.sub{color:var(--p-text-muted-color);font-size:.9375rem;margin:0 0 28px;line-height:1.6;max-width:72ch}
+h2{font-size:1.25rem;font-weight:600;margin:34px 0 12px;padding-top:18px;border-top:1px solid var(--p-content-border-color)}
+h3{font-size:1rem;font-weight:600;margin:20px 0 8px}
+p,li{font-size:.875rem;line-height:1.65}p{max-width:78ch}
+.mono{font-family:var(--z-font-mono);font-size:.8125rem}
+code{font-family:var(--z-font-mono);font-size:.8125rem;background:var(--p-surface-0);border:1px solid var(--p-content-border-color);border-radius:4px;padding:1px 5px}
+table{width:100%;border-collapse:collapse;font-size:.8125rem;margin:10px 0}
+th{text-align:left;padding:9px 10px;font-weight:600;border-bottom:1px solid var(--p-content-border-color);background:var(--p-surface-0)}
+td{padding:9px 10px;border-bottom:1px solid var(--p-content-border-color);vertical-align:top}
+tr:nth-child(even) td{background:var(--p-surface-0)}
+.flag{display:inline-flex;align-items:center;gap:5px;font-size:.6875rem;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.f-ok{background:color-mix(in srgb,var(--p-green-500),transparent 86%);color:var(--p-green-700)}
+.f-prop{background:color-mix(in srgb,var(--p-sky-500),transparent 86%);color:var(--p-sky-700)}
+.f-miss{background:color-mix(in srgb,var(--p-orange-500),transparent 86%);color:var(--p-orange-700)}
+.f-gap{background:color-mix(in srgb,var(--p-red-500),transparent 86%);color:var(--p-red-700)}
+.f-block{background:var(--p-surface-950);color:var(--p-zebrani-cream-100)}
+.note{border:1px solid var(--p-content-border-color);border-radius:8px;padding:14px 16px;background:var(--p-surface-0);margin:14px 0}
+.note.warn{border-color:var(--p-orange-500);background:color-mix(in srgb,var(--p-orange-500),transparent 93%)}
+.note.block{border:1px dashed var(--p-surface-950);background:color-mix(in srgb,var(--p-surface-950),transparent 96%)}
+ul{padding-left:19px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px;margin:14px 0}
+.kpi div{background:var(--p-surface-0);border:1px solid var(--p-content-border-color);border-radius:8px;padding:13px 14px}
+.kpi b{display:block;font-size:1.75rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.75rem;color:var(--p-text-muted-color);line-height:1.35;display:block;margin-top:3px}
+.brandbar{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+</style></head><body><div class="pg">
+<div class="brandbar"><img src="../assets/logo/zebrani-logo-on-light.svg" alt="Zebrani.pl" style="height:26px;width:auto">
+<span style="font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--p-text-muted-color);font-weight:600">Design System</span></div>
+<h1>99 Audit</h1>
+<p class="sub">Lista wyjątków, braków bibliotecznych, elementów <span class="flag f-prop">PROPOSAL</span> oraz wszystkich komponentów utworzonych lokalnie. Docelowa liczba własnych komponentów bazowych to <strong>0</strong>.</p>
+
+<h2>Liczby</h2>
+<div class="kpi">
+<div><b>32</b><span>użytych komponentów PrimeNG (odwzorowanych warstwą klas <code>.p-*</code>)</span></div>
+<div><b>36</b><span>użytych glifów PrimeIcons</span></div>
+<div><b>2</b><span>użytych typów wykresu ChartJS (line, bar — Pulpit administratora)</span></div>
+<div><b>0</b><span>własnych komponentów <strong>bazowych</strong></span></div>
+<div><b>0</b><span>implementacji komponentów w paczce — ogląda się je pod <code>/design/komponenty</code></span></div>
+<div><b>34</b><span>pliki <code>.prompt.md</code> z regułami użycia (31 nazywa komponent PrimeNG, 3 opisują użycie czegoś innego)</span></div>
+<div><b>573</b><span>tokenów CSS (w tym 9 stopni skali Figtree z interliniami i 2 tokeny <code>--p-zebrani-*</code> z warstwy <code>extend</code>)</span></div>
+</div>
+
+<h2>Wyjątek główny — warstwa klas HTML</h2>
+<div class="note warn"><span class="flag f-gap">MEDIUM EXCEPTION</span>
+<p><strong>Co się stało.</strong> Reguła „nie odtwarzaj komponentów PrimeNG ręcznie” zakłada Figmę, w której komponent wstawia się jako instancję biblioteki <code>Primeng Design system (Zebrani)</code>. Ten design system jest zestawem plików HTML/CSS. W statycznym HTML nie istnieje biblioteka, z której można wziąć instancję, a jednocześnie każdy mock i handoff musi wyglądać jak prawdziwa aplikacja.</p>
+<p><strong>Jak to rozwiązano.</strong> Zamiast projektować własne komponenty, <code>styles/primeng-aura.css</code> odtwarza <strong>klasy PrimeNG</strong> (<code>.p-button</code>, <code>.p-inputtext</code>, <code>.p-select</code>, …) z metrykami Aury i kolorami wyłącznie z tokenów Zebrani. To warstwa CSS, nie komponenty: nie ma tu własnego wyglądu, nie ma wariantu, którego PrimeNG nie ma, i nie ma surowego HEX-a.</p>
+<p><strong>Czego to nie zmienia.</strong> Źródłem prawdy pozostaje PrimeNG 22 + Aura 3.0.0 + preset produktu w <code>ZebraniFE/src/app/theme/</code> (jego wierną, generowaną kopią jest <code>assets/primeng/zebrani-aura-preset.ts.txt</code>). Warstwa klas nie jest biblioteką do rozwijania; w aplikacji Angular nie jest ładowana. W Figmie nadal obowiązuje wstawianie instancji z biblioteki PrimeNG.</p>
+<p><strong>Ryzyko.</strong> Warstwa klas może rozjechać się z prawdziwym PrimeNG przy aktualizacji wersji. Przy zmianie PrimeNG/Aura ten plik należy zweryfikować — praktycznym sprawdzianem jest porównanie z żywą galerią <code>/design/komponenty</code>.</p>
+<p><strong>Czego już tu nie ma.</strong> Do 2026-08-02 paczka niosła dodatkowo 34 lustra komponentów napisane w Reactcie (<code>.jsx</code> + kontrakty <code>.d.ts</code>), bundle <code>_ds_bundle.js</code>, siedem kart demonstracyjnych ładujących React, ReactDOM i Babel z <code>unpkg</code> oraz dwa szablony ramek zbudowane na tym bundlu. Zostały usunięte: produkt jest w Angularze i Reacta nie ma w ogóle, więc była to druga implementacja tych samych komponentów w niewłaściwym frameworku, nigdy nieporównana z kodem. Komponenty ogląda się teraz pod <code>/design/komponenty</code>, a reguły ich użycia zostały — w <code>components/*.prompt.md</code>.</p></div>
+
+<h2>Trzy reguły spoza katalogu PrimeNG</h2>
+<p>Trzydzieści jeden z 34 plików <code>components/*.prompt.md</code> nazywa wprost komponent PrimeNG. Trzy pozostałe opisują użycie czegoś, czego w katalogu PrimeNG nie ma — i żadne z nich nie jest własnym komponentem bazowym.</p>
+<table><thead><tr><th style="width:14%">Reguła</th><th style="width:20%">Czego dotyczy</th><th>Uzasadnienie</th></tr></thead><tbody>
+<tr><td><code>Logo</code></td><td>zatwierdzony asset marki</td><td>PrimeNG nie ma odpowiednika i nie może go mieć — to logo marki. W produkcie renderuje je komponent <code>BrandLogo</code> (<code>zeb-brand-logo</code>): nie <strong>rysuje</strong> znaku, tylko wskazuje jeden z siedmiu oficjalnych plików SVG, wybiera wariant według motywu i wymusza minimalne rozmiary (24px logotyp, 16px znak). Alternatywą byłoby wklejanie <code>&lt;img&gt;</code> ręcznie, co prowadzi do złego wariantu i zaniżonych rozmiarów.</td></tr>
+<tr><td><code>Icon</code></td><td>font PrimeIcons</td><td>Nie ma tu żadnego komponentu — PrimeIcons jest fontem, a glif wstawia się jako <code>&lt;i class="pi pi-…"&gt;</code>. Reguła istnieje po to, by wymusić jedno źródło ikon i rozróżnić ikonę dekoracyjną (<code>aria-hidden</code>) od znaczącej (<code>role="img"</code> + nazwa). Zapobiega wklejaniu emoji i własnych SVG.</td></tr>
+<tr><td><code>Chart</code></td><td>Chart.js 4.6.3 w cienkim komponencie projektu</td><td>Wykresu nie rysuje się ręcznie — cienki komponent projektu montuje Chart.js na <code>&lt;canvas&gt;</code> (PrimeNG <code>p-chart</code> jest w PrimeNG 22 przestarzały), a kolory osi, siatki i legendy czyta się z żywych tokenów, żeby wykres podążał za trybem Light/Dark. Odczyt tokenów przez <code>getComputedStyle</code> należy do <code>afterNextRender</code> — inaczej psuje SSR. Zapobiega wykresom rysowanym jako SVG lub <code>&lt;div&gt;</code>-y.</td></tr>
+</tbody></table>
+<p>Żadna z trzech nie wprowadza komponentu bazowego interfejsu. Liczba własnych przycisków, pól, list, kart i dialogów wynosi <strong>0</strong>.</p>
+
+<h2>Library gaps</h2>
+<table><thead><tr><th style="width:22%">Potrzeba</th><th style="width:16%">Flaga</th><th>Rozstrzygnięcie</th></tr></thead><tbody>
+<tr><td>Wykres w bibliotece Figmy vs. w HTML</td><td><span class="flag f-gap">LIBRARY GAP</span></td><td>Biblioteka <code>ChartJS (Community)</code> jest biblioteką Figmy. W HTML odpowiednikiem jest samo Chart.js — użyte przez <code>Chart</code>. Nie odtworzono wyglądu wykresów ręcznie.</td></tr>
+<tr><td>Komponenty layoutów</td><td><span class="flag f-block">BLOCKED</span></td><td>Nie dostarczone. Zamiast odtwarzać, zapisano kontrakt użycia — <a href="03-layout-contracts.html">03 Layout Contracts</a>.</td></tr>
+<tr><td>Wskaźnik siły hasła</td><td><span class="flag f-miss">MISSING SPEC</span></td><td>PrimeNG <code>p-password</code> ma miernik siły. Dokumentacja nie mówi, czy Zebrani go pokazuje, więc nie został odzwierciedlony.</td></tr>
+<tr><td>Sortowanie / filtrowanie / paginacja tabeli</td><td>—</td><td>Świadomie pominięte. To funkcje PrimeNG do włączenia w aplikacji, nie wygląd do zaprojektowania tutaj.</td></tr>
+</tbody></table>
+<p>Nie odnotowano przypadku, w którym brakowałoby komponentu PrimeNG dla potwierdzonej potrzeby produktowej. Nie powstał żaden element udający komponent PrimeNG.</p>
+
+<h2>MISSING SPEC — decyzje, których nie wolno dopowiadać</h2>
+<table><thead><tr><th style="width:26%">Obszar</th><th style="width:20%">Źródło</th><th>Status</th></tr></thead><tbody>
+<tr><td>Styl maskotki / zebry</td><td><code>PROD-IDENTYFIKACJA-WIZUALNA</code></td><td>Kierunek zatwierdzony, styl nie. Brak maskotki, ilustracji i „zebrzych pasów” w systemie.</td></tr>
+<tr><td>Paleta i pakiet logo</td><td><code>AT-SYSTEM-KOLOROW-UI</code> (<code>do-weryfikacji</code>), pakiet logo (<code>do-weryfikacji</code>)</td><td>Wartości przyjęte 1:1 z presetu i plików, ale <strong>oba źródła czekają na decyzję właściciela biznesowego</strong>.</td></tr>
+<tr><td>Treść marketingowa, FAQ, cennik</td><td><code>KO-KOMUNIKACJA-MARKETINGOWA</code>, <code>KO-CENNIK</code></td><td>Otwarte. Ceny, hasło, deskryptor i struktura landing page nieustalone. W systemie użyto wyłącznie kopii neutralnej albo jawnie oznaczonej.</td></tr>
+<tr><td>Zakres podstron i kolejność menu</td><td><code>KO-WIDOKI-APLIKACJI</code></td><td>Częściowo rozstrzygnięte. Nazwy grup zatwierdzone, kolejność i odpowiedzialność większości podstron nie.</td></tr>
+<tr><td>Widoki sprzedawcy</td><td><code>UI-LAYOUT-SPRZEDAWCA</code>, <code>UI-SPRZEDAWCA</code></td><td>Szkic. Lista i układ nieustalone.</td></tr>
+<tr><td>Nazwa użytkownika vs. nazwa firmy w stopce menu</td><td><code>UI-LAYOUT-ZALOGOWANY</code></td><td>Kryterium nieustalone.</td></tr>
+<tr><td>Walidacja i wysyłka „Umów rozmowę”</td><td><code>KO-UMOW-ROZMOWE</code></td><td>Nieustalone — dialog nie jest gotowy do implementacji.</td></tr>
+<tr><td>Non-colour tokens Aury</td><td>dostarczony inwentarz</td><td><span class="flag f-miss">NEEDS VERIFY</span> Inwentarz obejmuje wyłącznie kolory (1718 tokenów). Promienie, motion i metryki pól w <code>tokens/aura-base.css</code> zostały przepisane z warstwy bazowej Aury i wymagają potwierdzenia w <code>@primeuix/themes@3.0.0</code>.</td></tr>
+<tr><td>Reguły użycia vs. kod Angulara</td><td><code>ZebraniFE/src/app/</code></td><td><span class="flag f-miss">NEEDS VERIFY</span> Warstwa tokenów została zsynchronizowana z kodem 2026-08-02. Lustra <code>.jsx</code> i kontrakty <code>.d.ts</code>, które ten wpis obejmował wcześniej, <strong>zostały usunięte</strong> tego samego dnia. Pozostaje 34 plików <code>components/*.prompt.md</code>: przykłady składni przepisano wtedy na PrimeNG 22 dla Angulara wobec zainstalowanej paczki i galerii <code>/design/komponenty</code>, ale <strong>reguł produktowych nie da się jeszcze zweryfikować na ekranach funkcjonalnych</strong> — takich ekranów w <code>ZebraniFE</code> nie ma. Sprawdź ponownie, gdy powstaną.</td></tr>
+</tbody></table>
+
+<h2>Stan synchronizacji z kodem</h2>
+<div class="note"><p><strong>Źródłem wartości jest <code>ZebraniFE/src/app/theme/</code>, nie ta paczka.</strong> Paczka używa własnego prefiksu <code>--z-*</code>, produkt <code>--zeb-*</code> — to dwie przestrzenie nazw dla tych samych wartości; tabela mapowania jest w <code>readme.md</code>. Zasady normatywne pozostają w <code>Zebrani/</code>: skala i tracking w <code>PROD-TYPOGRAFIA</code>, role kolorów w <code>AT-SYSTEM-KOLOROW-UI</code>, kontrakt paczki w <code>AT-DESIGN-SYSTEM</code>.</p>
+<p><strong>Ostatnia synchronizacja: 2026-08-02.</strong> Objęła: skalę typografii (dziewięć stopni, <span class="mono">12/16</span> – <span class="mono">48/56</span>, tracking także przy 48 px), focus ring i obramowania pól przeniesione z Wasabi na Jade, <code>formField.borderColor</code> na Cream 600 / Ink 400, <code>content.borderColor</code> w Dark na Ink 600, <code>surface.0</code> na Cream 50, przycisk <code>secondary</code> na Jade, warianty funkcjonalne na schemat zależny od trybu oraz nowy token <code>--p-zebrani-readable-primary-color</code>.</p></div>
+
+<h2>PROPOSAL — komponenty bez potwierdzonego zastosowania</h2>
+<p>Dostępne w bibliotece i przygotowane, ale <strong>żaden dokument nie potwierdza ich użycia w Zebrani</strong>. Nie traktuj ich jako obowiązującej części produktu: <code>Textarea</code>, <code>InputNumber</code>, <code>ToggleSwitch</code>, <code>FloatLabel</code>, <code>Badge</code>, <code>Chip</code>, <code>Avatar</code>, <code>AvatarGroup</code>, <code>Skeleton</code>, <code>Panel</code>, <code>Tabs</code> oraz typy wykresów inne niż <code>line</code> i <code>bar</code> (te dwa używa Pulpit administratora).</p>
+<p>Dodatkowo <span class="flag f-prop">PROPOSAL</span>: przypisanie Wasabi do serii głównej i Jade do serii porównawczej na wykresach wieloseryjnych (Pulpit administratora rysuje jedną serię w Jade).</p>
+
+<h2>Kontrola końcowa</h2>
+<table><thead><tr><th style="width:60%">Warunek</th><th>Wynik</th></tr></thead><tbody>
+<tr><td>Żaden komponent PrimeNG nie ma własnego, wymyślonego wyglądu</td><td><span class="flag f-ok">OK</span> <span style="display:block;margin-top:4px;color:var(--p-text-muted-color)">Wszystkie warianty odpowiadają Aurze; brak wariantów poza biblioteką.</span></td></tr><tr><td>Żadna ikona ani wykres nie zostały przerysowane</td><td><span class="flag f-ok">OK</span> <span style="display:block;margin-top:4px;color:var(--p-text-muted-color)">PrimeIcons jako font, Chart.js na canvas. Zero własnych SVG w systemie.</span></td></tr><tr><td>Kolory korzystają ze zmiennych i aliasów</td><td><span class="flag f-ok">OK</span> <span style="display:block;margin-top:4px;color:var(--p-text-muted-color)">Zero brand HEX-ów w komponentach i w warstwie lustra.</span></td></tr><tr><td>Light i Dark korzystają z jednego źródła tokenów</td><td><span class="flag f-ok">OK</span> <span style="display:block;margin-top:4px;color:var(--p-text-muted-color)">Jeden plik semantic, dwa selektory.</span></td></tr><tr><td>Figtree zawiera polskie znaki w normal i italic</td><td><span class="flag f-ok">OK</span> <span style="display:block;margin-top:4px;color:var(--p-text-muted-color)">Lokalne WOFF2 variable; test ĄĆĘŁŃÓŚŹŻ ąćęłńóśźż w wagach 400–700.</span></td></tr><tr><td>Tekst Ink na Wasabi zachowuje wymagany kontrast</td><td><span class="flag f-ok">OK</span> <span style="display:block;margin-top:4px;color:var(--p-text-muted-color)">11.77:1 · biały na Wasabi zablokowany na poziomie tokenu contrastColor.</span></td></tr><tr><td>System działa w 1280×720 i 360×530</td><td><span class="flag f-ok">OK</span> <span style="display:block;margin-top:4px;color:var(--p-text-muted-color)">Patrz 02 Responsive Playground.</span></td></tr><tr><td>Nie powstały ekrany docelowe ani niezatwierdzony layout</td><td><span class="flag f-ok">OK</span> <span style="display:block;margin-top:4px;color:var(--p-text-muted-color)">Brak landing page, dashboardu i ekranów aplikacji.</span></td></tr><tr><td>Brakujące decyzje są jawnie oznaczone</td><td><span class="flag f-ok">OK</span> <span style="display:block;margin-top:4px;color:var(--p-text-muted-color)">8 pozycji MISSING SPEC / NEEDS VERIFY powyżej.</span></td></tr><tr><td>Komponenty PrimeNG nie zostały odtworzone ręcznie w medium docelowym</td><td><span class="flag f-gap">WYJĄTEK</span> <span style="display:block;margin-top:4px;color:var(--p-text-muted-color)">W Figmie obowiązuje instancja z biblioteki. W HTML zastosowano warstwę lustra — wyjątek opisany powyżej.</span></td></tr>
+</tbody></table>
+</div></body></html>

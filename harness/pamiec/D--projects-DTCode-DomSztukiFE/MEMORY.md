@@ -1,0 +1,8 @@
+- [Przebudowa DomSztuki 2026-09](domsztuki-redesign-2026-09.md) — kierunek „Wieczór przy stole”, etapy 1–6 zacommitowane (czeka na odbiór), pułapki wydajności i weryfikacji
+- [Podglądy na każdą część](design-previews-per-part.md) — decyzje wizualne tylko na klikalnych makietach w przeglądarce, nie z opisu
+- [Makiety jak gotowy produkt](mockups-must-look-finished.md) — płaskie CSS-owe rysunki = „paint”; WebGL, prawdziwe materiały, zero szwów, etykiety nie zasłaniają logo
+- [Klucz API Artificial Analysis](aa-api-key.md) — endpoint `/api/v2/language/models/free` + x-api-key (od 24.11) do danych routingu (II, koszt zadania, ceny)
+- [Push bez PBI](push-bez-pbi.md) — zgoda 2026-09-24: merge/push do main bez numeru PBI we wszystkich repo DTCode (nie dotyczy cudzych WIP)
+- [OOM hosta VS Code przez Worker Board](vscode-exthost-oom-worker-board.md) — „Claude Code stopped responding” = crash hosta rozszerzeń; jak potwierdzić (Crashpad, renderer.log), przyczyna i doraźne obejście
+- [Rola subagenta w dispatchu](subagent-role-framing.md) — wykonawca potrafi się uznać za architekta i delegować; prompt zaczynać od „JESTEŚ WYKONAWCĄ”
+- [Wdrożenie DomSztuki](domsztuki-deploy.md) — domsztukikoszalin.pl przez Cloudflare → Cytrus → srv68:40011 (norbert157), sekrety/zmienne GH, klucz SSH, www niepodpięte, Email Obfuscation CF psuje hydrację

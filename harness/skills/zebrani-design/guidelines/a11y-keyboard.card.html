@@ -1,0 +1,20 @@
+<!-- @dsCard group="Accessibility" viewport="700x165" name="Keyboard & focus" subtitle="The ring is always visible and is always Jade" -->
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>body{margin:0;padding:14px;background:var(--p-zebrani-cream-100);font-family:var(--z-font-sans);color:var(--p-text-color)}
+.scale{display:grid;grid-template-columns:repeat(11,1fr);gap:0;border-radius:6px;overflow:hidden}
+.scale i{display:block;height:52px}.scale span{font-size:9px;color:var(--p-text-muted-color);text-align:center;padding-top:5px;font-variant-numeric:tabular-nums}
+.mono{font-family:var(--z-font-mono);font-size:10px}
+.lbl{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color);font-weight:600}
+</style></head><body><div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+<button class="p-button" style="outline:1px solid var(--p-focus-ring-color);outline-offset:2px;box-shadow:var(--p-focus-ring-shadow)">Przycisk</button>
+<button class="p-button p-button-secondary p-button-outlined" style="outline:1px solid var(--p-focus-ring-color);outline-offset:2px;box-shadow:var(--p-focus-ring-shadow)">Drugorzędny</button>
+<input class="p-inputtext" value="Pole" style="width:150px;border-color:var(--p-form-field-focus-border-color);box-shadow:var(--p-form-field-focus-ring-shadow)">
+<span class="p-checkbox p-checkbox-checked"><span class="p-checkbox-box" style="border-color:var(--p-focus-ring-color);box-shadow:var(--p-focus-ring-shadow)"><i class="p-checkbox-icon pi pi-check"></i></span></span>
+<span class="p-toggleswitch p-toggleswitch-checked"><span class="p-toggleswitch-slider" style="box-shadow:var(--p-focus-ring-shadow)"><span class="p-toggleswitch-handle"></span></span></span>
+</div>
+<ul style="margin:12px 0 0;padding-left:17px;font-size:11.5px;line-height:1.6;color:var(--p-text-muted-color)">
+<li>Każde działanie jest obsługiwane klawiaturą, a fokus jest widoczny — nigdy <span class="mono">outline:none</span> bez zamiennika.</li>
+<li>Wskaźnik fokusu jest w rodzinie <strong>Jade</strong>, nie Wasabi: musi mieć 3:1 wobec tła (WCAG 1.4.11), a Wasabi 400 daje <strong>1,11:1</strong> na najgorszej jasnej powierzchni — paśmie chrome (Cream 300) — i tylko 1,47:1 na najjaśniejszej (Cream 50).</li>
+<li>Semantyka przycisku i odnośnika odpowiada działaniu: nawigacja to <span class="mono">&lt;a&gt;</span>, działanie to <span class="mono">&lt;button&gt;</span>.</li>
+<li>Otwarty modal zatrzymuje fokus wewnątrz siebie i po zamknięciu przywraca go elementowi wywołującemu.</li>
+<li>Na mobile podstawowe działania są dostępne bez hovera — tooltip nigdy nie jest jedynym nośnikiem informacji.</li></ul></body></html>

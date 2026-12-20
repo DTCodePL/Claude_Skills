@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "read_file(/mnt/d/projects/DTCode)",
+      "read_url(*)"
+    ]
+  },
+  "trustedWorkspaces": [
+    "/mnt/d/projects/DTCode",
+    "/mnt/d/projects/DTCode/BeautyEffectBE",
+    "/mnt/d/projects/DTCode/BeautyEffectFE",
+    "/mnt/d/projects/DTCode/Claude_Skills",
+    "/mnt/d/projects/DTCode/DTCodeBE",
+    "/mnt/d/projects/DTCode/DTCodeFE",
+    "/mnt/d/projects/DTCode/Dokumentacja",
+    "/mnt/d/projects/DTCode/MPLRT_BE",
+    "/mnt/d/projects/DTCode/MPLRT_FE",
+    "/mnt/d/projects/DTCode/PasujeBE",
+    "/mnt/d/projects/DTCode/PasujeFE",
+    "/mnt/d/projects/DTCode/TachoPingBE",
+    "/mnt/d/projects/DTCode/TachoPingFE",
+    "/mnt/d/projects/DTCode/UstawoZercaBE",
+    "/mnt/d/projects/DTCode/UstawoZercaFE",
+    "/mnt/d/projects/DTCode/WorkerBoard",
+    "/mnt/d/projects/DTCode/ZebraniBE",
+    "/mnt/d/projects/DTCode/ZebraniFE",
+    "/mnt/d/projects/DTCode/pasu-je",
+    "/mnt/d/projects/DTCode/_robocze"
+  ]
+}

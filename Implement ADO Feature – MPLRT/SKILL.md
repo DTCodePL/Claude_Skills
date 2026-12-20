@@ -1,36 +1,13 @@
 ---
 name: implement-ado-feature-mplrt
 description: >
-  Planowanie i pełna implementacja feature'a / PBI / taska MPLRT na
-  podstawie linku lub numeru Azure DevOps — od Plan Mode (z makietami Figmy
-  tylko gdy brief ma link, inaczej ekran opisuje dokumentacja interfejsy/),
-  przez rozłączne fale wykonania w potoku, audyt i niezależną recenzję
-  (per fala i rodzina autora), aż po bramę potwierdzenia i domknięcie w ADO.
-  Claude Opus xhigh pozostaje architektem, dyspozytorem i walidatorem
-  w pilotażu; sesja główna nie pisze kodu ani testów. Dla każdego briefu
-  najpierw kwalifikuje pary model–native effort według twardych ograniczeń,
-  potem wybiera wykonawcę i recenzenta na podstawie lokalnych wyników,
-  przewidywanych korekt, czasu do akceptacji i wiarygodnego sygnału
-  dostępności. Codex jest pełnoprawnym kandydatem bez czekania na limit
-  innej linii. Lista high-stakes MPLRT jest pusta (decyzja właściciela);
-  mechanizmy wysokiej stawki — wykonawca-opus dla niezmiennika, recenzja
-  per brief niezmiennika, końcowa bramka Sol `max` — stosuje dopiero, gdy
-  właściciel listę przywróci. Zachowuje dostęp do Figmy, reguły skilli
-  pomocniczych i niezależność rodziny recenzenta. Dokumentację produktową
-  (źródło prawdy) aktualizuje na bieżąco w trakcie fal i przed bramą
-  sprawdza jej zgodność z tym, co faktycznie zaimplementowano. Plan kończy
-  się listą kroków 1…N, a każda wiadomość w trakcie wykonania mówi,
-  na którym kroku z ilu jest.
-  Na starcie, po zatwierdzeniu planu, PBI/Bug i taski do wykonania idą
-  na In Progress. Na końcu, po pushu i przed przekazaniem testerowi,
-  uzgadnia przypadki testowe w QA Sphere skillem `qasphere-test-generator`:
-  przegląda istniejące w obszarze zmiany (zostaje / aktualizacja / `[Removed]`)
-  i dodaje brakujące.
-  Obejmuje też Bugi — test-first:
-  czerwony test, łatka, ten sam test zielony. UŻYWAJ ZAWSZE, gdy user
-  poda link lub numer Epic/Feature/PBI/Task/Bug z Azure DevOps projektu
-  MPLRT i poprosi o zaplanowanie, zaimplementowanie i/lub naprawienie go
-  — nawet jeśli nie padnie słowo "skill".
+  UŻYWAJ ZAWSZE, gdy użytkownik poda link lub numer Epic/Feature/PBI/Task/Bug
+  z Azure DevOps projektu MPLRT i poprosi o zaplanowanie, zaimplementowanie
+  lub naprawienie go. Prowadzi od Plan Mode (Figma lub interfejsy/), przez
+  delegowane fale, audyt, niezależną recenzję, dokumentację, instrukcję
+  redaktora i QA Sphere po domknięcie w ADO; obsługuje też Bugi (test-first,
+  dowód BEFORE/AFTER). Nie tworzy nowych work itemów ADO — tworzenie:
+  `azure-devops-mplrt`.
 version: '1.0'
 language: pl
 project: MPLRT
@@ -44,23 +21,37 @@ remote:
 
 Ten plik jest punktem wejścia procedury dla projektu MPLRT. Loader w repo projektu pobiera go z GitHuba; Krok 0 dociąga resztę plików tej samej wersji. Procedurę niosą `rdzen.md` i pliki faz (mapa niżej); ten plik podaje fakty projektu, SemVer i uzupełnienia potrzebne już w planie.
 
+Skill obsługuje również **Bugi** (test-first: najpierw czerwony test odtwarzający błąd, potem łatka, na końcu ten sam test zielony; dowód BEFORE/AFTER według `faza-3-etap.md` wspólnej procedury).
+
 ## Krok 0 — pobierz pliki procedury
 
-Przed planowaniem pobierz wszystkie pliki procedury naraz, żeby pochodziły z tej samej wersji:
+Przed planowaniem ustal raz SHA gałęzi `main` repozytorium `DTCodePL/Claude_Skills` i pobierz wszystkie pliki procedury z tego jednego SHA, żeby pochodziły z tej samej wersji:
 
 ```bash
 D="${TMPDIR:-/tmp}/implement-ado-mplrt"; mkdir -p "$D"
-B="https://raw.githubusercontent.com/DTCodePL/Claude_Skills/main"
+SHA="$(git ls-remote https://github.com/DTCodePL/Claude_Skills.git refs/heads/main | awk '{print $1}')"
+if [ -z "$SHA" ]; then
+  echo "STOP: nie udało się ustalić SHA gałęzi main repozytorium DTCodePL/Claude_Skills." >&2
+  exit 1
+fi
+echo "$SHA" > "$D/sha.txt"
+B="https://raw.githubusercontent.com/DTCodePL/Claude_Skills/$SHA"
 W="$B/Implement%20ADO%20Feature%20%E2%80%93%20wspolne"
 P="$B/Implement%20ADO%20Feature%20%E2%80%93%20MPLRT"
 for f in rdzen faza-2-fale faza-3-etap faza-4-audyt-scss faza-4b-recenzja faza-4c-zgodnosc-dokumentacji faza-5-brama faza-6-domkniecie; do
-  curl -sfL "$W/$f.md" -o "$D/$f.md" || echo "BLAD pobierania: $f.md"
+  if ! curl -sfL "$W/$f.md" -o "$D/$f.md"; then
+    echo "STOP: błąd pobierania $f.md z SHA $SHA — nie pracuj na części plików." >&2
+    exit 1
+  fi
 done
-curl -sfL "$P/fazy-projektu.md" -o "$D/fazy-projektu.md" || echo "BLAD pobierania: fazy-projektu.md"
+if ! curl -sfL "$P/fazy-projektu.md" -o "$D/fazy-projektu.md"; then
+  echo "STOP: błąd pobierania fazy-projektu.md z SHA $SHA — nie pracuj na części plików." >&2
+  exit 1
+fi
 cat "$D/rdzen.md"
 ```
 
-Gdy którykolwiek plik się nie pobierze, zatrzymaj się i zapytaj właściciela, czy kontynuować; procedury nie odtwarzasz z pamięci. Pliki faz czytasz z katalogu `$D` dopiero przy wejściu w fazę (`cat "$D/<plik>"`) i nie pobierasz ich ponownie w trakcie zadania. Po kompakcji kontekstu przeczytaj ponownie `rdzen.md` i plik bieżącej fazy.
+Przy błędzie ustalenia SHA albo pobrania któregokolwiek pliku **STOP z komunikatem**, bez pracy na części plików i bez odtwarzania procedury z pamięci. Ustalony SHA zapisz w notatkach zadania. Pliki faz czytasz z katalogu `$D` dopiero przy wejściu w fazę (`cat "$D/<plik>"`) i nie pobierasz ich ponownie w trakcie zadania. Po kompakcji kontekstu przeczytaj ponownie `rdzen.md` i plik bieżącej fazy.
 
 ## Mapa czytania
 
@@ -91,9 +82,9 @@ Gdy którykolwiek plik się nie pobierze, zatrzymaj się i zapytaj właściciela
 | Porty lokalne | FE `npx ng serve`, port `4201` z `MPLRT_FE\angular.json`; BE `dotnet run --launch-profile http` w `MPLRT_BE\MPLRTBE` (`http://localhost:5194`, profil `http` z `Properties\launchSettings.json`); kopia instrukcji redaktora też zajmuje 4201 i 5194 |
 | Testy BE | zmienna `MPLRT_TEST_SQLSERVER` → `localhost\SQLEXPRESS`, `Integrated Security=True`, `TrustServerCertificate=True`, bez `Initial Catalog`; README: `D:\projects\DTCode\MPLRT_BE\README.md`; bez zmiennej testy SQL są po cichu pomijane |
 | Testy E2E | nie robimy (decyzje użytkownika z 2026-10-04 i 2026-12-16); otwarty task `E2e tests` → `Rejected` |
-| Ekrany odniesienia | telefon 360×560, tablet 768×1024, HD 1280×720 × Light/Dark; viewporty scenariusza: `mobile`, `tablet`, `desktop` |
+| Ekrany odniesienia | telefon 360×560, tablet 768×1024, HD 1280×720 × Light/Dark; viewporty scenariusza: `mobile`, `tablet`, `desktop`; ciemny motyw = klasa `.app-dark` na `<html>` (`core/theme/theme-mode.ts`) |
 | i18n | tylko `pl.json` (jedyny język `pl`, bez wyboru języka w interfejsie) |
-| Skille i loadery | `azure-devops-mplrt`, `fix-devops-bug-mplrt`, `implement-ado-feature-mplrt` (wzorzec loadera: `implement-ado-feature-loader MPLRT.md`); wspólny: `qasphere-test-generator` |
+| Skille i loadery | `azure-devops-mplrt`, `implement-ado-feature-mplrt` (wzorzec loadera: `implement-ado-feature-loader MPLRT.md`); wspólny: `qasphere-test-generator` |
 | Logowanie scenariusza | kontrakt: `Dokumentacja/MPLRT/architektura-techniczna/uwierzytelnianie.md` (`GET /api/panel/session` → `XSRF-TOKEN`, `POST /api/panel/auth/login` + `X-XSRF-TOKEN` → sesja); istniejące konto (dane `BC_LOGIN`/`BC_PASSWORD` wczytuje proces scenariusza; nie trafiają do briefu ani logu); `TYPESAFE_API_KEY` ze zmiennych użytkownika, gdy scenariusz ma `flows` |
 | Inne stałe | dane konta redaktora PRE: `~/.claude/sekrety/mplrt-preprod-redaktor.env` |
 

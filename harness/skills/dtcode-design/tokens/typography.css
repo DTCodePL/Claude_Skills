@@ -1,0 +1,50 @@
+/* DTCode — typography. Manrope (display) balances the mascot's energy with UI clarity;
+   Inter drives product/body; JetBrains Mono for code & technical data.
+   Scale from Brand Guidelines v2.0, extended with Display L, H4, Body S, Button, Code. */
+:root {
+  --dt-font-display: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --dt-font-ui: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --dt-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Weights */
+  --dt-weight-regular: 400;
+  --dt-weight-medium: 500;
+  --dt-weight-semibold: 600;
+  --dt-weight-bold: 700;
+  --dt-weight-extrabold: 800;
+
+  /* Type scale — size / line-height pairs */
+  --dt-display-xl-size: 56px;   --dt-display-xl-lh: 64px;
+  --dt-display-l-size: 48px;    --dt-display-l-lh: 56px;
+  --dt-h1-size: 44px;           --dt-h1-lh: 52px;
+  --dt-h2-size: 32px;           --dt-h2-lh: 40px;
+  --dt-h3-size: 24px;           --dt-h3-lh: 32px;
+  --dt-h4-size: 20px;           --dt-h4-lh: 28px;
+  --dt-body-l-size: 18px;       --dt-body-l-lh: 28px;
+  --dt-body-size: 16px;         --dt-body-lh: 24px;
+  --dt-body-s-size: 14px;       --dt-body-s-lh: 20px;
+  --dt-label-size: 14px;        --dt-label-lh: 20px;
+  --dt-caption-size: 12px;      --dt-caption-lh: 16px;
+  --dt-button-size: 15px;       --dt-button-lh: 20px;
+  --dt-code-size: 14px;         --dt-code-lh: 22px;
+
+  --dt-tracking-tight: -0.02em;
+  --dt-tracking-snug: -0.01em;
+  --dt-tracking-normal: 0;
+  --dt-tracking-wide: 0.02em;
+}
+
+/* Convenience classes — safe to ship; components may also read the vars directly. */
+.dt-display-xl { font-family: var(--dt-font-display); font-size: var(--dt-display-xl-size); line-height: var(--dt-display-xl-lh); font-weight: var(--dt-weight-extrabold); letter-spacing: var(--dt-tracking-tight); }
+.dt-display-l { font-family: var(--dt-font-display); font-size: var(--dt-display-l-size); line-height: var(--dt-display-l-lh); font-weight: var(--dt-weight-extrabold); letter-spacing: var(--dt-tracking-tight); }
+.dt-h1 { font-family: var(--dt-font-display); font-size: var(--dt-h1-size); line-height: var(--dt-h1-lh); font-weight: var(--dt-weight-bold); letter-spacing: var(--dt-tracking-tight); }
+.dt-h2 { font-family: var(--dt-font-display); font-size: var(--dt-h2-size); line-height: var(--dt-h2-lh); font-weight: var(--dt-weight-bold); letter-spacing: var(--dt-tracking-snug); }
+.dt-h3 { font-family: var(--dt-font-display); font-size: var(--dt-h3-size); line-height: var(--dt-h3-lh); font-weight: var(--dt-weight-bold); letter-spacing: var(--dt-tracking-snug); }
+.dt-h4 { font-family: var(--dt-font-display); font-size: var(--dt-h4-size); line-height: var(--dt-h4-lh); font-weight: var(--dt-weight-bold); }
+.dt-body-l { font-family: var(--dt-font-ui); font-size: var(--dt-body-l-size); line-height: var(--dt-body-l-lh); font-weight: var(--dt-weight-regular); }
+.dt-body { font-family: var(--dt-font-ui); font-size: var(--dt-body-size); line-height: var(--dt-body-lh); font-weight: var(--dt-weight-regular); }
+.dt-body-s { font-family: var(--dt-font-ui); font-size: var(--dt-body-s-size); line-height: var(--dt-body-s-lh); font-weight: var(--dt-weight-regular); }
+.dt-label { font-family: var(--dt-font-ui); font-size: var(--dt-label-size); line-height: var(--dt-label-lh); font-weight: var(--dt-weight-semibold); }
+.dt-caption { font-family: var(--dt-font-ui); font-size: var(--dt-caption-size); line-height: var(--dt-caption-lh); font-weight: var(--dt-weight-medium); }
+.dt-button-text { font-family: var(--dt-font-ui); font-size: var(--dt-button-size); line-height: var(--dt-button-lh); font-weight: var(--dt-weight-semibold); }
+.dt-code { font-family: var(--dt-font-mono); font-size: var(--dt-code-size); line-height: var(--dt-code-lh); font-weight: var(--dt-weight-regular); }

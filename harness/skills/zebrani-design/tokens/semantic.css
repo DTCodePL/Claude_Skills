@@ -1,0 +1,288 @@
+/* Zebrani.pl semantic colour aliases — all 104 semantic colour tokens of
+   Aura 3.0.0, overridden by the product preset. The preset expresses both modes with
+   CSS light-dark(); here the two modes are split so the dark theme can be toggled with the
+   class the Angular app registers as darkModeSelector: `.app-dark`. Light and dark share ONE
+   source of tokens.
+
+   #######################################################################
+   ##  GENERATED FILE — DO NOT EDIT BY HAND.                            ##
+   ##  Any manual change is silently overwritten on the next run.       ##
+   ##  Regenerate in the ZebraniFE repository with:  npm run ds:tokens  ##
+   #######################################################################
+
+   This file is a MIRROR, not the source. The values are resolved from
+   `ZebraniFE/src/app/theme/{palette,semantic-colors,extended-tokens}.ts`; when they disagree,
+   the code wins. `npm test` in ZebraniFE fails if this file drifts from the preset.
+
+   Tokens: 104 semantic + 20 Zebrani extend = 124 per colour scheme.
+   Last synced with the product code: 2026-12-20.
+
+   Consume these aliases. Never write a brand HEX into a component.
+
+   Why a value is what it is: the rationale lives in the code comments of
+   `ZebraniFE/src/app/theme/semantic-colors.ts` and in the rule sections of this package's
+   `readme.md` and `SKILL.md` — it is deliberately not duplicated here. */
+:root{
+  color-scheme:light;
+  --p-primary-50:#F8FDE8;
+  --p-primary-100:#EFFAC6;
+  --p-primary-200:#E0F490;
+  --p-primary-300:#CCEB61;
+  --p-primary-400:#B7E34B;
+  --p-primary-500:#95C51F;
+  --p-primary-600:#74A20F;
+  --p-primary-700:#587D0E;
+  --p-primary-800:#466312;
+  --p-primary-900:#3B5413;
+  --p-primary-950:#1D2F06;
+  --p-primary-color:#B7E34B;
+  --p-primary-contrast-color:#0C1C1C;
+  --p-primary-hover-color:#95C51F;
+  --p-primary-active-color:#74A20F;
+  --p-focus-ring-color:#2F6F68;
+  --p-focus-ring-shadow:0 0 0 3px color-mix(in srgb, #2F6F68, transparent 72%);
+  --p-form-field-focus-ring-color:#2F6F68;
+  --p-form-field-focus-ring-shadow:0 0 0 3px color-mix(in srgb, #2F6F68, transparent 72%);
+  --p-form-field-background:#FFFDF9;
+  --p-form-field-disabled-background:#F2EFE9;
+  --p-form-field-filled-background:#FCF9F5;
+  --p-form-field-filled-hover-background:#F2EFE9;
+  --p-form-field-filled-focus-background:#FFFDF9;
+  --p-form-field-border-color:#827B6F;
+  --p-form-field-hover-border-color:#2F6F68;
+  --p-form-field-focus-border-color:#2F6F68;
+  --p-form-field-invalid-border-color:#EF4444;
+  --p-form-field-color:#0C1C1C;
+  --p-form-field-disabled-color:#426F6B;
+  --p-form-field-placeholder-color:#426F6B;
+  --p-form-field-invalid-placeholder-color:#DC2626;
+  --p-form-field-float-label-color:#426F6B;
+  --p-form-field-float-label-focus-color:#2B625D;
+  --p-form-field-float-label-active-color:#335854;
+  --p-form-field-float-label-invalid-color:var(--p-form-field-invalid-placeholder-color);
+  --p-form-field-icon-color:#2F6F68;
+  --p-form-field-shadow:0 1px 2px 0 rgba(18, 33, 38, 0.08);
+  --p-text-color:#1F3231;
+  --p-text-hover-color:#0C1C1C;
+  --p-text-muted-color:#335854;
+  --p-text-hover-muted-color:#2B4845;
+  --p-content-background:#FCF9F5;
+  --p-content-hover-background:#F2EFE9;
+  --p-content-raised-background:#FFFDF9;
+  --p-content-chrome-background:#E2DED7;
+  --p-content-border-color:#C7C0B5;
+  --p-content-color:var(--p-text-color);
+  --p-content-hover-color:var(--p-text-hover-color);
+  --p-highlight-background:#EFFAC6;
+  --p-highlight-focus-background:#E0F490;
+  --p-highlight-color:#0C1C1C;
+  --p-highlight-focus-color:#0C1C1C;
+  --p-mask-background:rgba(18, 33, 38, 0.45);
+  --p-mask-color:#F2EFE9;
+  --p-list-option-focus-background:#FCF9F5;
+  --p-list-option-selected-background:var(--p-highlight-background);
+  --p-list-option-selected-focus-background:var(--p-highlight-focus-background);
+  --p-list-option-color:var(--p-text-color);
+  --p-list-option-focus-color:var(--p-text-hover-color);
+  --p-list-option-selected-color:var(--p-highlight-color);
+  --p-list-option-selected-focus-color:var(--p-highlight-focus-color);
+  --p-list-option-icon-color:#426F6B;
+  --p-list-option-icon-focus-color:#2B4845;
+  --p-list-option-group-background:transparent;
+  --p-list-option-group-color:var(--p-text-muted-color);
+  --p-navigation-item-focus-background:#FCF9F5;
+  --p-navigation-item-active-background:#FCF9F5;
+  --p-navigation-item-color:var(--p-text-color);
+  --p-navigation-item-focus-color:var(--p-text-hover-color);
+  --p-navigation-item-active-color:var(--p-text-hover-color);
+  --p-navigation-item-icon-color:#426F6B;
+  --p-navigation-item-icon-focus-color:#2B4845;
+  --p-navigation-item-icon-active-color:#2B4845;
+  --p-navigation-submenu-label-background:transparent;
+  --p-navigation-submenu-label-color:var(--p-text-muted-color);
+  --p-navigation-submenu-icon-color:#426F6B;
+  --p-navigation-submenu-icon-focus-color:#2B4845;
+  --p-navigation-submenu-icon-active-color:#2B4845;
+  --p-overlay-select-background:#FFFDF9;
+  --p-overlay-select-border-color:#E2DED7;
+  --p-overlay-select-color:var(--p-text-color);
+  --p-overlay-select-shadow:0 10px 24px -8px rgba(18, 33, 38, 0.22), 0 2px 6px -2px rgba(18, 33, 38, 0.12);
+  --p-overlay-popover-background:#FFFDF9;
+  --p-overlay-popover-border-color:#E2DED7;
+  --p-overlay-popover-color:var(--p-text-color);
+  --p-overlay-popover-shadow:0 12px 28px -8px rgba(18, 33, 38, 0.24), 0 2px 8px -2px rgba(18, 33, 38, 0.12);
+  --p-overlay-modal-background:#FFFDF9;
+  --p-overlay-modal-border-color:#E2DED7;
+  --p-overlay-modal-color:var(--p-text-color);
+  --p-overlay-modal-shadow:0 24px 48px -12px rgba(18, 33, 38, 0.32), 0 8px 16px -8px rgba(18, 33, 38, 0.18);
+  --p-overlay-navigation-shadow:0 10px 24px -8px rgba(18, 33, 38, 0.22), 0 2px 6px -2px rgba(18, 33, 38, 0.12);
+  --p-surface-0:#FFFDF9;
+  --p-surface-50:#FFFDF9;
+  --p-surface-100:#FCF9F5;
+  --p-surface-200:#F2EFE9;
+  --p-surface-300:#E2DED7;
+  --p-surface-400:#C7C0B5;
+  --p-surface-500:#A59D90;
+  --p-surface-600:#827B6F;
+  --p-surface-700:#645D52;
+  --p-surface-800:#443E37;
+  --p-surface-900:#2B2722;
+  --p-surface-950:#0C1C1C;
+
+  /* ── extend layer — Zebrani's own tokens, added on top of Aura's 104 ──────────
+     Source: ZebraniFE/src/app/theme/extended-tokens.ts. Not part of Aura.
+     accent-text  = Jade — links, focus accents, secondary actions on a surface.
+     readable-primary = Wasabi in a TEXT/OUTLINE role; --p-primary-color is a
+     BACKGROUND colour only — Wasabi 400 as text scores 1.11:1 on the WORST light
+     surface, the chrome band (Cream 300), and only 1.47:1 on the lightest one.
+     <severity>-text = the severity ramp in a TEXT role: 800 in light, 300 in dark. */
+  --p-zebrani-accent-text-color:#2B625D;
+  --p-zebrani-readable-primary-color:#466312;
+  --p-zebrani-success-text-color:#166534;
+  --p-zebrani-info-text-color:#075985;
+  --p-zebrani-warn-text-color:#9A3412;
+  --p-zebrani-help-text-color:#3730A3;
+  --p-zebrani-danger-text-color:#991B1B;
+  --p-zebrani-danger-fill-color:#B91C1C;
+  --p-zebrani-warn-fill-color:#C2410C;
+  --p-zebrani-success-fill-color:#15803D;
+  --p-zebrani-switch-track-color:#827B6F;
+  --p-zebrani-switch-handle-color:#FFFDF9;
+  --p-zebrani-scan-plate-color:#FFFDF9;
+  --p-zebrani-scan-plate-ink-color:#0C1C1C;
+  --p-zebrani-chart-morning-color:#2F6F68;
+  --p-zebrani-chart-midday-color:#27514E;
+  --p-zebrani-chart-afternoon-color:#1E3836;
+  --p-zebrani-chart-evening-color:#0F201F;
+  --p-zebrani-chart-share-fill-color:#2F6F68;
+  --p-zebrani-card-shadow:0 4px 12px -4px rgba(18, 33, 38, 0.16), 0 1px 3px -1px rgba(18, 33, 38, 0.10);
+}
+.app-dark,[data-theme="dark"]{
+  color-scheme:dark;
+  --p-primary-50:#F8FDE8;
+  --p-primary-100:#EFFAC6;
+  --p-primary-200:#E0F490;
+  --p-primary-300:#CCEB61;
+  --p-primary-400:#B7E34B;
+  --p-primary-500:#95C51F;
+  --p-primary-600:#74A20F;
+  --p-primary-700:#587D0E;
+  --p-primary-800:#466312;
+  --p-primary-900:#3B5413;
+  --p-primary-950:#1D2F06;
+  --p-primary-color:#CCEB61;
+  --p-primary-contrast-color:#0C1C1C;
+  --p-primary-hover-color:#B7E34B;
+  --p-primary-active-color:#95C51F;
+  --p-focus-ring-color:#86C4BB;
+  --p-focus-ring-shadow:0 0 0 3px color-mix(in srgb, #86C4BB, transparent 72%);
+  --p-form-field-focus-ring-color:#86C4BB;
+  --p-form-field-focus-ring-shadow:0 0 0 3px color-mix(in srgb, #86C4BB, transparent 72%);
+  --p-form-field-background:#1F3231;
+  --p-form-field-disabled-background:#2B4845;
+  --p-form-field-filled-background:#253B39;
+  --p-form-field-filled-hover-background:#2B4845;
+  --p-form-field-filled-focus-background:#1F3231;
+  --p-form-field-border-color:#628E8A;
+  --p-form-field-hover-border-color:#86C4BB;
+  --p-form-field-focus-border-color:#86C4BB;
+  --p-form-field-invalid-border-color:#F87171;
+  --p-form-field-color:#FFFDF9;
+  --p-form-field-disabled-color:#91B3B0;
+  --p-form-field-placeholder-color:#91B3B0;
+  --p-form-field-invalid-placeholder-color:#F87171;
+  --p-form-field-float-label-color:#91B3B0;
+  --p-form-field-float-label-focus-color:#86C4BB;
+  --p-form-field-float-label-active-color:#91B3B0;
+  --p-form-field-float-label-invalid-color:var(--p-form-field-invalid-placeholder-color);
+  --p-form-field-icon-color:#86C4BB;
+  --p-form-field-shadow:0 1px 2px 0 rgba(18, 33, 38, 0.08);
+  --p-text-color:#FFFDF9;
+  --p-text-hover-color:#FCF9F5;
+  --p-text-muted-color:#91B3B0;
+  --p-text-hover-muted-color:#BCD2D0;
+  --p-content-background:#1F3231;
+  --p-content-hover-background:#253B39;
+  --p-content-raised-background:#253B39;
+  --p-content-chrome-background:#0C1C1C;
+  --p-content-border-color:#335854;
+  --p-content-color:var(--p-text-color);
+  --p-content-hover-color:var(--p-text-hover-color);
+  --p-highlight-background:color-mix(in srgb, #3B5413, transparent 58%);
+  --p-highlight-focus-background:color-mix(in srgb, #3B5413, transparent 51%);
+  --p-highlight-color:#FFFDF9;
+  --p-highlight-focus-color:#FFFDF9;
+  --p-mask-background:rgba(18, 33, 38, 0.72);
+  --p-mask-color:#F2EFE9;
+  --p-list-option-focus-background:#253B39;
+  --p-list-option-selected-background:var(--p-highlight-background);
+  --p-list-option-selected-focus-background:var(--p-highlight-focus-background);
+  --p-list-option-color:var(--p-text-color);
+  --p-list-option-focus-color:var(--p-text-hover-color);
+  --p-list-option-selected-color:var(--p-highlight-color);
+  --p-list-option-selected-focus-color:var(--p-highlight-focus-color);
+  --p-list-option-icon-color:#91B3B0;
+  --p-list-option-icon-focus-color:#BCD2D0;
+  --p-list-option-group-background:transparent;
+  --p-list-option-group-color:var(--p-text-muted-color);
+  --p-navigation-item-focus-background:#253B39;
+  --p-navigation-item-active-background:#253B39;
+  --p-navigation-item-color:var(--p-text-color);
+  --p-navigation-item-focus-color:var(--p-text-hover-color);
+  --p-navigation-item-active-color:var(--p-text-hover-color);
+  --p-navigation-item-icon-color:#91B3B0;
+  --p-navigation-item-icon-focus-color:#BCD2D0;
+  --p-navigation-item-icon-active-color:#BCD2D0;
+  --p-navigation-submenu-label-background:transparent;
+  --p-navigation-submenu-label-color:var(--p-text-muted-color);
+  --p-navigation-submenu-icon-color:#91B3B0;
+  --p-navigation-submenu-icon-focus-color:#BCD2D0;
+  --p-navigation-submenu-icon-active-color:#BCD2D0;
+  --p-overlay-select-background:#1F3231;
+  --p-overlay-select-border-color:#2B4845;
+  --p-overlay-select-color:var(--p-text-color);
+  --p-overlay-select-shadow:0 10px 24px -8px rgba(18, 33, 38, 0.22), 0 2px 6px -2px rgba(18, 33, 38, 0.12);
+  --p-overlay-popover-background:#1F3231;
+  --p-overlay-popover-border-color:#2B4845;
+  --p-overlay-popover-color:var(--p-text-color);
+  --p-overlay-popover-shadow:0 12px 28px -8px rgba(18, 33, 38, 0.24), 0 2px 8px -2px rgba(18, 33, 38, 0.12);
+  --p-overlay-modal-background:#1F3231;
+  --p-overlay-modal-border-color:#2B4845;
+  --p-overlay-modal-color:var(--p-text-color);
+  --p-overlay-modal-shadow:0 24px 48px -12px rgba(18, 33, 38, 0.32), 0 8px 16px -8px rgba(18, 33, 38, 0.18);
+  --p-overlay-navigation-shadow:0 10px 24px -8px rgba(18, 33, 38, 0.22), 0 2px 6px -2px rgba(18, 33, 38, 0.12);
+  --p-surface-0:#FFFDF9;
+  --p-surface-50:#F2F7F7;
+  --p-surface-100:#DDE9E8;
+  --p-surface-200:#BCD2D0;
+  --p-surface-300:#91B3B0;
+  --p-surface-400:#628E8A;
+  --p-surface-500:#426F6B;
+  --p-surface-600:#335854;
+  --p-surface-700:#2B4845;
+  --p-surface-800:#253B39;
+  --p-surface-900:#1F3231;
+  --p-surface-950:#0C1C1C;
+
+  /* extend layer — see the :root block above. */
+  --p-zebrani-accent-text-color:#86C4BB;
+  --p-zebrani-readable-primary-color:#CCEB61;
+  --p-zebrani-success-text-color:#86EFAC;
+  --p-zebrani-info-text-color:#7DD3FC;
+  --p-zebrani-warn-text-color:#FDBA74;
+  --p-zebrani-help-text-color:#A5B4FC;
+  --p-zebrani-danger-text-color:#FCA5A5;
+  --p-zebrani-danger-fill-color:#F87171;
+  --p-zebrani-warn-fill-color:#FB923C;
+  --p-zebrani-success-fill-color:#4ADE80;
+  --p-zebrani-switch-track-color:#91B3B0;
+  --p-zebrani-switch-handle-color:#1F3231;
+  --p-zebrani-scan-plate-color:#FFFDF9;
+  --p-zebrani-scan-plate-ink-color:#0C1C1C;
+  --p-zebrani-chart-morning-color:#EFF8F6;
+  --p-zebrani-chart-midday-color:#B5DDD6;
+  --p-zebrani-chart-afternoon-color:#86C4BB;
+  --p-zebrani-chart-evening-color:#56A59B;
+  --p-zebrani-chart-share-fill-color:#86C4BB;
+  --p-zebrani-card-shadow:0 4px 12px -4px rgba(18, 33, 38, 0.16), 0 1px 3px -1px rgba(18, 33, 38, 0.10);
+}
