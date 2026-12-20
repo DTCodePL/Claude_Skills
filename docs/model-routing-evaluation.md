@@ -20519,3 +20519,33 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Rundy korekt: 0
 - Znaleziska (P1 potwierdzone / zgłoszone): Astra 15/17 (2 częściowo, 0 obalonych, ~11 unikalnych; jedyna sprawdzała kod); Neon 8/9 (1 przesadzone, rozmiary plików zaniżone o ~20 %); Wonder 4/5 (1 obalone, fałszywa „poprawka” rozmiaru w briefie)
 - Uwagi: A6 — pierwszy pomiar Astry `high` poza bramką (audyt dokumentów, nie diff); zużycia okna nie da się rozdzielić od równoległego Sola. Research: Antigravity sam wczytuje `AGENTS.md` (`always_on`) i tnie plik reguł po 24 000 B — do sondy na `agy` 1.5.16. Ocena: `_robocze\instrukcje-analiza-3modele\ocena-opus.md`.
+
+### HARNESS-2026-12-20 — porządki w harnessie i jedno źródło reguł wszystkich projektów DTCode (S1, S2, B1–B11c, korekty) — 2026-12-20
+- Archetyp: dokumenty reguł, skille i dwa skrypty Pythona (generator `reguly.py`, `harness.py`) + hook Node; 14 repozytoriów i `Claude_Skills`
+- Stawka: średnia (błędna reguła psuje pracę wszystkich linii; bez kodu produktu i bez plików niezmiennika)
+- Niepewność: średnia (warianty sekcji w 14 repo; rozstrzygnięcia architekta: kanon ZebraniFE/ZebraniBE, status quo projektów przez `zastap`)
+- Pliki niezmiennika / pliki briefu: 0 / ok. 250
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - S1 sonda `AGENTS.md` w `agy`: Gemini A `gemini-4-neon-low` (odczyt) — agy sam wczytuje `AGENTS.md` i ucina go po ok. 23 909 B; 0 rund.
+  - S2 warianty: Gemini A `gemini-4-neon-high` (zapis jednego pliku); weryfikacja skryptem architekta; 0 rund.
+  - B1 `harness.py` + hook: `wykonawca` Sonnet `high`; recenzja Codex `gpt-6.2-sol` `high` (`-Mode review`), ponowna Muse Spark 1.3 `max` (odczyt); 2 P0 zgłoszone i obalone; 2 rundy korekt; 81 testów Python + 18 Node.
+  - B2 i B11a globalny `CLAUDE.md`: `wykonawca-opus` [za trudny dla Sonneta]; recenzja Sol `high`; 52 871 → 48 493 B (cel ok. 28 KB nieosiągnięty — reguły zostały, do decyzji właściciela).
+  - B3 agenci: `wykonawca` Sonnet `high`; recenzja Gemini A Neon `medium`.
+  - B4 `external-workers` (po S1): `wykonawca` Sonnet `high`; recenzja Sol `high`; rdzeń 200 linii + pliki na żądanie.
+  - B5 QA Sphere: Spark `max`; recenzja Neon `medium`; rdzeń 118 linii.
+  - B6 procedura wspólna: Codex Sol `high` (5 plików); recenzja Spark `max`; korekta 8 punktów; STOP Sola słuszny.
+  - B7 skille projektów: Gemini A Neon `medium` (zapis); recenzja Spark `max`.
+  - B8 `reguly.py`: `wykonawca` Sonnet `high`; recenzja Sol `high`, ponowna Spark `max`; 3 korekty; po odbiorze architekt dodał błąd przy powtórzonym nagłówku `##` (77 testów).
+  - B9a bloki FE: Neon `high` (A); recenzja Spark `max`: 4 P1 potwierdzone, 6 P2, 2 P3; korekta Gemini A `gemini-helium-low` (16 s).
+  - B9b bloki BE: Spark `max`; recenzja Neon `medium`: 4 P1 potwierdzone; korekta Spark `max` (428 s).
+  - B10-P1 Zebrani+MPLRT: Spark `max` (Windows, 1133 s); recenzja Neon `high` (A): 5 P1 potwierdzone (zgubione reguły MPLRT, sekcje powtórzone pod nagłówkami bloków, fakt MPLRT w bloku `fe/26`), 4 P2; korekta Spark `max` (1203 s) — pierwsza implementacja tej pary miała najwięcej potwierdzonych P1 w fali.
+  - B10-P2 BeautyEffect+Pasuje: Neon `high` (A, 603 s); recenzja Spark `max`: 0 P1, 2 P3; poprawka architekta.
+  - B10-P3 DTCode+TachoPing+UZ: `wykonawca` Sonnet `high` (731 s); recenzja Neon `high` (A, 463 s): 6 P1 potwierdzone (sprzeczności bloków z kodem: `.editorconfig`, Sentry, `core/seo`, tenant/role, ścieżka marki; zgubiony akapit Browser); korekta tego samego agenta (88 s, 1 runda).
+  - B11b pliki architekta 10 repo: `wykonawca` Sonnet `high`; STOP DTCode słuszny (gałęzie funkcyjne); recenzja Neon `medium` (169 s): 1 P3; poprawka architekta.
+  - B11c pliki architekta TachoPing+UZ: architekt sam (4 × ok. 0,9 KB).
+- Dopuszczone alternatywy: wg planu (Sol/Spark/Neon zamiennie przy recenzji; `wykonawca` zamiast Neona przy zapisie)
+- Sygnał dostępności: Claude ZIELONY (tydzień 2–6 %); Codex okno 5 h do 88 % po B6 i recenzjach (od tego momentu recenzje bez Codexa); Muse tydzień 41–42 %; Gemini A ok, B zablokowane do 22.12 10:20 (Helium `xhigh` z planu niedostępny — zastępczo Neon na A)
+- Pewność decyzji: średnia
+- Rundy korekt: B1 2, B6 1, B8 3, B9a 1, B9b 1, B10-P1 1, B10-P3 1, B11b 1 (DTCode); pozostałe 0
+- Wnioski: (1) przenoszenie sekcji do pliku projektu wymaga oracle strukturalnego — powtórzone nagłówki i zgubione reguły złapała dopiero recenzja, teraz łapie je generator; (2) bloki kanonu niosły fakty Zebrani (`.app-dark`, helper AXE, `ci.yml`, `public/brand`), co wymusiło wiele `zastap` w innych repo — bloki do dalszego uogólnienia; (3) Neon `high` w recenzji plików reguł: 11 potwierdzonych P1 na 2 recenzje, 0 obalonych.
+- Commity: `Claude_Skills` 2b9b8bb; repozytoria: ZebraniFE 46c59a66, ZebraniBE bc1d44b, MPLRT_FE a529420, MPLRT_BE 97b7989, BeautyEffectFE 0c6b716, BeautyEffectBE aeaefe5, PasujeFE b48dee1, PasujeBE 47143f7, TachoPingFE 811184a, TachoPingBE a8a813e, UstawoZercaFE 91f39c4, UstawoZercaBE 7e9dc58, DTCodeFE dbff56e, DTCodeBE 019ce85
