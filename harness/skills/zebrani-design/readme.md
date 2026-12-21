@@ -79,7 +79,7 @@ Both prefixes sit *on top of* PrimeNG's `--p-*` layer, which is identical on bot
 | — | `--zeb-scan-plate`, `--zeb-scan-plate-ink`, `--zeb-chart-morning`, `--zeb-chart-midday`, `--zeb-chart-afternoon`, `--zeb-chart-evening`, `--zeb-chart-share-fill` | Product-only aliases of `--p-zebrani-scan-plate-color` / `--p-zebrani-scan-plate-ink-color` and `--p-zebrani-chart-*-color` (the QR scan plate and the owner dashboard charts). In this package use the `--p-*` tokens they point at. |
 | — | `--zeb-duration-*`, `--zeb-ease-*`, `--zeb-space-*`, `--zeb-radius` | Product-only. This package uses Aura's `--p-transition-duration` and the Aura radius tokens in `tokens/aura-base.css`. |
 
-**Last synchronised with `ZebraniFE/src/app/theme/`: 2026-12-20.** Anything added to the theme after that date is not reflected here until someone re-runs the comparison.
+**Last synchronised with `ZebraniFE/src/app/theme/`: 2026-12-21.** Anything added to the theme after that date is not reflected here until someone re-runs the comparison.
 
 ---
 

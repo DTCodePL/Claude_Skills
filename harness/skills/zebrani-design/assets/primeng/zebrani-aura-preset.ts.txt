@@ -9,7 +9,7 @@
 //
 // Source of truth: `ZebraniFE/src/app/theme/` (five files). This is a faithful copy,
 // not a paraphrase — the product code wins on every disagreement.
-// Last synced: 2026-12-20.
+// Last synced: 2026-12-21.
 //
 // The product splits the preset across five files (one public declaration per file,
 // per the frontend standard). They are concatenated below in dependency order, each
@@ -981,11 +981,16 @@ export const zebraniComponentTokens = {
     },
   },
   // Etykieta plakietki stoi na WŁASNYM tle plakietki, nie na powierzchni strony —
-  // patrz punkt 5b w nagłówku. `Tag` nie ma wariantu `help`; `primary` i `contrast`
-  // zostają na Aurze, bo nie należą do rodziny severity. `secondary` dostaje własny
+  // patrz punkt 5b w nagłówku. `Tag` nie ma wariantu `help`; `contrast` zostaje
+  // na Aurze. `primary` dostaje własny kolor etykiety, bo Aura maluje ją w jasnym
+  // motywie Wasabi 700 na Wasabi 100 (4,40:1, poniżej 4,5:1 z WCAG 1.4.3); Wasabi 800
+  // daje 6,27:1. W ciemnym zostaje wartość Aury. `secondary` dostaje własny
   // kolor etykiety, bo Aura maluje ją w jasnym motywie Cream 600 na Cream 100 (3,99:1,
   // poniżej 4,5:1 z WCAG 1.4.3); Cream 700 daje ok. 6,2:1. W ciemnym zostaje wartość Aury.
   tag: {
+    primary: {
+      color: 'light-dark({primary.800}, {primary.300})',
+    },
     success: {
       color: '{zebrani.success.text.color}',
     },
