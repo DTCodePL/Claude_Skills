@@ -28,6 +28,8 @@ Opisy przeniesiono dosłownie 2026-12-20 (zmieniono tylko wcięcie listy): prób
 
   Po jednej funkcji wynik idzie do właściciela: zmiana bramki, przedłużenie próby albo powrót do samego Sola.
 
+  **Pierwsza funkcja — Bug ZEB #3826 (2026-12-21), sam BE, bez prawdziwego defektu w diffie.** Sol `max`: 0 P0/P1, 2 P2 (1 potwierdzona, 1 obalona), 519 s. Astra `high`: 0 P0/P1, 1 P2 (ta sama, potwierdzona), 128 s. Zużycie Codexa: Sol ok. 16 pp okna 5 h i 3 pp tygodnia, Astra ok. 6 i 1. Funkcja nie rozróżnia jakości, bo żaden recenzent nie miał P0/P1 do znalezienia. **Decyzja właściciela (2026-12-21): próba przedłużona.** Bramką zostaje Sol `max`. Astra `high` czyta ten sam diff w kolejnej funkcji wysokiej stawki, najlepiej z FE i BE.
+
 ## Próby zamknięte
 
 Reguła 14 do 2026-12-20:

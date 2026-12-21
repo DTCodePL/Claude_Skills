@@ -20622,3 +20622,31 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Wymagane testy i dowody: czerwone/zielone testy z niezmienionym SHA-256 (FE 9 plików, BE 1 klasa); pełne FE (lint, format, testy, build) i BE 14 858 / 0 / 2 pominięte; browser-check 16/16; pomiary przed/po; PRE FE 1.30.3 z przodkowaniem commitów; QA Sphere `verify` 55 przypadków / 0 różnic (24 nowe, 31 aktualizacji)
 - Wnioski: (1) Bug przewijania zgłoszony z automatu trzeba zmierzyć prawdziwą myszą, zanim się go łata — `locator.click` przewija do przyklejonego elementu; (2) Codex bez Playwright MCP (`approval_policy=never`) nie nadaje się do briefów wymagających pomiaru w przeglądarce; (3) zmiana konta w Angularze wymaga sprawdzenia pokolenia sesji w każdej odpowiedzi, także pierwszego wczytania — recenzje 3 rund znajdowały kolejne ścieżki; (4) brief recenzenta QAS bez powłoki ma podawać dokładne nazwy plików seedów i uprzedzać, że diffów commitów nie odczyta
 - Commity: ZebraniFE 9ac64f41, 03014cf2, 83642350, a733b9e6, 6674f259, a5224235 (1.30.3); ZebraniBE 556db42; Dokumentacja 39eb546e
+
+### ZEB-3826 + ZEB-3851 — 5 Bugów w dwóch torach: H (#3826, limit prób kodu SMS w /kup, high-stakes) i L (#3851 Tab w przyklejonej belce, #3852 toast po zmianie konta, #3853 Tagi w bibliotece Figmy, #3854 ekran kodu poziomów w Figmie) — 2026-12-21
+- Archetyp: H — poprawka pliku niezmiennika BE (handler potwierdzenia kodu jednorazowego) z testem API na SQL; L — reguła SCSS powłoki (wyjątek przeglądarkowy, pomiar `scrollY`), strażnik pokolenia sesji w dwóch dialogach FE, zmienne biblioteki Figmy, geometria ekranu Figmy, rewizje dokumentacji
+- Stawka: H wysoka (limit prób kodu jednorazowego; pełna ścieżka: `wykonawca-opus`, G4, recenzent dodatkowy, bramka Sol `max`, próba A6); L średnia/niska (bez plików niezmiennika)
+- Niepewność: niska dla #3826 i #3852 (przyczyna potwierdzona w kodzie, wzorzec w repo); średnia dla #3851 (technika CSS do zbadania w Chrome)
+- Pliki niezmiennika / pliki briefu: H 2 / 16 (handler i enum wyniku; reszta: wyjątek przeniesiony do Domain, usunięte zapytanie, komentarze, testy); L 0 / 5 (FE) + 2 dokumenty + 2 pliki Figmy
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - Czerwone testy T-BE (`PhoneVerificationConfirmAttemptsApiTests`, 2 testy SQL) i T-FE (2 spece zmiany konta): `tester` Haiku 5.5 `xhigh`; czerwień z powodu buga, SHA-256 bez zmian do zieleni.
+  - O-BE #3826: `wykonawca-opus` Opus `xhigh`; R-O Gemini A `gemini-4-neon-xhigh` (G4, 7,0 min): 0 P0/P1, 7 P2 (6 przyjętych, 1 odrzucona).
+  - FE-K #3852 + #3851: `wykonawca` Sonnet 5.5 `high` (Playwright MCP do wyboru techniki: ujemny `scroll-margin-top` na belce i górnej strefie menu); R-FE Gemini A `gemini-4-neon-high` (2,9 min): 1 P1 potwierdzony (luka w specu) i poprawiony.
+  - FIG-A #3853: Gemini A `gemini-4-neon-high` (Figma MCP, zapis, 4,0 min; korekta Neon `medium` 1,0 min); FIG-B #3854: `wykonawca` Sonnet 5.5 `high` (Figma MCP); R-FIG Codex `gpt-6.2-sol` `medium` (3,4 min): 2 P2, poprawione.
+  - D-H (rewizja UI-PUBLICZNE-KUP) i D-L (DEC-PRZEWIJANIE-ZALOGOWANY, layout): Muse Spark 1.3 `max` (1,8 i 2,2 min); R-DH Gemini A Neon `medium` (0,9 min, pierwszy start padł po 0,2 min): 0 P0/P1; R-DL Neon `medium` (2,1 min): 1 P1 i 3 P2, poprawione.
+  - Audyt SCSS: Spark `max` odczyt (4,8 min): bez otwartych znalezisk. SemVer FE i BE: Spark `low` (po 0,2 min).
+  - Recenzent dodatkowy (diff BE): Gemini A `gemini-4-neon-high` (5,2 min; B zablokowane): 0 P0/P1, 3 P2 (2 przyjęte, 1 odrzucona).
+  - Bramka Sol `max` (diff BE): pierwszy przebieg wstrzymany bez werdyktu (w trakcie zapisał się bump wersji), drugi 8,6 min: 0 P0/P1, 2 P2 (komentarz prywatności w SQL potwierdzony i poprawiony przez architekta; brak testu API obalony — pokrywa go test jednostkowy).
+  - A6 Astra `gpt-6.3-astra` `high` (2,1 min): 0 P0/P1, 1 P2 (ta sama co potwierdzona u Sola).
+  - QA Sphere: generator Spark 1.3 `max` (Windows), recenzja Gemini A Neon `medium`.
+- Dopuszczone alternatywy: wg planu (Wonder Full `max` / Sol `high` dla R-O; Spark `max` / Neon `medium` dla #3852; Sonnet `high` ↔ Neon `high` dla Figmy)
+- Sygnał dostępności: Claude ZIELONY (tydzień 15 → 16 %); Codex 5 h 7 → 39 %, tydzień 28 → 33 % (`[pule]`); Muse 43 %; Gemini A ok, B zablokowane do 22.12 10:20
+- Pewność decyzji: średnia
+- Rundy korekt: O-BE 1 (P2 z R-O i recenzenta dodatkowego), FE-K 1 (P1 z R-FE), FIG-A 1, FIG-B 1, D-L 1; drobna poprawka architekta po bramce Sol (komentarz SQL, reguła 11)
+- Znaleziska recenzji: P0 0; P1 potwierdzone 2 (spec FE, dokumentacja), obalone 0; P2 łącznie 16, z tego 3 obalone
+- G4: Neon `xhigh` jako recenzent pliku niezmiennika — 0 P0/P1; bramka Sol po Neonie też 0 P0/P1 (brak defektu do porównania z Wonderem)
+- A6: patrz `routing-proby.md` › A6 (wynik pierwszej funkcji; właściciel przedłużył próbę)
+- Defekty po odbiorze: brak; poza zakresem 5 nowych Bugów (#3863 kontrast plakietki „taniej o X%”, #3864 zasłonięty fokus w Klientach 360×530, #3865 Figma: ekrany kodu modelu pieczątek, #3866 niestabilny `sms-balance-tile.spec.ts`, #3867 martwy odsyłacz w komentarzu `buy-subscription.ts`)
+- Wymagane testy i dowody: czerwone/zielone z niezmienionym SHA-256 (BE 1 klasa, FE 2 spece); pełne BE z SQL 14 866 / 0 / 2 pominięte; pełne FE 10 124 / 10 125 (1 niestabilny poza zakresem, osobno 13/13), lint, format, build; pomiar przewijania przed 40/40 przewija, po 40/40 Δ 0; browser-check keyboard z kontrprzebiegiem (zasłonięty fokus = stan zastany); audyt Figmy przed i po; PRE FE 1.30.4 i BE 1.34.3
+- Wnioski: (1) pełny przebieg testów BE bez `ZEBRANI_TEST_SQLSERVER` pomija ~2,8 tys. testów i daje mylący FAIL — `fala-odbior --pelny` przed bramą zawsze z bazą; (2) bump wersji w trakcie bramki Sol unieważnia jej przebieg — SemVer zapisuj przed startem bramki albo po jej werdykcie; (3) diff bez prawdziwego defektu nie rozróżnia recenzentów w próbach G4 i A6
+- Commity: ZebraniFE 7bebcb4e, d7a3b715, 63f64b33 (1.30.4); ZebraniBE d434d2d, 64db676 (1.34.3); Dokumentacja fa54d1d4, 8de6ed9a
