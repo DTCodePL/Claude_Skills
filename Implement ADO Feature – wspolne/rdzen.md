@@ -223,9 +223,11 @@ wszystkich kroków, a każda wiadomość mówi, na którym z nich jesteś.
    pozostałych kroków i wskazanie tych, które czekają na właściciela — nie
    szacunek minut ani procent.
 
-## Faza 1 — Plan (Plan Mode, po polsku)
+## Faza 1 — Plan (po polsku, bez plan mode)
 
-Zanim zlecisz jakikolwiek kod, wejdź w Plan Mode i ustal:
+Zanim zlecisz jakikolwiek kod, napisz plan. Nie wchodzisz w plan mode (`EnterPlanMode`): w rozszerzeniu VS Code wyłącza on bypass i każde polecenie, także subagentów, czeka na zgodę właściciela. Plan zapisujesz do pliku w `~/.claude/plans/`, wysyłasz go przez `SendUserFile` ze streszczeniem i pytasz o akceptację (`AskUserQuestion`). Do akceptacji tylko czytasz (sam albo przez `zwiadowca`) i pytasz — bez briefów, edycji i zapisów w ADO.
+
+Plan ustala:
 
 - **Odczyt z ADO** (od 2026-11-05) — work item, rodzica i dzieci czytasz
   zwięźle: `python ~/.claude/bin/ado-wi.py <id> --dzieci` (opcje
@@ -234,7 +236,7 @@ Zanim zlecisz jakikolwiek kod, wejdź w Plan Mode i ustal:
   ~15 % objętości kontekstu architekta.
 - **Decyzje właściciela z góry** — rozstrzygnięcia, od których zależy
   przebieg (zakres, push, deploy PRE, które dokumenty `zatwierdzony`
-  dostaną rewizję), zbierasz w planie przed `ExitPlanMode`; w trakcie
+  dostaną rewizję), zbierasz w planie przed pytaniem o akceptację; w trakcie
   wykonania pytasz tylko o rzeczy nowe. Plan nie zatwierdza wyniku: brama
   potwierdzenia (Faza 5) i akceptacja treści rewizji zostają na miejscu.
 - **Dokumentacja (źródło prawdy)** — punkt obowiązkowy planu: mapa
@@ -358,7 +360,7 @@ Uzupełnienie projektu: `SKILL.md` projektu, sekcja «Uzupełnienia projektu».
 
 ## Faza 1b — Otwarcie w ADO (po zatwierdzeniu planu, przed pierwszym briefem)
 
-Pierwsze działanie po wyjściu z Plan Mode, **zanim wyślesz jakikolwiek
+Pierwsze działanie po akceptacji planu, **zanim wyślesz jakikolwiek
 brief**: praca, która zaraz ruszy, ma być widoczna w ADO jako trwająca.
 Jeden `mcp__azure-devops__wit_work_item_write` `action: update_batch`:
 

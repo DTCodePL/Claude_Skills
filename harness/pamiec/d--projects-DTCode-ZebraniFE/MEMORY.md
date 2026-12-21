@@ -27,7 +27,7 @@
 - [Pliki pracy w _robocze](pliki-pracy-w-robocze.md) — nigdy folder w korzeniu DTCode
 - [AGENTS.md dokumentacji w Zebrani](dokumentacja-agents-md-w-podkatalogu-zebrani.md) — nie w korzeniu; §8/§10/§14 w INSTRUKCJA-DLA-AI.md
 - [Postęp „Krok X/N”](postep-krok-x-z-n.md) — lista kroków przed startem, X/N w każdej wiadomości
-- [Decyzje blokujące z góry w planie](decyzje-blokujace-z-gory-w-planie.md) — brama, push, deploy PRE, rewizje — przed ExitPlanMode
+- [Decyzje blokujące z góry w planie](decyzje-blokujace-z-gory-w-planie.md) — brama, push, deploy PRE, rewizje — przed akceptacją planu
 - [BE: testy integracyjne na SQLEXPRESS](be-testy-integracyjne-lokalny-sqlexpress.md) — ZEBRANI_TEST_SQLSERVER, inaczej ~950 pominiętych
 - [Czerwony test tylko dla dowodu](brief-czerwony-test-tylko-dla-dowodu-poprawki.md) — regresja zostaje zielona
 - [Codex deleguje do `claude --print`](codex-deleguje-do-claude-cli.md) — brief: zakaz innych CLI modeli

@@ -102,7 +102,7 @@ Plan podaje wybraną bibliotekę z wersją i odrzuconych kandydatów z powodem a
 
 ## Praca architekta we wszystkich projektach
 
-- **Plan po polsku.** Plan (plan mode, `EnterPlanMode`) piszesz po polsku.
+- **Plan po polsku, bez plan mode (właściciel, 2026-12-21).** Plan piszesz po polsku do pliku w `~/.claude/plans/` i nie wołasz `EnterPlanMode`: w rozszerzeniu VS Code plan mode wyłącza bypass, więc każde polecenie sesji i subagentów czeka na zgodę. Plik wysyłasz przez `SendUserFile` ze streszczeniem i pytasz o akceptację (`AskUserQuestion`); do akceptacji tylko czytasz i pytasz — bez briefów, edycji i zapisów w ADO.
 - **Wybór wyglądu na obrazach, nie w ASCII (właściciel, 2026-12-21).** Gdy właściciel wybiera między wariantami wyglądu (układ, kolor, pierścień fokusu, makieta), każdy wariant dostaje jako obraz przez `SendUserFile`: zrzut PNG prawdziwej strony z wariantem wstrzykniętym w przeglądarce albo render HTML lub Figmy. Obrazy pokazują oba motywy i rozmiary, których dotyczy wybór. Pytanie (`AskUserQuestion`) wymienia tylko nazwy wariantów odsyłające do obrazów. Szkic ASCII nie wystarcza do decyzji o wyglądzie: z niego nie da się wybrać.
 - **Kontrakt briefu.** Każdy brief zawiera:
   - pełną specyfikację (decyzje, nie cele) i sekcje reguł projektu, które go dotyczą — wykonawca nie zna reguł projektu, których brief nie poda;

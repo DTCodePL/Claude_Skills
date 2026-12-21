@@ -3,7 +3,7 @@ name: implement-ado-feature-mplrt
 description: >
   UŻYWAJ ZAWSZE, gdy użytkownik poda link lub numer Epic/Feature/PBI/Task/Bug
   z Azure DevOps projektu MPLRT i poprosi o zaplanowanie, zaimplementowanie
-  lub naprawienie go. Prowadzi od Plan Mode (Figma lub interfejsy/), przez
+  lub naprawienie go. Prowadzi od planu (Figma lub interfejsy/), przez
   delegowane fale, audyt, niezależną recenzję, dokumentację, instrukcję
   redaktora i QA Sphere po domknięcie w ADO; obsługuje też Bugi (test-first,
   dowód BEFORE/AFTER). Nie tworzy nowych work itemów ADO — tworzenie:
