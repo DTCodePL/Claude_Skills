@@ -20650,3 +20650,28 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Wymagane testy i dowody: czerwone/zielone z niezmienionym SHA-256 (BE 1 klasa, FE 2 spece); pełne BE z SQL 14 866 / 0 / 2 pominięte; pełne FE 10 124 / 10 125 (1 niestabilny poza zakresem, osobno 13/13), lint, format, build; pomiar przewijania przed 40/40 przewija, po 40/40 Δ 0; browser-check keyboard z kontrprzebiegiem (zasłonięty fokus = stan zastany); audyt Figmy przed i po; PRE FE 1.30.4 i BE 1.34.3
 - Wnioski: (1) pełny przebieg testów BE bez `ZEBRANI_TEST_SQLSERVER` pomija ~2,8 tys. testów i daje mylący FAIL — `fala-odbior --pelny` przed bramą zawsze z bazą; (2) bump wersji w trakcie bramki Sol unieważnia jej przebieg — SemVer zapisuj przed startem bramki albo po jej werdykcie; (3) diff bez prawdziwego defektu nie rozróżnia recenzentów w próbach G4 i A6
 - Commity: ZebraniFE 7bebcb4e, d7a3b715, 63f64b33 (1.30.4); ZebraniBE d434d2d, 64db676 (1.34.3); Dokumentacja fa54d1d4, 8de6ed9a
+
+### ZEB-3863 — 5 Bugów: #3863 kontrast plakietki `primary`, #3864 pierścień fokusu kart Klientów, #3865 Figma: ekrany kodu modelu pieczątek, #3866 niestabilny spec wykresu, #3867 martwe odsyłacze `kup-spec.md` + przypadki QA Sphere — 2026-12-21
+- Archetyp: token komponentu PrimeNG + para w strażniku kontrastu (Vitest), mixin SCSS pierścienia fokusu (wyjątek przeglądarkowy, wybór wariantu przez właściciela na planszy PNG), geometria ramek Figmy i zmienna biblioteki, przepisanie speców na wzorcową atrapę fabryki, odsyłacze w komentarzach (32 w 23 plikach), 3 rewizje dokumentacji
+- Stawka: niska/średnia (bez plików niezmiennika; bez bramki Sol i recenzenta dodatkowego)
+- Niepewność: niska (#3863, #3865, #3867); średnia (#3864 — przesłanka „sąsiedniej karty” obalona pomiarem; #3866 — brak deterministycznej reprodukcji)
+- Pliki niezmiennika / pliki briefu: 0 / 39 FE + 3 dokumenty + 4 ramki i 1 zmienna Figmy
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - T-1 (czerwony spec #3863, reprodukcja #3866): `tester` Haiku 5.5 `xhigh`; czerwień tylko `primary` Light 4,40, SHA-256 bez zmian do zieleni; #3866 1/3 przebiegów → wyrocznia zastępcza (pełne `npm test`).
+  - V-PRZED i V-PO #3864: Muse Spark 1.3 `high`, `pwcli` na hoście WSL (7,2 i 4,8 min); plansza 3 wariantów dla właściciela.
+  - FIG #3865 + zmienna `tag-primary-color`: `wykonawca` Sonnet 5.5 `high` (Figma MCP, korekta FIG-2 przez SendMessage); R-CL1b Codex `gpt-6.2-sol` `medium` (1,2 min): brak znalezisk.
+  - C-3867 (próba CA, 1. brief): Gemini A `claude-sonnet-5-5-high` przez `agy` (4,7 min); R-CL1 Codex `gpt-6.2-sol` `medium` (2,3 min): 3 P1 potwierdzone; K-3867 ta sama linia (1,1 min): poprawione. Brak 429 Gemini.
+  - D-3863, P-3863, D-3864: Muse Spark 1.3 `max` (1,8 / 2,0 / 1,4 min); R-MU Gemini A `gemini-4-neon-medium` (2,2 min): 1 P1 i 2 P2 potwierdzone, poprawione przez architekta (reguła 11).
+  - FIX-3866: Codex `gpt-6.2-sol` `high` (3,4 min); P-3864: `wykonawca` Sonnet 5.5 `high`; R-CL2 + R-CX + audyt SCSS: Muse Spark 1.3 `max` odczyt (5,2 min): brak znalezisk.
+  - SemVer FE: Spark `low` (0,3 min).
+  - QA Sphere: generator Spark 1.3 `max` (8,4 min; korekta 2,1 min), recenzja Gemini A Neon `medium` odczyt (3,8 min): 0 P0/P1, 2 P2 + 2 P3 potwierdzone i poprawione.
+- Dopuszczone alternatywy: wg planu (Neon `medium`/`high` ↔ Spark dla pomiarów i Figmy; `wykonawca` ↔ Spark `max` dla łatek; Muse Spark `max` jako fallback CA)
+- Sygnał dostępności: Claude ZIELONY (tydzień 17 → 18 %); Codex 5 h 3 → 17 %, tydzień 33 → 35 % (`[pule]`); Muse 0 %; Gemini A ok, B zablokowane do 22.12 10:20
+- Pewność decyzji: średnia
+- Rundy korekt: K-3867 1 (3 P1 z R-CL1); FIG-2 1; QAS 1 (P2/P3 z recenzji); drobne poprawki architekta po R-MU (3 miejsca) i 2 pliki osierocone
+- Znaleziska recenzji: P0 0; P1 potwierdzone 4, obalone 0; P2 4 + P3 2 potwierdzone
+- CA (1. brief): 1 runda korekty z 3 P1 (komentarze wskazujące niewłaściwe sekcje dokumentu) przy czytelnej, poprawnej strukturze zmian; brak 429. Za mało danych do porównania z linią bazową (Spark `max` / `wykonawca`) — próba trwa.
+- Defekty po odbiorze: brak; poza zakresem nowy Bug #3878 (ten sam obcięty pierścień w kartach Kontaktów i Użytkowników, z analizy kodu) i obserwacja niestabilnego `shop-service.spec.ts` (1 przebieg; decyzja właściciela: tylko odnotować)
+- Wymagane testy i dowody: czerwony → zielony z niezmienionym SHA-256 (#3863); 3 pełne `npm test` bez błędu `sms-balance-tile` (ostatni 899 plików / 10 132 testy, lint, format, build); pomiar przed/po pierścienia tym samym skryptem (SHA-256) 4/4; `grep kup-spec` 32 → 0; odczyt geometrii Figmy przed/po; PRE FE 1.30.5 (`752ab81c`, ancestry poprawek potwierdzone); QA Sphere `verify` 3 przypadki (1 fałszywa różnica `~` → `\~`)
+- Wnioski: (1) wybór wyglądu na planszy PNG z prawdziwej strony rozstrzygnięty jednym pytaniem — reguła „obrazy, nie ASCII” działa; (2) przesłanka zgłoszenia z heurystyki `browser-check` („zasłonięty przez sąsiednią kartę”) była błędna — pomiar BEFORE przed łatką wskazał obcinanie przez `overflow`; (3) bump wersji w trakcie pełnego `npm test` znów dał fałszywy błąd (`register-version-endpoint`) — SemVer po końcowym odbiorze albo przed nim, nie w trakcie
+- Commity: ZebraniFE 482db73b, 2338b9d4, ded7112a, 2f704245, 752ab81c (1.30.5); Dokumentacja 1388cdb8, dc19c71a, 1f385143; Claude_Skills 9282720
