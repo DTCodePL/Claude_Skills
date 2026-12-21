@@ -67,7 +67,8 @@
         {
           "type": "command",
           "command": "node \"C:/Users/Damian/.claude/bin/pomiar-tygodnia-hook.mjs\"",
-          "timeout": 90
+          "timeout": 90,
+          "async": true
         }
       ]
     },

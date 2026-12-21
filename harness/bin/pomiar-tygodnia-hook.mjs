@@ -4,6 +4,9 @@
 // sesji głównej sprawdza, czy od ostatniego zgłoszenia skończył się nowy tydzień
 // limitu (reset: niedziela 04:00 czasu lokalnego). Jeśli tak, liczy tabelę
 // skryptem pula-tygodnie.py, zapisuje ją do pliku i dopina wynik do sesji.
+//
+// Liczenie trwa kilkadziesiąt sekund, więc settings-hooks.json uruchamia ten hook
+// w tle ("async"). Sesja startuje od razu, a wynik dociera przy następnej wiadomości.
 import { execSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';

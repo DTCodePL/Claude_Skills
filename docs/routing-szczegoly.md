@@ -131,7 +131,7 @@ To preferencje, nie kolejność. Ranking ani historyczna przewaga nie tworzą wy
 - falę odbierasz jednym poleceniem `fala-odbior.py` (`Claude_Skills/narzedzia/fala-odbior`) z bazą zapisaną przed falą;
 - fakty z więcej niż ~3 plików zbiera `zwiadowca`; hook `czytanie-hook.mjs` przypomina o tym, gdy w 30 min wczytasz sam ≥ 80 tys. znaków (od 2026-12-02);
 - kompakcja sesji głównej przy `autoCompactWindow` 300 tys. (subagenci 400 tys. we frontmatterze, żeby strażnik kontekstu zdążył przed kompakcją), a hook PreCompact `kompakcja-hook.mjs` każe zachować decyzje, briefy w toku i znaleziska, bez treści plików (od 2026-12-02);
-- po resecie tygodnia hook SessionStart `pomiar-tygodnia-hook.mjs` raz podaje pp per grupa z `~/.claude/bin/pula-tygodnie.py`; porównujesz z bazą 22–29.11, dopisujesz wpis do archiwum i sprawdzasz rundy w rejestrze (od 2026-12-02); stawkę $/pp planu Ultra (archiwum) sprawdzasz po tygodniu 13–20.12.
+- po resecie tygodnia hook SessionStart `pomiar-tygodnia-hook.mjs` raz podaje pp per grupa z `~/.claude/bin/pula-tygodnie.py` (od 2026-12-21 liczy w tle, więc wynik przychodzi przy następnej wiadomości po policzeniu, a nie na starcie sesji); porównujesz z bazą 22–29.11, dopisujesz wpis do archiwum i sprawdzasz rundy w rejestrze (od 2026-12-02); stawkę $/pp planu Ultra (archiwum) sprawdzasz po tygodniu 13–20.12.
 
 **Przeglądarka — najpierw `browser-check`** (od 2026-10-04, projekty z UI webowym). Scenariusz uruchamia architekt (`D:\projects\DTCode\Claude_Skills\browser-check`). Worker przeglądarkowy wchodzi tylko, gdy raport nie rozstrzyga, albo dla interakcji spoza scenariusza. Zasady wiążące: sekcja projektu „Browser checks” i `browser-check/CLI-WORKER.md`.
 
