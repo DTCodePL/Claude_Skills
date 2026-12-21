@@ -20725,3 +20725,28 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Wymagane testy i dowody: BE filtry z SQL po każdej korekcie z mutacjami (O4 6, O5 3, O6 2 czerwone), pełne BE po fali 3 14 931 / 0 / 2, po O5 14 947 / 0 / 2, po O6 14 948 / 0 / 2 (z `--no-incremental`); pełne FE 10 146 / 10 146, lint, stylelint, format, build; browser-check 2×2 (360×530, 1280×720, Light i Dark) checks 3/3
 - Wnioski: (1) brief z mutacją bez wzorca „przywróć i dotknij datę w tym samym poleceniu” dał piąty raz zmutowany DLL (wykonawca zauważył) — wzorzec wklejać do briefu; (2) zmiana pliku w repo w trakcie recenzji Codexa zatrzymała przebieg A6 FE (STOP) — nie zmieniać repo w trakcie recenzji; (3) dzienny limit Wondera (3) wystarcza na 3 recenzje plików niezmiennika jednej funkcji — czwarta przechodzi na Sol `high`; (4) 4c na Neon `medium` znalazł 4 prawdziwe rozbieżności dokumentu z kodem po poprawkach bramki — przegląd zgodności po bramce, nie przed
 - Commity: ZebraniFE `ce926d36` (feat) + `c28427ba` (1.31.0); ZebraniBE `e77d88d` (feat) + `6569542` (1.35.0); Dokumentacja `22b5448c`. PRE 2026-12-21: FE 1.31.0, BE 1.35.0.
+
+### ZEB-3773 — paczka nocna: 19 Bugów z audytu 21.12 (17 z łatką: ekrany FE, pauzy w tekstach i mailach, `hasLogo`, wydajność PDF; 2 logowania nieodtworzone) — 2026-12-21
+
+- Archetyp: paczka punktowych Bugów test-first, FE i BE, plus masowa zmiana tekstów i cytatów w dokumentacji
+- Stawka: niska/średnia (bez niezmiennika; logowanie i płatności tylko w warstwie widoku FE)
+- Niepewność: niska dla Bugów z plikiem i linią, wysoka dla #3773/#3791 (błąd tylko w prawdziwym Chrome)
+- Pliki niezmiennika / pliki briefu: 0 / 211 (FE 130, BE 54, Dokumentacja 27)
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `tester` Haiku 5.5 `xhigh` × 3 (B1, B2, B3): czerwone dowody przyjęte; B3 z jedną korektą po recenzji (2×P1, 1×P3)
+  - Muse Spark 1.3 `max` (L1, odtworzenie w prawdziwym Chrome): 0/49 i 0/38, warunek stopu zadziałał, bez łatki
+  - `wykonawca` Sonnet 5.6 `high` (P1, P4, P5): przyjęte za pierwszym razem; P5 = 197 tekstów, 4 brzmienia poprawił architekt
+  - Gemini 4 Neon `high` A (P2), Muse Spark 1.3 `max` (P3): przyjęte, drobne poprawki architekta
+  - Codex `gpt-6.2-sol` `high` (P7, PDF): Mały 10,57 → 6,45 s przy tym samym wyglądzie
+  - Gemini 4 Neon `medium` A (P6 BE i maile; D2-doc), Neon `low` A (D1-doc): P6 przyjęte, D1 bez znalezisk; D2 przyjęte w części, dokończenie (D2b) padło na limicie 429 i resztę podmienił architekt skryptem według mapy
+  - `wykonawca` Sonnet 5.6 `high` (P8, niestabilne specy): przyjęte po jednym rozszerzeniu zakresu; przyczyną był stan jsdom przeciekający między plikami, nie czas animacji z opisu Buga
+  - Recenzje: R1, R3, R5, R6 Gemini 4 Neon `medium`/`high` A; R2, R4, R7 Muse Spark 1.3 `max`; R8 i 4c Muse Spark 1.3 `max` (Gemini zablokowane)
+- Dopuszczone alternatywy: Sonnet `high`, Neon `medium`/`high`, Spark `max` wzajemnie; Codex oszczędzany na bramkę #3976
+- Sygnał dostępności: Claude ZIELONY (tydzień 28–29 %); Codex 5 h 30 %, tydzień 55 %; Gemini A zablokowane w trakcie fali 4 (do 26.12), B do 22.12 10:20; Muse 4 %
+- Pewność decyzji: średnia
+- Rundy korekt: 2 (B3 po recenzji, P8 po własnym pełnym przebiegu); reszta drobnymi poprawkami architekta
+- Znaleziska recenzji: P0 0; P1 2 potwierdzone (testy B3), 0 odrzuconych; P2 3 potwierdzone (brzmienia R6), 1 odrzucone (R8, maska szuflady bez drogi w interfejsie); 4c: 4 luki w dokumentach, wszystkie poprawione
+- Defekty po odbiorze: 0 znanych
+- Wymagane testy i dowody: czerwone testy z SHA-256 zapisanym po odbiorze, ta sama zieleń po łatce; pomiar PDF tym samym plikiem testu; pełne testy FE i BE po fali
+- Wnioski: (1) zmiana tekstów maili psuje asercje także poza folderem szablonów (test alertu SMS) — brief ma kazać wyszukać stare brzmienia w całym projekcie testów; (2) ogólnie nazwana przyczyna w Bugu o niestabilnym teście bywa błędna: brief P8 kazał najpierw znaleźć mechanizm i to on ujawnił przeciek między plikami; (3) masową zamianę cytatów w dokumentach szybciej i pewniej robi skrypt z mapą stary → nowy niż wykonawca, a 4c wyłapuje cytaty skrócone, których mapa nie widzi; (4) zmiana widoczna tylko dla czytnika albo klawiatury też wymaga zdania w sekcji „Dostępność” — plan uznał ją błędnie za „bez zmian”
+- Commity: FE `061ab195`…`e78e3a11` (1.31.1), BE `ce437ca`…`4859257` (1.35.1), Dokumentacja `ae3c36fc`
