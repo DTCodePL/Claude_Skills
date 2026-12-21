@@ -103,6 +103,7 @@ Plan podaje wybraną bibliotekę z wersją i odrzuconych kandydatów z powodem a
 ## Praca architekta we wszystkich projektach
 
 - **Plan po polsku.** Plan (plan mode, `EnterPlanMode`) piszesz po polsku.
+- **Wybór wyglądu na obrazach, nie w ASCII (właściciel, 2026-12-21).** Gdy właściciel wybiera między wariantami wyglądu (układ, kolor, pierścień fokusu, makieta), każdy wariant dostaje jako obraz przez `SendUserFile`: zrzut PNG prawdziwej strony z wariantem wstrzykniętym w przeglądarce albo render HTML lub Figmy. Obrazy pokazują oba motywy i rozmiary, których dotyczy wybór. Pytanie (`AskUserQuestion`) wymienia tylko nazwy wariantów odsyłające do obrazów. Szkic ASCII nie wystarcza do decyzji o wyglądzie: z niego nie da się wybrać.
 - **Kontrakt briefu.** Każdy brief zawiera:
   - pełną specyfikację (decyzje, nie cele) i sekcje reguł projektu, które go dotyczą — wykonawca nie zna reguł projektu, których brief nie poda;
   - definicję ukończenia i sposób weryfikacji;
