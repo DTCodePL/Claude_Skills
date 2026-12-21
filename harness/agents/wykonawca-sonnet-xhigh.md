@@ -1,7 +1,7 @@
 ---
 name: wykonawca-sonnet-xhigh
 description: TRIAL ONLY (trial C2) — the Sonnet xhigh arm of the A/B against `wykonawca-opus` on invariant-carrying files of high-stakes features. Use only when the architect assigns a brief to this arm; never as a general implementer (use `wykonawca` or `wykonawca-opus`).
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: xhigh
 color: yellow
 omitClaudeMd: true

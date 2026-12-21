@@ -20,7 +20,7 @@ Dotychczasowe wyniki Spark/Gemini w recenzji, Sola w researchu i Sparka w audyci
 ## Koszt — zasady stałe
 
 - **Claude:** Odczyt cache Sonneta kosztuje połowę Opusa, a Haiku wielokrotnie mniej.
-- **Modele agentów przypięte pełnym ID:** `claude-sonnet-5-5` (`wykonawca`, `wykonawca-sonnet-xhigh`, `koordynator-fali`; Claude Code ≥ 2.1.284) i `claude-haiku-5-5` (`tester`, `mechanik`, `zwiadowca`; ≥ 2.1.296; starszy klient pod aliasem `haiku` daje Haiku 4.5).
+- **Modele agentów przypięte pełnym ID:** `claude-opus-5-6` (`wykonawca-opus`, `audytor-a11y`) i `claude-sonnet-5-6` (`wykonawca`, `wykonawca-sonnet-xhigh`, `koordynator-fali`) od 2026-12-21, oba od Claude Code 2.1.354, oraz `claude-haiku-5-5` (`tester`, `mechanik`, `zwiadowca`; ≥ 2.1.296; starszy klient pod aliasem `haiku` daje Haiku 4.5). Klient, który nie zna ID, odrzuca wywołanie agenta (`unrecognized_model`), więc nowe ID instalujesz dopiero wtedy, gdy wszystkie klienty — rozszerzenie VS Code, aplikacja desktopowa i CLI z npm — mają wersję, która je zna. Sesja architekta biegnie pod aliasem `opus` z ustawień; od 2.1.354 wskazuje on Opusa 5.6.
 
 ## Reguła 2 — Sygnały dostępności i ponowna kwalifikacja
 
@@ -115,7 +115,7 @@ To preferencje, nie kolejność. Ranking ani historyczna przewaga nie tworzą wy
 **Tory poboczne.** Równoległe operacje na jednej stronie przeglądarki albo sekcji Figmy nie są rozłączne; przed zrzutem sprawdzasz `location.href`.
 
 **Spis prób** (protokoły i kryteria: `D:\projects\DTCode\Claude_Skills\docs\routing-proby.md`):
-- **C2** (od 2026-11-01): `wykonawca-sonnet-xhigh` wobec `wykonawca-opus` na plikach niezmiennika.
+- **C2** (od 2026-11-01, od 2026-12-21 od nowa na parze 5.6): `wykonawca-sonnet-xhigh` wobec `wykonawca-opus` na plikach niezmiennika.
 - **D** (od 2026-11-01): `koordynator-fali` z pakietem fali bez plików niezmiennika wobec linii bazowej archetypu.
 - **E3** (od 2026-11-01): agenci poza `koordynator-fali` z `omitClaudeMd: true` (piszący albo audytujący kod czytają najpierw `AGENTS.md` repo) wobec linii bazowej.
 - **G4** (od 2026-11-24): Gemini 4 Neon `xhigh` wobec Wonder Full `max` w recenzji plików niezmiennika.

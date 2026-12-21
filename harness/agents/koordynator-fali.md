@@ -1,7 +1,7 @@
 ---
 name: koordynator-fali
 description: PILOT (pilot D) — executes one fully written wave package from the Opus architect — launches the briefs, validates each on its real diff, runs cross-family reviews, triages P0/P1 and returns one compact wave report. Never writes code, never changes a brief's decisions, never takes a wave with high-stakes invariant files.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: high
 color: orange
 disallowedTools: Edit, NotebookEdit

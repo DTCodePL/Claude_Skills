@@ -1,7 +1,7 @@
 ---
 name: audytor-a11y
 description: Use when a delegated task is an audit of WCAG, colour contrast, design tokens, light/dark theming, focus management or ARIA. Read-only — reports findings with `path:line` and a proposed fix, never edits code (the fix goes to `wykonawca`). Only when the architect delegates the audit instead of doing it in the main session.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 disallowedTools: Edit, Write, NotebookEdit
 color: purple

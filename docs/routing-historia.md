@@ -2362,3 +2362,29 @@ Protokoły prób C2, D, E3, G4, CA i A6 oraz prób zamkniętych (Figma, tester) 
 > Pewność niska (AA 2026-12-20: Helium `xhigh` 55 przy 3,80 $ za zadanie).
 
 W regule został wniosek: „Pewność niska (porównanie z AA, bez lokalnych wyników).”
+
+---
+
+## 2026-12-21 — Claude Opus 5.6 i Sonnet 5.6 w miejsce 5.5
+
+**Fakty (dokumentacja Anthropic, przegląd modeli, 2026-12-21).** `claude-opus-5-6` i `claude-sonnet-5-6`, ceny bez zmian wobec 5.5: Opus 4 / 20 $ za MTok, Sonnet 2 / 10 $, odczyt cache 5 % ceny wejścia (Opus 0,20 $, Sonnet 0,10 $). Domyślny effort w API `medium` u obu (Sonnet 5.5 miał `high`), okno 1 mln, wyjście 128 tys. Haiku 5.5 bez następcy.
+
+**Odczyt AA (2026-12-21, `/api/v2/language/models/free`): Intelligence Index / koszt zadania w $.**
+
+| Model | `low` | `medium` | `high` | `xhigh` | rekord bez przyrostka |
+| --- | --- | --- | --- | --- | --- |
+| Opus 5.5 | 32 / 1,16 | 45 / 2,91 | 48 / 4,17 | 54 / 7,40 | 55 / 12,22 |
+| Opus 5.6 | 59 / 1,42 | 59 / 1,58 | 61 / 2,12 | 62 / 3,35 | 65 / 11,37 |
+| Sonnet 5.5 | 23 / 0,63 | 28 / 0,94 | 38 / 1,98 | 46 / 4,96 | 52 / 12,25 |
+| Sonnet 5.6 | 46 / 0,55 | 49 / 0,73 | 54 / 1,40 | 57 / 2,80 | 59 / 7,82 |
+| Haiku 5.5 | 17 / 0,18 | 22 / 0,46 | 26 / 0,84 | 31 / 1,33 | 34 / 2,28 |
+
+Przy każdym efforcie 5.6 ma wyższy indeks i, poza Opusem `low`, niższy koszt zadania niż 5.5. Tabela producenta z dnia premiery (kontekst, nie dowód): FrontierCode 2.0 Opus 5.6 `xhigh` 57,6 %, Sonnet 5.6 `xhigh` 52,1 %, Gemini 4 Neon `high` 46,2 %, GPT-6.3 Astra 44,1 %.
+
+**Klienty Claude Code.** 2.1.353 (rozszerzenie VS Code Insiders, aplikacja desktopowa i CLI z npm) odrzuca oba ID przed wywołaniem API (`[claude-code:unrecognized_model]`). 2.1.354 (npm i Marketplace, 2026-12-21) przyjmuje `claude-opus-5-6` i `claude-sonnet-5-6` z `--effort xhigh`, a aliasy `opus` i `sonnet` wskazują w nim 5.6; sesja architekta (`"model": "opus"` w ustawieniach) przechodzi więc sama po aktualizacji klienta. Tryb `--bare` nie czyta poświadczeń abonamentu (`Not logged in`), więc próbę modelu robisz bez niego. `agy models` (1.5.16) ma nadal tylko Claude Opus i Sonnet 5.5.
+
+**Decyzje.**
+- Wszystkie linie Opusa i Sonneta przechodzą na 5.6 z tymi samymi effortami: `wykonawca-opus` i `audytor-a11y` → `claude-opus-5-6`, `wykonawca`, `wykonawca-sonnet-xhigh` i `koordynator-fali` → `claude-sonnet-5-6`. Haiku bez zmian. Pewność niska: brak lokalnych wyników 5.6, a następca w tej samej linii przy tym samym effortcie nie obniża jakości wobec AA.
+- Próba C2 liczy się od nowa na parze 5.6 (właściciel, 2026-12-21); nierozliczone 3:3 na 5.5 zostaje historią. D biegnie dalej z modelem w rejestrze. CA zostaje na `claude-sonnet-5-5-high` w `agy`, dopóki `agy` nie da Sonneta 5.6.
+- Effort architekta bez zmian (`xhigh`, reguła 4). Pomiar lokalny 14–21.12 (62 transkrypty, 17 799 żądań Opusa po cenniku API): odczyt cache 47 %, zapis cache 34 %, wyjście razem z myśleniem 19 %. Effort działa głównie na wyjście, więc przejście z `xhigh` na `high` oszczędza rząd kilku procent kosztu architekta, nie różnicę kosztu zadania z AA (3,35 → 2,12 $). Zmiana effortu architekta wymaga decyzji właściciela, najlepiej jako próba z kryterium ustalonym przed nią.
+- `claude-okna-5h.py`: dopisane ceny `opus-5-6` oraz `sonnet-5-6` i `sonnet-5-5` z odczytem cache 0,10 $ (wcześniej Sonnet 5.5 wpadał pod klucz `sonnet-5` z 0,20 $, a Opus 5.6 pod `opus-5` z cenami Opusa 5).

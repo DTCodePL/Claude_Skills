@@ -10,9 +10,12 @@ SINCE = datetime.now(timezone.utc) - timedelta(days=DAYS)
 
 # $/MTok: input, output, cache read, cache write 5m, cache write 1h
 PRICES = {
+    "opus-5-6": (4, 20, 0.20, 5, 8),
     "opus-5-5": (4, 20, 0.20, 5, 8),
     "opus-5": (5, 25, 0.50, 6.25, 10),
     "opus-4-7": (5, 25, 0.50, 6.25, 10),
+    "sonnet-5-6": (2, 10, 0.10, 2.5, 4),
+    "sonnet-5-5": (2, 10, 0.10, 2.5, 4),
     "sonnet-5": (2, 10, 0.20, 2.5, 4),
     "haiku-4-5": (1, 5, 0.10, 1.25, 2),
     "haiku-5-5": (0.10, 0.50, 0.01, 0.125, 0.20),

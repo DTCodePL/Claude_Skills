@@ -1,7 +1,7 @@
 ---
 name: wykonawca-opus
 description: Use when the architect has a complete written brief for the invariant-carrying files of a high-stakes feature (auth/session, payments, PINs, migrations, value accrual, one-time codes, attempt limits) or logic too intricate for Sonnet, FE or BE. Not for screens, templates, styles or i18n without the invariant (those go to `wykonawca`).
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: xhigh
 color: purple
 omitClaudeMd: true

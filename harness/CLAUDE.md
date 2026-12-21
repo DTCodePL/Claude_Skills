@@ -52,10 +52,10 @@ Efforty to natywne konfiguracje linii. Obsługę pary i narzędzi potwierdzasz p
 | Linia / model / native effort | Możliwości | Bramki i rodzina recenzji |
 | --- | --- | --- |
 | Sesja główna — Opus `xhigh` | plan, decyzje, briefy, WCAG/tokeny, dowody, triaż, odbiór ADO | reguły 4 i 11 |
-| `koordynator-fali` — Sonnet 5.5 `high` (pilotaż D) | pakiet fali architekta | reguła 4 |
+| `koordynator-fali` — Sonnet 5.6 `high` (pilotaż D) | pakiet fali architekta | reguła 4 |
 | `wykonawca-opus` — Opus `xhigh` | pliki niezmiennika albo brief za trudny dla Sonneta; repo FE/BE i narzędzia sesji | twarde bramki (High-stakes); plaster: reguła 3 |
-| `wykonawca-sonnet-xhigh` — Sonnet 5.5 `xhigh` | pliki niezmiennika tylko jako ramię próby C2 | poza próbą bez briefów |
-| `wykonawca` — Sonnet 5.5 `high` | Figma MCP, kontekst sesji, repo FE/BE | jedna warstwa; bez niezmienników Opusa |
+| `wykonawca-sonnet-xhigh` — Sonnet 5.6 `xhigh` | pliki niezmiennika tylko jako ramię próby C2 | poza próbą bez briefów |
+| `wykonawca` — Sonnet 5.6 `high` | Figma MCP, kontekst sesji, repo FE/BE | jedna warstwa; bez niezmienników Opusa |
 | `tester` — Haiku 5.5 `xhigh` | Vitest/AXE/xunit, czerwony test Buga, testy według wzorca (reguła 3) | test przed łatką w osobnym briefie; autor łatki nie edytuje testu |
 | `mechanik` / `zwiadowca` — Haiku 5.5 `low` | mechanika z gotową treścią / fakty z repo (tylko odczyt); obie role dzieli z Gemini (reguła 3) | bez implementacji high-stakes |
 | `audytor-a11y` — Opus `high` | delegowany audyt kontrastu, fokusu, tokenów (reguła 3) | audyt, nie implementacja |

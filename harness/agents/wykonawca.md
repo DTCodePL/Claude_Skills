@@ -1,7 +1,7 @@
 ---
 name: wykonawca
 description: Use when the architect has a complete written brief (decisions, not goals) for one FE or BE implementation layer, including screens from Figma, templates, styles and i18n. Not for invariant-carrying files of high-stakes features (those go to `wykonawca-opus`) and not for writing tests only (`tester`).
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: high
 color: green
 omitClaudeMd: true
