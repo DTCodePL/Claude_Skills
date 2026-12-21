@@ -2,7 +2,7 @@
 name: implement-ado-feature-mplrt
 description: >
   Planowanie i pełna implementacja feature'a / PBI / taska MPLRT na
-  podstawie linku lub numeru Azure DevOps — od Plan Mode (z makietą Figmy linkowaną
+  podstawie linku lub numeru Azure DevOps — od planu (z makietą Figmy linkowaną
   wprost, gdy istnieje, a bez niej z dokumentacją interfejsów), przez otwarcie w ADO (PBI/Bug
   i taski do wykonania → In Progress), wykonanie etapami w falach briefów
   rozdzielanych na linie wykonawcze wg routingu z globalnego CLAUDE.md
@@ -29,7 +29,7 @@ remote:
 # Implement ADO Feature – MPLRT (loader)
 
 Ten plik jest **cienkim loaderem**. Nie zawiera logiki zadań — pełna, zawsze
-aktualna i **wersjonowana** procedura (plan w Plan Mode, otwarcie w ADO,
+aktualna i **wersjonowana** procedura (plan bez plan mode, otwarcie w ADO,
 fale i rozdział briefów na linie wykonawcze, walidacja fal, audyt SCSS,
 recenzja niezależna, brama potwierdzenia, domknięcie w ADO) jest trzymana
 na GitHubie i to ona jest źródłem prawdy.
@@ -55,7 +55,7 @@ cat /tmp/implement_ado_feature_mplrt_skill.md
 ```
 
 **2. Wykonaj zadanie ściśle według pobranej treści** — to ona zawiera aktualną
-procedurę faza po fazie: rolę sesji głównej, Fazę 1 (Plan Mode po polsku,
+procedurę faza po fazie: rolę sesji głównej, Fazę 1 (plan po polsku, bez plan mode,
 z kontrolą routingu planu), 1b (otwarcie w ADO), 2 (fale i rozdział
 briefów), 3 (walidacja fal; dla Buga test-first), 4 / 4b (audyt SCSS
 i recenzja niezależna), 5 (brama potwierdzenia) i 6 (domknięcie w ADO
