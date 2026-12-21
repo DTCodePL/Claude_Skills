@@ -20675,3 +20675,25 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Wymagane testy i dowody: czerwony → zielony z niezmienionym SHA-256 (#3863); 3 pełne `npm test` bez błędu `sms-balance-tile` (ostatni 899 plików / 10 132 testy, lint, format, build); pomiar przed/po pierścienia tym samym skryptem (SHA-256) 4/4; `grep kup-spec` 32 → 0; odczyt geometrii Figmy przed/po; PRE FE 1.30.5 (`752ab81c`, ancestry poprawek potwierdzone); QA Sphere `verify` 3 przypadki (1 fałszywa różnica `~` → `\~`)
 - Wnioski: (1) wybór wyglądu na planszy PNG z prawdziwej strony rozstrzygnięty jednym pytaniem — reguła „obrazy, nie ASCII” działa; (2) przesłanka zgłoszenia z heurystyki `browser-check` („zasłonięty przez sąsiednią kartę”) była błędna — pomiar BEFORE przed łatką wskazał obcinanie przez `overflow`; (3) bump wersji w trakcie pełnego `npm test` znów dał fałszywy błąd (`register-version-endpoint`) — SemVer po końcowym odbiorze albo przed nim, nie w trakcie
 - Commity: ZebraniFE 482db73b, 2338b9d4, ded7112a, 2f704245, 752ab81c (1.30.5); Dokumentacja 1388cdb8, dc19c71a, 1f385143; Claude_Skills 9282720
+
+### ZEB-3878 — pierścień fokusu kart Kontaktów i Użytkowników na wąskim ekranie (mixin przeniesiony do wspólnego partiala) + przypadki QA Sphere — 2026-12-21
+- Archetyp: przeniesienie mixinu SCSS pierścienia fokusu do wspólnego przodka i użycie w mixinie kart list (5 plików SCSS), wyjątek przeglądarkowy (pomiar przed/po jednym skryptem), 2 rewizje dokumentacji z sprostowaniem zastanego opisu
+- Stawka: niska (bez plików niezmiennika; bez bramki Sol i recenzenta dodatkowego)
+- Niepewność: niska (wzorzec z #3864 tego samego dnia)
+- Pliki niezmiennika / pliki briefu: 0 / 5 FE + 2 dokumenty
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - V-PRZED i V-PO: Muse Spark 1.3 `high`, `pwcli` (5,6 i 6,1 min); 8/8 rozbieżne → 8/8 zgodne, SHA-256 skryptu bez zmian.
+  - D-3878: Muse Spark 1.3 `max` (7,6 min); drobna korekta architekta (sekcja rewizji w złym miejscu).
+  - P-3878: `wykonawca` Sonnet 5.5 `high`; diff zgodny ze specyfikacją w 1. przebiegu, bez odchyleń.
+  - R-1 (kod Claude'a + dokumenty Muse + audyt SCSS): Gemini A `gemini-4-neon-medium` odczyt (2,3 min): 1 P1 w dokumentacji potwierdzone (dokument przypisywał otwieranie karty chevronowi, w kodzie chevron jest `aria-hidden`), poprawione przez architekta (reguła 11).
+  - SemVer FE: architekt sam (jedno polecenie `release_version.py --write`, reguła 11) zamiast briefu Spark `low`.
+  - QA Sphere: generator Spark 1.3 `max` (12,7 min; korekta 3,9 min), recenzja Gemini A Neon `medium` odczyt (1. przebieg pusty po 21 s — brief zaprosił do `git show`, a tryb odczytu odrzuca polecenia; 2. przebieg z plikiem `.patch`): 2 P1 + 1 P2 + 2 P3 potwierdzone (progi szerokości 768/576 px w warunkach wstępnych), poprawione przez autora.
+- Dopuszczone alternatywy: wg planu (Neon `medium` ↔ Spark dla pomiarów i dokumentów; Codex `gpt-6.2-sol` `medium` ↔ `wykonawca` dla łatki i recenzji)
+- Sygnał dostępności: Claude ZIELONY (tydzień 18 → 21 %); Codex 5 h 0 → 2 %, tydzień 35 → 36 % (`[pule]`); Muse 0 → 4 %; Gemini A ok, B zablokowane do 22.12 10:20
+- Pewność decyzji: wysoka
+- Rundy korekt: QAS 1 (P1/P2/P3 z recenzji); drobne poprawki architekta: przeniesienie sekcji rewizji, sprostowanie chevronu (3 miejsca)
+- Znaleziska recenzji: P0 0; P1 potwierdzone 3, obalone 0; P2 1 + P3 2 potwierdzone
+- Defekty po odbiorze: brak; poza zakresem nowy Bug #3887 (2 specy niestabilne w pełnym `npm test`: `logged-nav-drawer-leftover-mask`, `customers-band-staff-request`; osobno 7/7)
+- Wymagane testy i dowody: pomiar przed/po (SHA-256) 8/8; `browser-check` 8/8, konsola 0; reguły w zbudowanym CSS (karty list i Klienci bez zmiany); specy kart 48/48; `fala-odbior --pelny`: pliki fali czyste, build OK, błędy tylko w cudzych plikach; PRE FE 1.30.6 (`c64ab3b5`, ancestry poprawki potwierdzone); QA Sphere `verify` 6/6
+- Wnioski: (1) brief recenzji Gemini w trybie odczytu nie może wskazywać commita do `git show` — diff jako plik `.patch`; (2) recenzja dokumentów wyłapała zastany opis sprzeczny z kodem (chevron), który przetrwał wcześniejsze rewizje; (3) alternatywa „zwęź okno poniżej progu tabeli” w przypadkach QA musi uwzględniać pośrednie progi (kolumny od 768 px, arkusz dolny poniżej 576 px)
+- Commity: ZebraniFE 6fdd64d5, c64ab3b5 (1.30.6); Dokumentacja 333edb04
