@@ -20764,3 +20764,26 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Rundy korekt: 0 (drobne poprawki architekta, reguła 11)
 - Wymagane testy i dowody: testy `harness` 81, `reguly` 77 (1 pominięty), hooka 18; skan sekretów 0 trafień
 - Wnioski: porównanie starego i nowego tekstu reguła po regule znalazło zgubione słowa, a sprzeczności wyszły dopiero przy zestawieniu kontraktu z definicjami agentów — oba punkty wpisuj do briefu recenzji każdej zmiany instrukcji
+
+### ZEB-3923-3976 — praca nocna: teksty i drobne poprawki UX (Feature #3923, 7 PBI) oraz utwardzenie odpowiedzi serwera i przekierowań (#3980, #3981) — 2026-12-22
+
+- Archetyp: (A) masowa zmiana tekstów PL/EN według jednej mapy z poprawkami UX, mailami, dokumentacją, Figmą i 1089 aktualizacjami przypadków QA Sphere; (B) pliki niezmiennika BE i FE: nagłówki przy błędach, dozwolone hosty, czyszczenie raportów Sentry, zaufane adresy przekierowań, kody jednorazowe z linków
+- Stawka: A niska/średnia, B wysoka
+- Niepewność: A niska, B średnia; rezerwa C (#2783) wysoka
+- Pliki niezmiennika / pliki briefu: A 0; B 8 imiennie wskazanych (3 BE, 5 FE) / 95 plików FE i BE
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `wykonawca` Sonnet 5.6 `high` (ekrany A, dokumentacja A i B, Figma) i Muse Spark 1.3 `max` (teksty, maile, P1, P2 części B): przyjęte, drobne poprawki architekta
+  - `wykonawca-opus` Opus 5.6 `xhigh` (O1 BE, O2 FE i poprawki po bramkach): przyjęte
+  - Recenzje fali: Muse Spark 1.3 `max` (A: FE, BE, SCSS, 4c), Muse Wonder Full `max` (B: O1, O2)
+  - Bramka końcowa: Codex `gpt-6.3-astra` `high`, FE i BE osobno, decyzja właściciela z 21.12 („sol nie ma sensu, astra jest lepsza i tansza teraz”), 3 rundy. Runda 1 (BE 303 s, FE 421 s): 2 P1 potwierdzone; runda 2 na poprawkach (252 s, 185 s): 1 P1 potwierdzone, 1 zawężone; runda 3: bez P0/P1
+  - Recenzent dodatkowy części B: Muse Spark 1.3 `max` zamiast Gemini (oba konta zablokowane, decyzja właściciela z 22.12), odczyt, BE 1318 s, FE 1108 s: P0/P1 brak, P2 1 potwierdzone (brak testu na kotwicę w okruchu HTTP), P3 2
+  - QA Sphere: Muse Spark 1.3 `max` (20 + 12 nowych, 1089 + 29 aktualizacji), kontrola skryptem i odczytem
+- Próba S1: przebiegi z 22.12 po zmianie klauzuli — recenzja dodatkowa BE i FE (audyt/recenzja, bez zatrzymania, 1 błędne zdanie briefu zgłoszone jako znalezisko, korekt 0) oraz jeden przypadek QA Sphere (wykonawca, bez zatrzymania, 1 poprawiona nieścisłość — brief podał zamknięty program jako przykład zajętej nazwy; korekt 0)
+- Dopuszczone alternatywy: Sonnet `high` i Spark `max` wzajemnie; dla plików niezmiennika brak
+- Sygnał dostępności: Claude ZIELONY (tydzień 35 → 39 %); Muse tydzień 21 %; Gemini A zablokowane do 26.12, B do 22.12 10:20
+- Koszt bramek (oba stosy razem, okno 5 h Codexa): runda 1 16 → 56 %, runda 2 56 → 69 %, runda 3 69 → 74 %; tydzień 65 → 74 %
+- Pewność decyzji: średnia
+- Znaleziska bramki: P1 4 zgłoszone, 3 potwierdzone, 1 zawężone; dwa z nich to luki sprzed zmiany (telefon i zapytanie w raportach Sentry), których recenzje fali nie pokazały
+- Defekty po odbiorze: 1 — kreator uznawał nazwę ze spacją na końcu za inną niż serwer (stary zapis w dokumencie); poprawione w FE 1.33.1 razem z dokumentem
+- Wnioski: (1) SDK Sentry wpisuje do okrucha HTTP adres odkodowany, więc wyrażenie zatrzymujące się na spacji zostawia resztę zapytania; test czyszczenia raportu przepuszcza zdarzenie przez prawdziwy SDK, nie przez ręcznie zbudowany obiekt; (2) kod usunięty z paska adresu wraca z pamięci stron przeglądarki po „Wstecz”; brief dla linków z kodem wymienia pasek adresu, „Wstecz” i historię; (3) założenie „istniejące wywołania skompilują się bez zmian” sprawdza się próbną kompilacją przed planem i to pełną, bo pierwsza próba objęła tylko jedną metodę i zaniżyła wynik (#2783: 366 błędów, naprawdę 593 miejsca); (4) dowód w przeglądarce ma próbę kontrolną: skrypt architekta sprawdzał nazwę zamkniętego programu, który nie blokuje nazwy, i pokazał czerwony wynik z innej przyczyny; (5) tabela tekstów z PBI trafia do właściciela z listą kolizji przed planem, nie po nim
+- Commity: FE `c841a441`, `5c8839ae`; BE `cfb07d2`, `6df492e`; Dokumentacja `2efec1e7`, `7558016b`
