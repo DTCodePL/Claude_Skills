@@ -20862,3 +20862,26 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: 0
 - Wnioski: (1) błąd rozpoznaje warstwa, która zna przyczynę: ogólna obsługa wyjątków widziała tylko „`SqlException` w zerwanym żądaniu” i ukryłaby prawdziwą awarię zapisu; (2) numer 0 w SqlClient oznacza i przerwanie, i ciężką awarię, więc sam numer nie wystarcza; (3) brief z warunkiem złożonym z dwóch części wymaga testu odrzucającego dla każdej części, bo inaczej recenzja dopisuje je drugą rundą; (4) architekt pominął w T4 wymagane pole „Jedyny wykonawca BE w fali: tak” (faza 2 procedury), więc wykonawca słusznie nie uruchomił builda ani testów; (5) mutacja dowodowa, która się nie kompiluje, daje fałszywą zieleń na starej bibliotece — skrypt sprawdza kod wyjścia builda; (6) test anulowania drugiego wyniku uruchamia zegar po otwarciu czytnika, bo Dapper przechodzi do następnego wyniku wewnątrz pierwszego czytania
 - Commity: BE `c34cc23`, `137aa83` (wersja 1.37.1)
+
+### ZEB-3977-3979 — utwardzenie logowania, zakupu i limitów żądań po audycie bezpieczeństwa (Feature #3976, 3 PBI) — 2026-12-22
+
+- Archetyp: pliki niezmiennika BE (ochrona przed obcą stroną, rotacja znacznika sprzedawcy, dowód telefonu przy zakupie, kwota płatności, naliczenie przy zamykaniu programu) i FE (kolejka wymiany ciasteczek, adres powrotu) oraz limity ogólne i retencja bez niezmiennika
+- Stawka: wysoka (L1–L4, Z1–Z3), średnia (R1 limity, R2 obrazki i retencja)
+- Niepewność: wysoka przy kolejności blokad i rotacji, poza tym średnia
+- Pliki niezmiennika / pliki briefu: wskazane imiennie w siedmiu briefach / 247 plików BE i 24 FE całej paczki
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `wykonawca-opus` Opus 5.6 `xhigh`: L1, L2, L3, Z1, Z2, Z3 (BE, pięć kopii roboczych równolegle) i L4 (FE); wszystkie przyjęte
+  - `wykonawca` Sonnet 5.6 `high`: R1 limity, dokumentacja (2 briefy), przypadki QA Sphere (2 briefy, zamiast Sparka przy 90 % okna Muse); przyjęte z drobnymi poprawkami architekta
+  - Muse Spark 1.3 `max`: R2 (1 runda korekty)
+  - Recenzje fali: Wonder Full `max` (L4, L1, Z1, L3; trzy za zgodą właściciela ponad limit), Spark 1.3 `max` (L2, Z2, Z3, dokumentacja), Gemini Helium `high` na B (R1, R2, QA Sphere, zgodność dokumentacji 2 ×)
+  - Recenzent dodatkowy: Gemini Helium `xhigh` na B, BE i FE osobno: 1 P1 potwierdzone (kolejka renderów bez ograniczenia), 3 P1 obalone, 1 P1 obniżone do P3
+  - Bramka końcowa: Codex `gpt-6.3-astra` `high`: FE 3 rundy, BE 2 rundy (końcowo 0 P0/P1 po obu stronach)
+- Próba S1: zatrzymania trafne L1 (domyślny wymóg logowania odcinałby konto w trakcie zmiany hasła), Z3 (kolejność blokad zakleszczałaby się z usuwaniem konta i zmianą zasad), L4 (pięć plików poza listą); Z2 bez zatrzymania, luka `Program.cs` zgłoszona w raporcie; zbędnych zatrzymań 0
+- Próba G4: bez przebiegu, Gemini A zablokowane do 26.12
+- Dopuszczone alternatywy: Sonnet `high`, Spark `max` i Codex wzajemnie dla R1, R2; dla plików niezmiennika brak
+- Sygnał dostępności: Claude ZIELONY (tydzień 41 → 44 %); Muse tydzień 22 → 53 %, okno 5 h 91 %; Codex tydzień 76 → 89 %; Gemini A zablokowane, B działa
+- Pewność decyzji: średnia
+- Znaleziska bramki: FE 2 P1 zgłoszone, 1 potwierdzone (kontekst innego sprzedawcy po „Sprawdź ponownie”); BE 1 P1 zgłoszone, waga obalona; P2 potwierdzone 6 (m.in. żądanie z kolejki liczone dwa razy w limicie na minutę)
+- Defekty po odbiorze: 0; kontrola na pre-prod: serwer i przeglądarka zielone (sesja sprzedawcy, start logowania u dostawców i limit startów 15/15)
+- Wnioski: (1) limit Wondera nie jest powodem czekania: recenzja plików niezmiennika idzie od razu na Sparka `max` (polecenie właściciela z 22.12); (2) łańcuch limitów w ASP.NET próbuje najpierw bez czekania, a potem od początku z czekaniem, więc limity „naraz” stoją przed minutowymi, inaczej żądanie z kolejki zużywa minutę dwa razy; (3) brief zmieniający kolejność blokad podaje listę wszystkich ścieżek zakładających te same blokady, bo wykonawca odtworzył dwa zakleszczenia dopiero na bazie; (4) pełne testy FE i BE puszczone równolegle dają fałszywe przekroczenia czasu; (5) rotacja ciasteczka sesji wymaga po stronie FE jednej kolejki dla wszystkich kart i żądania, którego nie wolno przerwać; (6) pięć równoległych kopii roboczych BE scaliło się z dwoma konfliktami, oba w plikach opisowych
+- Commity: BE `f436cec`, `ea699d2` (1.38.0); FE `7db0bdf9`, `21415320` (1.34.0); dokumentacja `d10fcadb`
