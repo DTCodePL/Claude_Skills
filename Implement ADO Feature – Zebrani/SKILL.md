@@ -4,11 +4,11 @@ description: >
   UŻYWAJ ZAWSZE, gdy użytkownik poda link lub numer Epic/Feature/PBI/Task/Bug
   z Azure DevOps projektu Zebrani.pl i poprosi o zaplanowanie, zaimplementowanie
   lub naprawienie go. Prowadzi od planu z makietami Figmy, przez delegowane
-  fale, audyt, niezależną recenzję (high-stakes i bramka końcowa), dokumentację
-  i QA Sphere po domknięcie w ADO; obsługuje też Bugi (test-first, dowód
+  fale, audyt, niezależną recenzję (high-stakes i bramka końcowa) i dokumentację
+  po domknięcie w ADO; obsługuje też Bugi (test-first, dowód
   BEFORE/AFTER). Nie tworzy nowych work itemów ADO — tworzenie:
   `azure-devops-zebrani`.
-version: '5.34'
+version: '5.35'
 language: pl
 project: Zebrani.pl
 organization: DTCode
@@ -91,14 +91,14 @@ Przy błędzie ustalenia SHA albo pobrania któregokolwiek pliku **STOP z komuni
 | Figma | makiety pod linkami z opisu PBI; warianty: Desktop/Mobile × Light/Dark, koperta |
 | High-stakes | uwierzytelnianie i sesja, płatności Stripe, PIN sprzedawcy, migracje danych, naliczanie pieczątek, punktów i nagród, kody jednorazowe i limity prób |
 | Tester | Piotr Tuński, `Piotr.Tunski@DTCode.pl` |
-| QA Sphere | projekt `ZEB`; adresy: `https://dtcode.eu1.qasphere.com/project/ZEB/tcase/<seq>` |
+| QA Sphere | nieużywane od 2026-12-22, tylko na wyraźne polecenie właściciela (Faza 6, pkt 3); projekt `ZEB`; adresy: `https://dtcode.eu1.qasphere.com/project/ZEB/tcase/<seq>` |
 | Środowiska i PRE | PRE FE `https://pre.zebrani.pl/version.json`; PRE BE `https://pre.zebrani.pl/api/version`; w UI pasek/stopka FE · BE, jeśli to miejsce pokazuje wersje; wdrożenie wyłącznie ręczne: `.github\workflows\deploy-preprod.yml` przez `workflow_dispatch` (za zgodą właściciela) |
 | Porty lokalne | FE `npx ng serve --port 4300 --no-hmr` (z HMR zrzuty `browser-check` potrafią pokazać stary styl); BE `dotnet run --launch-profile http` w `ZebraniBE\ZebraniBE` (port z profilu `http` w `launchSettings.json`) |
 | Testy BE | zmienna `ZEBRANI_TEST_SQLSERVER` → `localhost\SQLEXPRESS`, `Integrated Security=true`, `TrustServerCertificate=true`; README: `D:\projects\DTCode\ZebraniBE\README.md`; bez zmiennej testy SQL są pomijane; pełny zestaw ok. 12–13 min |
 | Testy E2E | prowadzi kto inny (decyzja użytkownika z 2026-10-04); taski `Manual tests` / `E2e tests` zostają otwarte dla testera |
 | Ekrany odniesienia | macierz 2×2 — 360×530 i 1280×720 × Light/Dark; ciemny motyw = klasa `.app-dark` na `<html>` (serwis `ThemeMode`, `core/theme/`); SSR zawsze renderuje Light, motyw z pamięci wraca po hydracji |
 | i18n | `pl.json` / `en.json` |
-| Skille i loadery | `azure-devops-zebrani`, `implement-ado-feature-zebrani` (wzorzec loadera: `implement-ado-feature-loader Zebrani.md`); wspólny: `qasphere-test-generator` |
+| Skille i loadery | `azure-devops-zebrani`, `implement-ado-feature-zebrani` (wzorzec loadera: `implement-ado-feature-loader Zebrani.md`); wspólny: `qasphere-test-generator` (tylko na polecenie właściciela) |
 | Logowanie scenariusza | konta demo `BC_LOGIN`/`BC_PASSWORD`, gdy scenariusz loguje; `TYPESAFE_API_KEY` ze zmiennych użytkownika, gdy scenariusz ma `flows` |
 | Inne stałe | — |
 

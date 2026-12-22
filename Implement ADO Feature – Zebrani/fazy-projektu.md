@@ -66,11 +66,6 @@ Brak uzupełnień.
 2. **Statusy tasków deweloperskich** PBI (FE/BE/DB itd. — nie Manual
    tests/E2e tests, te zostają otwarte, zwykle już przypisane do testera):
 
-### Pkt 3 — brief generatora, przypadek regresji (zdanie o przypadku regresji)
-
-Dla Buga: przypadek regresji z krokami odtworzenia z planu, opisujący
-zachowanie poprawne, oraz werdykty dla przypadków, których dotyczy łatka.
-
 ### Pkt 5 — szablon, odczyt (zamiast linii «- Odczyt: …»)
 
 ```text

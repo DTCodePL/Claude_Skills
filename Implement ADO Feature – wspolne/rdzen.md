@@ -48,8 +48,8 @@ brama → ADO) robi wyłącznie cztery rzeczy:
 4. **Otwiera i domyka w ADO** — po zatwierdzeniu planu ustawia `In Progress`
    (Faza 1b); na końcu triażuje recenzje (Gemini, Muse, Codex, bramka końcowa)
    i przegląd zgodności dokumentacji (Faza 4c), prowadzi bramę
-   potwierdzenia, robi commit/push, uzgadnia przypadki testowe w QA Sphere
-   (`qasphere-test-generator`, Faza 6, pkt 3) i statusy końcowe (dostęp
+   potwierdzenia, robi commit/push, pisze testerowi listę „Co sprawdzić”
+   (Faza 6, pkt 3) i ustawia statusy końcowe (dostęp
    linii do narzędzi: globalny `CLAUDE.md`, sekcja «Macierz możliwości…»).
 
 **Sesja główna nie pisze kodu ani testów.** Architekt, wyjątki
@@ -58,7 +58,7 @@ sekcja «Twarde bramki».
 
 **Pliki pracy (od 5.29, 2026-10-19).** Domyślnym miejscem na pliki pośrednie
 jest scratchpad sesji. Do `D:\projects\DTCode\_robocze\<numer>-<rodzaj>\`
-(np. `<numer>-qasphere`, `<numer>-recenzja`, `<numer>-weryfikacja`) idzie tylko to,
+(np. `<numer>-recenzja`, `<numer>-weryfikacja`) idzie tylko to,
 co worker ma przeczytać sam (diff, `context.json`, plik podglądu, scenariusz
 — `agy` czyta wyłącznie `D:\projects\DTCode`, scratchpad na C: jest dla niego
 niewidoczny), oraz to, co musi przeżyć sesję. **Nigdy osobny folder
@@ -77,7 +77,7 @@ zmian, chyba że w korzeniu folderu leży plik `.zachowaj`. Workerzy nie sprząt
 Dokumentacja produktowa (katalog projektu — patrz Fakty projektu,
 «Dokumentacja») jest
 **źródłem prawdy (SoT)** zachowania, napisów, reguł biznesowych i decyzji
-projektu. Kod, testy, przypadki QA Sphere i makiety idą za nią — nigdy
+projektu. Kod, testy i makiety idą za nią — nigdy
 odwrotnie. **Nie wolno o niej zapomnieć ani jej pominąć w żadnym zadaniu**,
 także w refaktorze i w Bugu.
 
@@ -187,11 +187,7 @@ wszystkich kroków, a każda wiadomość mówi, na którym z nich jesteś.
    - przegląd zgodności dokumentacji (Faza 4c);
    - brama potwierdzenia — **czeka na właściciela**;
    - commit i push (kod, dokumentacja, wersje);
-   - przypadki testowe QA Sphere (Faza 6, pkt 3) — dwa kroki: przegląd
-     istniejących i plik podglądu z recenzją innej rodziny; podgląd **czeka
-     na właściciela**, potem wysyłka, aktualizacje i oznaczenia `[Removed]` przez `qas.py`
-     z `verify` (pominięte tylko z uzasadnieniem z planu);
-   - domknięcie: statusy i komentarze w ADO, przekazanie testerowi, raport
+   - domknięcie: statusy i komentarze w ADO, lista „Co sprawdzić”, przekazanie testerowi, raport
      tokenów.
 
    Nie sklejasz kroków, żeby lista wyglądała krócej, i nie rozbijasz ich na
@@ -352,11 +348,6 @@ Uzupełnienie projektu: `SKILL.md` projektu, sekcja «Uzupełnienia projektu».
   aplikacji: wybrany bump (`major` / `minor` / `patch` / `none`),
   jednozdaniowe uzasadnienie z diffa oraz para stare→nowe z podglądu skryptu.
   Numeru nie zgadujesz — arytmetykę liczy skrypt.
-- **Przypadki testowe QA Sphere (Faza 6, pkt 3).** Plan przewiduje ten krok
-  dla każdego PBI i Buga, który zmienia zachowanie widoczne dla testera.
-  Pomijasz go tylko z uzasadnieniem w planie: zadanie bez takiej zmiany
-  (refaktor albo aktualizacja zależności bez taska `Manual tests` / `Retest`,
-  sama dokumentacja).
 
 ## Faza 1b — Otwarcie w ADO (po zatwierdzeniu planu, przed pierwszym briefem)
 

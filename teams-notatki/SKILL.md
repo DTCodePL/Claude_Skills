@@ -7,14 +7,14 @@ description: >
   teams.microsoft.com/meet/..., .../l/meetup-join/... albo .../l/meetingrecap?...
   (link „Podsumowanie”, także z połączenia 1:1), „spotkanie w piątek /
   wczoraj / o 10”, „podsumuj spotkanie”, „co ustaliliśmy na spotkaniu”,
-  „jakie PBI / test case'y / makiety / dokumenty wynikają ze spotkania”.
+  „jakie PBI / makiety / dokumenty wynikają ze spotkania”.
   Rozwiązuje spotkanie po linku albo po dacie/godzinie/tytule, pobiera
   transkrypcję, renderuje notatkę wg szablonu (podsumowanie, decyzje, zadania,
   otwarte pytania, następne kroki) ze znacznikami czasu. Ma tryb awaryjny bez
   mostka — parsowanie lokalnego pliku .vtt pobranego ręcznie z Teams.
   UŻYWAJ ZAWSZE, gdy user chce notatkę, podsumowanie lub listę zadań ze
   spotkania Microsoft Teams — nawet jeśli nie padnie słowo skill.
-version: '1.2'
+version: '1.3'
 language: pl
 organization: DTCode
 remote:
@@ -49,7 +49,7 @@ Select-String -Path "$env:TEMP\teams-notatki-remote.md" -Pattern "version:" | Se
 ```
 
 **Krok 2 — porównaj wersje:** wyciągnięte `version:` z pobranego pliku vs.
-frontmatter tego pliku (`version: '1.2'`). Zdalna wyższa → użyj treści
+frontmatter tego pliku (`version: '1.3'`). Zdalna wyższa → użyj treści
 pobranego pliku jako źródła prawdy do reszty zadania. Równa → kontynuuj z tym
 plikiem. Nie da się pobrać (404, brak sieci, plik pusty) → poinformuj o tym i
 kontynuuj z tą lokalną kopią (nie blokuj zadania z powodu braku sieci — to
@@ -216,19 +216,19 @@ tymczasowym, chyba że użytkownik wyraźnie o to poprosi („daj mi też
 transkrypcję”). **Nigdy nie wypisuj tokenu ani nagłówka `Authorization` w
 rozmowie** — nawet do debugowania.
 
-### 3.7 Spis zmian w systemach (ADO · QA Sphere · Figma · Dokumentacja)
+### 3.7 Spis zmian w systemach (ADO · Figma · Dokumentacja)
 
 Notatka to nie koniec. Gdy spotkanie dotyczy produktu DTCode (w transkrypcji
 pada Zebrani / TachoPing / UstawoŻerca albo ich funkcje), **po pokazaniu
 notatki przygotuj spis zmian** wg `references/szablon-spisu-zmian.md`: dla
-każdego z czterech systemów cztery listy — **do utworzenia / do zaktualizowania /
+każdego z trzech systemów cztery listy — **do utworzenia / do zaktualizowania /
 do usunięcia / już istnieje bez zmian**. Spotkanie bez produktu (rozmowa organizacyjna, prywatna) →
 napisz jedno zdanie, że spisu nie ma, i zakończ.
 
 **To jest propozycja, nie wykonanie.** Nie tworzysz, nie edytujesz i nie
 usuwasz niczego w żadnym z systemów. Wykonanie następuje dopiero po
 zatwierdzeniu przez użytkownika, każdą pozycję właściwym skillem:
-`azure-devops-<produkt>` (ADO), `qasphere-test-generator` (QA Sphere),
+`azure-devops-<produkt>` (ADO),
 `figma-use` (Figma), edycja plików w katalogu dokumentacji. Tu tylko
 inwentaryzujesz.
 
@@ -237,7 +237,6 @@ Skąd bierzesz stan istniejący (odczyt, nigdy zapis):
 | System | Narzędzie | Co sprawdzasz |
 | --- | --- | --- |
 | Azure DevOps | MCP `azure-devops`: `search_workitem`, `wit_query`, `wit_work_item` (projekt z `azure-devops-<produkt>`) | czy PBI/Bug o tym temacie już istnieje, jego stan i rodzica (Feature/Epic) |
-| QA Sphere | REST `GET .../project`, `.../tcase/folders`, `.../tcase` (klucz i adres w `qasphere-test-generator`) | czy test case na ten scenariusz już jest, w którym folderze |
 | Figma | MCP Figma: `get_metadata` / `search_design_system` na pliku produktu (klucz pliku w skillu `<produkt>-design`) | czy ramka/komponent istnieje, na której stronie |
 | Dokumentacja | `Grep`/`Glob` w `d:\projects\DTCode\Dokumentacja\<Produkt>` | który dokument opisuje temat i jaki ma `status` w front matter |
 
@@ -253,24 +252,23 @@ Reguły spisu — te same co dla notatki, plus:
   Nie wciskaj go do „do zaktualizowania” z opisem „brak zmian” i nie pomijaj
   — to, że backlog już to ma, jest najważniejszym wynikiem tego kroku.
 - „Do zaktualizowania” i „do usunięcia” wymagają identyfikatora istniejącego
-  artefaktu (`#id` ADO, `seq` QA Sphere, nazwa węzła Figmy, ścieżka pliku)
+  artefaktu (`#id` ADO, nazwa węzła Figmy, ścieżka pliku)
   **odczytanego z systemu**, nie z pamięci. Nie znalazłeś → pozycja idzie do
   „do utworzenia” z dopiskiem „(nie znaleziono istniejącego: szukałem X)”.
 - „Do utworzenia” w ADO podaje rodzica znalezionego w hierarchii: dla PBI
   Feature, dla Buga **PBI (user story), którego dotyczy** — brak pasującego
   rodzica → „brak — zaproponuj” z nazwą, nie wymyślony numer.
 - Dokumentacji się nie kasuje — „do usunięcia” oznacza zmianę `status` na
-  `wycofany`. Test case'ów w QA Sphere też nie (API nie ma `DELETE`) — pozycja
-  mówi, na jaki test case go nadpisać.
-- Brak narzędzia (w Codexie i Sparku nie ma MCP ADO ani Figmy; brak klucza
-  QA Sphere) **albo odpowiedź narzędzia sprzeczna z innym źródłem** (np.
+  `wycofany`.
+- Brak narzędzia (w Codexie i Sparku nie ma MCP ADO ani Figmy)
+  **albo odpowiedź narzędzia sprzeczna z innym źródłem** (np.
   Figma `get_metadata` zwraca 2 strony, a PBI linkują makiety na innych) →
   spis dla tego systemu robisz z samej notatki, bez kolumn z identyfikatorami,
   i wpisujesz go w sekcji „Nie dało się zweryfikować” z powodem. Nie
   zgadujesz identyfikatorów i nie wnioskujesz „nie istnieje” z niepełnej
   odpowiedzi. Dla Figmy pytaj o konkretne strony/węzły (ID z linków w PBI
   albo ze skilla `<produkt>-design`), nie o korzeń pliku.
-- Pusta lista → „brak”. Spis z samymi „brak” w trzech systemach jest
+- Pusta lista → „brak”. Spis z samymi „brak” w dwóch systemach jest
   poprawnym wynikiem, jeśli spotkanie dotyczyło jednego.
 
 Wynik: pokaż spis w rozmowie pod notatką. Zapis do pliku na tych samych

@@ -101,6 +101,8 @@ Jeśli zgłoszenie dotyczy błędu, obowiązuje poniższa kolejność.
    Playwright w kodzie repo** — patrz Fakty projektu, «Testy E2E»; błąd widoczny
    tylko w przeglądarce → wyjątek niżej) odtwarzający
    dokładnie scenariusz ze zgłoszenia i asertujący **zachowanie poprawne**.
+   Brief cytuje sekcję „Oczekiwane” ze zgłoszenia dosłownie, bez parafrazy
+   (Bug #3893: „fokus bez zmian” w planie ukryło błąd, którego test nie złapał).
    Tester uruchamia go na kodzie bez poprawki — **musi być czerwony**, i to
    z powodu buga, nie z powodu literówki w teście czy brakującego providera —
    i wkleja wynik (nazwa testu, komunikat asercji) do raportu. Ty sprawdzasz,

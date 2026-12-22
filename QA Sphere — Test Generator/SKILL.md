@@ -1,8 +1,8 @@
 ---
 name: qasphere-test-generator
-description: Używaj na „pokryj testami", „wrzuć testy do QA Sphere" i prośby o test case'y z wykonanej pracy. Generuje zestaw przypadków testowych QA Sphere dla ukończonego zadania: przegląda istniejące test case'y w obszarze zmiany i dopisuje brakujące, po polsku, jako standalone.
+description: Tylko na wyraźne polecenie właściciela, nigdy jako krok innego skilla. Używaj na „pokryj testami", „wrzuć testy do QA Sphere" i prośby o test case'y z wykonanej pracy. Generuje zestaw przypadków testowych QA Sphere dla ukończonego zadania: przegląda istniejące test case'y w obszarze zmiany i dopisuje brakujące, po polsku, jako standalone.
 user-invocable: true
-version: 1.19
+version: 1.20
 ---
 
 # QA Sphere — Test Generator
@@ -14,6 +14,10 @@ version: 1.19
 > Historia zmian: `CHANGELOG.md`.
 
 ## Cel i granice
+
+> **Poza domyślnym przebiegiem od 2026-12-22 (decyzja właściciela).** Tester nie korzysta z QA Sphere, tylko
+> z własnej mapy pokrycia. Uruchamiasz ten skill wyłącznie na wyraźne polecenie właściciela. Istniejących
+> przypadków nie aktualizujesz i nie oznaczasz przy okazji innych zadań.
 
 Skill bierze **ukończone zadanie** (zaimplementowany feature / naprawiony bug / zmianę w repo), wymyśla **wszystkie sensowne przypadki testowe** (happy + negatywne + brzegowe), zapisuje je jako **standalone test casy po polsku** i tworzy je w **QA Sphere** — w **projekcie odpowiadającym aktualnemu repozytorium**. Transportem domyślnym jest serwer MCP `qasphere`; REST to zapas.
 

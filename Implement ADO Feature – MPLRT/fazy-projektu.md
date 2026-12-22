@@ -168,15 +168,7 @@ idzie do `Rejected` z uzasadnieniem, że ekran opisuje dokumentacja
      z przypisaniem do `kontakt@DTCode.pl`, a pkt 6 i 7 pomijasz.
      Bug ze zmianą zachowania aplikacji idzie dalej do testera.
 
-### Pkt 3 — projekt QA Sphere (po pierwszym zdaniu)
-
-   Przypadki trafiają do projektu QA Sphere `MPL`.
-
-### Pkt 3 — brief generatora, linki do makiet (po słowach «wyłącznie jako `links`»)
-
-(gdy brief miał link — inaczej pomijasz)
-
-### Pkt 3 — brief generatora, konto redaktora (po zdaniu o werdyktach dla łatki)
+### Pkt 3 — konto redaktora (na końcu punktu)
 
 Dane konta redaktora PRE są w `~/.claude/sekrety/mplrt-preprod-redaktor.env`.
 

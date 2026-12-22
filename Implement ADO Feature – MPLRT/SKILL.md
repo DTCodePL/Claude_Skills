@@ -4,11 +4,11 @@ description: >
   UŻYWAJ ZAWSZE, gdy użytkownik poda link lub numer Epic/Feature/PBI/Task/Bug
   z Azure DevOps projektu MPLRT i poprosi o zaplanowanie, zaimplementowanie
   lub naprawienie go. Prowadzi od planu (Figma lub interfejsy/), przez
-  delegowane fale, audyt, niezależną recenzję, dokumentację, instrukcję
-  redaktora i QA Sphere po domknięcie w ADO; obsługuje też Bugi (test-first,
+  delegowane fale, audyt, niezależną recenzję, dokumentację i instrukcję
+  redaktora po domknięcie w ADO; obsługuje też Bugi (test-first,
   dowód BEFORE/AFTER). Nie tworzy nowych work itemów ADO — tworzenie:
   `azure-devops-mplrt`.
-version: '1.0'
+version: '1.1'
 language: pl
 project: MPLRT
 organization: DTCode
@@ -84,14 +84,14 @@ Przy błędzie ustalenia SHA albo pobrania któregokolwiek pliku **STOP z komuni
 | Figma | plik MPLRT, fileKey `4wlzvrRUg5fr89LjGDS5Bd` (na start pusty); biblioteka `Primeng Design system (MPLRT)` — kopia Zebrani w dostosowaniu (jej kolory i fonty Zebrani nie są wzorcem; `PROD-PROJEKT-GRAFICZNY`); makiety tylko gdy brief ma link, inaczej ekran opisuje dokumentacja `interfejsy/`; warianty: telefon/tablet/HD × Light/Dark |
 | High-stakes | lista pusta (decyzja właściciela, 2026-11-24); logowanie i sesja panelu, przyjmowanie plików i migracje danych to zwykłe briefy; zmiana wprowadzająca płatności, konta użytkowników albo role wraca do właściciela przed planowaniem; mechanizmy wysokiej stawki — dopiero gdy właściciel listę przywróci |
 | Tester | Piotr Tuński, `Piotr.Tunski@DTCode.pl`; Bug techniczny: `kontakt@DTCode.pl` (patrz `fazy-projektu.md`, «Faza 6») |
-| QA Sphere | projekt `MPL`; adresy: `https://dtcode.eu1.qasphere.com/project/MPL/tcase/<seq>` |
+| QA Sphere | nieużywane od 2026-12-22, tylko na wyraźne polecenie właściciela (Faza 6, pkt 3); projekt `MPL`; adresy: `https://dtcode.eu1.qasphere.com/project/MPL/tcase/<seq>` |
 | Środowiska i PRE | PRE FE `https://pre.mplrt.eu/version.json`; PRE BE: metadane z GET `https://api.pre.mplrt.eu/` (wersja assembly); hosty według „Environments” w `D:\projects\DTCode\MPLRT_FE\AGENTS.md`; wdrożenie wyłącznie ręczne: `.github\workflows\deploy-preprod.yml` przez `workflow_dispatch` (za zgodą właściciela); kontenery `jan211` przez MCP Mikrusa |
 | Porty lokalne | FE `npx ng serve`, port `4201` z `MPLRT_FE\angular.json`; BE `dotnet run --launch-profile http` w `MPLRT_BE\MPLRTBE` (`http://localhost:5194`, profil `http` z `Properties\launchSettings.json`); kopia instrukcji redaktora też zajmuje 4201 i 5194 |
 | Testy BE | zmienna `MPLRT_TEST_SQLSERVER` → `localhost\SQLEXPRESS`, `Integrated Security=True`, `TrustServerCertificate=True`, bez `Initial Catalog`; README: `D:\projects\DTCode\MPLRT_BE\README.md`; bez zmiennej testy SQL są po cichu pomijane |
 | Testy E2E | nie robimy (decyzje użytkownika z 2026-10-04 i 2026-12-16); otwarty task `E2e tests` → `Rejected` |
 | Ekrany odniesienia | telefon 360×560, tablet 768×1024, HD 1280×720 × Light/Dark; viewporty scenariusza: `mobile`, `tablet`, `desktop`; ciemny motyw = klasa `.app-dark` na `<html>` (`core/theme/theme-mode.ts`) |
 | i18n | tylko `pl.json` (jedyny język `pl`, bez wyboru języka w interfejsie) |
-| Skille i loadery | `azure-devops-mplrt`, `implement-ado-feature-mplrt` (wzorzec loadera: `implement-ado-feature-loader MPLRT.md`); wspólny: `qasphere-test-generator` |
+| Skille i loadery | `azure-devops-mplrt`, `implement-ado-feature-mplrt` (wzorzec loadera: `implement-ado-feature-loader MPLRT.md`); wspólny: `qasphere-test-generator` (tylko na polecenie właściciela) |
 | Logowanie scenariusza | kontrakt: `Dokumentacja/MPLRT/architektura-techniczna/uwierzytelnianie.md` (`GET /api/panel/session` → `XSRF-TOKEN`, `POST /api/panel/auth/login` + `X-XSRF-TOKEN` → sesja); istniejące konto (dane `BC_LOGIN`/`BC_PASSWORD` wczytuje proces scenariusza; nie trafiają do briefu ani logu); `TYPESAFE_API_KEY` ze zmiennych użytkownika, gdy scenariusz ma `flows` |
 | Inne stałe | dane konta redaktora PRE: `~/.claude/sekrety/mplrt-preprod-redaktor.env` |
 

@@ -42,7 +42,7 @@ Dotychczasowe wyniki Spark/Gemini w recenzji, Sola w researchu i Sparka w audyci
 - Helium `low` — mechanika z gotową treścią, proste fakty z repo;
 - Helium `medium` i `high` — tylko odczyt bez MCP na koncie B, zamiast Neona `low` i `medium`: fakty wymagające zrozumienia i audyt dokumentów (`medium`), research i recenzja niskiej stawki (`high`);
 - Neon `low` — fakty wymagające zrozumienia, audyt dokumentów, testy według wzorca;
-- Neon `medium` — wykonawca bez Figmy, research, recenzja niskiej stawki, recenzja QA Sphere;
+- Neon `medium` — wykonawca bez Figmy, research, recenzja niskiej stawki;
 - Neon `high` — ekran z Figmy i makieta, złożony brief, recenzja średniej stawki;
 - Neon `xhigh` — tylko G4 i audyt a11y;
 - Helium `xhigh` (B) albo Neon `high` (A) — recenzent dodatkowy.
@@ -73,7 +73,7 @@ Tanie stopnie balansują inne pule: gdy Claude wyprzedza tempo tygodnia, przejmu
 | Archetyp briefu | Para |
 | --- | --- |
 | Wyjątek CZERWONEGO (plik niezmiennika `wykonawca-opus`); recenzja fali plików niezmiennika high-stakes (w próbie G4 naprzemiennie z Neonem `xhigh`) | Wonder Full `max`, w limicie |
-| Implementacja bez niezmiennika (ekran bez Figmy, serwis, BE CRUD, testy), złożony brief bez niezmiennika, dokumentacja, audyt SCSS, QA Sphere (także high-stakes), korekty `-K`, ponowna recenzja poprawek, recenzja niskiej i średniej stawki | Spark 1.3 `max` |
+| Implementacja bez niezmiennika (ekran bez Figmy, serwis, BE CRUD, testy), złożony brief bez niezmiennika, dokumentacja, audyt SCSS, korekty `-K`, ponowna recenzja poprawek, recenzja niskiej i średniej stawki | Spark 1.3 `max` |
 | Operacyjne: worker przeglądarki (`pwcli`), zakup na PRE, korekta z gotową treścią (≤ 3 pliki) | Spark 1.3 `high` |
 | Sonda dostępu, podbicie wersji | Spark 1.3 `low` |
 
@@ -85,7 +85,7 @@ Wonder 1.0 nie ma archetypu — za tę cenę bierzesz Full. Wonder 1.0 i parę w
 - po limicie recenzja plików niezmiennika idzie do innej rodziny (Sol `high`, z uwagą na pulę przed bramką) albo czeka do jutra; wyjątek CZERWONEGO czeka;
 - brief Wondera trzyma kontekst krótko: diff plików niezmiennika i ich specyfikacja.
 
-Ocena po 10–15 istotnych briefach Muse w tym podziale obejmuje: czy tydzień dociąga do niedzieli, Wondery wobec limitu, rundy z wykonania per para oraz potwierdzone i obalone P0/P1 Sparka `max` w recenzjach średniej stawki i w QA Sphere.
+Ocena po 10–15 istotnych briefach Muse w tym podziale obejmuje: czy tydzień dociąga do niedzieli, Wondery wobec limitu, rundy z wykonania per para oraz potwierdzone i obalone P0/P1 Sparka `max` w recenzjach średniej stawki.
 
 ## Reguła 11 — Pytanie, zmianę jednolinijkową albo zadanie tańsze od briefu robisz sam
 

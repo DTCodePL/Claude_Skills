@@ -31,28 +31,6 @@
 |---|---|---|---|
 (albo: brak)
 
-## QA Sphere — projekt `<kod projektu>`
-
-### Do utworzenia
-| # | Folder | Tytuł test case'u | Scenariusz w 1 zdaniu | Źródło |
-|---|---|---|---|---|
-(albo: brak)
-
-### Do zaktualizowania
-| # | Test case (seq / tytuł) | Co się zmienia | Źródło |
-|---|---|---|---|
-(albo: brak)
-
-### Do usunięcia (PATCH na inny test — API nie ma DELETE)
-| # | Test case (seq / tytuł) | Powód | Źródło |
-|---|---|---|---|
-(albo: brak)
-
-### Już istnieje bez zmian
-| # | Test case (seq / tytuł) | Zadanie z notatki, które to pokrywa | Źródło |
-|---|---|---|---|
-(albo: brak)
-
 ## Figma — plik `<nazwa pliku>`
 
 ### Do utworzenia

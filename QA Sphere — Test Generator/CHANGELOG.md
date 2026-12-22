@@ -1,5 +1,7 @@
 # Changelog — QA Sphere Test Generator
 
+- **1.20** — skill poza domyślnym przebiegiem (2026-12-22, decyzja właściciela): tester nie korzysta z QA Sphere;
+  uruchamiany tylko na wyraźne polecenie, a Faza 6 procedur ADO daje testerowi listę „Co sprawdzić”.
 - **1.19** — klauzula stopu z progiem w szablonach briefów (2026-12-22, routing globalny „Kontrakt briefu”, próba
   S1): generator zatrzymuje się, gdy błąd zmienia wynik, a drobną nieścisłość poprawia i opisuje; recenzent zgłasza
   błędne założenie jako znalezisko i sprawdza dalej.

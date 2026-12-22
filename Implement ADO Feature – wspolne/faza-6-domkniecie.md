@@ -47,62 +47,23 @@ Wykonaj w tej kolejności:
      projektu — Fakty projektu, «Skille i loadery»): `Fix` → `Done`, `Retest`
      zostaje otwarty dla testera.
    Uzupełnienie projektu: `fazy-projektu.md`, sekcja «Faza 6».
-3. **Przypadki testowe w QA Sphere — skill `qasphere-test-generator`, po
-   pushu, przed przekazaniem testerowi** (decyzja właściciela 2026-10-13).
-   To uzgodnienie całego obszaru, nie dopisanie nowych: najpierw przegląd
-   przypadków, które już są w QA Sphere (Krok 2b skilla — każdy dostaje
-   werdykt zostaje / aktualizacja / `[Removed]`), potem nowe tylko tam, gdzie po
-   przeglądzie została luka. **Zakres przeglądu** wskazujesz sam — foldery
-   QA Sphere obszaru funkcjonalnego, którego dotyczy zadanie (całe
-   poddrzewa), ustalone z drzewa folderów w `context.json` i z mapy
-   dokumentacji; trafiają do `qas.py context --review-folder`.
-   Wywołaj skill narzędziem `Skill` i przeprowadź go w całości według jego
-   sekcji „Podział pracy”; tu jego procedury nie powtarzasz, a ogólny
-   routing jej nie nadpisuje (Faza 2). Przypadki pisze do pliku podglądu
-   linia autora z tamtej sekcji, recenzuje je inna rodzina, a wysyła,
-   poprawia i weryfikuje architekt skryptem `qas.py`. Sesja nie pisze treści
-   przypadków i nie woła `create_test_case` / `update_test_case`.
-   - **Brief generatora korzysta z tego zadania**, nie ze świeżej analizy:
-     numer, tytuł i link work itemu; commity z pkt 1 (bez autoryzacji pushu:
-     zakres `git diff` drzewa roboczego); dokumenty `zatwierdzony` z mapy
-     dokumentacji i Fazy 4c, w brzmieniu po rewizjach zatwierdzonych na
-     bramie; linki do makiet z planu, wyłącznie jako `links`; adres PRE,
-     wymagana rola i sposób uzyskania dostępu; znane defekty i świadome
-     pominięcia; zakres przeglądu (id i ścieżki folderów) i zmiany
-     zachowania z dziennika rozbieżności, które mogą unieważnić istniejące
-     przypadki. Dla Buga:
-     przypadek regresji z krokami odtworzenia z planu, opisujący poprawne
-     zachowanie, oraz werdykty dla przypadków, których dotyczy łatka.
-     Hasła kont demo PRE z plików seed (np. `*.demo@zebrani.pl`) wolno wpisywać w przypadkach QA Sphere, briefach i raportach — decyzja właściciela 2026-12-20: to tylko środowisko demo, UX ponad bezpieczeństwo. Hasła innych kont, tokeny i klucze — nigdy.
-     Uzupełnienie projektu: `fazy-projektu.md`, sekcja «Faza 6».
-   - **Podgląd przypadków to osobna brama** (Krok 5 skilla), której
-     potwierdzenie z Fazy 5 nie obejmuje: tabela z `qas.py table` w
-     wiadomości `**[Krok X/N]** Przypadki QA Sphere — czeka na Ciebie …`.
-     Przed publikacją sprawdzasz plik podglądu od Muse pod kątem
-     zepsutych polskich znaków (lint ich nie wykrywa). Przy błędzie plik
-     wraca do autora.
-     Tabela pokazuje też wynik przeglądu: ile zostaje, co idzie do
-     aktualizacji i listę „Do usunięcia — [Removed]” z powodami — każdy taki
-     wpis akceptujesz z osobna. Zapis (`qas.py folders` → `push` → `update`
-     → `retire`, potem jedno pełne `verify`; pośrednio tylko
-     `verify --only`) uruchamiasz dopiero po „ok”;
-     poprawki zgłoszone na tej bramie idą briefem korekty do linii autora.
-   - **`[Removed]` to oznaczenie, nie usunięcie.** API QA Sphere — REST
-     i MCP — nie usuwa ani nie przenosi przypadków (zmierzone 2026-10-13),
-     więc `qas.py retire` dodaje tag `[Removed]` i prefiks tytułu
-     `[Removed] `, bez folderu „Kosz” (decyzja właściciela 2026-10-13).
-     Adresy oznaczonych przypadków podajesz właścicielowi w komunikacie
-     końcowym (pkt 9) — usuwa je w UI, jeśli chce; z przekazaniem testerowi
-     na to nie czekasz.
-   - **Krok pominięty w planie** (Faza 1) oznaczasz w pliku kroków jako
-     zrobiony z tym uzasadnieniem. **Blokada** — brak transportu QA Sphere
-     albo dopuszczonej linii autora lub recenzenta po ponownej kwalifikacji
-     (reguła 2) — daje stan `zablokowane` z brakującym warunkiem;
-     `Ready for tests` czeka wtedy na decyzję właściciela.
-   - Briefy autora i recenzenta wpisujesz do rejestru jak każdy istotny
-     brief. Wynik potwierdzony przez `qas.py verify` (folder, `seq` nowych,
-     zaktualizowanych i oznaczonych `[Removed]`, linki z Kroku 7 skilla) trafia
-     do komentarza dostępności (pkt 5) i do komunikatu końcowego.
+3. **„Co sprawdzić” — lista dla testera.** Piszesz ją sam, z planu i diffu:
+   bez workera, recenzji i osobnej bramy. Trafia do komentarza dostępności
+   (pkt 5). Ma 3–6 punktów prostym językiem, bez nazw klas i plików:
+   - co się zmieniło dla użytkownika: rola, ekran, czynność i oczekiwany
+     wynik; dla Buga najpierw kroki odtworzenia i poprawny wynik;
+   - co obok mogło się zepsuć i warto to przejść;
+   - konto albo dane potrzebne do sprawdzenia, gdy nie są oczywiste;
+   - znane defekty i świadome pominięcia, jeśli są.
+
+   Zadanie bez zmiany widocznej dla testera dostaje „brak — <powód>”.
+   Hasła kont demo PRE z plików seed (np. `*.demo@zebrani.pl`) wolno wpisywać w briefach i raportach — decyzja właściciela 2026-12-20: to tylko środowisko demo, UX ponad bezpieczeństwo. Hasła innych kont, tokeny i klucze — nigdy.
+   Uzupełnienie projektu: `fazy-projektu.md`, sekcja «Faza 6».
+
+   **Przypadków w QA Sphere nie tworzysz, nie aktualizujesz i nie oznaczasz**
+   (decyzja właściciela 2026-12-22): tester pracuje na własnej mapie
+   pokrycia i z QA Sphere nie korzysta. Skill `qasphere-test-generator`
+   uruchamiasz tylko na wyraźne polecenie właściciela.
 4. **Komentarz pieczętujący Buga — obowiązkowy, przed zmianą stanu.** Po
    naprawieniu buga dodaj do work itemu Buga (`wit_work_item_comment_write`)
    komentarz z **nazwą i lokalizacją testu, który go pieczętuje**, w stałym
@@ -147,7 +108,10 @@ Wykonaj w tej kolejności:
    - Odczyt: endpointy wersji PRE projektu (patrz Fakty projektu, «Środowiska
    i PRE»).
    - Warunek rozpoczęcia retestu: live zawiera commit funkcji/fix po obu wymaganych stronach; numer i commit porównane do komentarza; FE w otwartej karcie może być starszy niż aktualny endpoint — odświeżyć i sprawdzić wersję ZAŁADOWANEGO FE.
-   Przypadki testowe QA Sphere (projekt <klucz projektu>, folder "<ścieżka od korzenia projektu>"): nowe <seq, …>; zaktualizowane <seq, …>; wycofane — oznaczone [Removed], nie wykonywać <seq, …>; https://dtcode.eu1.qasphere.com/project/<klucz projektu>/tcase/<seq> — albo "brak — <powód pominięcia lub blokady>".
+   Co sprawdzić:
+   - <rola, ekran, czynność → oczekiwany wynik>
+   - <co obok mogło się zepsuć>
+   (albo "brak — <powód>")
    ```
    Uzupełnienie projektu: `fazy-projektu.md`, sekcja «Faza 6».
    Zasady wypełniania:
@@ -171,10 +135,8 @@ Wykonaj w tej kolejności:
      Automatycznego deployu nie dodajesz ani nie domagasz się uprawnień do niego.
    - Wersje FE/BE są niezależne i mogą się różnić — tester porównuje
      wymagania osobno, per strona.
-   - Linia QA Sphere wymienia wyłącznie przypadki potwierdzone przez
-     `qas.py verify` w pkt 3, nie zawartość pliku podglądu. W tekście
-     odkładanym do raportu bramy (Faza 5) zostaje placeholderem, bo
-     przypadki powstają dopiero po bramie.
+   - „Co sprawdzić” (pkt 3) wypełniasz już w tekście odkładanym do raportu
+     bramy (Faza 5), żeby właściciel widział tę listę przed pushem.
 
 6. **Stan PBI / Buga → "Ready for tests".** Przed zapisem zweryfikuj dokładną
    nazwę stanu dla typu work itemu (`Task`, `Product Backlog Item` i `Bug`
@@ -196,18 +158,11 @@ Wykonaj w tej kolejności:
    deklaracja sukcesu nie jest dowodem, dopiero zwrócony stan pola jest.
 9. **Komunikat końcowy** zaczyna się od `**[Krok N/N]** Domknięcie —
    zrobione · zostało: 0`; plik kroków ma wszystkie kroki `zrobione`.
-   Jeśli zestaw QA Sphere jest niedokończony (Krok 7 skilla), oznacz jego
-   katalog plikiem `.zachowaj` przed sprzątaniem i podaj ścieżkę w komunikacie.
    Przed wysłaniem komunikatu architekt usuwa wyłącznie katalogi `_robocze`
    wymienione w `~/.claude/worker-status/tasks/<numer>-robocze.md`
    (sekcja „Pliki pracy” w `rdzen.md`). Używa zapisanych pełnych ścieżek,
    bez wzorców, i pomija katalogi z plikiem `.zachowaj`. Po sprzątaniu usuwa
    sam plik ewidencji.
-   Zawiera wynik pkt 3: projekt i folder QA Sphere, wynik przeglądu
-   (zostaje / zaktualizowane / `[Removed]`) i liczbę nowych przypadków z `seq`
-   i linkami — albo powód pominięcia — oraz listę adresów przypadków
-   oznaczonych `[Removed]` — do usunięcia w UI, jeśli mają zniknąć
-   z rejestru.
 10. **Raport zużycia tokenów — ostatnia rzecz w komunikacie końcowym.**
     Uruchom `python $env:USERPROFILE\.claude\bin\token-report.py report --task <numer>`
     i wklej obie tabele bez zmian (per silnik → per model → sumy; szczegóły
