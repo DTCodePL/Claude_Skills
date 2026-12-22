@@ -20907,3 +20907,28 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: 0; kontrola w przeglądarce na pre-prod z podstawionymi odpowiedziami 90/90
 - Wnioski: (1) blokada formularza to także zdarzenia, które przychodzą same (przerwa w pisaniu, spóźniona odpowiedź, powrót z pamięci przeglądarki), więc brief wymienia je z góry; (2) pas błędu nad treścią sprawdza się na telefonie zrzutem, bo pierwszy wariant spychał przycisk poza ekran; (3) zarzut o nieogłaszanym komunikacie rozstrzyga pomiar przy ludzkim tempie kliknięć, nie co 60 ms; (4) testowy klucz ochrony przed robotami przepuszcza każdy dowód i ukrywa błąd ponownego użycia, więc takie ścieżki sprawdza się testem jednostkowym
 - Commity: FE `fa9849c4`, `081de694`, `078a6304` (1.34.1); dokumentacja `f8825302`
+
+### ZEB-3982 — nagłówki bezpieczeństwa stron i sesja tylko dla własnego API (Feature #3976) — 2026-12-22
+
+- Archetyp: pliki niezmiennika FE (dołączanie tokenu tylko do własnego API, brak odnawiania sesji na serwerze stron) oraz serwer stron na Expressie (polityka treści z jednorazowym kluczem, `helmet`)
+- Stawka: wysoka (A, sesja), średnia (B, serwer stron), niska (C, dokumentacja)
+- Niepewność: średnia; najwięcej niewiadomych w zachowaniu buildera Angulara i polityki w przeglądarce
+- Pliki niezmiennika / pliki briefu: 3 / 6 (A), 0 / 12 (B)
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `wykonawca-sonnet-xhigh` Sonnet 5.6 `xhigh` (próba C2): A, bez rundy korekty kodu; po bramce tylko dwa komentarze
+  - `wykonawca` Sonnet 5.6 `high`: B, trzy drobne korekty architekta
+  - Muse Spark 1.3 `max`: C dokumentacja, przyjęta z dopiskami architekta po przeglądzie zgodności
+  - Recenzje fali: Spark 1.3 `max` (limit Wondera): A 543 s, 0 P0/P1; B 665 s, 1 P1 obalone
+  - Zgodność dokumentacji: Gemini Helium `medium` na B, 20 twierdzeń zgodnych, 3 braki dopisane
+  - Recenzent dodatkowy: Gemini Helium `xhigh` na B, 378 s: 0 P0/P1, 1 P2 potwierdzone (podmiana klucza także w treści strony)
+  - Bramka końcowa: Codex `gpt-6.3-astra` `high`: 303 s i 84 s na poprawki, 0 P0/P1; 4 P2, z tego 2 poprawione (inny zapis adresu statycznej strony i niepełna pierwsza poprawka), 1 opisane w dokumentacji, 1 poza zakresem
+- Próba C2: ramię Sonnet `xhigh`, 0 potwierdzonych P0/P1 w plikach niezmiennika po trzech niezależnych czytaniach
+- Próba S1: A zatrzymanie trafne (stary test wymagał zachowania, które plan usuwał); B i C bez zatrzymania; zbędnych zatrzymań 0
+- Próba G4: bez przebiegu, Gemini A zablokowane do 26.12
+- Dopuszczone alternatywy: dla A `wykonawca-opus`; dla B i C Spark `max` i Codex
+- Sygnał dostępności: Claude ZIELONY (tydzień 45 %); Muse tydzień 53 %, Wonder 9/10; Codex 5 h 0 %, tydzień 92 %; Gemini A zablokowane, B działa
+- Pewność decyzji: średnia
+- Wymagane testy i dowody: pełny zestaw 10 494 testów, kontrola nagłówków skryptem, cztery role w przeglądarce bez naruszeń polityki, serwer stron bez żądań do API
+- Defekty po odbiorze: 0; kontrola na pre-prod zielona: nagłówki skryptem, sesja właściciela po F5, skaner klienta, zakup z 3D Secure, dokupienie miejsca i start logowania u trzech dostawców (próba zakupu: Spark 1.3 `high`, 886 s). Skaner sprzedawcy sprawdzony tylko lokalnie
+- Wnioski: (1) builder Angulara sam dopisuje klucz do statycznych skryptów, więc zarzut z samego `index.html` sprawdza się na odpowiedzi działającego serwera; (2) warunek na adresie przed `express.static` musi powtarzać jego dekodowanie i porządkowanie ścieżki, inaczej każda recenzja znajdzie kolejny zapis tego samego adresu; (3) odpowiedź „nieosiągalna” wymaga próby na liście wyjątków biblioteki, a nie tylko na zwykłych adresach; (4) scenariusz przeglądarkowy bierze język z konta, nie z ustawień przeglądarki
+- Commity: FE `72fa8f2b` (1.34.2); dokumentacja `927ea207`
