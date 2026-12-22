@@ -20844,3 +20844,21 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: 1 — kreator uznawał nazwę ze spacją na końcu za inną niż serwer (stary zapis w dokumencie); poprawione w FE 1.33.1 razem z dokumentem
 - Wnioski: (1) SDK Sentry wpisuje do okrucha HTTP adres odkodowany, więc wyrażenie zatrzymujące się na spacji zostawia resztę zapytania; test czyszczenia raportu przepuszcza zdarzenie przez prawdziwy SDK, nie przez ręcznie zbudowany obiekt; (2) kod usunięty z paska adresu wraca z pamięci stron przeglądarki po „Wstecz”; brief dla linków z kodem wymienia pasek adresu, „Wstecz” i historię; (3) założenie „istniejące wywołania skompilują się bez zmian” sprawdza się próbną kompilacją przed planem i to pełną, bo pierwsza próba objęła tylko jedną metodę i zaniżyła wynik (#2783: 366 błędów, naprawdę 593 miejsca); (4) dowód w przeglądarce ma próbę kontrolną: skrypt architekta sprawdzał nazwę zamkniętego programu, który nie blokuje nazwy, i pokazał czerwony wynik z innej przyczyny; (5) tabela tekstów z PBI trafia do właściciela z listą kolizji przed planem, nie po nim
 - Commity: FE `c841a441`, `5c8839ae`; BE `cfb07d2`, `6df492e`; Dokumentacja `2efec1e7`, `7558016b`
+
+### ZEB-2783 — przerywanie odczytów SQL po zerwaniu żądania (Feature #2039, wariant C) — 2026-12-22
+
+- Archetyp: powtarzalna zmiana w warstwie danych BE (77 metod w 25 repozytoriach) z małym, ale zdradliwym mechanizmem rozpoznawania przerwanego odczytu
+- Stawka: średnia
+- Niepewność: średnia (zachowanie SqlClient przy anulowaniu)
+- Pliki niezmiennika / pliki briefu: 0 / 43 (27 produkcyjnych, 14 testów, 2 reguły)
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - Muse Spark 1.3 `max`: T1 odczyty 1792 s, T2 przerwane żądanie 2305 s (równolegle, osobne worktree), T3 poprawka po recenzji 2237 s; wszystkie przyjęte
+  - `tester` Haiku 5.5 `xhigh`: T4 testy pilnujące warunku, 288 s; treść przyjęta bez poprawek, ale bez builda, testów i dowodu: brief nie miał pola „Jedyny wykonawca BE w fali: tak”, więc sprawdzenia i dwie mutacje zrobił architekt
+  - Recenzja: `wykonawca` Sonnet 5.6 `high`, tylko odczyt, dwie rundy (774 s i 279 s): P0/P1 brak; runda 1: P2 1 potwierdzone, P3 8; runda 2: P2 1 potwierdzone, P3 4
+- Próba S1: T1, T2, T3 i T4 bez zatrzymania; poprawione nieścisłości: T1 1 (zły plik wzorca); korekty: 1 runda kodu (T3) i 1 runda testów (T4). **Uwaga do pierwszego warunku próby:** brief T2 miał błędne założenie architekta (każdy `SqlException` w zerwanym żądaniu to przerwany odczyt), które zmieniło wynik, a wykonawca go nie zauważył i pracował dalej. Wykrył je najpierw architekt przy odbiorze, potem w węższej postaci recenzent. Czy to złamanie warunku, rozstrzyga właściciel
+- Dopuszczone alternatywy: Sonnet `high` dla T1–T3
+- Sygnał dostępności: Claude ZIELONY (tydzień 40 %); Muse tydzień 22 %; Codex tydzień 76 %; Gemini A zablokowane, B po resecie 10:20
+- Pewność decyzji: średnia
+- Defekty po odbiorze: 0
+- Wnioski: (1) błąd rozpoznaje warstwa, która zna przyczynę: ogólna obsługa wyjątków widziała tylko „`SqlException` w zerwanym żądaniu” i ukryłaby prawdziwą awarię zapisu; (2) numer 0 w SqlClient oznacza i przerwanie, i ciężką awarię, więc sam numer nie wystarcza; (3) brief z warunkiem złożonym z dwóch części wymaga testu odrzucającego dla każdej części, bo inaczej recenzja dopisuje je drugą rundą; (4) architekt pominął w T4 wymagane pole „Jedyny wykonawca BE w fali: tak” (faza 2 procedury), więc wykonawca słusznie nie uruchomił builda ani testów; (5) mutacja dowodowa, która się nie kompiluje, daje fałszywą zieleń na starej bibliotece — skrypt sprawdza kod wyjścia builda; (6) test anulowania drugiego wyniku uruchamia zegar po otwarciu czytnika, bo Dapper przechodzi do następnego wyniku wewnątrz pierwszego czytania
+- Commity: BE `c34cc23`, `137aa83` (wersja 1.37.1)
