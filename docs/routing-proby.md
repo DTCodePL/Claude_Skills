@@ -28,7 +28,7 @@ Opisy przeniesiono dosłownie 2026-12-20 (zmieniono tylko wcięcie listy): prób
   - najwyżej 1 przebieg skończył się bez wyniku przez drobną nieścisłość albo zatrzymaną recenzję;
   - rund korekt nie ma więcej niż w linii bazowej archetypu.
 
-  Złamanie pierwszego warunku od razu przywraca dawną klauzulę wykonawcy; złamanie innego wraca do właściciela. Trzydzieści briefów wykryje szkodę, ale nie dowiedzie poprawy jakości. Pomiar przed próbą: archiwum, sekcja z 2026-12-22. W C2 oba ramiona pracują od początku na nowym kontrakcie.
+  Złamanie pierwszego warunku od razu przywraca dawną klauzulę wykonawcy; złamanie innego wraca do właściciela. Brief ZEB-2783 T2, w którym wykonawca nie zauważył błędnego założenia architekta, nie kończy próby (właściciel, 2026-12-22). Trzydzieści briefów wykryje szkodę, ale nie dowiedzie poprawy jakości. Pomiar przed próbą: archiwum, sekcja z 2026-12-22. W C2 oba ramiona pracują od początku na nowym kontrakcie.
 
 ## Próby zamknięte
 
