@@ -11,7 +11,7 @@ Ten plik (`rdzen.md`) czytasz na starcie zadania, razem z `SKILL.md` projektu. R
 - `faza-5-brama.md` — Faza 5 (brama potwierdzenia): gdy wynik jest gotowy do akceptacji; gdy commit/push nie jest autoryzowany, już w Fazie 5 przeczytaj pkt 5 w `faza-6-domkniecie.md` i uzupełnienie do pkt 5 w sekcji «Faza 6» pliku `fazy-projektu.md`; raport bramy niesie wypełniony szablon.
 - `faza-6-domkniecie.md` — Faza 6 (domknięcie po potwierdzeniu): po potwierdzeniu właściciela.
 
-Po kompakcji kontekstu przeczytaj ponownie `rdzen.md` i plik bieżącej fazy.
+Po kompakcji kontekstu przeczytaj ponownie `rdzen.md` (w dwóch częściach, jak w Kroku 0) i plik bieżącej fazy.
 
 ## Wstęp
 
@@ -446,7 +446,8 @@ projektu («Testy BE»); bez niej testy SQL są po cichu pomijane.
 
 **Dane zewnętrzne tylko pomocniczo.** Indeksy i ceny Artificial Analysis
 są kontekstem, nie dowodem jakości briefu (globalny `CLAUDE.md`, «Dowody
-jakości»); sposób odczytu API opisuje tamże «Dane do routingu».
+jakości»); sposób odczytu API opisuje
+`docs/routing-historia.md` w repozytorium `Claude_Skills`.
 
 Brief krótki = tani. Rozmiar briefu i koszt kontekstu: globalny `CLAUDE.md`,
 reguła 15.

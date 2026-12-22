@@ -123,8 +123,7 @@ jak P1. Starsze Astry z effortem `max` nie mieszczą się w ChatGPT Plus.
 **Poprawki po bramce** czyta ta sama para, tylko w zakresie diffu poprawek, aż
 nie zgłosi potwierdzonego P0/P1.
 
-Co robisz z wynikiem — **triaż, nie posłuszeństwo** (skill
-`superpowers:receiving-code-review` obowiązuje):
+Co robisz z wynikiem — **triaż, nie posłuszeństwo**:
 
 1. Każde znalezisko klasyfikujesz: **defekt** (naprawić), **sporne**
    (rozstrzygasz Ty, z uzasadnieniem w raporcie), **fałszywy alarm** (recenzent

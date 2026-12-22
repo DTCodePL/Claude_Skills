@@ -48,10 +48,17 @@ if ! curl -sfL "$P/fazy-projektu.md" -o "$D/fazy-projektu.md"; then
   echo "STOP: błąd pobierania fazy-projektu.md z SHA $SHA — nie pracuj na części plików." >&2
   exit 1
 fi
-cat "$D/rdzen.md"
+sed '/^## Faza 1 /,$d' "$D/rdzen.md"
 ```
 
-Przy błędzie ustalenia SHA albo pobrania któregokolwiek pliku **STOP z komunikatem**, bez pracy na części plików i bez odtwarzania procedury z pamięci. Ustalony SHA zapisz w notatkach zadania. Pliki faz czytasz z katalogu `$D` dopiero przy wejściu w fazę (`cat "$D/<plik>"`) i nie pobierasz ich ponownie w trakcie zadania. Po kompakcji kontekstu przeczytaj ponownie `rdzen.md` i plik bieżącej fazy.
+`rdzen.md` w całości przekracza limit wyniku jednego polecenia i wraca wtedy ucięty, dlatego czytasz go w dwóch częściach. Pierwszą wypisało polecenie wyżej, drugą wypisz osobnym poleceniem:
+
+```bash
+D="${TMPDIR:-/tmp}/implement-ado-mplrt"
+sed -n '/^## Faza 1 /,$p' "$D/rdzen.md"
+```
+
+Przy błędzie ustalenia SHA albo pobrania któregokolwiek pliku **STOP z komunikatem**, bez pracy na części plików i bez odtwarzania procedury z pamięci. Ustalony SHA zapisz w notatkach zadania. Pliki faz czytasz z katalogu `$D` dopiero przy wejściu w fazę (`cat "$D/<plik>"`) i nie pobierasz ich ponownie w trakcie zadania. Po kompakcji kontekstu przeczytaj ponownie `rdzen.md` (w dwóch częściach, jak w Kroku 0) i plik bieżącej fazy.
 
 ## Mapa czytania
 

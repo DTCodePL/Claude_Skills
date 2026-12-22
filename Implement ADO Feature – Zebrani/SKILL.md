@@ -8,7 +8,7 @@ description: >
   i QA Sphere po domknięcie w ADO; obsługuje też Bugi (test-first, dowód
   BEFORE/AFTER). Nie tworzy nowych work itemów ADO — tworzenie:
   `azure-devops-zebrani`.
-version: '5.33'
+version: '5.34'
 language: pl
 project: Zebrani.pl
 organization: DTCode
@@ -55,10 +55,17 @@ if ! curl -sfL "$P/fazy-projektu.md" -o "$D/fazy-projektu.md"; then
   echo "STOP: błąd pobierania fazy-projektu.md z SHA $SHA — nie pracuj na części plików." >&2
   exit 1
 fi
-cat "$D/rdzen.md"
+sed '/^## Faza 1 /,$d' "$D/rdzen.md"
 ```
 
-Przy błędzie ustalenia SHA albo pobrania któregokolwiek pliku **STOP z komunikatem**, bez pracy na części plików i bez odtwarzania procedury z pamięci. Ustalony SHA zapisz w notatkach zadania. Pliki faz czytasz z katalogu `$D` dopiero przy wejściu w fazę (`cat "$D/<plik>"`) i nie pobierasz ich ponownie w trakcie zadania. Po kompakcji kontekstu przeczytaj ponownie `rdzen.md` i plik bieżącej fazy.
+`rdzen.md` w całości przekracza limit wyniku jednego polecenia i wraca wtedy ucięty, dlatego czytasz go w dwóch częściach. Pierwszą wypisało polecenie wyżej, drugą wypisz osobnym poleceniem:
+
+```bash
+D="${TMPDIR:-/tmp}/implement-ado-zebrani"
+sed -n '/^## Faza 1 /,$p' "$D/rdzen.md"
+```
+
+Przy błędzie ustalenia SHA albo pobrania któregokolwiek pliku **STOP z komunikatem**, bez pracy na części plików i bez odtwarzania procedury z pamięci. Ustalony SHA zapisz w notatkach zadania. Pliki faz czytasz z katalogu `$D` dopiero przy wejściu w fazę (`cat "$D/<plik>"`) i nie pobierasz ich ponownie w trakcie zadania. Po kompakcji kontekstu przeczytaj ponownie `rdzen.md` (w dwóch częściach, jak w Kroku 0) i plik bieżącej fazy.
 
 ## Mapa czytania
 
@@ -86,7 +93,7 @@ Przy błędzie ustalenia SHA albo pobrania któregokolwiek pliku **STOP z komuni
 | Tester | Piotr Tuński, `Piotr.Tunski@DTCode.pl` |
 | QA Sphere | projekt `ZEB`; adresy: `https://dtcode.eu1.qasphere.com/project/ZEB/tcase/<seq>` |
 | Środowiska i PRE | PRE FE `https://pre.zebrani.pl/version.json`; PRE BE `https://pre.zebrani.pl/api/version`; w UI pasek/stopka FE · BE, jeśli to miejsce pokazuje wersje; wdrożenie wyłącznie ręczne: `.github\workflows\deploy-preprod.yml` przez `workflow_dispatch` (za zgodą właściciela) |
-| Porty lokalne | FE `npx ng serve --port 4300`; BE `dotnet run --launch-profile http` w `ZebraniBE\ZebraniBE` (port z profilu `http` w `launchSettings.json`) |
+| Porty lokalne | FE `npx ng serve --port 4300 --no-hmr` (z HMR zrzuty `browser-check` potrafią pokazać stary styl); BE `dotnet run --launch-profile http` w `ZebraniBE\ZebraniBE` (port z profilu `http` w `launchSettings.json`) |
 | Testy BE | zmienna `ZEBRANI_TEST_SQLSERVER` → `localhost\SQLEXPRESS`, `Integrated Security=true`, `TrustServerCertificate=true`; README: `D:\projects\DTCode\ZebraniBE\README.md`; bez zmiennej testy SQL są pomijane; pełny zestaw ok. 12–13 min |
 | Testy E2E | prowadzi kto inny (decyzja użytkownika z 2026-10-04); taski `Manual tests` / `E2e tests` zostają otwarte dla testera |
 | Ekrany odniesienia | macierz 2×2 — 360×530 i 1280×720 × Light/Dark; ciemny motyw = klasa `.app-dark` na `<html>` (serwis `ThemeMode`, `core/theme/`); SSR zawsze renderuje Light, motyw z pamięci wraca po hydracji |
@@ -105,7 +112,7 @@ Arytmetykę liczy deterministyczny skrypt stdlib (kwalifikacja semantyczna jest 
 - Powtórzenie tego samego PBI (poza markerem inicjalizującym) przelicza od `baseVersion` (upgrade patch→minor/major przed wydaniem możliwy, downgrade nigdy); inne PBI startuje od bieżącej wersji. `none` nie rusza markera ani plików. Niespójny lub nieprawidłowy zapis to błąd bez zapisu.
 - Idempotencja PBI chroni przygotowanie przed wydaniem: po opublikowaniu wersji każda dalsza zmiana artefaktu wymaga nowego wydania / nowego work itemu, nigdy nadpisania opublikowanego `X.Y.Z`. Przed wydaniem zwaliduj aktualną bazę repo i rozbieżności równoległej pracy — bez automatycznego zgadywania konfliktów. Skrypt nie sprawdza zdalnego opublikowania.
 - FE: `package.json` + `package-lock.json` (top `version` i `packages[""].version`); BE: jawny `<Version>X.Y.Z</Version>` w pierwszym `PropertyGroup` w `ZebraniBE/ZebraniBE.csproj`, bez ruszania `PackageReference Version` i reszty XML. Niepoprawny XML, warunkowy pierwszy `PropertyGroup`, warunkowy `<Version>`, wiele `<Version>` albo `<Version>` poza pierwszym `PropertyGroup` to błąd bez zapisu. Repo rozpoznane po plikach; brak albo niejednoznaczność to błąd. Zapis atomowy pojedynczych plików — to nie transakcja FS, więc skrypt weryfikuje każdy plik po zapisie. Bez gita, tagów i `npm`.
-- Kolejność: podgląd po stabilizacji zakresu, zapis **przed** quality gates i końcową bramą, przez delegowanego wykonawcę (brief z doborem per brief wg Fazy 2 — sesja główna nie pisze). Wersja, bump, ID PBI i manifesty muszą opisywać ten sam artefakt; pliki wersji wchodzą do commita Fazy 6 jak reszta plików zadania. Brak zgody na commit/push nie blokuje lokalnego przygotowania wersji.
+- Kolejność: podgląd po stabilizacji zakresu, zapis **przed** quality gates i końcową bramą, a skrypt uruchamia architekt (globalny `CLAUDE.md`, reguła 11): to jedno polecenie, tańsze od briefu. Wersja, bump, ID PBI i manifesty muszą opisywać ten sam artefakt; pliki wersji wchodzą do commita Fazy 6 jak reszta plików zadania. Brak zgody na commit/push nie blokuje lokalnego przygotowania wersji.
 - Deploy/restart/rollback nie robią bumpa; rollback pokazuje wersję obrazu. Numeru tego skilla tym narzędziem nie podbijasz.
 
 ## Uzupełnienia projektu

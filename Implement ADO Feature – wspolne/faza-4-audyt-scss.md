@@ -5,7 +5,7 @@ Czytasz ten plik przed bramą, gdy diff zawiera SCSS, razem z sekcją «Faza 4»
 
 Zanim zgłosisz zadanie jako gotowe do mojej akceptacji, zlecasz przegląd
 **wszystkich zmodyfikowanych plików SCSS** wykonawcy audytu dobranemu
-wg kroków 1–2 Fazy 2. Muse (Spark 1.3 `max` wg tabeli reguły 8; próba była na Sparku 1.3) pozostaje
+wg kroków 1–2 Fazy 2. Muse (Spark 1.3 `max` wg tabeli w `routing-szczegoly.md`, § Reguła 8; próba była na Sparku 1.3) pozostaje
 preferencją na podstawie dotychczasowej próby, nie wyłącznym przydziałem. Audyt: tylko odczyt,
 jeden przebieg bez pominiętego pliku; jawny model/native effort,
 uzasadnienie, pewność i alternatywy. Jeśli audyt pełni także rolę recenzji
