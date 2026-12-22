@@ -20885,3 +20885,25 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: 0; kontrola na pre-prod: serwer i przeglądarka zielone (sesja sprzedawcy, start logowania u dostawców i limit startów 15/15)
 - Wnioski: (1) limit Wondera nie jest powodem czekania: recenzja plików niezmiennika idzie od razu na Sparka `max` (polecenie właściciela z 22.12); (2) łańcuch limitów w ASP.NET próbuje najpierw bez czekania, a potem od początku z czekaniem, więc limity „naraz” stoją przed minutowymi, inaczej żądanie z kolejki zużywa minutę dwa razy; (3) brief zmieniający kolejność blokad podaje listę wszystkich ścieżek zakładających te same blokady, bo wykonawca odtworzył dwa zakleszczenia dopiero na bazie; (4) pełne testy FE i BE puszczone równolegle dają fałszywe przekroczenia czasu; (5) rotacja ciasteczka sesji wymaga po stronie FE jednej kolejki dla wszystkich kart i żądania, którego nie wolno przerwać; (6) pięć równoległych kopii roboczych BE scaliło się z dwoma konfliktami, oba w plikach opisowych
 - Commity: BE `f436cec`, `ea699d2` (1.38.0); FE `7db0bdf9`, `21415320` (1.34.0); dokumentacja `d10fcadb`
+
+### ZEB-4028-4029 — nieudane wylogowanie sprzedawcy i blokada formularza zakupu (2 Bugi, tylko FE) — 2026-12-22
+
+- Archetyp: dwa Bugi test-first we frontendzie; pliki niezmiennika sesji sprzedawcy i płatności oraz wspólne komponenty bez niezmiennika
+- Stawka: wysoka (`staff-layout.ts`, `buy-subscription.ts`), średnia (pole NIP, konfigurator programów)
+- Niepewność: niska w wylogowaniu, średnia w blokadzie formularza (powrót z pamięci przeglądarki, odpowiedź rejestru w trakcie żądania)
+- Pliki niezmiennika / pliki briefu: 1 / 4 (O1), 1 / 4 (O2)
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `tester` Haiku 5.5 `xhigh`: czerwone testy T1, T2, T2b, T3; przyjęte, dwa testy przechodzące na pusto wzmocnił architekt
+  - `wykonawca-opus` Opus 5.6 `xhigh`: O1 (pierwsze przejście), O2 (2 rundy korekt: luki specyfikacji i recenzja dodatkowa)
+  - Recenzje fali: Spark 1.3 `max` osobno O1 i O2, 0 P0/P1; audyt stylów i zgodność dokumentacji: Gemini Helium `high` na B
+  - Recenzent dodatkowy: Gemini Helium `xhigh` na B: 0 P0/P1, 1 P2 potwierdzone (samoczynne pobranie danych firmy przy zablokowanym polu)
+  - Bramka końcowa: Codex `gpt-6.3-astra` `high`: 2 ukończone przebiegi (cały diff i odczyt poprawki), 0 P0/P1, 5 P2 zgłoszonych: 2 potwierdzone i poprawione w polu NIP, 1 potwierdzone jako stan sprzed zmiany (ponowne użycie dowodu ochrony przed robotami, osobne zgłoszenie), 2 obalone; trzeci odczyt (~10 linii) przerwał limit Codexa, zastąpił go Gemini Helium `high` na B: 0 P0/P1, 1 P2 i 1 P3 poprawione
+- Próba S1: zatrzymań 0; dwie luki specyfikacji O2 wykonawca i tester zgłosili w raportach (odpowiedź rejestru w trakcie blokady, powrót na stronę w trakcie żądania), obie zmieniły wynik i dokumentację
+- Próba G4: bez przebiegu, Gemini A zablokowane do 26.12
+- Dopuszczone alternatywy: dla plików niezmiennika brak; recenzja Spark `max` albo Gemini Helium `xhigh`
+- Sygnał dostępności: Claude ZIELONY (tydzień 45 %); Muse okno 91 %, tydzień 53 %, limit Wondera wyczerpany; Codex 5 h 81 → 99 %, tydzień 89 → 92 %; Gemini A zablokowane, B działa
+- Pewność decyzji: średnia
+- Wymagane testy i dowody: 27 + 5 + 5 testów czerwonych przed poprawkami, potem zielone; pakiet 10 451; przeglądarka 90/90 na telefonie i komputerze w obu motywach
+- Defekty po odbiorze: 0; kontrola w przeglądarce na pre-prod z podstawionymi odpowiedziami 90/90
+- Wnioski: (1) blokada formularza to także zdarzenia, które przychodzą same (przerwa w pisaniu, spóźniona odpowiedź, powrót z pamięci przeglądarki), więc brief wymienia je z góry; (2) pas błędu nad treścią sprawdza się na telefonie zrzutem, bo pierwszy wariant spychał przycisk poza ekran; (3) zarzut o nieogłaszanym komunikacie rozstrzyga pomiar przy ludzkim tempie kliknięć, nie co 60 ms; (4) testowy klucz ochrony przed robotami przepuszcza każdy dowód i ukrywa błąd ponownego użycia, więc takie ścieżki sprawdza się testem jednostkowym
+- Commity: FE `fa9849c4`, `081de694`, `078a6304` (1.34.1); dokumentacja `f8825302`
