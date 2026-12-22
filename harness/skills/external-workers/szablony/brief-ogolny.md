@@ -5,7 +5,8 @@ reguły projektu”: dla Codexa zawsze wklejone sekcje `AGENTS.md` dotyczące za
 Muse wystarczą nazwy sekcji (`--trust-workspace` ładuje plik sam); dla Gemini brief każe
 przeczytać `AGENTS.md` ścieżką bezwzględną (`..\gemini.md`). Dwa ostatnie punkty nie są
 ozdobnikiem — wykonawcy wielokrotnie obalali przesłanki briefu i **za każdym razem mieli
-rację**.
+rację**. Brief piszący pliki niezmiennika dostaje klauzulę stopu bez progu (globalny
+`CLAUDE.md`, „Kontrakt briefu”).
 
 ~~~markdown
 ## Kontekst
@@ -21,8 +22,11 @@ dla Sparka wystarczą nazwy sekcji, bo --trust-workspace ładuje plik sam>
 ## Definicja ukończenia
 <co ma powstać i jak to zweryfikuję>
 
-Jeśli któreś założenie tej specyfikacji jest błędne, ZATRZYMAJ SIĘ i zgłoś to,
-zamiast wykonywać ją dosłownie.
+Jeśli błędne założenie, sprzeczność albo luka zmienia wynik (zachowanie, dane,
+bezpieczeństwo, kontrakt, tekst dla użytkownika albo listę plików), ZATRZYMAJ SIĘ
+i zgłoś to. Drobną nieścisłość, dla której repozytorium pokazuje jedną poprawną
+wartość (numer linii, literówka, przeniesiony plik), popraw, pracuj dalej i opisz
+w raporcie.
 
 ## Wymagana sekcja raportu
 Co uważasz za błędne w tej specyfikacji?

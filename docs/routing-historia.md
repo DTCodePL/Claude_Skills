@@ -2388,3 +2388,15 @@ Przy każdym efforcie 5.6 ma wyższy indeks i, poza Opusem `low`, niższy koszt 
 - Próba C2 liczy się od nowa na parze 5.6 (właściciel, 2026-12-21); nierozliczone 3:3 na 5.5 zostaje historią. D biegnie dalej z modelem w rejestrze. CA zostaje na `claude-sonnet-5-5-high` w `agy`, dopóki `agy` nie da Sonneta 5.6.
 - Effort architekta bez zmian (`xhigh`, reguła 4). Pomiar lokalny 14–21.12 (62 transkrypty, 17 799 żądań Opusa po cenniku API): odczyt cache 47 %, zapis cache 34 %, wyjście razem z myśleniem 19 %. Effort działa głównie na wyjście, więc przejście z `xhigh` na `high` oszczędza rząd kilku procent kosztu architekta, nie różnicę kosztu zadania z AA (3,35 → 2,12 $). Zmiana effortu architekta wymaga decyzji właściciela, najlepiej jako próba z kryterium ustalonym przed nią.
 - `claude-okna-5h.py`: dopisane ceny `opus-5-6` oraz `sonnet-5-6` i `sonnet-5-5` z odczytem cache 0,10 $ (wcześniej Sonnet 5.5 wpadał pod klucz `sonnet-5` z 0,20 $, a Opus 5.6 pod `opus-5` z cenami Opusa 5).
+
+## 2026-12-22 — klauzula stopu z progiem i kontrakt wykonawcy w stylu STE (próba S1)
+
+**Decyzja (właściciel, 2026-12-22).** Klauzula stopu dostaje próg i osobną wersję dla recenzji, audytu i researchu, a `reguly/kontrakt-wykonawcy.md` jest przepisany w stylu ASD-STE100 bez zmiany pozostałych reguł. Skryptu sprawdzającego brief nie budujemy. Protokół i kryteria: `routing-proby.md`, S1.
+
+**Dawna klauzula wykonawcy i recenzenta (do 2026-12-22):** „Jeśli założenie tej specyfikacji jest błędne, STOP i zgłoś to, zamiast wykonywać ją dosłownie.” Zostaje przy plikach niezmiennika i u `mechanik`.
+
+**Pomiar klauzuli.** Rejestr od 16 do 21.12: 11 przebiegów Codexa bez wyniku, które nowa klauzula najpewniej by przepuściła (ocena architekta po opisach, nie pomiar): 9 recenzji i prac nad drobną nieścisłością, 2 budowy raportu HTML. Kontrprzykład: raz Codex zatrzymał się mimo podobnej wskazówki. Większość zatrzymań wykonawców była słuszna.
+
+**Pomiar kontraktu.** Średnie zdanie 21,6 → 11,4 słowa, najdłuższe 61 → 23, zdań ponad 25 słów 9 z 30 → 0 z 69, rozmiar 4089 → 4956 B (po poprawkach z recenzji Muse).
+
+**Pomiar odrzuconego skryptu.** Prototyp na 293 briefach z 7–21.12: 2200 ścieżek, 22 oznaczone, najwyżej 6 prawdziwych błędów w 6 briefach (2 %); 1970 nazw z kodu, 67 oznaczonych, żadnego pewnego błędu. Briefów subagentów niezapisanych do pliku pomiar nie obejmuje.

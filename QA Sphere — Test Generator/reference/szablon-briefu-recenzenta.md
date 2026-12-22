@@ -19,7 +19,8 @@ Krokowi 2b albo zabierający pokrycie, którego nic nie zastępuje. Kształtu i 
 `[P0–P3] <klucz> — tytuł`, pole, dowód (`ścieżka:linia` albo cytat), poprawka. Każde P0/P1 sprawdź konkretnym
 scenariuszem, zanim je zgłosisz; zachowanie sprzed zmiany nie jest defektem pliku.
 
-Jeśli któreś założenie tego briefu jest błędne, ZATRZYMAJ SIĘ i zgłoś to, zamiast wykonywać go dosłownie.
+Błędne założenie tego briefu zgłoś jako znalezisko i sprawdzaj dalej pozostałe
+punkty. ZATRZYMAJ SIĘ tylko wtedy, gdy pracy nie da się wykonać.
 
 ## Wymagana sekcja raportu
 Co uważasz za błędne w tym briefie?

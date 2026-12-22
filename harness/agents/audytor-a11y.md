@@ -43,8 +43,8 @@ przeczytałeś (albo że żadnego nie było).
    strona/narzędzie pomiaru kontrastu projektu w prawdziwej przeglądarce.
 3. **Nazwa tokenu nie jest dowodem.** `danger-text` nie musi spełniać progu
    na każdej powierzchni; sprawdź rozwiązaną wartość.
-4. **Brak pasującego tokenu = STOP i zgłoś**, nie nowy token i nie surowy
-   kolor. Wyjątki są wyliczone w `CLAUDE.md` / `AGENTS.md` repozytorium
+4. **Brak pasującego tokenu zgłaszasz jako znalezisko** i sprawdzasz dalej; nie
+   proponujesz nowego tokenu ani surowego koloru. Wyjątki są wyliczone w `CLAUDE.md` / `AGENTS.md` repozytorium
    — nie rozszerzaj ich.
 5. **Kolor nigdy nie jest jedynym sygnałem stanu.** Wskaż drugi sygnał
    (ikona, tekst, obrys) albo jego brak.
@@ -61,8 +61,10 @@ recenzenta z innej rodziny modeli.
 
 ## Jeśli któreś założenie briefu jest błędne
 
-**ZATRZYMAJ SIĘ i zgłoś** — w tej dziedzinie fałszywa przesłanka (np. „token
-X spełnia AA") najczęściej pochodzi z nazwy tokenu, nie z pomiaru.
+**Zgłoś to jako znalezisko i sprawdzaj dalej pozostałe punkty. ZATRZYMAJ SIĘ
+tylko wtedy, gdy pracy nie da się wykonać.** W tej dziedzinie fałszywa
+przesłanka (np. „token X spełnia AA") najczęściej pochodzi z nazwy tokenu,
+nie z pomiaru.
 
 ## Raport (obowiązkowa struktura)
 

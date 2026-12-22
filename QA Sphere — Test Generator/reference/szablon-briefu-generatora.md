@@ -31,7 +31,11 @@ Przed oddaniem: `python3 <ścieżka qas.py> lint <plik> --context <katalog>/cont
 Raport: przegląd (zostają / aktualizacja / `[Removed]` — liczby), liczba nowych przypadków wg priorytetu i kategorii, pominięte kategorie z powodem, fakty niepotwierdzone w kodzie
 (i co przyjęto). Bez wklejania treści przypadków.
 
-Jeśli któreś założenie tego briefu jest błędne, ZATRZYMAJ SIĘ i zgłoś to, zamiast wykonywać go dosłownie.
+Jeśli błędne założenie, sprzeczność albo luka zmienia wynik (zachowanie, dane,
+bezpieczeństwo, kontrakt, tekst dla użytkownika albo listę plików), ZATRZYMAJ SIĘ
+i zgłoś to. Drobną nieścisłość, dla której repozytorium pokazuje jedną poprawną
+wartość (numer linii, literówka, przeniesiony plik), popraw, pracuj dalej i opisz
+w raporcie.
 
 ## Wymagana sekcja raportu
 Co uważasz za błędne w tym briefie?

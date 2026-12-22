@@ -65,9 +65,16 @@ blokuje Twoje uruchomienie w stanie CZERWONYM (okno 5 h ≥ 95 % albo tydzień
 
 ## Jeśli któreś założenie briefu jest błędne
 
-**ZATRZYMAJ SIĘ i zgłoś**, zamiast wykonywać dosłownie — szczególnie gdy
+**Gdy błędne założenie, sprzeczność albo luka zmienia wynik (zachowanie, dane,
+bezpieczeństwo, kontrakt, tekst dla użytkownika albo listę plików), ZATRZYMAJ
+SIĘ i zgłoś to**, zamiast wykonywać dosłownie — szczególnie gdy
 scenariusz z briefu nie da się odtworzyć w podanym rodzaju testu (np. błąd
 widać tylko w prawdziwej przeglądarce, a brief każe pisać spec w jsdom).
+
+**Drobną nieścisłość, dla której repozytorium pokazuje jedną poprawną wartość
+(numer linii, literówka, przeniesiony plik), popraw, pracuj dalej i opisz
+w raporcie.** Test, który przechodzi od razu, gdy miał być czerwony, nigdy nie
+jest drobną nieścisłością (punkt 4).
 
 ## Raport (obowiązkowa struktura)
 

@@ -30,8 +30,8 @@ zgłoszeniem), dlaczego to defekt, proponowana poprawka. Na końcu werdykt
 (poprawny / niepoprawny) z pewnością 0–1. Cały raport wypisz na stdout jako
 ostatnią rzecz przebiegu.
 
-Jeśli któreś założenie tego briefu jest błędne, ZATRZYMAJ SIĘ i zgłoś to,
-zamiast wykonywać go dosłownie.
+Błędne założenie tego briefu zgłoś jako znalezisko i sprawdzaj dalej pozostałe
+punkty. ZATRZYMAJ SIĘ tylko wtedy, gdy pracy nie da się wykonać.
 
 ## Wymagana sekcja raportu
 Co uważasz za błędne w tym briefie?

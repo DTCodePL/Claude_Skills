@@ -48,8 +48,8 @@ niewystarczający do odpowiedzi zgłoś wprost. Czego pliki nie rozstrzygają, o
 Lista twierdzeń: twierdzenie, adres oryginału, cytat; na końcu sekcja „Luki i
 niepewności” oraz ocena pewności 0–1.
 
-Jeśli któreś założenie tego briefu jest błędne, ZATRZYMAJ SIĘ i zgłoś to,
-zamiast wykonywać go dosłownie.
+Błędne założenie tego briefu zgłoś jako znalezisko i sprawdzaj dalej pozostałe
+punkty. ZATRZYMAJ SIĘ tylko wtedy, gdy pracy nie da się wykonać.
 
 ## Wymagana sekcja raportu
 Co uważasz za błędne w tym briefie?

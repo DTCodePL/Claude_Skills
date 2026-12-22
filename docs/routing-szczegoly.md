@@ -121,6 +121,7 @@ To preferencje, nie kolejność. Ranking ani historyczna przewaga nie tworzą wy
 - **G4** (od 2026-11-24): Gemini 4 Neon `xhigh` wobec Wonder Full `max` w recenzji plików niezmiennika.
 - **CA** (od 2026-11-24): `claude-sonnet-5-5-high` przez `agy` wobec linii bazowej archetypu w briefach bez niezmiennika i bez Figmy.
 - **A6** (od 2026-12-19): `gpt-6.3-astra` `high` wobec bramki Sol `max` na tym samym diffie, jako kandydat na bramkę.
+- **S1** (od 2026-12-22): klauzula stopu z progiem i kontrakt wykonawcy w stylu STE wobec dawnych wersji, na 30 kolejnych briefach.
 - **Zamknięte:** Figma (2026-10-12; zostaje `wykonawca` Sonnet `high`) i tester (2026-10-13; `tester` na Haiku 5.5 `xhigh`); przy `tester` dalej obserwujesz brief Buga („fałszywy czerwony”), fałszywą zieleń i przebiegi > 300 tys.
 
 ## Reguła 15 — Długość kontekstu to główny koszt Claude'a

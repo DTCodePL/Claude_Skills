@@ -1,5 +1,8 @@
 # Changelog — QA Sphere Test Generator
 
+- **1.19** — klauzula stopu z progiem w szablonach briefów (2026-12-22, routing globalny „Kontrakt briefu”, próba
+  S1): generator zatrzymuje się, gdy błąd zmienia wynik, a drobną nieścisłość poprawia i opisuje; recenzent zgłasza
+  błędne założenie jako znalezisko i sprawdza dalej.
 - **1.18** — konto Gemini B wróciło (2026-12-02), ale ma wyłącznie Hydrogen: recenzja pliku Muse
   Neonem idzie dalej bez parametru konta na konto A (wrapper kieruje tam Neona sam); przy blokadzie A
   Sol `high` (`-Engine codex -Access read`).

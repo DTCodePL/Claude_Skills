@@ -34,6 +34,13 @@ Opisy przeniesiono dosłownie 2026-12-20 (zmieniono tylko wcięcie listy): prób
 
   **Druga funkcja — PBI ZEB #3623 (2026-12-21), FE i BE, z prawdziwymi defektami w diffie BE.** FE: Sol `max` 0 P0/P1, 1 P2 (obalona jako poza zakresem), 4 P3, 8,9 min, ok. 9 pp okna 5 h i 2 pp tygodnia; Astra `high` 0 P0/P1, 0 P2, 1 P3 (ta sama co jedna z Sola, potwierdzona), 1,7 min, ok. 5 pp okna i 1 pp tygodnia (plus 6 pp przebiegu przerwanego przez architekta). BE, cały diff: Sol `max` 2 P1 potwierdzone, 1 P2 poza zakresem, 2 P3 obalone, 11,7 min (plus przebieg STOP 2,7 min z powodu sprzeczności w dokumentacji), ok. 16 + 5 pp okna i 3 pp tygodnia; Astra `high` znalazła oba defekty, ale jeden oceniła jako P2 (1 P1 i 1 P2 potwierdzone), 1 P2 obalona, 2 P3 (1 potwierdzona), 3,5 min, ok. 12 pp okna i 1 pp tygodnia. BE, delta poprawek: Sol `max` potwierdził naprawę obu P1, zgłosił 1 nowe P1 (obalone: stan niemożliwy, duplikat PaymentIntentu) i 3 P3 (potwierdzone), 8,4 min; Astra `high` „zatwierdzić”, ten sam przypadek jako P2 (sama wskazała brak drogi produkcyjnej; obalona), 1 P3 (= Sol), 2,6 min; oba przebiegi razem 10 pp okna i 2 pp tygodnia. Kryteria: potwierdzone P0/P1 — Astra 1 wobec Sola 2 (drugi defekt Astra znalazła, ale jako P2) — warunek niespełniony ściśle; obalone P0/P1 — Astra 0 wobec Sola 1 — spełniony; koszt — spełniony (przebieg ≤ 12 pp okna, funkcja ok. 3 pp wobec ok. 7 pp tygodnia Sola). Czas: Astra 3–5× szybsza. **Decyzja właściciela (2026-12-21, brama PBI #3623): próba przedłużona.** Bramką zostaje Sol `max`; Astra `high` czyta ten sam diff w kolejnej funkcji wysokiej stawki.
 
+- **S1 (od 2026-12-22, właściciel):** klauzula stopu z progiem (globalny `CLAUDE.md`, „Kontrakt briefu”) i `reguly/kontrakt-wykonawcy.md` w stylu ASD-STE100, razem, więc próba nie rozdziela ich skutków. Obejmuje 30 kolejnych briefów we wszystkich projektach, w tym co najmniej 10 dla Codexa i 10 recenzji albo audytów. Wpis briefu w rejestrze dostaje znacznik `S1` i podaje: zatrzymanie (słuszne albo zbędne), poprawione drobne nieścisłości i rundy korekt. Zmiany zostają, jeśli spełnią wszystkie warunki:
+  - żaden wykonawca nie poszedł dalej mimo błędnego założenia, które zmieniło wynik;
+  - najwyżej 1 przebieg skończył się bez wyniku przez drobną nieścisłość albo zatrzymaną recenzję;
+  - rund korekt nie ma więcej niż w linii bazowej archetypu.
+
+  Złamanie pierwszego warunku od razu przywraca dawną klauzulę wykonawcy; złamanie innego wraca do właściciela. Trzydzieści briefów wykryje szkodę, ale nie dowiedzie poprawy jakości. Pomiar przed próbą: archiwum, sekcja z 2026-12-22. W C2 oba ramiona pracują od początku na nowym kontrakcie.
+
 ## Próby zamknięte
 
 Reguła 14 do 2026-12-20:

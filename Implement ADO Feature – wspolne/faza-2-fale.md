@@ -13,9 +13,9 @@ Główny wątek nigdy nie jest wykonawcą tego, co da się zlecić:
    plików wysyłasz naraz w jednej wiadomości, każde na linię zakwalifikowaną
    i wybraną dla briefu; fala zależna od plików poprzedniej startuje dopiero
    po jej walidacji i niezależnej recenzji. Każdy brief dostaje pełną
-   specyfikację plus właściwe sekcje `AGENTS.md`, klauzulę "jeśli premisa w tej
-   specyfikacji jest błędna, ZATRZYMAJ SIĘ i zgłoś zamiast wykonywać
-   dosłownie" oraz wymaganą sekcję raportu "Co uważasz za błędne w tej
+   specyfikację plus właściwe sekcje `AGENTS.md`, dosłowną klauzulę stopu
+   w wersji dla rodzaju briefu (globalny `CLAUDE.md`, «Kontrakt briefu»)
+   oraz wymaganą sekcję raportu "Co uważasz za błędne w tej
    specyfikacji?". Każdy brief piszący kod albo test cytuje sekcję „Kod
    dla człowieka, nie dla agentów” z globalnego `CLAUDE.md`. Brief
    implementacji i brief korekty podaje też ścieżki

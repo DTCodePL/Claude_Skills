@@ -96,7 +96,8 @@ sygnale ostrzegawczym albo bez odczytu idą **sekwencyjnie** — dwie równoleg�
 bramki na dużym diffie potrafią wyczerpać okno Plus. Brief przez
 `-BriefFile` (niestandardowe instrukcje; zakres: `git diff HEAD` +
 `git status --porcelain -uall`) — sprawdź w nim kontrakt FE ↔ BE z kodem,
-bo błędna przesłanka zatrzymuje recenzję na klauzuli STOP. Bramka
+bo błędna przesłanka psuje wynik recenzji; klauzula stopu w wersji recenzji
+(globalny `CLAUDE.md`, «Kontrakt briefu»). Bramka
 **uzupełnia** recenzje etapów, nigdy ich nie zastępuje. Jej niezależność dotyczy plików niosących
 niezmiennik high-stakes (pisze je `wykonawca-opus`, w wyjątku CZERWONEGO
 Muse Wonder Full `max`, w próbie C2 `wykonawca-sonnet-xhigh`); briefy bez niezmiennika, także pisane przez Codex, mają

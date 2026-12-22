@@ -20751,3 +20751,16 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Wymagane testy i dowody: czerwone testy z SHA-256 zapisanym po odbiorze, ta sama zieleń po łatce; pomiar PDF tym samym plikiem testu; pełne testy FE i BE po fali
 - Wnioski: (0) wydajność mierz na tylu rdzeniach, ile ma serwer docelowy (PRE: 1), przypinając cały proces do rdzenia — pomiar na 24 rdzeniach ukrył, że ok. 70 % czasu zajmuje kodowanie QR, i brief P7 optymalizował nie tę część; przed własną optymalizacją sprawdź nowsze wydania używanej biblioteki; (1) zmiana tekstów maili psuje asercje także poza folderem szablonów (test alertu SMS) — brief ma kazać wyszukać stare brzmienia w całym projekcie testów; (2) ogólnie nazwana przyczyna w Bugu o niestabilnym teście bywa błędna: brief P8 kazał najpierw znaleźć mechanizm i to on ujawnił przeciek między plikami; (3) masową zamianę cytatów w dokumentach szybciej i pewniej robi skrypt z mapą stary → nowy niż wykonawca, a 4c wyłapuje cytaty skrócone, których mapa nie widzi; (4) zmiana widoczna tylko dla czytnika albo klawiatury też wymaga zdania w sekcji „Dostępność” — plan uznał ją błędnie za „bez zmian”; (5) recenzent przypadków z dostępem do treści Buga i kodu wyłapał rozjazd, który przeszedł test-first, bo plan zapisał „fokus bez zmian” zamiast oczekiwania z Buga — brief testu ma cytować sekcję „Oczekiwane” dosłownie
 - Commity: FE `061ab195`…`8518ec57` (1.31.1), BE `ce437ca`…`1d1f6a7` (1.35.1), `69018b8`, `d8d0647` (1.35.2), Dokumentacja `ae3c36fc`, `17469c3e`
+
+### HARNESS-S1 — klauzula stopu z progiem i kontrakt wykonawcy w stylu STE (instrukcje, bez elementu ADO) — 2026-12-22
+
+- Archetyp: zmiana instrukcji agentów (kontrakt, agenci, szablony briefów), bez kodu
+- Stawka: średnia (tekst trafia do 14 `AGENTS.md`); niepewność: średnia
+- Pliki niezmiennika / pliki briefu: 0 / 25
+- Wykonawca: architekt Opus 5.6 `xhigh` skryptem podmian; teksty zatwierdzone przez właściciela w planie
+- Recenzent (S1, recenzja nr 1): Muse Spark 1.3 `max`, odczyt, 403,5 s; zatrzymanie: brak
+- Dopuszczone alternatywy: Codex `gpt-6.2-sol` `high` (oszczędzany na bramkę); Gemini A i B zablokowane
+- Znaleziska recenzji: P1 2 potwierdzone (recenzja plików niezmiennika i przeniesiony plik dostawały dwa sprzeczne polecenia); P2 2 potwierdzone (decyzja briefu jako „drobna nieścisłość”, `mechanik`); P3 5, w tym 2 poprawione (osłabione „binds”, zgubione „Lay files out rationally”) i 3 odłożone jako poza zakresem planu
+- Rundy korekt: 0 (drobne poprawki architekta, reguła 11)
+- Wymagane testy i dowody: testy `harness` 81, `reguly` 77 (1 pominięty), hooka 18; skan sekretów 0 trafień
+- Wnioski: porównanie starego i nowego tekstu reguła po regule znalazło zgubione słowa, a sprzeczności wyszły dopiero przy zestawieniu kontraktu z definicjami agentów — oba punkty wpisuj do briefu recenzji każdej zmiany instrukcji

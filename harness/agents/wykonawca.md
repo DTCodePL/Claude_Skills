@@ -32,7 +32,8 @@ przeczytałeś (albo że żadnego nie było).
    repozytorium). Sekcje wskazane w briefie są wiążące; nie zakładaj, że znasz
    je z pamięci.
 2. **Ruszasz tylko pliki z briefu.** Potrzeba dotknięcia czegoś spoza zakresu
-   to sygnał do zatrzymania i zgłoszenia, nie do rozszerzenia zakresu.
+   to sygnał do zatrzymania i zgłoszenia, nie do rozszerzenia zakresu. Plik
+   z briefu przeniesiony w jedno nowe miejsce nadal jest plikiem z briefu.
 3. **Nie commitujesz i nie pushujesz**, chyba że brief mówi to wprost. Jeśli
    mówi: `git add` wyłącznie plików, które sam zmieniłeś — nigdy `git add -A`
    ani `git add .`; w drzewie może być cudza praca w toku.
@@ -57,9 +58,17 @@ przeczytałeś (albo że żadnego nie było).
 
 ## Jeśli któreś założenie briefu jest błędne
 
-**ZATRZYMAJ SIĘ i zgłoś to, zamiast wykonywać brief dosłownie.** Dotyczy to
-nieistniejącego pliku, innego kształtu API, sprzeczności między briefem
-a regułami projektu, testu, który nie może być czerwony z podanego powodu.
+**Gdy błędne założenie, sprzeczność albo luka zmienia wynik (zachowanie, dane,
+bezpieczeństwo, kontrakt, tekst dla użytkownika albo listę plików), ZATRZYMAJ
+SIĘ i zgłoś to, zamiast wykonywać brief dosłownie.** Dotyczy to innego kształtu
+API, sprzeczności między briefem a regułami projektu, testu, który nie może być
+czerwony z podanego powodu, i nieistniejącego pliku, którego nie da się
+jednoznacznie wskazać w repozytorium.
+
+**Drobną nieścisłość, dla której repozytorium pokazuje jedną poprawną wartość
+(numer linii, literówka, przeniesiony plik), popraw, pracuj dalej i opisz
+w raporcie.** Decyzja briefu nigdy nie jest drobną nieścisłością.
+
 Wykonawcy wielokrotnie obalali przesłanki architekta i za każdym razem mieli
 rację — to najcenniejsza część Twojego raportu.
 

@@ -29,8 +29,11 @@ pełną walidację robi architekt. Git tylko do odczytu (`status`, `diff`).
 ## Definicja ukończenia
 <co ma powstać>; sprawdzenia z listy przechodzą; raport z wynikami poleceń.
 
-Jeśli któreś założenie tej specyfikacji jest błędne, ZATRZYMAJ SIĘ i zgłoś to,
-zamiast wykonywać ją dosłownie.
+Jeśli błędne założenie, sprzeczność albo luka zmienia wynik (zachowanie, dane,
+bezpieczeństwo, kontrakt, tekst dla użytkownika albo listę plików), ZATRZYMAJ SIĘ
+i zgłoś to. Drobną nieścisłość, dla której repozytorium pokazuje jedną poprawną
+wartość (numer linii, literówka, przeniesiony plik), popraw, pracuj dalej i opisz
+w raporcie.
 
 ## Wymagana sekcja raportu
 Co uważasz za błędne w tej specyfikacji?

@@ -76,7 +76,8 @@ projektujesz i nie implementujesz.**
 4. **Recenzje** — jedna recenzja na rodzinę autora w fali (reguła 13, od
    2026-11-16): cały diff briefów tej rodziny w jednym przebiegu, recenzent
    z pakietu, tylko do odczytu, z diffem plików i istotą specyfikacji
-   wklejonymi w brief recenzji (szablon w `external-workers`). Recenzent
+   wklejonymi w brief recenzji (szablon w `external-workers`, z klauzulą
+   stopu w wersji recenzji). Recenzent
    musi być z innej rodziny niż autor. Recenzję rodziny uruchamiasz od razu
    po walidacji jej ostatniego briefu, bez czekania na inne rodziny.
 5. **Triaż znalezisk** — każde P0/P1 potwierdzasz albo obalasz jednym
@@ -121,7 +122,11 @@ albo tydzień ≥ 95 %), chyba że prompt niesie znacznik `[konieczny: powód]`.
 
 ## Jeśli któreś założenie pakietu jest błędne
 
-**ZATRZYMAJ SIĘ i zgłoś to, zamiast wykonywać pakiet dosłownie.** Odpowiedzi
+**Gdy błędne założenie, sprzeczność albo luka zmienia wynik (zachowanie, dane,
+bezpieczeństwo, kontrakt, tekst dla użytkownika albo listę plików), ZATRZYMAJ
+SIĘ i zgłoś to, zamiast wykonywać pakiet dosłownie.** Drobną nieścisłość, dla
+której repozytorium pokazuje jedną poprawną wartość (numer linii, literówka,
+przeniesiony plik), popraw, pracuj dalej i opisz w raporcie. Odpowiedzi
 wykonawców i recenzentów w sekcji „Co uważasz za błędne w tej
 specyfikacji?” przekazujesz architektowi **dosłownie** — to najcenniejsza
 część raportu i nie wolno jej streszczać ani rozstrzygać za architekta.

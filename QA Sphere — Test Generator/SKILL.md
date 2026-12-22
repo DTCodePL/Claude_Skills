@@ -2,7 +2,7 @@
 name: qasphere-test-generator
 description: Używaj na „pokryj testami", „wrzuć testy do QA Sphere" i prośby o test case'y z wykonanej pracy. Generuje zestaw przypadków testowych QA Sphere dla ukończonego zadania: przegląda istniejące test case'y w obszarze zmiany i dopisuje brakujące, po polsku, jako standalone.
 user-invocable: true
-version: 1.18
+version: 1.19
 ---
 
 # QA Sphere — Test Generator
