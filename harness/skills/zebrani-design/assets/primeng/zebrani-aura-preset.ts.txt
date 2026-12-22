@@ -9,7 +9,7 @@
 //
 // Source of truth: `ZebraniFE/src/app/theme/` (five files). This is a faithful copy,
 // not a paraphrase — the product code wins on every disagreement.
-// Last synced: 2026-12-21.
+// Last synced: 2026-12-22.
 //
 // The product splits the preset across five files (one public declaration per file,
 // per the frontend standard). They are concatenated below in dependency order, each
@@ -187,14 +187,15 @@ export const zebraniSemanticColors = {
     color: 'light-dark({zebrani.ink.950}, {zebrani.cream.50})',
     disabledColor: 'light-dark({zebrani.ink.500}, {zebrani.ink.300})',
     placeholderColor: 'light-dark({zebrani.ink.500}, {zebrani.ink.300})',
-    invalidPlaceholderColor: 'light-dark({red.600}, {red.400})',
+    // Podpowiedź w polu z błędem zostaje szara: czerwona wyglądała jak wpisana błędna wartość.
+    invalidPlaceholderColor: 'light-dark({zebrani.ink.500}, {zebrani.ink.300})',
     floatLabelColor: 'light-dark({zebrani.ink.500}, {zebrani.ink.300})',
     // Wszystkie stany float-label są albo w rodzinie Jade (focus), albo Ink (reszta).
     // Wcześniejsze Wasabi 300 w Dark mieszało rodziny bez powodu — focus pola jest
     // drugorzędną akcją, czyli Jade, dokładnie jak `focusBorderColor` obok.
     floatLabelFocusColor: 'light-dark({zebrani.jade.600}, {zebrani.jade.300})',
     floatLabelActiveColor: 'light-dark({zebrani.ink.600}, {zebrani.ink.300})',
-    floatLabelInvalidColor: '{form.field.invalid.placeholder.color}',
+    floatLabelInvalidColor: 'light-dark({red.600}, {red.400})',
     iconColor: 'light-dark({zebrani.jade.500}, {zebrani.jade.300})',
     shadow: '0 1px 2px 0 rgba(18, 33, 38, 0.08)',
   },

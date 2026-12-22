@@ -15,7 +15,7 @@
    the code wins. `npm test` in ZebraniFE fails if this file drifts from the preset.
 
    Tokens: 104 semantic + 20 Zebrani extend = 124 per colour scheme.
-   Last synced with the product code: 2026-12-21.
+   Last synced with the product code: 2026-12-22.
 
    Consume these aliases. Never write a brand HEX into a component.
 
@@ -55,11 +55,11 @@
   --p-form-field-color:#0C1C1C;
   --p-form-field-disabled-color:#426F6B;
   --p-form-field-placeholder-color:#426F6B;
-  --p-form-field-invalid-placeholder-color:#DC2626;
+  --p-form-field-invalid-placeholder-color:#426F6B;
   --p-form-field-float-label-color:#426F6B;
   --p-form-field-float-label-focus-color:#2B625D;
   --p-form-field-float-label-active-color:#335854;
-  --p-form-field-float-label-invalid-color:var(--p-form-field-invalid-placeholder-color);
+  --p-form-field-float-label-invalid-color:#DC2626;
   --p-form-field-icon-color:#2F6F68;
   --p-form-field-shadow:0 1px 2px 0 rgba(18, 33, 38, 0.08);
   --p-text-color:#1F3231;
@@ -190,11 +190,11 @@
   --p-form-field-color:#FFFDF9;
   --p-form-field-disabled-color:#91B3B0;
   --p-form-field-placeholder-color:#91B3B0;
-  --p-form-field-invalid-placeholder-color:#F87171;
+  --p-form-field-invalid-placeholder-color:#91B3B0;
   --p-form-field-float-label-color:#91B3B0;
   --p-form-field-float-label-focus-color:#86C4BB;
   --p-form-field-float-label-active-color:#91B3B0;
-  --p-form-field-float-label-invalid-color:var(--p-form-field-invalid-placeholder-color);
+  --p-form-field-float-label-invalid-color:#F87171;
   --p-form-field-icon-color:#86C4BB;
   --p-form-field-shadow:0 1px 2px 0 rgba(18, 33, 38, 0.08);
   --p-text-color:#FFFDF9;

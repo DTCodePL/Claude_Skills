@@ -1,7 +1,7 @@
 {
   "generated": "GENERATED FILE — DO NOT EDIT BY HAND. Any manual change is silently overwritten on the next run. Regenerate in the ZebraniFE repository with: npm run ds:tokens",
   "rationale": "Why a value is what it is: the rationale lives in the code comments of `ZebraniFE/scripts/design-system/mirror-tokens.ts` (`FIGMA_TOKEN_MAP`) and in the rule sections of this package's `readme.md` and `SKILL.md` — it is deliberately not duplicated here.",
-  "lastSynced": "2026-12-21",
+  "lastSynced": "2026-12-22",
   "modes": [
     "light",
     "dark"
