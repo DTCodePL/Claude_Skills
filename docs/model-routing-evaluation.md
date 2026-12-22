@@ -20698,6 +20698,24 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Wnioski: (1) brief recenzji Gemini w trybie odczytu nie może wskazywać commita do `git show` — diff jako plik `.patch`; (2) recenzja dokumentów wyłapała zastany opis sprzeczny z kodem (chevron), który przetrwał wcześniejsze rewizje; (3) alternatywa „zwęź okno poniżej progu tabeli” w przypadkach QA musi uwzględniać pośrednie progi (kolumny od 768 px, arkusz dolny poniżej 576 px)
 - Commity: ZebraniFE 6fdd64d5, c64ab3b5 (1.30.6); Dokumentacja 333edb04
 
+### ZEB-AUDYT-FIGMY — audyt pliku Figmy Zebrani.pl: reguły anty AI slop i tarcie UX, raport i podgląd HTML (bez elementu ADO) — 2026-12-21
+- Archetyp: audyt całego pliku Figmy (60 stron, 712 ramek, 134 zrzuty) według reguł z dokumentacji, Figma tylko do odczytu; oceny w skali pięciostopniowej, raport w dokumentacji
+- Stawka: niska (bez zmian w kodzie i w Figmie)
+- Niepewność: średnia (reguły pisane dla stron firm, dostosowane do ekranów aplikacji)
+- Pliki niezmiennika / pliki briefu: 0 / 0 (raport w dokumentacji)
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - S1 skan liczbowy i eksport tekstów: `wykonawca` Sonnet 5.5 `high`, Figma MCP; odstępstwo: mechaniczną część zlecił 6 własnym podagentom; wynik użyteczny (tabela per strona, liczniki objawów, eksport 2484 tekstów).
+  - V1–V3 oględziny i UX w trzech grupach stron: Gemini A `gemini-4-neon-high`, `-Access write` (zapis tylko własnego raportu), Figma MCP; 880 / 1054 / 1057 s. Weryfikacja architekta: 12 najcięższych twierdzeń, 11 potwierdzonych, 1 obalone; zawyżona waga (wypełniacze makiety i rozbieżności treści jako „do zmiany na już”).
+  - T1 audyt tekstów: Muse Spark 1.3 `max`, host `windows`, odczyt, 784 s; wejście: eksport i wynik LanguageTool; 5/5 sprawdzonych cytatów zgodnych; słabości: zamiana „—” na „ - ” w propozycjach, jedna propozycja zmieniająca sens.
+  - K1 zderzenie z kodem, strony publiczne i zakup: Muse Spark 1.3 `max`, odczyt, `-Repo ZebraniFE`, 543 s; adresy `plik:linia` trafne w próbie architekta; wnosi nowe znaleziska spoza makiet (martwe „FAQ” w menu, zaślepki stron publicznych).
+  - K2 zderzenie z kodem, panel, klient, sprzedawca: Codex `gpt-6.2-sol` `medium`, odczyt; pierwszy przebieg 25 s zatrzymał cały brief na jednym błędnym założeniu (znak Apple: obowiązuje wyjątek marki, nie `pi-apple`); po dopisku do briefu ponowienie 377 s, wynik dobry, z kontrastami liczonymi z tokenów.
+  - K3 zderzenie z kodem, właściciel i administrator: Muse Spark 1.3 `max`, odczyt, 444 s; wynik dobry, rozróżnia „w kodzie dobrze” od „zgodne z dokumentem, ale łamie regułę”.
+  - Rozstrzygnięcie punktów bez dowodu w kodzie: architekt przez `browser-check` na PRE (6 scenariuszy, oba motywy, telefon i komputer); 4 z 6 dawnych „na już” okazały się nieaktualną Figmą.
+- Rundy korekt: 0 briefów korekty; kalibracja ocen przez architekta
+- Odbiór właściciela: odrzucona klasa znalezisk „treść makiety niezgodna z regułami biznesowymi” (ceny, kwoty, dane przykładowe, paski postępu niezgodne z liczbą); usunięte z raportu, jedna strona z „do zmiany na już” na „średnio”, jeden problem przekrojowy mniej
+- Wnioski: (1) brief audytu makiet wprost wyklucza ocenę treści makiety (to wypełnienie, nie specyfikacja); (2) Neon `high` dobrze przegląda wiele zrzutów, ale wymaga kalibracji wagi i weryfikacji najcięższych twierdzeń na zrzutach; (3) brief `wykonawca` z pracą mechaniczną ma zakazać własnych podagentów; (4) eksport tekstów Angularowego HTML dla LanguageTool wymaga encji dla `{`, `}` i `@`; (5) brief audytu wieloelementowego dopisuje do klauzuli STOP: błędne założenie jednego punktu dostaje status „BŁĘDNE ZAŁOŻENIE”, a praca idzie dalej; (6) audyt makiet bez zderzenia z kodem i PRE zawyża pilność: zderzenie to stały krok takiego audytu
+- Zakładanie elementów ADO z gotowej treści (plik JSON od architekta): `mechanik` (Haiku 5.5 `low`), 2 przebiegi w jednym kontekście (8 Bugów z Fix/Retest i taski pod 2 istniejącymi; Feature, 7 PBI i 42 taski). Porównanie skryptem z plikiem: Bugi i 42 taski zgodne co do znaku; w 1 z 7 PBI 3 literówki („dotad” zamiast „dotąd”), poprawione przez architekta jednym `update`. W pierwszym przebiegu jeden `update` wysłany równolegle z `create` z ID zgadniętym z kolejności (trafił). Wniosek (7): treść przepisywaną ręcznie przez Haiku zawsze porównuje skrypt z plikiem źródłowym; brief mówi „ściśle po kolei, bez zgadywania ID”.
+
 ### ZEB-3623 — dopłata za miejsca zwrócona przed rozliczeniem zamyka zlecenie sama (BE rozliczenie i zwroty, FE stan „zwrócona”, Figma, 3 rewizje dokumentacji) — 2026-12-21
 - Archetyp: plik niezmiennika płatności BE (klasyfikacja zwrotu, atomowe zamknięcie compare-and-set, alarm raz, 6 dróg rozliczenia, procesor nieudanych zwrotów) + pole odpowiedzi API + stan wyniku w nakładce FE + ramki Figmy + rewizje 3 dokumentów `zatwierdzony`
 - Stawka: wysoka (płatności Stripe i przyznawanie miejsc; pełna ścieżka: `wykonawca-opus`, G4 — kolej Wondera, recenzent dodatkowy, bramka Sol `max`, próba A6)
@@ -20725,6 +20743,45 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Wymagane testy i dowody: BE filtry z SQL po każdej korekcie z mutacjami (O4 6, O5 3, O6 2 czerwone), pełne BE po fali 3 14 931 / 0 / 2, po O5 14 947 / 0 / 2, po O6 14 948 / 0 / 2 (z `--no-incremental`); pełne FE 10 146 / 10 146, lint, stylelint, format, build; browser-check 2×2 (360×530, 1280×720, Light i Dark) checks 3/3
 - Wnioski: (1) brief z mutacją bez wzorca „przywróć i dotknij datę w tym samym poleceniu” dał piąty raz zmutowany DLL (wykonawca zauważył) — wzorzec wklejać do briefu; (2) zmiana pliku w repo w trakcie recenzji Codexa zatrzymała przebieg A6 FE (STOP) — nie zmieniać repo w trakcie recenzji; (3) dzienny limit Wondera (3) wystarcza na 3 recenzje plików niezmiennika jednej funkcji — czwarta przechodzi na Sol `high`; (4) 4c na Neon `medium` znalazł 4 prawdziwe rozbieżności dokumentu z kodem po poprawkach bramki — przegląd zgodności po bramce, nie przed
 - Commity: ZebraniFE `ce926d36` (feat) + `c28427ba` (1.31.0); ZebraniBE `e77d88d` (feat) + `6569542` (1.35.0); Dokumentacja `22b5448c`. PRE 2026-12-21: FE 1.31.0, BE 1.35.0.
+
+### ZEB-AUDYT-BEZP — audyt bezpieczeństwa kodu FE i BE oraz wystawienia pre-prod, tylko odczyt, raport lokalny (bez elementu ADO) — 2026-12-21
+- Archetyp: audyt bezpieczeństwa tylko do odczytu — 14 briefów obszarowych (11 BE, 2 FE, 1 przekrojowy „ścieżki przejęcia”), skany deterministyczne i weryfikacja architekta; bez zmian w kodzie
+- Stawka: wysoka (obszary uwierzytelniania i sesji, płatności, PIN-u i naliczania), ale bez plików zapisywanych
+- Niepewność: średnia
+- Pliki niezmiennika / pliki briefu: nie dotyczy (odczyt)
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - 11 briefów Muse `muse-spark-1.3-contributor` `max`, `-MuseHost windows -Access read` (5,8–14,4 min, mediana ok. 8,5 min): 1 P0 potwierdzone i obniżone po weryfikacji, 1 P1-hipoteza obalona jednym poleceniem, pozostałe P2 i P3; 8 z 11 raportów bez P0/P1.
+  - 3 briefy Gemini A `gemini-4-neon-high` (5,7–7,1 min): 2 P1 potwierdzone co do mechanizmu i obniżone do P2, 1 P2-hipoteza obalona, pozostałe P2 i P3.
+  - Fakty z repo: `zwiadowca` Haiku 5.5 `low` × 3.
+- Dopuszczone alternatywy: Wonder Full `max` dla trzech obszarów niezmienników (zablokowany limitem dziennym 3/3), Codex Sol `high` (pula `ostrzegawcza`, 0 briefów), Helium na B (zablokowane)
+- Sygnał dostępności: Claude ZIELONY (tydzień 26 %); Codex 5 h 80 → 87 %, tydzień 48 → 49 %; Muse 11 → 12 %, Wonder 3/3 dziś; Gemini A ok, B zablokowane do 22.12 10:20
+- Pewność decyzji: średnia
+- Rundy korekt: 0 (audyt); 1 brief podzielony przed startem na dwa (za duży zakres)
+- Znaleziska audytorów: P0 1 (potwierdzone, obniżone), P1 2 potwierdzone i obniżone do P2, 1 obalone; hipotezy P2: 1 obalona, 1 potwierdzona w źródle biblioteki i obniżona do P3
+- Wymagane testy i dowody: każde P0/P1 i każda hipoteza rozstrzygnięte poleceniem architekta (odczyt kodu, uruchomienie biblioteki lokalnie, sonda GET, odczyt stanu serwera); skany `npm audit`, `dotnet list package --vulnerable`, sekrety w plikach i historii gita
+- Wnioski: (1) najpoważniejsze znaleziska dał odczyt wdrożenia i stanu serwera przez architekta, nie przegląd kodu — w audycie bezpieczeństwa tor „wystawienie” planować od początku, nie jako dodatek; (2) Neon `high` znalazł obejście funkcji walidującej, którą Spark `max` w równoległym briefie oznaczył jako sprawdzoną bez zastrzeżeń — obszary walidacji wejścia warto dawać dwóm rodzinom; (3) generator briefów zgubił zapowiedzianą „listę punktów wejścia” w dwóch briefach, a brief FE dostał akapit „Jak czytać” z BE — obaj audytorzy zgłosili to w sekcji o błędach specyfikacji i pracowali z własnego spisu; briefy generowane skryptem czytać w całości przed wysyłką; (4) dzienny limit Wondera zużyty przez równoległą sesję zablokował mocniejsze przejście po niezmiennikach — przy audycie planować je na początek dnia
+- Wersja graficzna raportu (HTML, jeden plik): Codex `gpt-6.2-sol` `medium`, `-Access write` w folderze roboczym — 2 trafne STOP-y po ok. 24 s (niejednoznaczne odsyłacze w briefie, jedno zdanie źródła), trzeci przebieg 6,2 min dał plik zgodny ze źródłem (16 kart, 0 zasobów zewnętrznych, 0 błędów konsoli, bez poziomego przewijania 360/1280 w obu motywach); 2 drobne poprawki CSS architekta (reguła 11). Wniosek: próg STOP w briefie od pierwszej wersji.
+- Commity: brak (audyt bez zmian w repozytoriach)
+
+### ZEB-3891 — Figma: makiety dociągnięte do aplikacji według audytu z 21.12 (plik ekranów i biblioteka, bez kodu; 2 rewizje dokumentacji) — 2026-12-21
+
+- Archetyp: Figma, makiety za aplikacją (powłoka, biblioteka komponentów, ekrany wszystkich ról, stopka publiczna, maile); bez zmian w kodzie
+- Stawka: niska (bez niezmiennika; pomyłka cofa przyszły ekran zbudowany z makiety)
+- Niepewność: średnia (audyt częściowo nietrafny, kilka pozycji było już zgodnych)
+- Pliki niezmiennika / pliki briefu: 0 / plik ekranów `ZvXQhQILd9smr1Q1Gnzn5F` i biblioteka `ngiTFSOqqH6zqnAGKZT3pd` (strony rozłączne per brief)
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `wykonawca` Sonnet 5.5 `high` × 10 briefów (fala 1: powłoka, biblioteka; fala 2: 8 briefów per rola i dopełnienia), maks. 4 naraz: wszystkie przyjęte; 1 dopełnienie w tym samym przebiegu (F2-4, awatary spoza briefu), 1 korekta po recenzji (F2-5, zły komponent sprawdzony za pierwszym razem); 2 przesłanki briefu obalone słusznie (znak Apple zamiast `pi-apple` zakazanego przez AGENTS.md; stan przełącznika na zakupie był dobry, mylił tylko wygląd skórki)
+  - Recenzja fali 1, Gemini A `gemini-4-neon-high`: brak raportu, 187 kroków próbkowania pikseli zrzutów, zabita razem z sesją architekta (rekord zostaje `running`)
+  - Recenzja całości, Gemini A `gemini-4-neon-high`, tylko odczyt Figmy, zakaz analizy pikseli w briefie (24 min): 16/17 zgodnych, 1 P0 potwierdzone odczytem węzła i poprawione przez autora, 23 zrzuty „po”
+- Dopuszczone alternatywy: Gemini 4 Neon `high` na A albo Codex Sol `high` porcjami jako wykonawca (Figma MCP po sondzie); Codex Sol `high` jako recenzent; Muse odpada (bez MCP)
+- Sygnał dostępności: Claude ZIELONY (tydzień 22 % przy 22 % upływu); Gemini A ok, B zablokowane do 22.12 10:20; Codex 5 h 52 %, tydzień 44 %
+- Pewność decyzji: średnia
+- Rundy korekt: 1 (F2-5, kafelek modelu kreatora)
+- Znaleziska recenzji: P0 1 potwierdzone; P1 0
+- Defekty po odbiorze: 0 znanych
+- Wymagane testy i dowody: zrzut i odczyt węzła po każdym briefie przez architekta, porównanie ze zrzutami „przed” z audytu; po publikacji biblioteki zrzuty przełącznika w obu motywach; raport przed/po (23 pary)
+- Wnioski: (1) brief recenzji Figmy dla Gemini musi zakazywać analizy pikseli i kazać oceniać zrzuty wzrokowo oraz odczytem właściwości — bez tego Neon krąży w próbkowaniu; (2) audyt makiet „Figma do naprawy” pomylił się w ok. 1/4 pozycji (makieta już zgodna) — brief wykonawcy Figmy niech zaczyna od sprawdzenia, czy defekt istnieje, i raportuje „bez zmian, bo zgodne”; (3) `description` mają tylko komponenty (na ramkach `annotations`), a `resetOverrides()` na przełączniku zdejmuje też warianty segmentów — oba fakty do briefów Figmy; (4) zmiana skórki w bibliotece wymaga kroku właściciela (publikacja, przyjęcie aktualizacji), do tego czasu zrzuty ekranów pokazują stary wygląd i mylą odbiór
+- Commity: Dokumentacja `0256624d`
 
 ### ZEB-3773 — paczka nocna: 19 Bugów z audytu 21.12 (17 z łatką: ekrany FE, pauzy w tekstach i mailach, `hasLogo`, wydajność PDF; 2 logowania nieodtworzone) — 2026-12-21
 
