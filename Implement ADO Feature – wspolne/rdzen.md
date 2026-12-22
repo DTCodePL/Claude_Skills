@@ -46,7 +46,7 @@ brama → ADO) robi wyłącznie cztery rzeczy:
    dokumentacji wszystko, czym implementacja odeszła od dokumentu. Raport
    wykonawcy nigdy nie jest dowodem.
 4. **Otwiera i domyka w ADO** — po zatwierdzeniu planu ustawia `In Progress`
-   (Faza 1b); na końcu triażuje recenzje (Gemini, Muse, Sol, bramka końcowa)
+   (Faza 1b); na końcu triażuje recenzje (Gemini, Muse, Codex, bramka końcowa)
    i przegląd zgodności dokumentacji (Faza 4c), prowadzi bramę
    potwierdzenia, robi commit/push, uzgadnia przypadki testowe w QA Sphere
    (`qasphere-test-generator`, Faza 6, pkt 3) i statusy końcowe (dostęp
@@ -181,7 +181,7 @@ wszystkich kroków, a każda wiadomość mówi, na którym z nich jesteś.
    - dla feature'a wysokiej stawki (patrz Fakty projektu, «High-stakes»)
      recenzja dodatkowa Gemini Helium `xhigh` na koncie B (`-Access read`),
      przy blokadzie B Gemini 4 Neon `high` na koncie A. Potwierdzone
-     znaleziska poprawiasz przed bramką Sol `max`. Recenzja dodatkowa nie
+     znaleziska poprawiasz przed bramką. Recenzja dodatkowa nie
      liczy się do niezależności recenzji fal ani bramki. FE i BE jako
      osobne kroki. Ocenę po 3 funkcjach opisuje Faza 4b;
    - przegląd zgodności dokumentacji (Faza 4c);

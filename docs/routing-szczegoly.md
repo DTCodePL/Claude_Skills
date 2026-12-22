@@ -28,7 +28,7 @@ Dotychczasowe wyniki Spark/Gemini w recenzji, Sola w researchu i Sparka w audyci
 
 **Tempo tygodnia** (od 2026-11-01; reguła stała od 2026-12-18). Hook podaje wyprzedzenie zużycia wobec tempa liniowego. Powyżej +10 pp fazy bez niezmiennika idą do `koordynator-fali`, recenzje poza Wonderem, briefy bez Figmy poza Claude'a. Powyżej +20 pp na Opusie zostaje tylko projekt, pliki niezmiennika i odbiór. To wskazówka, nie blokada; progi ŻÓŁTY i CZERWONY bez zmian.
 
-**Po limicie albo rzeczywistym niepowodzeniu** nie ma stałej kolejności fallbacków. Odbierasz stan artefaktów, aktualizujesz sygnał, ponownie kwalifikujesz (reguła 12) i zapisujesz nową parę, powód, pewność i alternatywy. Figma nadal wymaga MCP, recenzja innej rodziny (wyjątek: recenzja zastępcza, reguła 13), a testy właściwego oracle. Bramka Sol `max` zachowuje parę (reguła 6). Gemini po 3 × 503 to rzeczywiste niepowodzenie. Po resecie kwalifikujesz od nowa, bez automatycznego powrotu do dawnego przydziału.
+**Po limicie albo rzeczywistym niepowodzeniu** nie ma stałej kolejności fallbacków. Odbierasz stan artefaktów, aktualizujesz sygnał, ponownie kwalifikujesz (reguła 12) i zapisujesz nową parę, powód, pewność i alternatywy. Figma nadal wymaga MCP, recenzja innej rodziny (wyjątek: recenzja zastępcza, reguła 13), a testy właściwego oracle. Bramka zachowuje parę (reguła 6). Gemini po 3 × 503 to rzeczywiste niepowodzenie. Po resecie kwalifikujesz od nowa, bez automatycznego powrotu do dawnego przydziału.
 
 ## Reguła 3 — Kwalifikacja zamiast stałego przydziału
 
@@ -55,10 +55,11 @@ Tanie stopnie balansują inne pule: gdy Claude wyprzedza tempo tygodnia, przejmu
 
 **Pilotaż D — koordynator fali (od 2026-11-01).** Falę bez plików niezmiennika architekt może przekazać `koordynator-fali` jako pakiet: komplet briefów, wykonawca i recenzent per brief z alternatywami, polecenia walidacji, kryteria odbioru. Koordynator uruchamia briefy, waliduje diff i ciche sprawdzenia, zleca recenzje, obala albo potwierdza P0/P1, odsyła korekty do autora i oddaje zwięzły raport z dosłownymi odpowiedziami na pytanie „Co uważasz za błędne w tej specyfikacji?”. Nie pisze kodu i nie zmienia decyzji. Odbiór fali (pełne lint/test/build, raport, wyrywkowy diff) zostaje u architekta.
 
-## Reguła 6 — Bramka high-stakes — `gpt-6.2-sol` `max`
+## Reguła 6 — Bramka high-stakes — `gpt-6.3-astra` `high`
 
 - **Przebieg.** Cały diff w jednym przebiegu, bez porcji; przy dużym diffie osobno FE i BE, każde w całości. Raz na feature, nie na etap. FE i BE puszczasz **równolegle**, gdy `[pule]` pokazuje zapas okna 5 h Codexa na oba przebiegi (od 2026-11-16); przy sygnale ostrzegawczym albo bez odczytu **sekwencyjnie**.
-- **Para bez zmian.** Nie obniżasz modelu ani effortu dla oszczędności ani po limicie; limit nie uprawnia do słabszej bramki. Bramka nie czyni Sola `max` wyborem dla zwykłych briefów. Astra (`gpt-6-astra`, `gpt-6.2-astra`) nie jest bramką (`max` nie mieści się w Plus; 2026-10-05). `gpt-6.3-astra` `high` czyta diff obok Sola `max` tylko w próbie A6 (reguła 14) i do jej rozstrzygnięcia nie zastępuje bramki.
+- **Para bez zmian.** Nie obniżasz modelu ani effortu dla oszczędności ani po limicie; limit nie uprawnia do słabszej bramki. Bramka nie czyni Astry wyborem dla zwykłych briefów. Starsze Astry (`gpt-6-astra`, `gpt-6.2-astra`) nie są bramką (`max` nie mieści się w Plus; 2026-10-05).
+- **Poprawki po bramce.** Tę samą parę puszczasz na sam diff poprawek, aż nie zgłosi potwierdzonego P0/P1. Astra bywa łagodniejsza w ocenie wagi (PBI ZEB #3623: defekt P1 oznaczony jako P2), więc jej P2 w plikach niezmiennika sprawdzasz jak P1.
 
 ## Reguła 7 — Codex — od planowania, z kosztem i effortem per brief
 
@@ -96,9 +97,9 @@ Ocena po 10–15 istotnych briefach Muse w tym podziale obejmuje: czy tydzień d
 
 To preferencje, nie kolejność. Ranking ani historyczna przewaga nie tworzą wyłączności ani stałego fallbacku.
 
-**Recenzent dodatkowy (właściciel, 2026-12-20).** Cały diff każdego feature'a high-stakes czyta raz Gemini Helium `xhigh` na koncie B (`-Access read`), a przy blokadzie B Gemini 4 Neon `high` na koncie A. Czyta po recenzjach fal i poprawkach, przed bramką Sol, FE i BE osobno, z wyłączeniem plików napisanych przez Gemini. Recenzent podaje listę pominiętych plików Gemini w raporcie, a architekt wpisuje ją do rejestru. Potwierdzone znaleziska poprawiasz przed bramką. Nie zastępuje recenzji fal ani bramki i nie liczy się do ich niezależności. Po 3 funkcjach porównujesz jego potwierdzone i obalone P0/P1 z bramką Sol i decydujesz o utrzymaniu. Pewność niska (porównanie z AA, bez lokalnych wyników). Carbon poza routingiem: w rejestrze nie dał żadnego potwierdzonego P0/P1, a limity blokowały go wielokrotnie.
+**Recenzent dodatkowy (właściciel, 2026-12-20).** Cały diff każdego feature'a high-stakes czyta raz Gemini Helium `xhigh` na koncie B (`-Access read`), a przy blokadzie B Gemini 4 Neon `high` na koncie A. Czyta po recenzjach fal i poprawkach, przed bramką, FE i BE osobno, z wyłączeniem plików napisanych przez Gemini. Recenzent podaje listę pominiętych plików Gemini w raporcie, a architekt wpisuje ją do rejestru. Potwierdzone znaleziska poprawiasz przed bramką. Nie zastępuje recenzji fal ani bramki i nie liczy się do ich niezależności. Po 3 funkcjach porównujesz jego potwierdzone i obalone P0/P1 z bramką i decydujesz o utrzymaniu. Pewność niska (porównanie z AA, bez lokalnych wyników). Carbon poza routingiem: w rejestrze nie dał żadnego potwierdzonego P0/P1, a limity blokowały go wielokrotnie.
 
-**Recenzja zastępcza Claude → Claude (2026-12-15).** Gdy każda inna rodzina zdolna do stawki jest `zablokowana` rzeczywistym limitem (Codex, oba konta Gemini, Muse — ze źródłem i czasem), pracę Claude'a recenzuje agent Claude'a, zamiast czekać na reset. Recenzent ma inny model niż autor (kod Opusa → `wykonawca` Sonnet; kod Sonneta albo Haiku → agent Opusa), tylko odczyt, świeży kontekst i ten sam brief recenzji. Dotyczy recenzji fal, także plików niezmiennika; nie zastępuje bramki Sol `max` ani recenzenta dodatkowego. Gdy choć jedna inna rodzina jest dostępna, recenzuje ona. Rejestr oznacza taką recenzję jako zastępczą.
+**Recenzja zastępcza Claude → Claude (2026-12-15).** Gdy każda inna rodzina zdolna do stawki jest `zablokowana` rzeczywistym limitem (Codex, oba konta Gemini, Muse — ze źródłem i czasem), pracę Claude'a recenzuje agent Claude'a, zamiast czekać na reset. Recenzent ma inny model niż autor (kod Opusa → `wykonawca` Sonnet; kod Sonneta albo Haiku → agent Opusa), tylko odczyt, świeży kontekst i ten sam brief recenzji. Dotyczy recenzji fal, także plików niezmiennika; nie zastępuje bramki ani recenzenta dodatkowego. Gdy choć jedna inna rodzina jest dostępna, recenzuje ona. Rejestr oznacza taką recenzję jako zastępczą.
 
 **Brief recenzenta** wymaga sprawdzenia scenariusza P0/P1 przed zgłoszeniem i dosłownego cytatu linii. Recenzję uruchamiasz od razu po odbiorze jej jednostki (brief niezmiennika albo ostatni brief rodziny w fali). Biegnie równolegle z następną niezależną falą; czeka na nią tylko fala zależna od recenzowanych plików. Brief researchu żąda adresu źródła przy każdym twierdzeniu.
 
@@ -120,9 +121,8 @@ To preferencje, nie kolejność. Ranking ani historyczna przewaga nie tworzą wy
 - **E3** (od 2026-11-01): agenci poza `koordynator-fali` z `omitClaudeMd: true` (piszący albo audytujący kod czytają najpierw `AGENTS.md` repo) wobec linii bazowej.
 - **G4** (od 2026-11-24): Gemini 4 Neon `xhigh` wobec Wonder Full `max` w recenzji plików niezmiennika.
 - **CA** (od 2026-11-24): `claude-sonnet-5-5-high` przez `agy` wobec linii bazowej archetypu w briefach bez niezmiennika i bez Figmy.
-- **A6** (od 2026-12-19): `gpt-6.3-astra` `high` wobec bramki Sol `max` na tym samym diffie, jako kandydat na bramkę.
 - **S1** (od 2026-12-22): klauzula stopu z progiem i kontrakt wykonawcy w stylu STE wobec dawnych wersji, na 30 kolejnych briefach.
-- **Zamknięte:** Figma (2026-10-12; zostaje `wykonawca` Sonnet `high`) i tester (2026-10-13; `tester` na Haiku 5.5 `xhigh`); przy `tester` dalej obserwujesz brief Buga („fałszywy czerwony”), fałszywą zieleń i przebiegi > 300 tys.
+- **Zamknięte:** A6 (2026-12-22; bramką jest `gpt-6.3-astra` `high`), Figma (2026-10-12; zostaje `wykonawca` Sonnet `high`) i tester (2026-10-13; `tester` na Haiku 5.5 `xhigh`); przy `tester` dalej obserwujesz brief Buga („fałszywy czerwony”), fałszywą zieleń i przebiegi > 300 tys.
 
 ## Reguła 15 — Długość kontekstu to główny koszt Claude'a
 

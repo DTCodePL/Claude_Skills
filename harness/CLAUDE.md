@@ -32,7 +32,7 @@ Jednostką decyzji jest brief wykonawczy albo recenzencki, nie work item ADO. Na
   - Gemini nigdy nie pisze plików niezmiennika. Recenzuje je tylko Neon `xhigh` w próbie G4 (reguła 14) i recenzent dodatkowy (reguła 13).
 - **Figma.** Wykonawca ekranu z Figmy albo makiety w Figmie ma faktyczny Figma MCP: sam pobiera `get_design_context`, a makietę pisze przez `use_figma`. Link ani transkrypcja nie zastępują dostępu. Kwalifikują się Claude, Codex i Gemini z dostępem potwierdzonym w sesji; Muse odpada, bo nie ma MCP (2026-11-26).
 - **Narzędzia i kontekst.** Repo FE/BE, uprawnienia i niezbędny kontekst są faktycznie dostępne. Wykonawca może bezpiecznie zapisać i zweryfikować własne pliki, recenzent ma tylko odczyt. Zewnętrzny worker dostaje samodzielny brief (reguła 10).
-- **Recenzent.** Ma zdolności odpowiednie do stawki i jest z innej rodziny niż autor (jedyny wyjątek: recenzja zastępcza, reguła 13). Rodziny: Claude (Sonnet, Opus, Haiku, Fable — także przez `agy`), Codex (Sol, Terra, Luna, Astra), Muse (Wonder Full, Wonder, Spark) i Gemini (każdy model Gemini). Fable nie recenzuje. Bramka Sol i Codex w funkcji high-stakes: reguły 6–7.
+- **Recenzent.** Ma zdolności odpowiednie do stawki i jest z innej rodziny niż autor (jedyny wyjątek: recenzja zastępcza, reguła 13). Rodziny: Claude (Sonnet, Opus, Haiku, Fable — także przez `agy`), Codex (Sol, Terra, Luna, Astra), Muse (Wonder Full, Wonder, Spark) i Gemini (każdy model Gemini). Fable nie recenzuje. Bramka i Codex w funkcji high-stakes: reguły 6–7.
 - **Zakres briefu.** Jedna warstwa, rozłączne cele równoległe, wykonalne sprawdzenia (reguły 14–15).
 - **Obsługa pary.** Model i native effort obsługuje wybrane narzędzie. Agent Claude'a tylko nazwany (reguła 1); bez obchodzenia hooka.
 - **Skille pomocnicze.** Ich ograniczenia, zwłaszcza `qasphere-test-generator`, pozostają twarde.
@@ -61,15 +61,15 @@ Efforty to natywne konfiguracje linii. Obsługę pary i narzędzi potwierdzasz p
 | `audytor-a11y` — Opus `high` | delegowany audyt kontrastu, fokusu, tokenów (reguła 3) | audyt, nie implementacja |
 | Muse — `muse-spark-1.3-contributor`, `muse-wonder-full-1.0-contributor`, `muse-wonder-1.0-contributor`, `minimal…max` (reguła 8) | `-Access write`: Node/dotnet, własne testy, przeglądarka przez `pwcli`; `-Access read`: audyt i recenzja | bez MCP na stałe (2026-11-26): brief z MCP (ADO, Figma, Playwright MCP, QA Sphere, Mikrus) idzie do innej linii; bez gita i `npm install`; high-stakes i limit Wondera: reguła 8 |
 | Gemini — `agy`, konta A i B: `gemini-4-neon-low/medium/high/xhigh` (`xhigh`: reguła 3), `gemini-helium-low`, `gemini-helium-medium/high/xhigh` (tylko odczyt na B), `claude-sonnet-5-5-high` tylko w próbie CA. Helium `xhigh` tylko jako recenzent dodatkowy (reguła 13). Hydrogen i Orchestrator poza routingiem | zapis, własny lint/test, MCP ADO/Playwright/Angular/QA Sphere/Mikrus/Figma, odczyt `D:\projects\DTCode` i WWW; **linia balansująca z drabiną kosztu** (reguła 3) | pliki niezmiennika: twarde bramki (High-stakes) |
-| Codex — `gpt-6.2-sol` (`low…ultra`), `gpt-6-luna` (`low…max`); `gpt-6.3-astra` `high` tylko w próbie A6 | implementacja, testy, research, recenzja (reguła 7) | porcje i zakres: reguła 7; bez plików niezmiennika |
+| Codex — `gpt-6.2-sol` (`low…ultra`), `gpt-6-luna` (`low…max`); `gpt-6.3-astra` `high` tylko jako bramka (reguła 6) | implementacja, testy, research, recenzja (reguła 7) | porcje i zakres: reguła 7; bez plików niezmiennika |
 | QA Sphere — Spark 1.3 `max` (także high-stakes); Gemini 4 Neon, gdy Muse zajęty lub z limitem | plik podglądu wg `qasphere-test-generator`; publikacja, poprawki i weryfikacja: architekt przez `qas.py` | plik Muse recenzuje Neon, a przy blokadzie Gemini Sol `high` (odczyt); plik Gemini recenzuje Muse; sesja nie pisze przypadków ani nie woła `create_test_case`/`update_test_case` |
-| Bramka końcowa — `gpt-6.2-sol` `max` | odczyt całego feature'a high-stakes | reguła 6 |
+| Bramka końcowa — `gpt-6.3-astra` `high` | odczyt całego feature'a high-stakes | reguła 6 |
 | Recenzent dodatkowy — Gemini Helium `xhigh` na B, przy blokadzie B Gemini 4 Neon `high` na A | raz diff feature'a high-stakes, osobno FE i BE, bez plików Gemini | reguła 13 |
 | Inni recenzenci — Muse, Gemini, Codex z jawną parą | odczyt repo i dowodów briefu | reguła 13; Fable nigdy |
 
 ### Koszt — zasady stałe (liczby: archiwum)
 
-- **Pomiary to kontekst o określonych modelach i effortach**, nie bieżący zapas, wynik nowego briefu ani kolejność silników. Jakość sprawdzasz w lokalnym rejestrze. Bramka Sol `max` ma pierwszeństwo, a historyczne porównanie nie jest fallbackiem.
+- **Pomiary to kontekst o określonych modelach i effortach**, nie bieżący zapas, wynik nowego briefu ani kolejność silników. Jakość sprawdzasz w lokalnym rejestrze. Bramka ma pierwszeństwo, a historyczne porównanie nie jest fallbackiem.
 - **Porównujesz koszt zadania** (cena × gadatliwość), nie cenę tokenu.
 - **Claude:** effort to mała część kosztu, więc jest dźwignią jakości, a główną oszczędnością jest krótszy kontekst (reguła 15; szczegóły: § Koszt).
 - **Recenzja:** większość kosztu to czytanie kodu, więc dźwignią jest wybór diffów.
@@ -154,10 +154,10 @@ Plan podaje wybraną bibliotekę z wersją i odrzuconych kandydatów z powodem a
 
 5. **Start subagenta Claude'a kosztuje ~58 tys. tokenów** — drobiazgi łączysz w jeden brief.
 
-6. **Bramka high-stakes — `gpt-6.2-sol` `max` (od 2026-10-05).**
+6. **Bramka high-stakes — `gpt-6.3-astra` `high` (właściciel, 2026-12-22; wcześniej Sol `max`).**
    - **Kiedy.** Feature high-stakes (lista z twardych bramek, doprecyzowana w projekcie) dostaje jedną końcową recenzję całego diffu, po recenzjach fal i poprawkach, przed bramą potwierdzenia.
    - **Niezależność.** Bramka ma tylko odczyt i jest z innej rodziny niż autor plików niezmiennika, które zawsze pisze `wykonawca-opus` (wyjątki: CZERWONY → Wonder Full `max`, ramię C2). Briefy Codexa bez niezmiennika bramka też czyta, ale nie zastępuje ich recenzji fali (reguła 7).
-   - **Przebieg.** Cały diff raz na feature, bez porcji; przy dużym diffie FE i BE osobno, każde w całości: równolegle, gdy `[pule]` pokazuje zapas okna 5 h Codexa na oba przebiegi (od 2026-11-16), a przy sygnale ostrzegawczym albo bez odczytu sekwencyjnie. Para bez zmian: nie obniżasz modelu ani effortu dla oszczędności ani po limicie, a bramka nie czyni Sola `max` wyborem dla zwykłych briefów. `gpt-6-astra` i `gpt-6.2-astra` nie są bramką, a `gpt-6.3-astra` do rozstrzygnięcia próby A6 jej nie zastępuje (szczegóły: § Reguła 6).
+   - **Przebieg.** Cały diff raz na feature, bez porcji; przy dużym diffie FE i BE osobno, każde w całości: równolegle, gdy `[pule]` pokazuje zapas okna 5 h Codexa na oba przebiegi (od 2026-11-16), a przy sygnale ostrzegawczym albo bez odczytu sekwencyjnie. Para bez zmian: nie obniżasz modelu ani effortu dla oszczędności ani po limicie, a bramka nie czyni Astry wyborem dla zwykłych briefów. Starsze Astry (`gpt-6-astra`, `gpt-6.2-astra`) nie są bramką. Poprawki po bramce czyta ta sama para, tylko w ich zakresie (szczegóły: § Reguła 6).
    - **Limit Codexa.** Bramka czeka na reset albo — za zgodą właściciela — korzysta z darmowego pełnego resetu (reguła 7). Jednorazowe odstępstwa właściciela dotyczą danej funkcji, nie tworzą reguły.
 
 7. **Codex — od planowania, z kosztem i effortem per brief.**
@@ -190,9 +190,9 @@ Plan podaje wybraną bibliotekę z wersją i odrzuconych kandydatów z powodem a
 
     **Wybór recenzenta** per jednostka recenzji, przed zależną falą: tylko odczyt, właściwy kontekst, zdolność do stawki, inna rodzina niż autor; wyższa stawka wymaga wyższej klasy, a Codexa wybierasz, gdy `[pule]` zostawia zapas na bramkę (preferencje per stawka, nie kolejność: szczegóły: § Reguła 13).
 
-    **Recenzent dodatkowy (właściciel, 2026-12-20).** Diff każdego feature'a high-stakes czyta raz dodatkowo Gemini, po recenzjach fal i poprawkach, przed bramką Sol, FE i BE osobno, bez plików Gemini. Nie zastępuje recenzji fal ani bramki i nie liczy się do ich niezależności; potwierdzone znaleziska poprawiasz przed bramką. Carbon poza routingiem (szczegóły: § Reguła 13).
+    **Recenzent dodatkowy (właściciel, 2026-12-20).** Diff każdego feature'a high-stakes czyta raz dodatkowo Gemini, po recenzjach fal i poprawkach, przed bramką, FE i BE osobno, bez plików Gemini. Nie zastępuje recenzji fal ani bramki i nie liczy się do ich niezależności; potwierdzone znaleziska poprawiasz przed bramką. Carbon poza routingiem (szczegóły: § Reguła 13).
 
-    **Recenzja zastępcza Claude → Claude (2026-12-15).** Gdy każda inna rodzina zdolna do stawki jest `zablokowana` rzeczywistym limitem, pracę Claude'a recenzuje agent Claude'a z innym modelem niż autor, tylko w odczycie, w świeżym kontekście i na tym samym briefie recenzji; nie zastępuje bramki Sol `max` ani recenzenta dodatkowego (szczegóły: § Reguła 13).
+    **Recenzja zastępcza Claude → Claude (2026-12-15).** Gdy każda inna rodzina zdolna do stawki jest `zablokowana` rzeczywistym limitem, pracę Claude'a recenzuje agent Claude'a z innym modelem niż autor, tylko w odczycie, w świeżym kontekście i na tym samym briefie recenzji; nie zastępuje bramki ani recenzenta dodatkowego (szczegóły: § Reguła 13).
 
     W mieszanej fali dzielisz zmiany per autor i każdemu dajesz inną rodzinę. Nie ograniczasz liczby recenzji i nie dublujesz ich równolegle (wyjątek: recenzent dodatkowy). Limit recenzenta to ponowna kwalifikacja (reguła 2), a brak niezależnej linii poza pracą Claude'a — blokada.
 
@@ -216,7 +216,7 @@ Plan podaje wybraną bibliotekę z wersją i odrzuconych kandydatów z powodem a
 
     **Tory poboczne** (Figma, dokumentacja, ADO) ruszają po decyzji, od której zależą, z rozłącznymi celami. Aktualizacja dokumentacji przy zmianie zachowania albo API jest obowiązkowa. Jedna strona przeglądarki albo sekcja Figmy to nie rozłączne cele; przed zrzutem sprawdzasz `location.href` (szczegóły: § Reguła 14).
 
-    **Próby.** Warunki prób dotyczą tylko opisanych prób, nie rozszerzają MCP, nie zmieniają architekta i nie zastępują odbioru. Kryterium ustalasz z właścicielem przed próbą; zmiana staje się domyślna po jego spełnieniu. Protokoły i kryteria: `routing-proby.md` — czytasz go, gdy planujesz funkcję wysokiej stawki, przydzielasz brief do ramienia próby albo ją rozliczasz. W toku są C2, D, E3, G4, CA, A6 i S1 (szczegóły: § Reguła 14). W E3 `omitClaudeMd: true` mają agenci poza `koordynator-fali`; piszący albo audytujący kod czytają najpierw `AGENTS.md` repo.
+    **Próby.** Warunki prób dotyczą tylko opisanych prób, nie rozszerzają MCP, nie zmieniają architekta i nie zastępują odbioru. Kryterium ustalasz z właścicielem przed próbą; zmiana staje się domyślna po jego spełnieniu. Protokoły i kryteria: `routing-proby.md` — czytasz go, gdy planujesz funkcję wysokiej stawki, przydzielasz brief do ramienia próby albo ją rozliczasz. W toku są C2, D, E3, G4, CA i S1 (szczegóły: § Reguła 14). W E3 `omitClaudeMd: true` mają agenci poza `koordynator-fali`; piszący albo audytujący kod czytają najpierw `AGENTS.md` repo.
 
 15. **Długość kontekstu to główny koszt Claude'a:** przeważa ponowne czytanie kontekstu, a wyjście to mała część (pomiar: archiwum).
 

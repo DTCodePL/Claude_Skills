@@ -210,7 +210,7 @@ nie robimy testów E2E (decyzja użytkownika z 2026-12-16).
   dotyczą. Zmiana, która wprowadza do serwisu płatności, konta użytkowników
   albo role, wraca do właściciela przed planowaniem. Mechanizmy wysokiej
   stawki z tego skilla (`wykonawca-opus` dla niezmiennika, recenzja per brief
-  niezmiennika, bramka Sol `max`) stosujesz dopiero, gdy właściciel listę
+  niezmiennika, bramka końcowa) stosujesz dopiero, gdy właściciel listę
   przywróci. Niezależnie od listy briefy za trudne dla Sonneta
   (współbieżność, niezmienniki bezpieczeństwa, logika przekrojowa z cichym
   błędem) idą do `wykonawca-opus` ze znacznikiem `[za trudny dla Sonneta: …]`

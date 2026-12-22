@@ -4,7 +4,7 @@ description: >
   UŻYWAJ ZAWSZE, gdy użytkownik poda link lub numer Epic/Feature/PBI/Task/Bug
   z Azure DevOps projektu Zebrani.pl i poprosi o zaplanowanie, zaimplementowanie
   lub naprawienie go. Prowadzi od planu z makietami Figmy, przez delegowane
-  fale, audyt, niezależną recenzję (high-stakes i bramka Sol max), dokumentację
+  fale, audyt, niezależną recenzję (high-stakes i bramka końcowa), dokumentację
   i QA Sphere po domknięcie w ADO; obsługuje też Bugi (test-first, dowód
   BEFORE/AFTER). Nie tworzy nowych work itemów ADO — tworzenie:
   `azure-devops-zebrani`.

@@ -61,15 +61,14 @@ obejścia bez zmian). Wynik próby zapisz w pamięci `workerzy-indeks`.
 
 - `gpt-6.2-sol` (od 2026-11-25; sondy przez wrapper `low` w `exec` i `-Mode review`:
   exit 0, `model: gpt-6.2-sol` w logu) — kandydat per brief; nigdy recenzji własnej
-  rodziny; bramkę końcową feature'a wysokiej stawki robi `gpt-6.2-sol` `max`
-  (reguła 6 globalnego `CLAUDE.md`).
+  rodziny; od 2026-12-22 nie robi już bramki końcowej.
 - `gpt-6-luna` — kandydat per brief; nigdy recenzji własnej rodziny.
 - `gpt-6-astra`, `gpt-6.2-astra` — dostępne, ale nie są bramką (`max` wyczerpuje
   okno 5 h Plusa jednym przebiegiem).
 - `gpt-6.3-astra` — od 2026-12-19 w katalogu klienta 0.172.0 i **domyślny model
   samego klienta**: Codex uruchomiony ręcznie w apce albo VS Code bez wyboru
-  modelu bierze Astrę; wrapper ustawia `gpt-6.2-sol`. W routingu tylko `high` w
-  próbie A6 (reguła 14).
+  modelu bierze Astrę; wrapper ustawia `gpt-6.2-sol`. W routingu tylko `high`
+  jako bramka końcowa feature'a wysokiej stawki (reguła 6 globalnego `CLAUDE.md`).
 - `gpt-6.1-sol`, `gpt-6.1-terra` — nadal na koncie, ale poza routingiem od
   2026-11-25 (Terra wraca do oceny dopiero z nowym modelem linii).
 - `gpt-6-sol` i linia GPT-5.6 (`gpt-5.6-luna` / `-terra` / `-sol`) — dostępne na

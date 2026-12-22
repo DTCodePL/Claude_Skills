@@ -2400,3 +2400,11 @@ Przy każdym efforcie 5.6 ma wyższy indeks i, poza Opusem `low`, niższy koszt 
 **Pomiar kontraktu.** Średnie zdanie 21,6 → 11,4 słowa, najdłuższe 61 → 23, zdań ponad 25 słów 9 z 30 → 0 z 69, rozmiar 4089 → 4956 B (po poprawkach z recenzji Muse).
 
 **Pomiar odrzuconego skryptu.** Prototyp na 293 briefach z 7–21.12: 2200 ścieżek, 22 oznaczone, najwyżej 6 prawdziwych błędów w 6 briefach (2 %); 1970 nazw z kodu, 67 oznaczonych, żadnego pewnego błędu. Briefów subagentów niezapisanych do pliku pomiar nie obejmuje.
+
+## 2026-12-22 — bramka high-stakes: Astra `high` zamiast Sola `max`
+
+**Decyzja (właściciel, 2026-12-22).** Bramką jest na stałe `gpt-6.3-astra` `high`, a próba A6 jest zamknięta. Protokół i wyniki trzech funkcji: `routing-proby.md`, „Próby zamknięte”.
+
+**Dawna reguła 6 (do 2026-12-22):** bramka `gpt-6.2-sol` `max`; `gpt-6.3-astra` czytała ten sam diff tylko w próbie A6.
+
+**Skutek dla prób w toku.** C2 i G4 porównują ramiona także przez wynik bramki. Wyniki sprzed 2026-12-22 pochodzą od Sola `max`, więc przy rozliczeniu podajesz bramkę każdej funkcji.

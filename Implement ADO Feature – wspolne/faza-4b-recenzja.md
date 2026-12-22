@@ -74,20 +74,20 @@ weryfikowania w rejestrze, nie wyłączność ani warunek limitu dla Sola.
 
 **Recenzent dodatkowy (feature high-stakes):** Gemini Helium `xhigh` na
 koncie B (`-Access read`), przy blokadzie B Gemini 4 Neon `high` na koncie A.
-Czyta raz cały diff po recenzjach fal i poprawkach, przed bramką Sol `max`,
+Czyta raz cały diff po recenzjach fal i poprawkach, przed bramką,
 FE i BE osobno, z wyłączeniem plików napisanych przez Gemini (lista
 wyłączeń w raporcie i rejestrze). Potwierdzone znaleziska poprawiasz przed
-bramką Sol. Recenzja dodatkowa nie zastępuje recenzji fal ani bramki,
+bramką. Recenzja dodatkowa nie zastępuje recenzji fal ani bramki,
 a recenzent dodatkowy nie liczy się do ich niezależności. Po 3 funkcjach
 porównujesz w rejestrze routingu potwierdzone i obalone P0/P1 obu recenzji
 i decydujesz o utrzymaniu recenzenta dodatkowego.
 
-**Bramka końcowa — `gpt-6.2-sol` `max`, raz na feature wysokiej stawki
-(od 2026-10-05; wcześniej Astra).** Gdy feature dotyka pozycji z listy
+**Bramka końcowa — `gpt-6.3-astra` `high`, raz na feature wysokiej stawki
+(właściciel, 2026-12-22; wcześniej Sol `max`).** Gdy feature dotyka pozycji z listy
 high-stakes projektu (patrz Fakty projektu, «High-stakes»), **po** recenzjach
 etapów i ich poprawkach, a przed bramą potwierdzenia, zlecasz recenzję całego
-niescommitowanego diffu feature'a (ta sama komenda, `-Model gpt-6.2-sol -Effort max`,
-`-Title "Bramka Sol PBI #<numer> FE|BE"`) — osobno na każde repozytorium,
+niescommitowanego diffu feature'a (ta sama komenda, `-Model gpt-6.3-astra -Effort high`,
+`-Title "Bramka PBI #<numer> FE|BE"`) — osobno na każde repozytorium,
 każde w całości w jednym przebiegu.
 Uzupełnienie projektu: `fazy-projektu.md`, sekcja «Faza 4b».
 Oba przebiegi puszczasz **równolegle**,
@@ -104,7 +104,7 @@ Muse Wonder Full `max`, w próbie C2 `wykonawca-sonnet-xhigh`); briefy bez niezm
 niezależność z recenzji fali z rodziny innej niż Codex — bramka czyta
 cały diff funkcji w jednym przebiegu (recenzji nie dzielisz na porcje
 ≤ 5 plików, te dotyczą implementacji/testów Codexa), ale dla nich nie
-zastępuje recenzji fali. Wyłącznie `max`, bez obniżania po limicie:
+zastępuje recenzji fali. Wyłącznie ta para, bez obniżania po limicie:
 limit Codexa blokuje bramkę do resetu. Darmowy pełny reset Codexa, gdy
 `[pule]` go pokazuje, to rezerwa bramki — proponujesz go właścicielowi
 zamiast czekania i nie zużywasz go na zwykłe briefy. Bramka raz na feature
@@ -113,18 +113,15 @@ z recenzjami etapów; w raporcie przed bramą zaznaczasz, co znalazła tylko
 bramka. Kryterium stawki wpisujesz do planu (Faza 1), nie decydujesz o nim
 po fakcie.
 
-**Dlaczego nie Astra (decyzja właściciela 2026-10-05, reguła 6 globalnego
-`CLAUDE.md`).** `gpt-6-astra` `max` nie mieści się w ChatGPT Plus (widełki
-5–45 wiadomości / 5 h wobec 15–160 Sola 6.1), a 6.1 Sol `max` ma prawie
-Intelligence Index Astry `max` (51,8 wobec 52,7) za 4,5× niższy koszt
-zadania. Próba Astra/Sol z 2026-09-30 jest zamknięta jako niewykonalna.
+**Dlaczego Astra `high` (decyzja właściciela 2026-12-22, reguła 6 globalnego
+`CLAUDE.md`).** W dwóch funkcjach próby A6 była 3–5× szybsza od Sola `max`
+i zużyła mniej niż połowę jego puli. W PBI ZEB #3980 i #3981 sama prowadziła
+bramkę i znalazła trzy potwierdzone P1, których nie pokazały recenzje fal.
+Bywa łagodniejsza w ocenie wagi, więc jej P2 w plikach niezmiennika sprawdzasz
+jak P1. Starsze Astry z effortem `max` nie mieszczą się w ChatGPT Plus.
 
-**Próba A6 (od 2026-12-19, reguła 14 globalnego `CLAUDE.md`).** W najbliższej
-funkcji wysokiej stawki `gpt-6.3-astra` `high` (`-Mode review`) czyta ten sam
-diff co bramka, zaraz po Solu `max` i przed poprawkami jego znalezisk; FE i BE
-osobno, sekwencyjnie. Przed i po każdym przebiegu zapisujesz z `[pule]` procent
-okna 5 h i tygodnia Codexa. Bramką do decyzji właściciela pozostaje Sol `max`;
-znaleziska obu przebiegów triażujesz razem i zapisujesz w rejestrze osobno.
+**Poprawki po bramce** czyta ta sama para, tylko w zakresie diffu poprawek, aż
+nie zgłosi potwierdzonego P0/P1.
 
 Co robisz z wynikiem — **triaż, nie posłuszeństwo** (skill
 `superpowers:receiving-code-review` obowiązuje):

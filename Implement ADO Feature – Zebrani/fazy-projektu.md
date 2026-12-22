@@ -41,9 +41,9 @@ Bramka raz na feature się opłaca — na PBI #2137, po dwóch recenzjach Sola,
 pominięte odświeżenie kart, `retryAfterSeconds` poza zakresem, zawieszone
 żądanie po błędzie ładowania nakładki, brak sprawdzenia roli klienta).
 
-### Dlaczego nie Astra — notatka (po zdaniu o widełkach)
+### Dlaczego nie starsze Astry — notatka (po zdaniu o widełkach)
 
-bramka Astra ∥ Sol na 195 plikach BE (PBI #1603) padła po 13 min, a sama
+bramka Astra `max` ∥ Sol na 195 plikach BE (PBI #1603) padła po 13 min, a sama
 Astra na 88 plikach FE (PBI #2370) — po 6 min, obie bez raportu.
 
 ### Triaż, pkt 1 — przykłady fałszywych alarmów (nawias w punkcie)

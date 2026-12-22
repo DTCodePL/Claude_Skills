@@ -30,7 +30,7 @@ Raport potwierdza też recenzję i odbiór dowodów każdej fali, spełnienie
 ograniczeń routingu oraz wpisy istotnych briefów do rejestru (albo
 uzasadnione mechaniczne pominięcia); dla feature'a wysokiej stawki (według
 listy high-stakes projektu — patrz Fakty projektu, «High-stakes») zawiera też
-aktualny wynik bramki końcowej (`gpt-6.2-sol` `max`).
+aktualny wynik bramki końcowej (`gpt-6.3-astra` `high`).
 
 - Jeśli zgłoszę poprawki → najpierw ogłoś zmianę listy kroków (`Lista
   kroków: N → M`) → wprowadź je i odbierz. Gdy poprawka zmienia kod, przed
