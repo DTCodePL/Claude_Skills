@@ -21018,3 +21018,26 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak do dnia wpisu
 - Wnioski: (1) brief makiety zmieniający komponent wymaga listy ekranów, które rysują go bez instancji; (2) skrypt przeglądarkowy musi czekać na stan pola po kliknięciu, bo natychmiastowy odczyt dał 15 fałszywych błędów na 15; (3) zmiana w starej makiecie odsłania zaległe różnice wobec dokumentacji (brak zgody telefonicznej, nadal rysowana zgoda cykliczna)
 - Commity: FE `57578e2f` (1.36.0); dokumentacja `048981ff`
+
+### ZEB-4071 i ZEB-4072 — fałszywy alarm przy zakupie z konta i numer płatności bez faktury (Bugi, Feature #2039) — 2026-12-23
+
+- Archetyp: dwa małe Bugi BE test-first w jednej wersji (blokada konta, odczyt płatności u operatora) i naprawa środowiska
+- Stawka: wysoka (płatności)
+- Niepewność: średnia; przyczyna alarmu leżała poza kodem (zegar bazy na PRE)
+- Zakres: 16 plików, +245 −26; dwa briefy (T czerwony test, A łatka)
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `tester` Haiku 5.5 `xhigh`: T: 366 s, 9 czerwonych i 6 zielonych przed łatką z właściwego powodu; bez rund korekty
+  - `wykonawca-opus` Opus 5.6 `xhigh` (próba C2): A: 162 s, dwie korekty samych komentarzy, defektów P0/P1 wykonawcy 0
+  - Recenzja fali: Muse Spark 1.3 `max`, 615 s: 0 uwag
+  - Recenzent dodatkowy: Gemini Helium `xhigh` (B), 298 s: 0 P0/P1, 1 uwaga P3 przyjęta (cztery niepełne opisy XML), reszta odrzucona
+  - Bramka końcowa: Muse Wonder Full `max` zamiast Codexa Astra (jednorazowa decyzja właściciela, Codex tydzień 98 %), 747 s: 0 P0/P1/P2, 1 P3 odrzucone (przypadek testu z samą spacją)
+  - Próba na PRE: Muse Spark 1.3 `high`, 714 s: zakup publiczny i zakup z konta zgodne; potwierdzenie z przeglądarki i ze Stripe w tej samej sekundzie bez alarmu
+- Próba C2: ramię Opus `xhigh`, 0 potwierdzonych P0/P1 w plikach niezmiennika
+- Próba G4: bez przebiegu, Gemini A zablokowane do 26.12
+- Dopuszczone alternatywy: Wonder Full `max` tylko przy CZERWONYM Claude'a
+- Sygnał dostępności: Claude ZIELONY (tydzień 49 %); Muse tydzień 59 %, Wonder 11/10 (obejście z powodem); Codex tydzień 98 %; Gemini A zablokowane, B działa
+- Pewność decyzji: średnia
+- Wymagane testy i dowody: pełny zestaw z SQL 15757 zielonych, 0 błędów, 3 pominięte; pomiar zegara bazy przed i po restarcie; CI zielone; PRE 1.39.1
+- Defekty po odbiorze: brak do dnia wpisu
+- Wnioski: (1) alarm z limitu czasu sprawdza się najpierw pomiarem zegara, bo tu blokada na 25 s mijała po 1,3–2,0 s przez zegar bazy, a nie przez kod; (2) brief zmieniający typ wyjątku musi wymienić testy sprawdzające nazwę starego typu, bo jeden sąsiedni test zaczerwienił się przez sprzeczność w briefie; (3) nowa wartość brzegowa wymaga przeglądu wszystkich opisów XML tej wartości, bo cztery znalazła dopiero recenzja
+- Commity: BE `9c5004c8` (1.39.1); dokumentacja `de96b30f`
