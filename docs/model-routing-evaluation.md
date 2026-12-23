@@ -21112,3 +21112,22 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak w dniu wdrożenia (testy ręczne przed nami)
 - Wnioski: (1) pomiar wszystkich 35 palet przed planem pokazał, że błąd dotyczy ponad połowy z nich, a nie dwóch ze zgłoszenia; (2) pomiar okna do jednego Buga ujawnił piąty, świeży błąd w tym samym miejscu; (3) jeden skrypt pomiarowy użyty trzy razy (przed, po, PRE) zastąpił ręczne sprawdzanie i skrócił odbiór na PRE do kilku minut; (4) lista węzłów Figmy w briefie musi pochodzić z przeszukania wszystkich wariantów ekranu
 - Commity: ZebraniFE `53b5d6d7`, Dokumentacja `f5533733`
+
+### ZEB-2518 — pogrubienie linków w zdaniach, jedna reguła globalna, w obu motywach — 2026-12-23
+
+- Archetyp: zmiana wyglądu w SCSS z decyzją właściciela na obrazach, z rewizją dokumentacji i makiet
+- Stawka: niska (sam FE, bez plików niezmiennika)
+- Niepewność: niska (zakres linków policzony skryptem przed zmianą)
+- Zakres: 12 plików FE, +30/−22 razem z plikami wersji; 4 dokumenty; styl i dokumentację napisał architekt (drobna zmiana o znanej treści), brief F1 (Figma)
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `wykonawca` Sonnet 5.6 `high`: F1 w 938 s, 78 wywołań, 384 fragmenty na 8 stronach, pierwsze przejście bez korekt; wskazał nieprecyzyjne zdanie w decyzji
+  - Recenzja: Gemini Helium `high` (B), 147 s: 0 P0, 1 P1 potwierdzone (zatwierdzony dokument typografii podawał starą wagę linków; architekt znalazł to samo równolegle), 2 P2 (1 poprawione, 1 bez zmian: dwa różne pomiary kontrastu), 3 P3 (2 poprawione)
+  - Audyt SCSS: Muse Spark 1.3 `max`, 258 s: bez zmian w kodzie, potwierdził kompletność przejścia konsumentów miksina
+  - Zgodność dokumentacji: architekt
+- Próba S1 (3 briefy: 1 wykonawczy, 2 recenzje albo audyty): zatrzymania 0; rundy korekt 0
+- Dopuszczone alternatywy: F1 u Gemini 4 Neon odpadł (konto A zablokowane); recenzja u Sparka
+- Sygnał dostępności: Claude ZIELONY (tydzień 54 % przy 53 % czasu); Codex tydzień 98 %, reset 27.12; Muse 66 %; Gemini A zablokowane do 26.12, B działa
+- Pewność decyzji: średnia
+- Wymagane testy i dowody: pełny pakiet FE 10575/10575, lint i build OK; pomiar grubości linków w przeglądarce na 16 ekranach i oknach, najechanie i fokus na ekranie logowania
+- Wnioski: (1) recenzent na koncie B nie ma wyszukiwania plików, więc spis miejsc musi dostać od architekta; (2) mapa dokumentacji w planie pominęła typografię, bo szukano słowa „link”, a dokument pisze „odnośnik”; (3) po zmianie wersji testy uruchamiać przez `npm test`, bo samo `ng test` nie odświeża pliku z numerem wersji
+- Commity: ZebraniFE `2198f818`, Dokumentacja `08695f82`
