@@ -9,7 +9,7 @@
 //
 // Source of truth: `ZebraniFE/src/app/theme/` (five files). This is a faithful copy,
 // not a paraphrase — the product code wins on every disagreement.
-// Last synced: 2026-12-22.
+// Last synced: 2026-12-23.
 //
 // The product splits the preset across five files (one public declaration per file,
 // per the frontend standard). They are concatenated below in dependency order, each
@@ -1236,6 +1236,17 @@ export const zebraniComponentTokens = {
       // zrównałaby się z nowym torem i gałka zniknęłaby przy najechaniu.
       background: '{zebrani.switch.handle.color}',
       hoverBackground: '{zebrani.switch.handle.color}',
+    },
+  },
+  // Kółko ładowania w Aurze zaczyna od czerwieni i przechodzi przez niebieski, zielony i żółty.
+  // Czerwień na ekranie płatności albo skanowania wygląda jak błąd, dlatego wszystkie cztery
+  // kroki animacji mają kolor tekstu drugorzędnego: kółko się kręci, ale nie zmienia barwy.
+  progressspinner: {
+    root: {
+      colorOne: '{text.muted.color}',
+      colorTwo: '{text.muted.color}',
+      colorThree: '{text.muted.color}',
+      colorFour: '{text.muted.color}',
     },
   },
 } as const;
