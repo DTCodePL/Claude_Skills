@@ -20957,3 +20957,44 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak do dnia wpisu
 - Wnioski: (1) pole w dzienniku usuwa się u źródła, w kliencie SDK, bo lista plików w PBI pominęła 11 miejsc; (2) brief, który usuwa zachowanie, najpierw przeszukuje testy pod kątem asercji pilnujących starego stanu; (3) dopisanie loggera do handlera przy granicy S1200/S107 kończy się nową klasą, więc plan sprawdza licznik zależności z góry; (4) usunięcie obiektu wyjątku z wpisu zabiera też ślad wywołania, więc brief od razu wymaga nazwy operacji w każdym takim wpisie (przeoczyły to trzy recenzje, znalazła bramka); (5) próba na PRE, która ma pokazać błąd operatora, wymaga z góry sprawdzonego sposobu wywołania tego błędu: trzy zgadywane adresy e-mail nic nie dały
 - Commity: BE `4b8f48ee` (1.38.1); dokumentacja `e7b9214b`
+
+### ZEB-4067 — 503 zamiast ogólnego błędu, gdy operator płatności nie odpowiada przy starcie zakupu (Bug, Feature #2039) — 2026-12-23
+
+- Archetyp: Bug BE test-first w ścieżkach startu płatności (wspólne opakowanie wywołań operatora z limitem czasu)
+- Stawka: wysoka (płatności)
+- Niepewność: średnia; niewiadome w ponowieniach i limicie czasu Stripe.net
+- Zakres: 24 pliki, +582 −264; cztery briefy (T czerwony test, A łatka, T2 brakujące testy, A2 korekta po recenzji)
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `tester` Haiku 5.5 `xhigh`: T: 12 czerwonych i 73 zielone przed łatką; T2: trzy brakujące testy; bez rund korekty
+  - `wykonawca-opus` Opus 5.6 `xhigh` (próba C2): A i A2, defektów P0/P1 wykonawcy 0
+  - Recenzja fali: Muse Spark 1.3 `max`, 633 s: 0 P0/P1, 1 P2 potwierdzone (limit czasu pominięty przy anulowaniu niedopisanej subskrypcji) i 2 P3 poprawione w A2, reszta odrzucona
+  - Recenzent dodatkowy: Gemini Helium `xhigh` (B), 309 s: 0 P0/P1, 1 uwaga przyjęta (komentarz z historią zadania), 1 stan zastany poza zakresem
+  - Bramka końcowa: Muse Wonder Full `max` zamiast Codexa Astra (jednorazowa decyzja właściciela, Codex tydzień 98 %), 457 s: 0 P0/P1, poprawione tylko komentarze trzech testów
+  - Próba na PRE: Muse Spark 1.3 `high`, 813 s: zakup publiczny i zakup z konta zgodne
+- Próba C2: ramię Opus `xhigh`, 0 potwierdzonych P0/P1 w plikach niezmiennika
+- Próba G4: bez przebiegu, Gemini A zablokowane do 26.12
+- Dopuszczone alternatywy: Wonder Full `max` tylko przy CZERWONYM Claude'a
+- Sygnał dostępności: Claude ZIELONY (tydzień 48 %); Muse tydzień 59 %, Wonder 11/10 (obejście z powodem); Codex tydzień 98 %; Gemini A zablokowane, B działa
+- Pewność decyzji: średnia
+- Wymagane testy i dowody: pełny zestaw z SQL 15701 zielonych, 0 błędów, 3 pominięte; odtworzenie lokalne przed i po: odmowa połączenia 500 → 503 po 7,7 s, cisza 500 po 241,7 s → 503 po 20,2 s; CI zielone; PRE 1.38.2
+- Defekty po odbiorze: brak do dnia wpisu
+- Wnioski: (1) awarię operatora odtwarza się lokalnie dwoma scenariuszami, bo odrzucone połączenie i cisza idą różnymi drogami w SDK; (2) limit czasu dodany w jednym opakowaniu wymaga listy wszystkich wywołań operatora w briefie, bo jedno pominięte (anulowanie) znalazła dopiero recenzja; (3) przegląd dziennika PRE po próbie zakupu znalazł zastany fałszywy alarm webhooka, którego nie pokazał żaden ekran
+- Commity: BE `0c0012b2` (1.38.2); dokumentacja `171b5e70`
+
+### ZEB-4038 — portfele Apple i Google w pasie zdrowia Pulpitu administratora (PBI, Feature #1726) — 2026-12-23
+
+- Archetyp: rozszerzenie istniejącego pulpitu FE + BE według gotowego wzorca wskaźnika (dwa wskaźniki, cztery sygnały)
+- Stawka: zwykła
+- Niepewność: niska; niewiadome tylko w progach alarmu, rozstrzygnięte w planie
+- Zakres: FE 25 plików, BE 35 plików (+899 −80), dokumentacja 6 plików; trzy briefy (F ekran, M makieta, B backend) i jedna fala
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `wykonawca` Sonnet 5.6 `high`: F, M i B, każdy przyjęty bez rundy korekty
+  - Recenzja całości: Muse Spark 1.3 `max`, 668 s: 0 P0–P2, 5 P3 odrzuconych (rzadkie przypadki spóźnionego alarmu, okno wdrożenia)
+  - Kontrola na PRE: `browser-check` uruchomiony przez architekta, 4 zrzuty, bez workera
+- Dopuszczone alternatywy: Muse Spark 1.3 `max` dla B; F tylko linie z dostępem do makiety
+- Sygnał dostępności: Claude ZIELONY (tydzień 48 %); Muse tydzień 59 %; Codex tydzień 98 %; Gemini A zablokowane, B działa
+- Pewność decyzji: średnia
+- Wymagane testy i dowody: FE 10508 zielonych; BE pełny zestaw z SQL 15747 zielonych, 0 błędów, 3 pominięte; CI zielone; PRE FE 1.35.0 i BE 1.39.0, oba portfele w stanie „Działa”
+- Defekty po odbiorze: brak do dnia wpisu
+- Wnioski: (1) wybór układu z obrazów na prawdziwym ekranie zamknął decyzję jednym pytaniem; (2) plan pominął dwa miejsca z liczbą wskaźników (tekst „Cztery zasoby…” i szkielet ładowania), więc brief zmieniający liczbę elementów wymaga przeszukania tekstów i szkieletów; (3) brief FE według kontraktu DTO ruszył przed końcem kodu innego zadania w BE i nie wymagał korekty
+- Commity: FE `bc654388` (1.35.0), BE `87c0ac8c` (1.39.0)
