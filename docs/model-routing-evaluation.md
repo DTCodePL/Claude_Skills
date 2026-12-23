@@ -21089,3 +21089,26 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak w dniu wdrożenia (testy ręczne przed nami)
 - Wnioski: (1) próba u operatora przed planem dwa razy zmieniła zakres: zwrot po usunięciu klienta działa, a e-mail zostaje na unieważnionej fakturze; (2) brief testów z 12 scenariuszami na 5 stanowiskach nie mieści się w jednym przebiegu Haiku, dzielić na ≤ 7; (3) wykonawca A sam zgłosił ryzyko klienta wspólnego dla dwóch kont, ale potwierdziła je dopiero recenzja (P1), a drugi wariant korekta K, więc uwagi z sekcji „Co uważasz za błędne” o operacji nieodwracalnej sprawdzać w kodzie od razu przy odbiorze; (4) sprawdzenie PRE skryptem przez API i CLI operatora zajęło poniżej 3 minut i nie wymagało przeglądarki
 - Commity: ZebraniBE `73327d9`, Dokumentacja `3573d82b`
+
+### ZEB-4064 z ZEB-4061, 4034, 4058 i 4097 — kontrast aktualnego poziomu, pozycja po Wstecz, długa nazwa i rząd pieczątek w oknie kodu, angielskie zdanie (paczka 5 Bugów FE) — 2026-12-23
+
+- Archetyp: poprawki wyglądu w SCSS i szablonie z decyzją właściciela na obrazach oraz mały serwis przewijania w powłoce, testy najpierw
+- Stawka: niska (sam FE, bez plików niezmiennika)
+- Niepewność: średnia (przewijanie zależy od kolejności zdarzeń routera i wzrostu treści), pozostałe niska
+- Zakres: 20 plików, +715/−30; briefy T1 (czerwone testy), F1 (Figma), K1 (przewijanie), K2 (drabina, nazwa, pieczątki), T2 (testy graniczne); zdanie angielskie poprawił architekt
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `tester` Haiku 5.5 `xhigh`: T1 w 614 s, 43 testy czerwone z właściwego powodu i 35 zielonych, bez korekt; T2 w 431 s, 5 testów granicznych, 1 zatrzymanie na limicie długości funkcji
+  - `wykonawca` Sonnet 5.6 `high`: K1 w 174 s, pierwsze przejście bez korekt, testy bez zmian; F1 w 319 s, 1 uzupełnienie (brief wymieniał 2 z 9 wąskich wariantów, błąd architekta)
+  - Muse Spark 1.3 `max`: K2 w 409 s, pierwsze przejście bez korekt, 3 Bugi w jednym briefie
+  - Recenzja całej paczki: Gemini Helium `high` (B), 104 s: 0 P0/P1, 1 P2 i 5 P3, wszystkie rozliczone (P2 dotyczyło opisu wyjątku w dokumentacji, nie kodu)
+  - Audyt SCSS: Gemini Helium `medium` (B), 28 s: bez zmian w kodzie
+  - Zgodność dokumentacji: Gemini Helium `high` (B), 102 s: 7 uwag, 6 poprawionych, 1 fałszywy alarm; znalazła błąd rzeczowy architekta (ekran klienta opisany jako ekran sprzedawcy)
+  - T2 bez osobnej recenzji innej rodziny: architekt przeczytał testy i sprawdził je na 5 celowo zepsutych wersjach kodu, każdą wykrył właściwy test
+- Próba S1 (8 briefów: 5 wykonawczych, 3 recenzje albo audyty): zatrzymania 1, słuszne (T2: brief kazał dopisać testy do bloku, który przekroczyłby limit lintera); drobne nieścisłości poprawione i opisane w raporcie: K1 (kolejność przewinięcia routera i serwisu), K2 (pozycje kolorów w gradiencie, nazwy sekcji reguł); rundy korekt 0
+- Dopuszczone alternatywy: K2 u `wykonawca` Sonnet `high`; recenzja u Sparka odpadła, bo jest autorem K2
+- Sygnał dostępności: Claude ZIELONY (tydzień 53 % przy 52 % czasu); Codex tydzień 98 %, reset 27.12; Muse 66 %; Gemini A zablokowane do 26.12, B działa
+- Pewność decyzji: średnia
+- Wymagane testy i dowody: pełny pakiet FE 10575/10575, build OK; CI zielone (przebieg 51396363229); PRE 1.36.2 (przebieg 51396415124); ten sam skrypt pomiarowy przed łatką, po niej i na PRE: kontrast poniżej 4,5:1 w 17, 25 i 20 z 35 palet → 0 (najniżej 5,26:1), przewijanie 5/5, pieczątki 3/3, nazwy 56/56. Ekranu zakupu na PRE nie otwierano, sprawdzono plik tłumaczeń
+- Defekty po odbiorze: brak w dniu wdrożenia (testy ręczne przed nami)
+- Wnioski: (1) pomiar wszystkich 35 palet przed planem pokazał, że błąd dotyczy ponad połowy z nich, a nie dwóch ze zgłoszenia; (2) pomiar okna do jednego Buga ujawnił piąty, świeży błąd w tym samym miejscu; (3) jeden skrypt pomiarowy użyty trzy razy (przed, po, PRE) zastąpił ręczne sprawdzanie i skrócił odbiór na PRE do kilku minut; (4) lista węzłów Figmy w briefie musi pochodzić z przeszukania wszystkich wariantów ekranu
+- Commity: ZebraniFE `53b5d6d7`, Dokumentacja `f5533733`
