@@ -20863,6 +20863,27 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Wnioski: (1) błąd rozpoznaje warstwa, która zna przyczynę: ogólna obsługa wyjątków widziała tylko „`SqlException` w zerwanym żądaniu” i ukryłaby prawdziwą awarię zapisu; (2) numer 0 w SqlClient oznacza i przerwanie, i ciężką awarię, więc sam numer nie wystarcza; (3) brief z warunkiem złożonym z dwóch części wymaga testu odrzucającego dla każdej części, bo inaczej recenzja dopisuje je drugą rundą; (4) architekt pominął w T4 wymagane pole „Jedyny wykonawca BE w fali: tak” (faza 2 procedury), więc wykonawca słusznie nie uruchomił builda ani testów; (5) mutacja dowodowa, która się nie kompiluje, daje fałszywą zieleń na starej bibliotece — skrypt sprawdza kod wyjścia builda; (6) test anulowania drugiego wyniku uruchamia zegar po otwarciu czytnika, bo Dapper przechodzi do następnego wyniku wewnątrz pierwszego czytania
 - Commity: BE `c34cc23`, `137aa83` (wersja 1.37.1)
 
+### T99-FIGMA-PROSTA-OBSLUGA — przebudowa całej Figmy Team99CMS według reguł anty AI slop i prostej obsługi (bez elementu ADO) — 2026-12-21/22
+- Archetyp: audyt wyglądu i nazewnictwa, dokumentacja produktu, zmiana biblioteki i przebudowa 49 stron ekranów (jasny i ciemny, komputer, telefon, tablet); bez zmian w kodzie
+- Stawka: niska (Figma i dokumentacja; projekt prywatny przed przepisaniem na Angulara)
+- Niepewność: wysoka na starcie (nowy układ 10 widoków), po wyborze obrazów niska
+- Pliki niezmiennika / pliki briefu: 0 / 0 (cele to strony i sekcje Figmy, rozłączne w fali)
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - Propozycje wyglądu (po 3 obrazy na widok, 10 widoków): Codex `gpt-6.3-astra` `high`, 10 udanych przebiegów po 221–451 s; dwa pierwsze podejścia (28 s i 38 s) bez wyniku, ponowione. Obrazy trafne jako układ, treść trzeba brać ze specyfikacji, nie z obrazu.
+  - Dokumentacja (3 briefy i poprawki po recenzji): Muse Spark 1.3 `max`, 724–2016 s; recenzja Codex `gpt-6.2-sol` `medium` 417 s: 11 P1, wszystkie potwierdzone.
+  - Biblioteka F3-1…F3-4 i ekrany F4-1…F4-24c, F4-P1…P9 poza F4-14: `wykonawca` Sonnet 5.6 `high` przez `figma-eval.mjs`, najwyżej 3 naraz.
+  - F4-14 (kontakt, dokumenty prawne, strony błędów): Muse Spark 1.3 `max` w Figmie przez `figma-eval.mjs`, 2688 s. Układ dobry, usterki w trybie ciemnym i na telefonie; recenzja Codex `gpt-6.2-sol` `medium` 208 s: 6 P1, 5 naprawionych, 1 to świadoma kolejność.
+  - Recenzje ekranów Claude'a: Muse Spark 1.3 `max`, odczyt, 8 przebiegów po 303–1519 s; P0 brak, ok. 12 P1, 2 obalone odczytem w Figmie.
+  - Skrypty kontrolne i kwestie otwarte: Muse Spark 1.3 `max`, zapis, 1049–1337 s; przyjęte po poprawkach architekta.
+  - Recenzja całości: Muse Spark 1.3 `max`, odczyt, dwa przebiegi na 142 zrzutach: strona publiczna 556,8 s, panel 607,3 s; P0 brak, 5 P1, z tego 2 potwierdzone, a 3 obalone odczytem w Figmie albo dokumentacją; potwierdzone P2 i P3 (m.in. siedem pustych miesięcy w kalendarzu) poprawił architekt.
+- Dopuszczone alternatywy: Gemini A zablokowane do 26.12, B tylko odczyt bez MCP; Codex do krótkich recenzji (tydzień 76 %)
+- Sygnał dostępności: Claude ZIELONY (tydzień 41 % przy 34 % upływu); Muse tydzień 22 %; Codex 5 h 11 %, tydzień 76 %; Gemini A zablokowane, B dostępne
+- Pewność decyzji: średnia
+- Rundy korekt: 5 zbiorczych briefów poprawek (F4-P1, P2, P5, P8, P9); drobne poprawiał architekt skryptem
+- Wymagane testy i dowody: skan 49/49 stron przed i po (teksty < 14 px: 133 769 → 26 widocznych, wszystkie na stronie zasobów; wersaliki 12 823 → 163), wyrocznia rozkładu 49/49, porównanie tekstów po przyjęciu biblioteki, walidator linków dokumentacji (0 zepsutych)
+- Defekty po odbiorze: przyjęcie publikacji biblioteki cofnęło napisy w 44 stopkach (przywrócone); recenzja całości znalazła 11 usterek w ekranach przyjętych wcześniej (wszystkie poprawione); dłuższy napis o zajętości łamał nazwy kursów w wierszu terminu, co wykryły zrzuty architekta po poprawce.
+- Wnioski: (1) obrazy od Astry skracają decyzję o układzie, ale brief ekranu bierze treść ze specyfikacji; (2) przyjęcie publikacji biblioteki po cichu cofnęło napisy w 44 stopkach, więc teksty porównuje się skryptem przed i po; (3) ekran od Muse odbiera się dopiero po obejrzeniu trybu ciemnego i telefonu; (4) zarzut ze zrzutu potwierdza się odczytem w Figmie, zanim powstanie poprawka; (5) własne skrypty kontrolne z jedną ponowną próbą po przeładowaniu karty są pewniejsze niż jeden długi skan
+
 ### ZEB-3977-3979 — utwardzenie logowania, zakupu i limitów żądań po audycie bezpieczeństwa (Feature #3976, 3 PBI) — 2026-12-22
 
 - Archetyp: pliki niezmiennika BE (ochrona przed obcą stroną, rotacja znacznika sprzedawcy, dowód telefonu przy zakupie, kwota płatności, naliczenie przy zamykaniu programu) i FE (kolejka wymiany ciasteczek, adres powrotu) oraz limity ogólne i retencja bez niezmiennika
