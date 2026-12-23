@@ -20906,3 +20906,159 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: 0; kontrola na pre-prod: serwer i przeglądarka zielone (sesja sprzedawcy, start logowania u dostawców i limit startów 15/15)
 - Wnioski: (1) limit Wondera nie jest powodem czekania: recenzja plików niezmiennika idzie od razu na Sparka `max` (polecenie właściciela z 22.12); (2) łańcuch limitów w ASP.NET próbuje najpierw bez czekania, a potem od początku z czekaniem, więc limity „naraz” stoją przed minutowymi, inaczej żądanie z kolejki zużywa minutę dwa razy; (3) brief zmieniający kolejność blokad podaje listę wszystkich ścieżek zakładających te same blokady, bo wykonawca odtworzył dwa zakleszczenia dopiero na bazie; (4) pełne testy FE i BE puszczone równolegle dają fałszywe przekroczenia czasu; (5) rotacja ciasteczka sesji wymaga po stronie FE jednej kolejki dla wszystkich kart i żądania, którego nie wolno przerwać; (6) pięć równoległych kopii roboczych BE scaliło się z dwoma konfliktami, oba w plikach opisowych
 - Commity: BE `f436cec`, `ea699d2` (1.38.0); FE `7db0bdf9`, `21415320` (1.34.0); dokumentacja `d10fcadb`
+
+### ZEB-4028-4029 — nieudane wylogowanie sprzedawcy i blokada formularza zakupu (2 Bugi, tylko FE) — 2026-12-22
+
+- Archetyp: dwa Bugi test-first we frontendzie; pliki niezmiennika sesji sprzedawcy i płatności oraz wspólne komponenty bez niezmiennika
+- Stawka: wysoka (`staff-layout.ts`, `buy-subscription.ts`), średnia (pole NIP, konfigurator programów)
+- Niepewność: niska w wylogowaniu, średnia w blokadzie formularza (powrót z pamięci przeglądarki, odpowiedź rejestru w trakcie żądania)
+- Pliki niezmiennika / pliki briefu: 1 / 4 (O1), 1 / 4 (O2)
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `tester` Haiku 5.5 `xhigh`: czerwone testy T1, T2, T2b, T3; przyjęte, dwa testy przechodzące na pusto wzmocnił architekt
+  - `wykonawca-opus` Opus 5.6 `xhigh`: O1 (pierwsze przejście), O2 (2 rundy korekt: luki specyfikacji i recenzja dodatkowa)
+  - Recenzje fali: Spark 1.3 `max` osobno O1 i O2, 0 P0/P1; audyt stylów i zgodność dokumentacji: Gemini Helium `high` na B
+  - Recenzent dodatkowy: Gemini Helium `xhigh` na B: 0 P0/P1, 1 P2 potwierdzone (samoczynne pobranie danych firmy przy zablokowanym polu)
+  - Bramka końcowa: Codex `gpt-6.3-astra` `high`: 2 ukończone przebiegi (cały diff i odczyt poprawki), 0 P0/P1, 5 P2 zgłoszonych: 2 potwierdzone i poprawione w polu NIP, 1 potwierdzone jako stan sprzed zmiany (ponowne użycie dowodu ochrony przed robotami, osobne zgłoszenie), 2 obalone; trzeci odczyt (~10 linii) przerwał limit Codexa, zastąpił go Gemini Helium `high` na B: 0 P0/P1, 1 P2 i 1 P3 poprawione
+- Próba S1: zatrzymań 0; dwie luki specyfikacji O2 wykonawca i tester zgłosili w raportach (odpowiedź rejestru w trakcie blokady, powrót na stronę w trakcie żądania), obie zmieniły wynik i dokumentację
+- Próba G4: bez przebiegu, Gemini A zablokowane do 26.12
+- Dopuszczone alternatywy: dla plików niezmiennika brak; recenzja Spark `max` albo Gemini Helium `xhigh`
+- Sygnał dostępności: Claude ZIELONY (tydzień 45 %); Muse okno 91 %, tydzień 53 %, limit Wondera wyczerpany; Codex 5 h 81 → 99 %, tydzień 89 → 92 %; Gemini A zablokowane, B działa
+- Pewność decyzji: średnia
+- Wymagane testy i dowody: 27 + 5 + 5 testów czerwonych przed poprawkami, potem zielone; pakiet 10 451; przeglądarka 90/90 na telefonie i komputerze w obu motywach
+- Defekty po odbiorze: 0; kontrola w przeglądarce na pre-prod z podstawionymi odpowiedziami 90/90
+- Wnioski: (1) blokada formularza to także zdarzenia, które przychodzą same (przerwa w pisaniu, spóźniona odpowiedź, powrót z pamięci przeglądarki), więc brief wymienia je z góry; (2) pas błędu nad treścią sprawdza się na telefonie zrzutem, bo pierwszy wariant spychał przycisk poza ekran; (3) zarzut o nieogłaszanym komunikacie rozstrzyga pomiar przy ludzkim tempie kliknięć, nie co 60 ms; (4) testowy klucz ochrony przed robotami przepuszcza każdy dowód i ukrywa błąd ponownego użycia, więc takie ścieżki sprawdza się testem jednostkowym
+- Commity: FE `fa9849c4`, `081de694`, `078a6304` (1.34.1); dokumentacja `f8825302`
+
+### ZEB-3982 — nagłówki bezpieczeństwa stron i sesja tylko dla własnego API (Feature #3976) — 2026-12-22
+
+- Archetyp: pliki niezmiennika FE (dołączanie tokenu tylko do własnego API, brak odnawiania sesji na serwerze stron) oraz serwer stron na Expressie (polityka treści z jednorazowym kluczem, `helmet`)
+- Stawka: wysoka (A, sesja), średnia (B, serwer stron), niska (C, dokumentacja)
+- Niepewność: średnia; najwięcej niewiadomych w zachowaniu buildera Angulara i polityki w przeglądarce
+- Pliki niezmiennika / pliki briefu: 3 / 6 (A), 0 / 12 (B)
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `wykonawca-sonnet-xhigh` Sonnet 5.6 `xhigh` (próba C2): A, bez rundy korekty kodu; po bramce tylko dwa komentarze
+  - `wykonawca` Sonnet 5.6 `high`: B, trzy drobne korekty architekta
+  - Muse Spark 1.3 `max`: C dokumentacja, przyjęta z dopiskami architekta po przeglądzie zgodności
+  - Recenzje fali: Spark 1.3 `max` (limit Wondera): A 543 s, 0 P0/P1; B 665 s, 1 P1 obalone
+  - Zgodność dokumentacji: Gemini Helium `medium` na B, 20 twierdzeń zgodnych, 3 braki dopisane
+  - Recenzent dodatkowy: Gemini Helium `xhigh` na B, 378 s: 0 P0/P1, 1 P2 potwierdzone (podmiana klucza także w treści strony)
+  - Bramka końcowa: Codex `gpt-6.3-astra` `high`: 303 s i 84 s na poprawki, 0 P0/P1; 4 P2, z tego 2 poprawione (inny zapis adresu statycznej strony i niepełna pierwsza poprawka), 1 opisane w dokumentacji, 1 poza zakresem
+- Próba C2: ramię Sonnet `xhigh`, 0 potwierdzonych P0/P1 w plikach niezmiennika po trzech niezależnych czytaniach
+- Próba S1: A zatrzymanie trafne (stary test wymagał zachowania, które plan usuwał); B i C bez zatrzymania; zbędnych zatrzymań 0
+- Próba G4: bez przebiegu, Gemini A zablokowane do 26.12
+- Dopuszczone alternatywy: dla A `wykonawca-opus`; dla B i C Spark `max` i Codex
+- Sygnał dostępności: Claude ZIELONY (tydzień 45 %); Muse tydzień 53 %, Wonder 9/10; Codex 5 h 0 %, tydzień 92 %; Gemini A zablokowane, B działa
+- Pewność decyzji: średnia
+- Wymagane testy i dowody: pełny zestaw 10 494 testów, kontrola nagłówków skryptem, cztery role w przeglądarce bez naruszeń polityki, serwer stron bez żądań do API
+- Defekty po odbiorze: 0; kontrola na pre-prod zielona: nagłówki skryptem, sesja właściciela po F5, skaner klienta, zakup z 3D Secure, dokupienie miejsca i start logowania u trzech dostawców (próba zakupu: Spark 1.3 `high`, 886 s). Skaner sprzedawcy sprawdzony tylko lokalnie
+- Wnioski: (1) builder Angulara sam dopisuje klucz do statycznych skryptów, więc zarzut z samego `index.html` sprawdza się na odpowiedzi działającego serwera; (2) warunek na adresie przed `express.static` musi powtarzać jego dekodowanie i porządkowanie ścieżki, inaczej każda recenzja znajdzie kolejny zapis tego samego adresu; (3) odpowiedź „nieosiągalna” wymaga próby na liście wyjątków biblioteki, a nie tylko na zwykłych adresach; (4) scenariusz przeglądarkowy bierze język z konta, nie z ustawień przeglądarki
+- Commity: FE `72fa8f2b` (1.34.2); dokumentacja `927ea207`
+
+### ZEB-3615 — dziennik błędów płatności bez danych klienta (Feature #2039) — 2026-12-23
+
+- Archetyp: plik niezmiennika BE (globalny klient Stripe z oczyszczonym wyjątkiem) i wpisy dziennika w ścieżkach płatności
+- Stawka: wysoka (płatności)
+- Niepewność: średnia; najwięcej niewiadomych w zachowaniu Stripe.net (ponowienia, limit czasu, globalny klient)
+- Zakres: 43 pliki, +1469 −164; trzy briefy (A zakres główny, B korekta po recenzji dodatkowej, C korekta po bramce), wszystkie pisał ten sam wykonawca
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `wykonawca-opus` Opus 5.6 `xhigh` (próba C2): brief A z 2 rundami rozszerzenia zakresu (numer żądania, wpis w zakupie publicznym); B i C pierwsze przejście bez odstępstw (C: 332 s); defektów wykonawcy 0
+  - Recenzja briefu A: Muse Wonder Full `max`, 751 s: 0 P0–P2, 3 P3 potwierdzone (2 poprawione w testach, 1 to nieprecyzyjne zdanie architekta w dokumencie)
+  - Recenzent dodatkowy: Gemini Helium `xhigh` (B), 253 s: 0 P0/P1, 2 P2 potwierdzone i poprawione (brief B)
+  - Recenzja briefu B: Muse Spark 1.3 `max`, 470 s: 0 P0/P1, 1 P2 potwierdzone jako stan sprzed zmiany, poza zakresem
+  - Bramka końcowa: Codex Astra `high`, 341 s: 0 P0/P1, 4 P2, 2 P3; 2 P2 poprawione (brief C), 1 P2 przyjęte świadomie z testem, 1 P2 poza zakresem, 2 P3 odrzucone; poprawki czytane ponownie, 161 s: 0 P0–P2, 1 P3 bez zmiany w kodzie
+  - Zgodność dokumentacji: Gemini Helium `medium` (B), 81 s: 3 trafne nieścisłości starszych i nowych zdań, 2 odrzucone
+  - Próba na PRE: Muse Spark 1.3 `high`: 884 s, 7 z 7 kroków zgodnych (zakup z odmową karty, dopłata za miejsce, zmiana karty, anulowanie i cofnięcie); druga próba 496 s nie wywołała odmowy (Stripe w trybie testowym przyjmuje także niepoprawne adresy)
+- Próba C2: ramię Opus `xhigh`, 0 potwierdzonych P0/P1 w plikach niezmiennika
+- Próba S1: zatrzymanie trafne (dwa stare testy wymagały obiektu wyjątku w dzienniku, który plan usuwał); zbędnych zatrzymań 0
+- Próba G4: bez przebiegu, Gemini A zablokowane do 26.12
+- Dopuszczone alternatywy: Wonder Full `max` tylko przy CZERWONYM Claude'a
+- Sygnał dostępności: Claude ZIELONY (tydzień 46 %); Muse tydzień 57 %, Wonder 10/10; Codex tydzień 95 → 98 % (dwa przebiegi bramki); Gemini A zablokowane, B działa
+- Pewność decyzji: średnia
+- Wymagane testy i dowody: pełny zestaw z SQL 15672 zielone, 0 błędów, 3 pominięte; CI zielone; PRE 1.38.1: dziennik bez adresów klientów i bez treści Stripe; odmowa 404 na nieistniejący identyfikator dotarła do aplikacji z kodem HTTP. Sam wpis „operator odrzucił” potwierdzają testy, na PRE nie wystąpił
+- Defekty po odbiorze: brak do dnia wpisu
+- Wnioski: (1) pole w dzienniku usuwa się u źródła, w kliencie SDK, bo lista plików w PBI pominęła 11 miejsc; (2) brief, który usuwa zachowanie, najpierw przeszukuje testy pod kątem asercji pilnujących starego stanu; (3) dopisanie loggera do handlera przy granicy S1200/S107 kończy się nową klasą, więc plan sprawdza licznik zależności z góry; (4) usunięcie obiektu wyjątku z wpisu zabiera też ślad wywołania, więc brief od razu wymaga nazwy operacji w każdym takim wpisie (przeoczyły to trzy recenzje, znalazła bramka); (5) próba na PRE, która ma pokazać błąd operatora, wymaga z góry sprawdzonego sposobu wywołania tego błędu: trzy zgadywane adresy e-mail nic nie dały
+- Commity: BE `4b8f48ee` (1.38.1); dokumentacja `e7b9214b`
+
+### ZEB-4067 — 503 zamiast ogólnego błędu, gdy operator płatności nie odpowiada przy starcie zakupu (Bug, Feature #2039) — 2026-12-23
+
+- Archetyp: Bug BE test-first w ścieżkach startu płatności (wspólne opakowanie wywołań operatora z limitem czasu)
+- Stawka: wysoka (płatności)
+- Niepewność: średnia; niewiadome w ponowieniach i limicie czasu Stripe.net
+- Zakres: 24 pliki, +582 −264; cztery briefy (T czerwony test, A łatka, T2 brakujące testy, A2 korekta po recenzji)
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `tester` Haiku 5.5 `xhigh`: T: 12 czerwonych i 73 zielone przed łatką; T2: trzy brakujące testy; bez rund korekty
+  - `wykonawca-opus` Opus 5.6 `xhigh` (próba C2): A i A2, defektów P0/P1 wykonawcy 0
+  - Recenzja fali: Muse Spark 1.3 `max`, 633 s: 0 P0/P1, 1 P2 potwierdzone (limit czasu pominięty przy anulowaniu niedopisanej subskrypcji) i 2 P3 poprawione w A2, reszta odrzucona
+  - Recenzent dodatkowy: Gemini Helium `xhigh` (B), 309 s: 0 P0/P1, 1 uwaga przyjęta (komentarz z historią zadania), 1 stan zastany poza zakresem
+  - Bramka końcowa: Muse Wonder Full `max` zamiast Codexa Astra (jednorazowa decyzja właściciela, Codex tydzień 98 %), 457 s: 0 P0/P1, poprawione tylko komentarze trzech testów
+  - Próba na PRE: Muse Spark 1.3 `high`, 813 s: zakup publiczny i zakup z konta zgodne
+- Próba C2: ramię Opus `xhigh`, 0 potwierdzonych P0/P1 w plikach niezmiennika
+- Próba G4: bez przebiegu, Gemini A zablokowane do 26.12
+- Dopuszczone alternatywy: Wonder Full `max` tylko przy CZERWONYM Claude'a
+- Sygnał dostępności: Claude ZIELONY (tydzień 48 %); Muse tydzień 59 %, Wonder 11/10 (obejście z powodem); Codex tydzień 98 %; Gemini A zablokowane, B działa
+- Pewność decyzji: średnia
+- Wymagane testy i dowody: pełny zestaw z SQL 15701 zielonych, 0 błędów, 3 pominięte; odtworzenie lokalne przed i po: odmowa połączenia 500 → 503 po 7,7 s, cisza 500 po 241,7 s → 503 po 20,2 s; CI zielone; PRE 1.38.2
+- Defekty po odbiorze: brak do dnia wpisu
+- Wnioski: (1) awarię operatora odtwarza się lokalnie dwoma scenariuszami, bo odrzucone połączenie i cisza idą różnymi drogami w SDK; (2) limit czasu dodany w jednym opakowaniu wymaga listy wszystkich wywołań operatora w briefie, bo jedno pominięte (anulowanie) znalazła dopiero recenzja; (3) przegląd dziennika PRE po próbie zakupu znalazł zastany fałszywy alarm webhooka, którego nie pokazał żaden ekran
+- Commity: BE `0c0012b2` (1.38.2); dokumentacja `171b5e70`
+
+### ZEB-4038 — portfele Apple i Google w pasie zdrowia Pulpitu administratora (PBI, Feature #1726) — 2026-12-23
+
+- Archetyp: rozszerzenie istniejącego pulpitu FE + BE według gotowego wzorca wskaźnika (dwa wskaźniki, cztery sygnały)
+- Stawka: zwykła
+- Niepewność: niska; niewiadome tylko w progach alarmu, rozstrzygnięte w planie
+- Zakres: FE 25 plików, BE 35 plików (+899 −80), dokumentacja 6 plików; trzy briefy (F ekran, M makieta, B backend) i jedna fala
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `wykonawca` Sonnet 5.6 `high`: F, M i B, każdy przyjęty bez rundy korekty
+  - Recenzja całości: Muse Spark 1.3 `max`, 668 s: 0 P0–P2, 5 P3 odrzuconych (rzadkie przypadki spóźnionego alarmu, okno wdrożenia)
+  - Kontrola na PRE: `browser-check` uruchomiony przez architekta, 4 zrzuty, bez workera
+- Dopuszczone alternatywy: Muse Spark 1.3 `max` dla B; F tylko linie z dostępem do makiety
+- Sygnał dostępności: Claude ZIELONY (tydzień 48 %); Muse tydzień 59 %; Codex tydzień 98 %; Gemini A zablokowane, B działa
+- Pewność decyzji: średnia
+- Wymagane testy i dowody: FE 10508 zielonych; BE pełny zestaw z SQL 15747 zielonych, 0 błędów, 3 pominięte; CI zielone; PRE FE 1.35.0 i BE 1.39.0, oba portfele w stanie „Działa”
+- Defekty po odbiorze: brak do dnia wpisu
+- Wnioski: (1) wybór układu z obrazów na prawdziwym ekranie zamknął decyzję jednym pytaniem; (2) plan pominął dwa miejsca z liczbą wskaźników (tekst „Cztery zasoby…” i szkielet ładowania), więc brief zmieniający liczbę elementów wymaga przeszukania tekstów i szkieletów; (3) brief FE według kontraktu DTO ruszył przed końcem kodu innego zadania w BE i nie wymagał korekty
+- Commity: FE `bc654388` (1.35.0), BE `87c0ac8c` (1.39.0)
+
+### ZEB-4083 — pole „Zaznacz wszystko” w bloku zgód rejestracji i zakupu (PBI, Feature #1336) — 2026-12-23
+
+- Archetyp: rozszerzenie wspólnego komponentu formularza FE, uzupełnienie komponentu i ekranów w Figmie; bez BE i DB
+- Stawka: zwykła
+- Niepewność: niska; jedyna niewiadoma (czy skrót obejmuje Regulamin) rozstrzygnięta przez właściciela na dwóch obrazach przed planem
+- Pliki niezmiennika / pliki briefu: 0 / 10
+- Zakres: FE 13 plików z wersją (+251 −19), dokumentacja 3 pliki, Figma: komponent bloku zgód i 8 ramek `/kup`
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `wykonawca` Sonnet 5.6 `high`: kod z testami, przyjęty bez rundy korekty
+  - `wykonawca` Sonnet 5.6 `high`: makieta, druga runda tego samego agenta, bo ekrany `/kup` rysują blok bez instancji, a brief zakładał instancje
+  - Recenzja całości: Muse Spark 1.3 `max`, odczyt, 718 s: 0 P0–P2, 3 P3 (2 brakujące testy dopisał architekt, 1 odrzucone jako obrona przed nieistniejącym stanem)
+  - Kontrola w przeglądarce: skrypt architekta, 3 ekrany × 2 rozmiary × 2 motywy i angielski, bez workera
+- Dopuszczone alternatywy: Muse Spark 1.3 `max` dla kodu; makieta tylko linie z dostępem do Figmy
+- Sygnał dostępności: Claude ZIELONY (tydzień 49 %); Muse tydzień 59 %; Codex tydzień 98 %; Gemini A zablokowane, B działa
+- Pewność decyzji: średnia
+- Wymagane testy i dowody: pełny zestaw FE 10518 zielonych, build; CI zielone; PRE FE 1.36.0, kontrola w przeglądarce 15 z 15 zielonych
+- Defekty po odbiorze: brak do dnia wpisu
+- Wnioski: (1) brief makiety zmieniający komponent wymaga listy ekranów, które rysują go bez instancji; (2) skrypt przeglądarkowy musi czekać na stan pola po kliknięciu, bo natychmiastowy odczyt dał 15 fałszywych błędów na 15; (3) zmiana w starej makiecie odsłania zaległe różnice wobec dokumentacji (brak zgody telefonicznej, nadal rysowana zgoda cykliczna)
+- Commity: FE `57578e2f` (1.36.0); dokumentacja `048981ff`
+
+### ZEB-4071 i ZEB-4072 — fałszywy alarm przy zakupie z konta i numer płatności bez faktury (Bugi, Feature #2039) — 2026-12-23
+
+- Archetyp: dwa małe Bugi BE test-first w jednej wersji (blokada konta, odczyt płatności u operatora) i naprawa środowiska
+- Stawka: wysoka (płatności)
+- Niepewność: średnia; przyczyna alarmu leżała poza kodem (zegar bazy na PRE)
+- Zakres: 16 plików, +245 −26; dwa briefy (T czerwony test, A łatka)
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `tester` Haiku 5.5 `xhigh`: T: 366 s, 9 czerwonych i 6 zielonych przed łatką z właściwego powodu; bez rund korekty
+  - `wykonawca-opus` Opus 5.6 `xhigh` (próba C2): A: 162 s, dwie korekty samych komentarzy, defektów P0/P1 wykonawcy 0
+  - Recenzja fali: Muse Spark 1.3 `max`, 615 s: 0 uwag
+  - Recenzent dodatkowy: Gemini Helium `xhigh` (B), 298 s: 0 P0/P1, 1 uwaga P3 przyjęta (cztery niepełne opisy XML), reszta odrzucona
+  - Bramka końcowa: Muse Wonder Full `max` zamiast Codexa Astra (jednorazowa decyzja właściciela, Codex tydzień 98 %), 747 s: 0 P0/P1/P2, 1 P3 odrzucone (przypadek testu z samą spacją)
+  - Próba na PRE: Muse Spark 1.3 `high`, 714 s: zakup publiczny i zakup z konta zgodne; potwierdzenie z przeglądarki i ze Stripe w tej samej sekundzie bez alarmu
+- Próba C2: ramię Opus `xhigh`, 0 potwierdzonych P0/P1 w plikach niezmiennika
+- Próba G4: bez przebiegu, Gemini A zablokowane do 26.12
+- Dopuszczone alternatywy: Wonder Full `max` tylko przy CZERWONYM Claude'a
+- Sygnał dostępności: Claude ZIELONY (tydzień 49 %); Muse tydzień 59 %, Wonder 11/10 (obejście z powodem); Codex tydzień 98 %; Gemini A zablokowane, B działa
+- Pewność decyzji: średnia
+- Wymagane testy i dowody: pełny zestaw z SQL 15757 zielonych, 0 błędów, 3 pominięte; pomiar zegara bazy przed i po restarcie; CI zielone; PRE 1.39.1
+- Defekty po odbiorze: brak do dnia wpisu
+- Wnioski: (1) alarm z limitu czasu sprawdza się najpierw pomiarem zegara, bo tu blokada na 25 s mijała po 1,3–2,0 s przez zegar bazy, a nie przez kod; (2) brief zmieniający typ wyjątku musi wymienić testy sprawdzające nazwę starego typu, bo jeden sąsiedni test zaczerwienił się przez sprzeczność w briefie; (3) nowa wartość brzegowa wymaga przeglądu wszystkich opisów XML tej wartości, bo cztery znalazła dopiero recenzja
+- Commity: BE `9c5004c8` (1.39.1); dokumentacja `de96b30f`
