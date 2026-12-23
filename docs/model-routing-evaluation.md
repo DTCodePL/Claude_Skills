@@ -20998,3 +20998,23 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak do dnia wpisu
 - Wnioski: (1) wybór układu z obrazów na prawdziwym ekranie zamknął decyzję jednym pytaniem; (2) plan pominął dwa miejsca z liczbą wskaźników (tekst „Cztery zasoby…” i szkielet ładowania), więc brief zmieniający liczbę elementów wymaga przeszukania tekstów i szkieletów; (3) brief FE według kontraktu DTO ruszył przed końcem kodu innego zadania w BE i nie wymagał korekty
 - Commity: FE `bc654388` (1.35.0), BE `87c0ac8c` (1.39.0)
+
+### ZEB-4083 — pole „Zaznacz wszystko” w bloku zgód rejestracji i zakupu (PBI, Feature #1336) — 2026-12-23
+
+- Archetyp: rozszerzenie wspólnego komponentu formularza FE, uzupełnienie komponentu i ekranów w Figmie; bez BE i DB
+- Stawka: zwykła
+- Niepewność: niska; jedyna niewiadoma (czy skrót obejmuje Regulamin) rozstrzygnięta przez właściciela na dwóch obrazach przed planem
+- Pliki niezmiennika / pliki briefu: 0 / 10
+- Zakres: FE 13 plików z wersją (+251 −19), dokumentacja 3 pliki, Figma: komponent bloku zgód i 8 ramek `/kup`
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `wykonawca` Sonnet 5.6 `high`: kod z testami, przyjęty bez rundy korekty
+  - `wykonawca` Sonnet 5.6 `high`: makieta, druga runda tego samego agenta, bo ekrany `/kup` rysują blok bez instancji, a brief zakładał instancje
+  - Recenzja całości: Muse Spark 1.3 `max`, odczyt, 718 s: 0 P0–P2, 3 P3 (2 brakujące testy dopisał architekt, 1 odrzucone jako obrona przed nieistniejącym stanem)
+  - Kontrola w przeglądarce: skrypt architekta, 3 ekrany × 2 rozmiary × 2 motywy i angielski, bez workera
+- Dopuszczone alternatywy: Muse Spark 1.3 `max` dla kodu; makieta tylko linie z dostępem do Figmy
+- Sygnał dostępności: Claude ZIELONY (tydzień 49 %); Muse tydzień 59 %; Codex tydzień 98 %; Gemini A zablokowane, B działa
+- Pewność decyzji: średnia
+- Wymagane testy i dowody: pełny zestaw FE 10518 zielonych, build; CI zielone; PRE FE 1.36.0, kontrola w przeglądarce 15 z 15 zielonych
+- Defekty po odbiorze: brak do dnia wpisu
+- Wnioski: (1) brief makiety zmieniający komponent wymaga listy ekranów, które rysują go bez instancji; (2) skrypt przeglądarkowy musi czekać na stan pola po kliknięciu, bo natychmiastowy odczyt dał 15 fałszywych błędów na 15; (3) zmiana w starej makiecie odsłania zaległe różnice wobec dokumentacji (brak zgody telefonicznej, nadal rysowana zgoda cykliczna)
+- Commity: FE `57578e2f` (1.36.0); dokumentacja `048981ff`
