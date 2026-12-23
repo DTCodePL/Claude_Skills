@@ -20932,3 +20932,28 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: 0; kontrola na pre-prod zielona: nagłówki skryptem, sesja właściciela po F5, skaner klienta, zakup z 3D Secure, dokupienie miejsca i start logowania u trzech dostawców (próba zakupu: Spark 1.3 `high`, 886 s). Skaner sprzedawcy sprawdzony tylko lokalnie
 - Wnioski: (1) builder Angulara sam dopisuje klucz do statycznych skryptów, więc zarzut z samego `index.html` sprawdza się na odpowiedzi działającego serwera; (2) warunek na adresie przed `express.static` musi powtarzać jego dekodowanie i porządkowanie ścieżki, inaczej każda recenzja znajdzie kolejny zapis tego samego adresu; (3) odpowiedź „nieosiągalna” wymaga próby na liście wyjątków biblioteki, a nie tylko na zwykłych adresach; (4) scenariusz przeglądarkowy bierze język z konta, nie z ustawień przeglądarki
 - Commity: FE `72fa8f2b` (1.34.2); dokumentacja `927ea207`
+
+### ZEB-3615 — dziennik błędów płatności bez danych klienta (Feature #2039) — 2026-12-23
+
+- Archetyp: plik niezmiennika BE (globalny klient Stripe z oczyszczonym wyjątkiem) i wpisy dziennika w ścieżkach płatności
+- Stawka: wysoka (płatności)
+- Niepewność: średnia; najwięcej niewiadomych w zachowaniu Stripe.net (ponowienia, limit czasu, globalny klient)
+- Zakres: 43 pliki, +1469 −164; trzy briefy (A zakres główny, B korekta po recenzji dodatkowej, C korekta po bramce), wszystkie pisał ten sam wykonawca
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `wykonawca-opus` Opus 5.6 `xhigh` (próba C2): brief A z 2 rundami rozszerzenia zakresu (numer żądania, wpis w zakupie publicznym); B i C pierwsze przejście bez odstępstw (C: 332 s); defektów wykonawcy 0
+  - Recenzja briefu A: Muse Wonder Full `max`, 751 s: 0 P0–P2, 3 P3 potwierdzone (2 poprawione w testach, 1 to nieprecyzyjne zdanie architekta w dokumencie)
+  - Recenzent dodatkowy: Gemini Helium `xhigh` (B), 253 s: 0 P0/P1, 2 P2 potwierdzone i poprawione (brief B)
+  - Recenzja briefu B: Muse Spark 1.3 `max`, 470 s: 0 P0/P1, 1 P2 potwierdzone jako stan sprzed zmiany, poza zakresem
+  - Bramka końcowa: Codex Astra `high`, 341 s: 0 P0/P1, 4 P2, 2 P3; 2 P2 poprawione (brief C), 1 P2 przyjęte świadomie z testem, 1 P2 poza zakresem, 2 P3 odrzucone; poprawki czytane ponownie, 161 s: 0 P0–P2, 1 P3 bez zmiany w kodzie
+  - Zgodność dokumentacji: Gemini Helium `medium` (B), 81 s: 3 trafne nieścisłości starszych i nowych zdań, 2 odrzucone
+  - Próba na PRE: Muse Spark 1.3 `high`: 884 s, 7 z 7 kroków zgodnych (zakup z odmową karty, dopłata za miejsce, zmiana karty, anulowanie i cofnięcie); druga próba 496 s nie wywołała odmowy (Stripe w trybie testowym przyjmuje także niepoprawne adresy)
+- Próba C2: ramię Opus `xhigh`, 0 potwierdzonych P0/P1 w plikach niezmiennika
+- Próba S1: zatrzymanie trafne (dwa stare testy wymagały obiektu wyjątku w dzienniku, który plan usuwał); zbędnych zatrzymań 0
+- Próba G4: bez przebiegu, Gemini A zablokowane do 26.12
+- Dopuszczone alternatywy: Wonder Full `max` tylko przy CZERWONYM Claude'a
+- Sygnał dostępności: Claude ZIELONY (tydzień 46 %); Muse tydzień 57 %, Wonder 10/10; Codex tydzień 95 → 98 % (dwa przebiegi bramki); Gemini A zablokowane, B działa
+- Pewność decyzji: średnia
+- Wymagane testy i dowody: pełny zestaw z SQL 15672 zielone, 0 błędów, 3 pominięte; CI zielone; PRE 1.38.1: dziennik bez adresów klientów i bez treści Stripe; odmowa 404 na nieistniejący identyfikator dotarła do aplikacji z kodem HTTP. Sam wpis „operator odrzucił” potwierdzają testy, na PRE nie wystąpił
+- Defekty po odbiorze: brak do dnia wpisu
+- Wnioski: (1) pole w dzienniku usuwa się u źródła, w kliencie SDK, bo lista plików w PBI pominęła 11 miejsc; (2) brief, który usuwa zachowanie, najpierw przeszukuje testy pod kątem asercji pilnujących starego stanu; (3) dopisanie loggera do handlera przy granicy S1200/S107 kończy się nową klasą, więc plan sprawdza licznik zależności z góry; (4) usunięcie obiektu wyjątku z wpisu zabiera też ślad wywołania, więc brief od razu wymaga nazwy operacji w każdym takim wpisie (przeoczyły to trzy recenzje, znalazła bramka); (5) próba na PRE, która ma pokazać błąd operatora, wymaga z góry sprawdzonego sposobu wywołania tego błędu: trzy zgadywane adresy e-mail nic nie dały
+- Commity: BE `4b8f48ee` (1.38.1); dokumentacja `e7b9214b`
