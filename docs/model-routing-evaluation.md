@@ -21062,3 +21062,30 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak do dnia wpisu
 - Wnioski: (1) alarm z limitu czasu sprawdza się najpierw pomiarem zegara, bo tu blokada na 25 s mijała po 1,3–2,0 s przez zegar bazy, a nie przez kod; (2) brief zmieniający typ wyjątku musi wymienić testy sprawdzające nazwę starego typu, bo jeden sąsiedni test zaczerwienił się przez sprzeczność w briefie; (3) nowa wartość brzegowa wymaga przeglądu wszystkich opisów XML tej wartości, bo cztery znalazła dopiero recenzja
 - Commity: BE `9c5004c8` (1.39.1); dokumentacja `de96b30f`
+
+### ZEB-2508 — usunięcie konta usuwa jego klientów w Stripe, e-mail trafia tam dopiero po zapłacie (PBI) — 2026-12-23
+
+- Archetyp: pliki niezmiennika BE (migracja z ewidencją klientów operatora, kolejka nieodwracalnego usuwania w tle, domknięcie opłaconego zakupu) i testy całej drogi
+- Stawka: wysoka (płatności, migracja, operacja nieodwracalna u operatora)
+- Niepewność: wysoka przed próbą w trybie testowym Stripe, po niej średnia
+- Zakres: 98 plików, +4529/−165 (49 plików kodu, +1008/−69; 49 plików testów, +3521/−96); briefy A (ewidencja), B (usuwanie w tle), E (e-mail po zapłacie), T i T2 (testy)
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `wykonawca-opus` Opus 5.6 `xhigh`: A z 1 korektą po recenzji, B pierwsze przejście bez odstępstw, E z 2 korektami (czytelność, zakres limitu czasu); przy korekcie opisu migracji wykonawca sam znalazł lukę w rejestracji klienta wspólnego dla dwóch kont (P2, poprawiona testem najpierw, 326 s)
+  - `tester` Haiku 5.5 `xhigh`: T oddany raportem przekazania po 7 z 12 scenariuszy (ponad 300 tys. kontekstu), 0 błędów w testach; T2 5 scenariuszy w 669 s (306/0/0), po recenzji korekta samych asercji T3 w 444 s (10/0/0)
+  - Recenzja A: Muse Spark 1.3 `max`, 932 s: 1 P1 potwierdzone i poprawione (klient wspólny dla dwóch kont trafiał do kolejki), 3 P3 (2 poprawione, 1 odrzucone)
+  - Recenzja B z korektą A: Muse Spark 1.3 `max`, 815 s: 0 P0–P2, 1 P3 odrzucone
+  - Recenzja E: Muse Spark 1.3 `max`, 1005 s: 0 P0/P1, 1 P2 potwierdzone co do faktu (u architekta P3) i poprawione, 1 P3 przyjęte
+  - Recenzja T i T2: Muse Spark 1.3 `max`, 1381 s: 0 P0/P1, 3 P2 potwierdzone (za słabe asercje), 3 P3 (1 przyjęte, 1 częściowo, 1 odrzucone); błędów produkcyjnych brak
+  - Zgodność dokumentacji: Gemini Helium `high` (B), 149 s: 10 rozbieżności, 0 defektów zachowania; 5 dopisków do decyzji właściciela, 1 komentarz w migracji poprawiony, 3 odrzucone
+  - Recenzent dodatkowy: Gemini Helium `xhigh` (B), 388 s: 0 P0/P1, 3 P2 odrzucone po sprawdzeniu w kodzie, 5 P3 (1 przyjęte: stare oznaczenia w komentarzach testów, 4 odrzucone)
+  - Bramka końcowa: Sonnet 5.6 `high` (`wykonawca`, tylko odczyt), 448 s, 227 tys. tokenów: 0 P0–P2, 2 P3 (1 notatka operacyjna, 1 odrzucone). Jednorazowe odstępstwo właściciela od Astry: tydzień Codexa 98 %. Autor i bramka są z jednej rodziny, więc niezależność dały recenzje Muse i Gemini
+- Próba C2: ramię Opus `xhigh`, 1 potwierdzone P1 w pliku niezmiennika (brief A)
+- Próba S1: zatrzymań 0; luki specyfikacji zgłoszone w raportach: A (klient wspólny dla dwóch kont, przerwa między założeniem klienta a zapisem), E (dawni klienci z nieopłaconych prób), K (trzeci przypadek NULL i luka w rejestracji); lukę z A i K potwierdzono i poprawiono; zbędnych zatrzymań 0
+- Próba G4: bez przebiegu, Gemini A zablokowane do 26.12
+- Dopuszczone alternatywy: Wonder Full `max` niedostępny (limit tygodnia wyczerpany), recenzje niezmiennika poszły do Sparka `max`
+- Sygnał dostępności: Claude ZIELONY (tydzień 51 %); Codex tydzień 98 %, reset 27.12 12:16; Muse 66 %; Gemini A zablokowane, B działa
+- Pewność decyzji: średnia
+- Wymagane testy i dowody: pełny zestaw z SQL po każdej fali (15801 → 15856 → 15880 → 15892 → 15896 zielone, 0 błędów, 3 pominięte); CI zielone (przebieg 51369684681); PRE 1.40.0 (przebieg 51371478737) na trzech świeżych kontach przez API: porzucony zakup, opłacony zakup i usunięcie przez administratora, klienci zniknęli ze Stripe po 16–47 s, płatność została, zapisy wykonania `COMPLETED`, kolejka pusta
+- Defekty po odbiorze: brak w dniu wdrożenia (testy ręczne przed nami)
+- Wnioski: (1) próba u operatora przed planem dwa razy zmieniła zakres: zwrot po usunięciu klienta działa, a e-mail zostaje na unieważnionej fakturze; (2) brief testów z 12 scenariuszami na 5 stanowiskach nie mieści się w jednym przebiegu Haiku, dzielić na ≤ 7; (3) wykonawca A sam zgłosił ryzyko klienta wspólnego dla dwóch kont, ale potwierdziła je dopiero recenzja (P1), a drugi wariant korekta K, więc uwagi z sekcji „Co uważasz za błędne” o operacji nieodwracalnej sprawdzać w kodzie od razu przy odbiorze; (4) sprawdzenie PRE skryptem przez API i CLI operatora zajęło poniżej 3 minut i nie wymagało przeglądarki
+- Commity: ZebraniBE `73327d9`, Dokumentacja `3573d82b`
