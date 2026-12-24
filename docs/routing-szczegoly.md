@@ -77,6 +77,8 @@ Tanie stopnie balansują inne pule: gdy Claude wyprzedza tempo tygodnia, przejmu
 | Operacyjne: worker przeglądarki (`pwcli`), zakup na PRE, korekta z gotową treścią (≤ 3 pliki) | Spark 1.3 `high` |
 | Sonda dostępu, podbicie wersji | Spark 1.3 `low` |
 
+**Próba EM (od 2026-12-24).** Implementację bez niezmiennika i testy, które z tej tabeli dostałby Spark `max`, przydzielasz naprzemiennie Emberowi 1.1 `max` i Sparkowi `max` według protokołu w `routing-proby.md`. Poza próbą Ember nie dostaje briefów.
+
 Wonder 1.0 nie ma archetypu — za tę cenę bierzesz Full. Wonder 1.0 i parę wyższą niż w tabeli przydzielasz tylko z powodem w briefie i rejestrze, np. Spark `high` → `max` po `NEED_FALLBACK`/`LOOP` przeglądarki albo Spark → Wonder Full, gdy recenzja okazała się high-stakes. Oszczędzasz modelem i krótszym briefem, nie zejściem z `max`.
 
 **Limit Wondera egzekwuje wrapper:**
@@ -122,6 +124,7 @@ To preferencje, nie kolejność. Ranking ani historyczna przewaga nie tworzą wy
 - **G4** (od 2026-11-24): Gemini 4 Neon `xhigh` wobec Wonder Full `max` w recenzji plików niezmiennika.
 - **CA** (od 2026-11-24): `claude-sonnet-5-5-high` przez `agy` wobec linii bazowej archetypu w briefach bez niezmiennika i bez Figmy.
 - **S1** (od 2026-12-22): klauzula stopu z progiem i kontrakt wykonawcy w stylu STE wobec dawnych wersji, na 30 kolejnych briefach.
+- **EM** (od 2026-12-24): Muse Ember 1.1 `max` wobec Sparka 1.3 `max` w implementacji bez niezmiennika i testach, po 5 briefów naprzemiennie; ocenia Opus 5.6 `xhigh`, a wynikiem może być kombinacja.
 - **Zamknięte:** A6 (2026-12-22; bramką jest `gpt-6.3-astra` `high`), Figma (2026-10-12; zostaje `wykonawca` Sonnet `high`) i tester (2026-10-13; `tester` na Haiku 5.5 `xhigh`); przy `tester` dalej obserwujesz brief Buga („fałszywy czerwony”), fałszywą zieleń i przebiegi > 300 tys.
 
 ## Reguła 15 — Długość kontekstu to główny koszt Claude'a

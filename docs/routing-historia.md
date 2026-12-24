@@ -2408,3 +2408,27 @@ Przy każdym efforcie 5.6 ma wyższy indeks i, poza Opusem `low`, niższy koszt 
 **Dawna reguła 6 (do 2026-12-22):** bramka `gpt-6.2-sol` `max`; `gpt-6.3-astra` czytała ten sam diff tylko w próbie A6.
 
 **Skutek dla prób w toku.** C2 i G4 porównują ramiona także przez wynik bramki. Wyniki sprzed 2026-12-22 pochodzą od Sola `max`, więc przy rozliczeniu podajesz bramkę każdej funkcji.
+
+## 2026-12-24 — Muse Ember 1.1 w próbie obok Sparka 1.3 (próba EM)
+
+**Decyzja (właściciel, 2026-12-24).** Ember 1.1 `max` wchodzi do próby obok Sparka 1.3 `max` w implementacji i testach; recenzje zostają u Sparka. Kryterium zatwierdzone tego samego dnia z jedną zmianą: ocenę, który model lepiej nadaje się do naszych zastosowań, robi Opus 5.6 `xhigh`, a wynikiem może być kombinacja obu modeli. Protokół i kryterium: `routing-proby.md`, EM.
+
+**Odczyt AA (strony modeli, 2026-12-24).** Obecny indeks (v5.1.1) nie ma wyniku Sparka 1.3, bo AA oznacza go jako wycofany, więc porównanie opiera się na testach składowych. Ember 1.1 w indeksie: `max` 37, `xhigh` 36, `high` 34 (artykuł premierowy podaje 41, bez wersji indeksu).
+
+| Test | Ember 1.1 `max` | Ember 1.1 `high` | Spark 1.3 `max` |
+| --- | --- | --- | --- |
+| Terminal-Bench 4.1 | 54,0 % | 41,9 % | 33,3 % |
+| FrontierCode-AA 2.0 | 29,7 % | 25,9 % | 23,1 % |
+| Terminal-Bench-Science 0.1 | 29,0 % | 25,7 % | 11,0 % |
+| AA-Briefcase v1.1 (Elo) | 1568 | 1431 | 1581 |
+| HLE-Diamond | 29,0 % | 27,6 % | 33,7 % |
+| AA-Omniscience, trafność | 25,0 % | brak | 38,0 % |
+| Prędkość, tokeny/s | 286 | 280 | 114 |
+
+Ember jest mocniejszy w kodowaniu i pracy w terminalu, słabszy w wiedzy, dlatego próba nie obejmuje recenzji, audytów ani dokumentacji. Uwaga z 2026-11-24 („podobny indeks” do Sparka) dotyczyła starszego Embera (Terminal-Bench 4.0: 0,409).
+
+**Cennik za 1M (cache / wejście / wyjście).** Ember 1.1 standard 0,002 / 0,07 / 0,35 $; Spark 1.3 contributor 0,002 / 0,10 / 0,20 $ (zrzut z 2026-10-25). Wejście jest tańsze, wyjście droższe.
+
+**Sonda dostępu (wrapper, host Windows, `low`, `-Access read`).** `muse-ember-1.1-contributor` i `muse-ember-1.1` odpowiadają (`spark-20261224-102444-12096`, `spark-20261224-102456-13808`), a zmyśloną nazwę `muse-ember-9.9-contributor` serwer odrzuca („does not exist or you lack access”), więc nazwa jest sprawdzana przy wywołaniu. Przyjęcie sufiksu nie dowodzi zniżki contributor. Zapisu i narzędzi sonda nie sprawdzała.
+
+**Linia bazowa Sparka `max` z rejestru (wpisy per brief, 2026-11-01…12-15).** Implementacja: 81 wpisów, średnio 0,77 rundy, 35 bez korekt; testy: 18 wpisów, średnio 0,67, 9 bez korekt. Pewność niska: archetyp przypisał skrypt po słowach, a od 2026-12-14 wpisy są zbiorcze i nie dają rund per brief. Dlatego próba porównuje dwa ramiona prowadzone równolegle, a nie Embera z historią.
