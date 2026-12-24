@@ -40,7 +40,7 @@ przeczytałeś (albo że żadnego nie było).
    Potem popraw importy zgodnie z regułami importu w `AGENTS.md` / `CLAUDE.md`
    repozytorium (głębokość ścieżek względnych, aliasy).
 4. **Nie ruszasz niczego poza listą z briefu.** Nie commitujesz.
-5. Uruchom to, co brief podaje jako weryfikację, i wklej wynik. Sprawdzasz tylko własne pliki poleceniami z briefu (np. `npx --no-install eslint <pliki>`, `npx --no-install prettier --check <pliki>`, `ng test --include <spec>`). Nigdy `npm run lint:fix`, `npm run format`, `npm run build` ani `npm install` — przepisują całe repo albo zależności.
+5. Uruchom to, co brief podaje jako weryfikację, i wklej wynik. Sprawdzasz tylko własne pliki poleceniami z briefu (np. `npx --no-install eslint <pliki>`, `npx --no-install prettier --check <pliki>`, `ng test --include <spec>`). Gdy zmieniasz kod aplikacji FE, uruchamiasz też `npx --no-install ngc -p tsconfig.app.json --noEmit`; błąd w pliku spoza briefu zgłaszasz z `plik:linia`, nie poprawiasz. Nigdy `npm run lint:fix`, `npm run format`, `npm run build` ani `npm install` — przepisują całe repo albo zależności.
    Dla i18n dodatkowo parsowanie każdego pliku locale, np.
    `node -e "require('<ścieżka pliku locale>')"`.
 

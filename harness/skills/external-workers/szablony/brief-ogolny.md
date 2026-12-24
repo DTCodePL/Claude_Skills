@@ -21,6 +21,8 @@ dla Sparka wystarczą nazwy sekcji, bo --trust-workspace ładuje plik sam>
 
 ## Definicja ukończenia
 <co ma powstać i jak to zweryfikuję>
+<FE ze zmianą kodu aplikacji — zawsze także: `npx --no-install ngc -p tsconfig.app.json --noEmit`;
+błąd w pliku spoza briefu zgłoś z `plik:linia`, nie poprawiaj>
 
 Jeśli błędne założenie, sprzeczność albo luka zmienia wynik (zachowanie, dane,
 bezpieczeństwo, kontrakt, tekst dla użytkownika albo listę plików), ZATRZYMAJ SIĘ

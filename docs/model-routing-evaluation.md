@@ -21131,3 +21131,16 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Wymagane testy i dowody: pełny pakiet FE 10575/10575, lint i build OK; pomiar grubości linków w przeglądarce na 16 ekranach i oknach, najechanie i fokus na ekranie logowania
 - Wnioski: (1) recenzent na koncie B nie ma wyszukiwania plików, więc spis miejsc musi dostać od architekta; (2) mapa dokumentacji w planie pominęła typografię, bo szukano słowa „link”, a dokument pisze „odnośnik”; (3) po zmianie wersji testy uruchamiać przez `npm test`, bo samo `ng test` nie odświeża pliku z numerem wersji
 - Commity: ZebraniFE `2198f818`, Dokumentacja `08695f82`
+
+### EM — Muse Ember 1.1 `max` wobec Sparka 1.3 `max` na 9 odtworzonych briefach — 2026-12-24
+
+- Archetyp: próba routingu; implementacja FE (4), implementacja BE (4), test według wzorca (1)
+- Stawka: niska (kopie repozytoriów, nic nie weszło do produktów)
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - Muse Ember 1.1 `max`: 8 z 9 bez korekt; 1 P0 (F3, build nie przechodzi), 1 P2; 48,7 min, koszt 0,85 × Spark
+  - Muse Spark 1.3 `max`: 7 z 9 bez korekt; 0 P0/P1, 3 P2 (B3 dwa, F3 jedno); 67,6 min
+  - Ślepa ocena: Opus 5.6 `xhigh`, dwa przebiegi (232 s i 345 s) i rekomendacja (101 s); P0 potwierdzone przez `tsc` i `ng build`
+- Wynik: Spark 3, Ember 1, remis 5; kryterium zamiany niespełnione; właściciel zamknął próbę 2026-12-24, zostaje Spark
+- Pewność decyzji: FE średnia, BE i testy niska
+- Wnioski: (1) `ng test --include` nie wykrywa błędów typów w innych plikach, więc brief FE dostaje `ngc -p tsconfig.app.json --noEmit` (`tsc` pomija szablony); (2) zepsute polskie znaki przechodzą testy, build i format; (3) bardzo dokładne briefy dają remisy i słabo rozróżniają modele
+- Szczegóły: archiwum, „Wynik próby EM (2026-12-24)”

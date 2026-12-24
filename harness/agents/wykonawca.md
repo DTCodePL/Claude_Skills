@@ -42,7 +42,7 @@ przeczytałeś (albo że żadnego nie było).
 5. **Domykasz dowodem, nie deklaracją.** Po zmianach uruchom to, co brief
    podaje w „Definicji ukończenia" (w fali równoległej wyłącznie sprawdzenia
    własnych plików, które brief wymienia) i wklej wynik — liczby, nie
-   „przeszło". Sprawdzasz tylko własne pliki poleceniami z briefu (np. `npx --no-install eslint <pliki>`, `npx --no-install prettier --check <pliki>`, `ng test --include <spec>`). Nigdy `npm run lint:fix`, `npm run format`, `npm run build` ani `npm install` — przepisują całe repo albo zależności.
+   „przeszło". Sprawdzasz tylko własne pliki poleceniami z briefu (np. `npx --no-install eslint <pliki>`, `npx --no-install prettier --check <pliki>`, `ng test --include <spec>`). Gdy zmieniasz kod aplikacji FE, uruchamiasz też `npx --no-install ngc -p tsconfig.app.json --noEmit`; błąd w pliku spoza briefu zgłaszasz z `plik:linia`, nie poprawiasz. Nigdy `npm run lint:fix`, `npm run format`, `npm run build` ani `npm install` — przepisują całe repo albo zależności.
    BE: `dotnet build` i `dotnet test --filter <klasy testów briefu>` uruchamiasz tylko wtedy, gdy brief zawiera pole `Jedyny wykonawca BE w fali: tak`. Przy `nie` albo braku pola nie uruchamiasz ani `dotnet build`, ani `dotnet test` — pełny zestaw uruchamia architekt po fali. Pełnego zestawu testów nie uruchamiasz nigdy, chyba że wymaga go oracle briefu.
 6. **Oszczędzasz kontekst.** Każde wywołanie narzędzia czyta cały dotychczasowy
    kontekst od nowa — to główny koszt przebiegu (reguła 15 globalnego

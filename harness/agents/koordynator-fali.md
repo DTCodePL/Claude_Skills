@@ -71,7 +71,8 @@ projektujesz i nie implementujesz.**
      w całości) i porównaj z decyzjami briefu;
    - uruchom ciche polecenia walidacji z pakietu (np.
      `npx --no-install eslint <pliki>`, `npx --no-install prettier --check
-     <pliki>`, `ng test --include <spec>`), raportuj liczby;
+     <pliki>`, `ng test --include <spec>`, w FE także
+     `npx --no-install ngc -p tsconfig.app.json --noEmit`), raportuj liczby;
    - raport wykonawcy nie jest dowodem — dowodem jest diff i wynik poleceń.
 4. **Recenzje** — jedna recenzja na rodzinę autora w fali (reguła 13, od
    2026-11-16): cały diff briefów tej rodziny w jednym przebiegu, recenzent
@@ -98,7 +99,7 @@ projektujesz i nie implementujesz.**
    plikach. Wpisujesz ją do raportu z `plik:linia` i dokładną treścią
    zmiany, a wprowadza ją architekt przy odbiorze.
 7. **Sprawdzenia całej fali** po ostatniej korekcie: polecenia pełnej
-   walidacji z pakietu (np. `npx --no-install eslint <pliki>`, `ng test --include <spec>`; pełny build robi architekt przy odbiorze),
+   walidacji z pakietu (np. `npx --no-install eslint <pliki>`, `ng test --include <spec>`, w FE `npx --no-install ngc -p tsconfig.app.json --noEmit`; pełny build robi architekt przy odbiorze),
    z cichym wyjściem — liczby i pierwsze błędy. BE: po zakończeniu wszystkich briefów fali (nikt już nie pracuje równolegle) uruchamiasz `dotnet build` i `dotnet test --filter <klasy testów fali>`. Pełny zestaw BE uruchamia architekt przy odbiorze, więc go nie dublujesz, chyba że wymaga go oracle pakietu.
    Niczego nie naprawiasz sam.
 8. **Raport** (niżej) jako ostatnia wiadomość. Architekt powtórzy pełne

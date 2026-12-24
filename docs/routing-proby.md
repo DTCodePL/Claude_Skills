@@ -29,23 +29,16 @@ Opisy przeniesiono dosłownie 2026-12-20 (zmieniono tylko wcięcie listy): prób
   - rund korekt nie ma więcej niż w linii bazowej archetypu.
 
   Złamanie pierwszego warunku od razu przywraca dawną klauzulę wykonawcy; złamanie innego wraca do właściciela. Brief ZEB-2783 T2, w którym wykonawca nie zauważył błędnego założenia architekta, nie kończy próby (właściciel, 2026-12-22). Trzydzieści briefów wykryje szkodę, ale nie dowiedzie poprawy jakości. Pomiar przed próbą: archiwum, sekcja z 2026-12-22. W C2 oba ramiona pracują od początku na nowym kontrakcie.
-- **EM (od 2026-12-24):** Muse Ember 1.1 `max` (`muse-ember-1.1-contributor`) wobec Sparka 1.3 `max` (`muse-spark-1.3-contributor`) jako wykonawca, `-Access write`, po 5 briefów naprzemiennie.
-  - **Zakres:** implementacja bez niezmiennika i bez Figmy oraz testy według wzorca, czyli briefy, które po zwykłej kwalifikacji i tak dostałby Spark `max`. Poza próbą zostają u Sparka: recenzje, audyty, dokumentacja, QA Sphere i briefy operacyjne.
-  - **Przydział:** o ramieniu decyduje kolejność, nie trudność. Briefy łączysz w 5 par tego samego archetypu: implementacja FE, implementacja BE albo testy, każdy co najmniej raz. Pierwszy brief pary dostaje Ember, drugi Spark. Ramię zapisujesz w planie przed startem.
-  - **Równe warunki:** ten sam szablon briefu, a korekta wraca do tego samego ramienia. Oba ramiona recenzuje ta sama para spoza Muse, a brief recenzji nie podaje modelu autora. Przebieg przerwany przez limit albo awarię serwera powtarzasz w tym samym ramieniu i nie liczysz go.
-  - **Zapis:** wpis w rejestrze dostaje znacznik `EM` i osobno dla każdego briefu podaje: ramię, archetyp, pierwsze przejście, rundy korekt z winy wykonawcy i osobno z winy briefu, potwierdzone i obalone P0–P2, defekty po odbiorze, czas przebiegu oraz stosunek kosztu do Sparka i commit. Briefy i raporty recenzji obu ramion trzymasz do oceny w `D:\projects\DTCode\_robocze\EM\` z plikiem `.zachowaj`, żeby nie usunęło ich sprzątanie po 14 dniach. Brief może liczyć się także do S1, bo oba ramiona mają ten sam kontrakt.
-  - **Koszt:** tokeny z `token-report.py` razy cennik za 1M (cache / wejście / wyjście): Ember 0,002 / 0,07 / 0,35 $, Spark contributor 0,002 / 0,10 / 0,20 $. Zniżka contributor dla Embera jest niepotwierdzona, więc liczysz go po cenie standardowej.
-  - **Ocena (właściciel, 2026-12-24):** po 5 parach Opus 5.6 `xhigh` w świeżej sesji architekta czyta wpisy `EM`, briefy, diffy i recenzje obu ramion. Ocenia, który model lepiej nadaje się do naszych zastosowań: poprawność, trzymanie się specyfikacji, czytelność kodu, rundy, czas i koszt, osobno dla FE, BE i testów. Wynikiem jest rekomendacja z pewnością: Ember, Spark albo kombinacja, np. podział według archetypu lub złożoności albo Ember pisze kod, a Spark testy. Ember i Spark to jedna rodzina, więc kombinacja nie może oznaczać, że jeden recenzuje drugiego. Decyduje właściciel.
-
-  Kryterium (właściciel, 2026-12-24): Ember zastępuje Sparka `max` w całym zakresie próby, jeśli spełni wszystkie warunki:
-  - rundy korekt z winy wykonawcy ≤ Spark;
-  - potwierdzone P0/P1 z recenzji i defekty po odbiorze ≤ Spark;
-  - koszt na brief ≤ 1,25× Sparka;
-  - przy remisie w dwóch pierwszych warunkach krótsza mediana czasu przebiegu.
-
-  Gdy spełnia je tylko w części archetypów, ocena rozważa kombinację; gdy w żadnym, zostaje Spark `max`. Potwierdzone P0 Embera albo dwa jego przebiegi bez użytecznego wyniku wstrzymują próbę i sprawa wraca do właściciela. Pięć par wykryje wyraźną różnicę, nie małą, więc pewność rozstrzygnięcia jest niska. Sonda z 2026-12-24 sprawdziła tylko odpowiedź tekstową; zapis i narzędzia potwierdza pierwszy brief. Dane sprzed próby: archiwum, sekcja z 2026-12-24.
 
 ## Próby zamknięte
+
+**Próba EM — od 2026-12-24, zamknięta 2026-12-24, zostaje Spark 1.3 `max`.** Muse Ember 1.1 `max` (`muse-ember-1.1-contributor`) wobec Sparka 1.3 `max` w implementacji bez niezmiennika i w testach. Oba modele dostały te same 9 briefów z historii (4 FE, 4 BE, 1 test) na stanie repozytorium sprzed zmiany; ukryte testy pochodziły z commitów wzorcowych, a ślepą ocenę zrobił Opus 5.6 `xhigh`. Kryterium (właściciel, 2026-12-24): Ember zastępuje Sparka, jeśli spełni wszystkie warunki:
+- rundy korekt z winy wykonawcy ≤ Spark — spełnione (1 wobec 2);
+- potwierdzone P0/P1 i defekty po odbiorze ≤ Spark — **niespełnione** (P0/P1 1 wobec 0: w F3 aplikacja się nie buduje);
+- koszt na brief ≤ 1,25× Sparka — spełnione (0,85×);
+- przy remisie w dwóch pierwszych warunkach krótsza mediana czasu — nie dotyczy.
+
+Zadania: Spark 3, Ember 1, remis 5. Pewność: FE średnia, BE i testy niska. **Decyzja właściciela (2026-12-24): próba zamknięta, zostaje Spark, bez podziału na warstwy, a briefy FE dostają kontrolę typów.** Wyniki: archiwum, „Wynik próby EM”; pełny protokół: commit `7dd7120`.
 
 **Próba A6 — od 2026-12-19, zamknięta 2026-12-22, bramką jest `gpt-6.3-astra` `high`.** `gpt-6.3-astra` `high` (`-Mode review`, odczyt) jako kandydat na bramkę. W najbliższej funkcji wysokiej stawki czyta ten sam diff co bramka Sol `max`, po niej i przed poprawkami jej znalezisk; FE i BE osobno, sekwencyjnie. Bramką pozostaje Sol `max`. Przed i po każdym przebiegu zapisujesz z `[pule]` procent okna 5 h i tygodnia Codexa. Kryterium (propozycja architekta, właściciel potwierdza przed pierwszym przebiegiem): Astra zastępuje Sola `max`, jeśli spełni wszystkie warunki:
 - potwierdzone P0/P1 ≥ Sol `max`;

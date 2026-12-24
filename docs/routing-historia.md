@@ -2432,3 +2432,39 @@ Ember jest mocniejszy w kodowaniu i pracy w terminalu, słabszy w wiedzy, dlateg
 **Sonda dostępu (wrapper, host Windows, `low`, `-Access read`).** `muse-ember-1.1-contributor` i `muse-ember-1.1` odpowiadają (`spark-20261224-102444-12096`, `spark-20261224-102456-13808`), a zmyśloną nazwę `muse-ember-9.9-contributor` serwer odrzuca („does not exist or you lack access”), więc nazwa jest sprawdzana przy wywołaniu. Przyjęcie sufiksu nie dowodzi zniżki contributor. Zapisu i narzędzi sonda nie sprawdzała.
 
 **Linia bazowa Sparka `max` z rejestru (wpisy per brief, 2026-11-01…12-15).** Implementacja: 81 wpisów, średnio 0,77 rundy, 35 bez korekt; testy: 18 wpisów, średnio 0,67, 9 bez korekt. Pewność niska: archetyp przypisał skrypt po słowach, a od 2026-12-14 wpisy są zbiorcze i nie dają rund per brief. Dlatego próba porównuje dwa ramiona prowadzone równolegle, a nie Embera z historią.
+
+### Wynik próby EM (2026-12-24)
+
+**Przebieg.** Właściciel zlecił próbę od razu, na prawdziwych briefach z historii. Oba modele (`max`, `-Access write`, host Windows) dostały te same 9 briefów w osobnych kopiach repozytoriów cofniętych do stanu sprzed zmiany, po jednym przebiegu na brief. Ukryte testy pochodziły z commitów wzorcowych. Oceniał Opus 5.6 `xhigh` w dwóch osobnych przebiegach (BE oraz FE z testem) bez nazw modeli, z literami A/B losowanymi w każdym zadaniu; po odsłonięciu autorów napisał rekomendację.
+
+| Zadanie | Ukryte testy Ember / Spark | Werdykt | Korekta | Czas (min) | Koszt (¢) |
+| --- | --- | --- | --- | --- | --- |
+| F1 kontrast Tag (ZebraniFE) | 11/11, 11/11 | remis | — | 3,5 / 1,9 | 1,50 / 1,07 |
+| F2 logotyp < 16 px (MPLRT_FE) | 146/146, 146/146 | remis | — | 4,2 / 4,8 | 1,61 / 1,45 |
+| F3 sekcja Instrukcja (MPLRT_FE) | 14/16, 16/16 | Spark, duża | obaj | 5,1 / 13,2 | 2,73 / 5,39 |
+| F4 opisy podstron (MPLRT_FE) | 67/67, 67/67 | Spark, mała | — | 7,9 / 10,6 | 3,42 / 4,15 |
+| T1 test `afterRouterScroll` | 7 z 8 mutantów u obu | remis | — | 6,5 / 7,6 | 2,72 / 2,52 |
+| B1 miejscowość siedziby (DTCodeBE) | 16/16, 16/16 | remis | — | 5,6 / 5,7 | 1,16 / 1,07 |
+| B2 zapisy zakończone (MPLRT_BE) | 83/83, 83/83 | remis | — | 4,3 / 6,0 | 2,96 / 2,64 |
+| B3 ocena dla laika (DTCodeBE) | 1090/1090, 1089/1089 | Ember, mała | Spark | 7,0 / 6,8 | 2,98 / 2,88 |
+| B4 ponowna ocena (DTCodeBE) | 20/21, 24/24 | Spark, mała | — | 4,6 / 11,0 | 2,57 / 4,34 |
+| Razem | | Spark 3, Ember 1, remis 5 | Ember 1, Spark 2 | 48,7 / 67,6 | 21,7 / 25,5 |
+
+**Potwierdzone wady.**
+- Ember, F3, P0: `path: string | null` we wspólnym typie sekcji psuje `editor.routes.ts` (8 × TS2322), `ng build` pada. Własne testy 46/46 tego nie wykryły, bo `ng test --include` nie sprawdza typów w innych plikach. Brief zakazywał pełnego builda i nie prosił o `tsc`. Do tego P2: własne klasy zamiast wskazanej klasy projektu.
+- Spark, B3, 2 × P2: prompt bez limitu liczby i długości ryzyk oraz zepsute polskie znaki w opisie enuma; testy, build i format tego nie wykryły. F3, P2: link nie wypełnia wyższego kafla (z odczytu CSS, tak samo w rozwiązaniu wzorcowym).
+- Ember, B4, P3 i luka briefu: przy pustej liście zapisuje czas żądania oceny. Spark to zauważył i naprawił.
+
+**Kryterium.** Rundy korekt: spełnione (1 wobec 2). P0/P1 i defekty: niespełnione (P0/P1 1 wobec 0). Koszt: spełnione (0,85×), ale przewaga pochodzi z F3 i B4; w pozostałych siedmiu zadaniach Ember jest o ok. 4 % droższy. Mediana czasu 5,1 wobec 6,8 min nie rozstrzyga, bo nie ma remisu.
+
+**Rekomendacja Opusa.** FE: Spark, pewność średnia. BE i testy: zostaje Spark, pewność niska, bo przewagi nie ma. Podziału na warstwy nie poleca.
+
+**Ograniczenia.** Jeden przebieg na zadanie, zadania z zaakceptowanych prac Sparka, bardzo dokładne briefy (stąd remisy), obie oceny od jednego modelu. Jeden ukryty test B2 odrzucony dla obu, bo sprawdzał regułę spoza briefu.
+
+**Decyzja właściciela (2026-12-24).** Próba zamknięta, zostaje Spark 1.3 `max`, Ember 1.1 poza routingiem. Briefy FE dostają kontrolę typów (`routing-szczegoly.md`, § Reguła 14).
+
+**Wybór polecenia kontroli typów.** `npx --no-install ngc -p tsconfig.app.json --noEmit` zamiast proponowanego `tsc`. Oba wykrywają błąd Embera z F3. Błąd wstawiony na próbę w szablonie HTML wykrył tylko `ngc`; `tsc` skończył kodem 0. Na bieżącym kodzie 8 repozytoriów FE `ngc` kończy się kodem 0 w 7–23 s i niczego nie zapisuje.
+
+**Propozycje niewdrożone.** Przy zmianie wspólnego typu lista miejsc użycia w raporcie; wyszukiwanie zepsutych polskich znaków w diffie przy odbiorze.
+
+Materiał (briefy, diffy A/B, klucz, skrypty, ukryte testy, raporty Opusa): `D:\projects\DTCode\_robocze\EM-ocena\`, kopie repozytoriów: `D:\projects\DTCode\_robocze\EM\`.

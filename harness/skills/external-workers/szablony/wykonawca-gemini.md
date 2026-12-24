@@ -22,7 +22,9 @@ pliki z sekcji „Zakres”.
 
 ## Sprawdzenia (tylko własne pliki)
 `npx --no-install eslint <pliki>`, `npx --no-install prettier --check <pliki>`,
-`npx --no-install ng test --include <spec>`. NIGDY `npm run lint:fix`, `npm run format`,
+`npx --no-install ng test --include <spec>`; gdy zmieniasz kod aplikacji FE, także
+`npx --no-install ngc -p tsconfig.app.json --noEmit` (błąd w pliku
+spoza briefu zgłoś z `plik:linia`, nie poprawiaj). NIGDY `npm run lint:fix`, `npm run format`,
 `npm run build` ani `npm install` — przepisują całe repo albo zależności;
 pełną walidację robi architekt. Git tylko do odczytu (`status`, `diff`).
 

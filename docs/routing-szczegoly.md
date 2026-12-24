@@ -77,7 +77,7 @@ Tanie stopnie balansują inne pule: gdy Claude wyprzedza tempo tygodnia, przejmu
 | Operacyjne: worker przeglądarki (`pwcli`), zakup na PRE, korekta z gotową treścią (≤ 3 pliki) | Spark 1.3 `high` |
 | Sonda dostępu, podbicie wersji | Spark 1.3 `low` |
 
-**Próba EM (od 2026-12-24).** Implementację bez niezmiennika i testy, które z tej tabeli dostałby Spark `max`, przydzielasz naprzemiennie Emberowi 1.1 `max` i Sparkowi `max` według protokołu w `routing-proby.md`. Poza próbą Ember nie dostaje briefów.
+**Ember 1.1 poza routingiem (właściciel, 2026-12-24, próba EM).** Na 9 briefach z historii Spark `max` wygrał 3, Ember 1, a 5 było remisem; w jednym zadaniu FE aplikacja z kodem Embera się nie budowała. Nowy model linii Ember oceniasz od nowa, gdy wyjdzie.
 
 Wonder 1.0 nie ma archetypu — za tę cenę bierzesz Full. Wonder 1.0 i parę wyższą niż w tabeli przydzielasz tylko z powodem w briefie i rejestrze, np. Spark `high` → `max` po `NEED_FALLBACK`/`LOOP` przeglądarki albo Spark → Wonder Full, gdy recenzja okazała się high-stakes. Oszczędzasz modelem i krótszym briefem, nie zejściem z `max`.
 
@@ -115,6 +115,12 @@ To preferencje, nie kolejność. Ranking ani historyczna przewaga nie tworzą wy
 
 **Testy BE (od 2026-11-16).** Jedyny wykonawca BE w fali uruchamia `dotnet build` i `dotnet test --filter <klasy testów briefu>`. Pełnego zestawu nie uruchamia, chyba że wymaga tego oracle briefu, np. powtórzenia testu niestabilnego. Architekt uruchamia pełny zestaw (`fala-odbior --pelny`) raz po każdej fali BE i raz przed bramą Sol albo bramą potwierdzenia. Korekty między odbiorami sprawdzasz `dotnet build` i `--filter` dotkniętych klas.
 
+**Kontrola typów w briefie FE (właściciel, 2026-12-24).** Każdy brief FE, który zmienia kod aplikacji (`.ts` albo `.html` poza testami), ma w sprawdzeniach `npx --no-install ngc -p tsconfig.app.json --noEmit`.
+- **Dlaczego:** `ng test --include` sprawdza typy tylko w plikach, które wciąga spec. W próbie EM testy były zielone, a aplikacja się nie budowała, bo zmiana wspólnego typu zepsuła trasy w innym pliku.
+- **Dlaczego `ngc`, a nie `tsc`:** `tsc` nie sprawdza szablonów. `ngc` sprawdza kod i szablony, niczego nie zapisuje i trwa 7–23 s (zmierzone na 8 repozytoriach FE).
+- **Błąd z własnej zmiany** wykonawca usuwa w plikach swojego briefu. Pliku spoza briefu nie rusza: zgłasza błąd z `plik:linia`. W fali równoległej może to być niedokończona praca innego briefu.
+- Pełny build dalej robi architekt po fali.
+
 **Tory poboczne.** Równoległe operacje na jednej stronie przeglądarki albo sekcji Figmy nie są rozłączne; przed zrzutem sprawdzasz `location.href`.
 
 **Spis prób** (protokoły i kryteria: `D:\projects\DTCode\Claude_Skills\docs\routing-proby.md`):
@@ -124,8 +130,7 @@ To preferencje, nie kolejność. Ranking ani historyczna przewaga nie tworzą wy
 - **G4** (od 2026-11-24): Gemini 4 Neon `xhigh` wobec Wonder Full `max` w recenzji plików niezmiennika.
 - **CA** (od 2026-11-24): `claude-sonnet-5-5-high` przez `agy` wobec linii bazowej archetypu w briefach bez niezmiennika i bez Figmy.
 - **S1** (od 2026-12-22): klauzula stopu z progiem i kontrakt wykonawcy w stylu STE wobec dawnych wersji, na 30 kolejnych briefach.
-- **EM** (od 2026-12-24): Muse Ember 1.1 `max` wobec Sparka 1.3 `max` w implementacji bez niezmiennika i testach, po 5 briefów naprzemiennie; ocenia Opus 5.6 `xhigh`, a wynikiem może być kombinacja.
-- **Zamknięte:** A6 (2026-12-22; bramką jest `gpt-6.3-astra` `high`), Figma (2026-10-12; zostaje `wykonawca` Sonnet `high`) i tester (2026-10-13; `tester` na Haiku 5.5 `xhigh`); przy `tester` dalej obserwujesz brief Buga („fałszywy czerwony”), fałszywą zieleń i przebiegi > 300 tys.
+- **Zamknięte:** EM (2026-12-24; zostaje Spark 1.3 `max`, Ember 1.1 poza routingiem), A6 (2026-12-22; bramką jest `gpt-6.3-astra` `high`), Figma (2026-10-12; zostaje `wykonawca` Sonnet `high`) i tester (2026-10-13; `tester` na Haiku 5.5 `xhigh`); przy `tester` dalej obserwujesz brief Buga („fałszywy czerwony”), fałszywą zieleń i przebiegi > 300 tys.
 
 ## Reguła 15 — Długość kontekstu to główny koszt Claude'a
 
