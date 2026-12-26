@@ -21164,3 +21164,25 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak w dniu wdrożenia (retest przed nami)
 - Wnioski: (1) Playwright `evaluate` i `waitForSelector` liczą się w Chrome jako gest i odsłaniają uzupełnione dane, więc sonda autouzupełniania nie może dotykać strony przed pierwszym kliknięciem; (2) menedżer haseł Chrome nie przyjął pary dla `http://localhost`, ale działa na `http://127.0.0.1`; (3) lokalny build produkcyjny sprzed poprawki i z poprawką, mierzony tą samą sondą, dał dowód przed wdrożeniem; (4) skok przycisku z #3773 robił zrzut `fullPage: true` w teście: rozmiar okna dopisany do każdej klatki pokazał okno 1×1 px
 - Commity: ZebraniFE `65ab5f18`, Dokumentacja `e75c7c11`
+
+### ZEB-4037 — ostrzeżenie w logu BE o niezgodnym sekrecie krawędzi, najwyżej raz na godzinę — 2026-12-26
+
+- Archetyp: mała zmiana w pliku niezmiennika BE (tylko logowanie, z oknem czasowym i wyścigiem)
+- Stawka: wysoka (middleware decydujący, czyjemu adresowi klienta ufa backend); sama zmiana nie rusza decyzji o zaufaniu
+- Niepewność: niska co do kodu, średnia co do projektu ostrzeżenia
+- Pliki niezmiennika / pliki briefu: 1 / 2 (middleware i jego testy); wersja skryptem architekta; 2 dokumenty
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `wykonawca-opus` Opus `xhigh`: pierwsza wersja zgodna z briefem; wykonawca sam wskazał lukę projektu architekta (ostrzeżenie „raz na proces” zużywało jedno podrobione żądanie), po czym przerobił je na okno godziny; potem 2 krótkie uzupełnienia testów (92 s i 114 s)
+  - Recenzja: Gemini 4 Neon `xhigh`, odczyt, 494 s: 0 P0, 0 P1, 1 P2 (potwierdzone: ręczne podbicie wersji przez architekta zamiast `release_version.py`), 3 P3 (2 potwierdzone luki testów, 1 uwaga do briefu)
+  - Bramka: Codex `gpt-6.3-astra` `high`, 165 s: 0 P0–P2, 3 P3 (wszystkie potwierdzone, luki testów); poprawki w ich zakresie, 47 s: brak znalezisk
+  - Recenzent dodatkowy: pominięty, bo recenzentem fali było już Gemini
+- Próba G4: ramię Neona `xhigh`, 0 P0/P1; bramka też nie znalazła P0/P1, czyli brak przeoczenia tej wagi
+- Próba S1 (briefy: 1 wykonawczy bez progu z 3 uzupełnieniami, 1 recenzja, 2 przebiegi bramki): zatrzymania 0
+- Dopuszczone alternatywy: recenzja u Muse Wonder Full `max` (przy blokadzie Gemini A)
+- Sygnał dostępności: Claude ZIELONY (tydzień 4–5 %, podwojony limit); Codex 5 h 6 → 14 %, tydzień 1 → 2 %; Gemini A po resecie 22:51
+- Pewność decyzji: średnia
+- Rundy korekt: 1 zmiana projektu (błąd architekta) i 2 uzupełnienia testów; 0 korekt błędów wykonawcy w kodzie
+- Wymagane testy i dowody: każda z nowych reguł testów czerwona przy swojej celowej regresji; pełny zestaw BE 15907 zielonych, 0 czerwonych, 3 pominięte
+- Defekty po odbiorze: brak w dniu pushu; wdrożenie PRE czeka na kroki właściciela
+- Wnioski: (1) ostrzeżenie „raz na proces” przy danych, które może przysłać każdy, daje się zużyć jednym żądaniem, więc od razu projektuj okno czasowe; (2) brief recenzji dla Gemini z `-Access read` musi wprost zakazać każdej powłoki, bo jedno odrzucone polecenie kończy przebieg bez raportu; (3) test limitu czasowego nie może startować o pełnej godzinie; (4) `fala-odbior.py --pelny` wymaga `--baza` i `--pakiet`, a bez nich kończy się bez uruchomienia testów
+- Commity: ZebraniBE `ed20e82c`, Dokumentacja `c5f3ab11`
