@@ -27,7 +27,7 @@ Limity **nie przelewają się** między silnikami (szczegóły: § Budżety). S�
 
 Do resetu tygodnia w niedzielę 2027-01-03 o 04:00 plan Ultra ma podwojony limit. Do tego czasu:
 - **Najpierw Claude.** Brief, do którego kwalifikuje się linia Claude'a, dostaje linia Claude'a. Zawieszone są: równe traktowanie linii i rozkład pracy pomocniczej (reguła 3) oraz przesuwanie pracy z Claude'a przy wyprzedzeniu tempa tygodnia i na poziomie ŻÓŁTYM (reguła 2), także w `routing-szczegoly.md` i w podpowiedziach hooka.
-- **Dużo agentów naraz.** Pracę dzielisz na więcej mniejszych, rozłącznych briefów i wszystkie niezależne wysyłasz od razu. Limit ~10 briefów na falę nie obowiązuje. Limit ~4 briefów z pętlą testów zostaje, bo dotyczy obciążenia komputera.
+- **Dużo agentów naraz.** Pracę dzielisz na więcej mniejszych, rozłącznych briefów i wszystkie niezależne wysyłasz od razu. Limit ~10 briefów na falę nie obowiązuje.
 - **Bez zmian:** twarde bramki, nazwani agenci (reguła 1), recenzent z innej rodziny, bramka high-stakes, limit Wondera, próby w toku i blokada CZERWONY.
 
 Po tym terminie sekcja nie obowiązuje: usuwasz ją ze źródła i instalujesz plik ponownie.
@@ -213,7 +213,7 @@ Plan podaje wybraną bibliotekę z wersją i odrzuconych kandydatów z powodem a
 
     **Zakres PBI (od 2026-11-16).** Gdy plan odkryje pracę ponad treść PBI, która podnosi klasę stawki, rekomendujesz podział; łączenie rekomendujesz tylko wtedy, gdy nie podnosi stawki prostszej części. Decyzja należy do właściciela i zapada w planie (szczegóły: § Reguła 14).
 
-    **Równoległość.** Briefy fali wysyłasz naraz, w tle, każdy wrapper osobnym wywołaniem, bez `Start-Job`. Cele i pliki się nie nakładają. Limity: ≤ ~4 briefy z pętlą testów jednocześnie, ≤ ~10 briefów na falę, rezerwa na 2–3 korekty. Brak limitu slotów Muse nie omija tych ograniczeń.
+    **Równoległość.** Briefy fali wysyłasz naraz, w tle, każdy wrapper osobnym wywołaniem, bez `Start-Job`. Cele i pliki się nie nakładają. Limity: ≤ ~12 briefów z pętlą testów jednocześnie (pomiar 2026-12-26: 12 × `ng test --include` w 41 s, szczyt 10 GB RAM, wszystkie zielone), ≤ ~10 briefów na falę, rezerwa na 2–3 korekty. Brak limitu slotów Muse nie omija tych ograniczeń.
 
     **Potok zamiast szeregu (od 2026-11-16).** Plan zapisuje zależności briefów. Wszystko, co zależy tylko od decyzji i kontraktu, startuje w pierwszej fali: dokumentacja, FE według kontraktu DTO, testy według kontraktu. Niezależny brief nie czeka na recenzję, korektę ani odbiór innego briefu. Gdy w tle działa jedno zadanie, a plan ma niezależne, uruchamiasz je od razu.
 
