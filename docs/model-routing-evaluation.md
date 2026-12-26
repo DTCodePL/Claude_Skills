@@ -21144,3 +21144,23 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Pewność decyzji: FE średnia, BE i testy niska
 - Wnioski: (1) `ng test --include` nie wykrywa błędów typów w innych plikach, więc brief FE dostaje `ngc -p tsconfig.app.json --noEmit` (`tsc` pomija szablony); (2) zepsute polskie znaki przechodzą testy, build i format; (3) bardzo dokładne briefy dają remisy i słabo rozróżniają modele
 - Szczegóły: archiwum, „Wynik próby EM (2026-12-24)”
+
+### ZEB-3791 — dane uzupełnione przez Chrome zostają w polach logowania; #3773 oddany testerowi bez zmian w kodzie — 2026-12-26
+
+- Archetyp: Bug FE test-first, zależny od zachowania prawdziwej przeglądarki; osobno diagnoza niestabilnego testu E2E
+- Stawka: niska (ekran i wspólne pole hasła; bez plików niezmiennika)
+- Niepewność: wysoka przed planem (dwie wcześniejsze rundy bez trwałej poprawki), niska po odtworzeniu w Chrome z zapisaną parą
+- Zakres: 10 plików FE, +228/−7 razem z testami i wersją; 1 dokument z rewizją; 3 briefy
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - `tester` Haiku 5.5 `xhigh`: czerwony test w 384 s, 30 wywołań, pierwsze przejście bez korekt; po recenzji architekt zaostrzył test i ponowił dowód czerwieni
+  - `wykonawca` Sonnet 5.6 `high`: dyrektywa i podpięcie w 132 s, 13 wywołań, pierwsze przejście bez korekt
+  - Recenzja: Codex `gpt-6.2-sol` `high`, 238 s: 0 P0, 0 P1, 2 P2 (1 potwierdzone i poprawione, 1 obalone), 3 P3 (2 poprawione, 1 odrzucone)
+  - Zgodność dokumentacji: architekt
+- Próba S1 (3 briefy: 2 wykonawcze, 1 recenzja): zatrzymania 0; rundy korekt 0
+- Dopuszczone alternatywy: recenzja u Muse Spark 1.3 `max`; Gemini A zablokowane w chwili planu
+- Sygnał dostępności: Claude ZIELONY (tydzień 3 % przy 97 % czasu); Codex 5 h 4 %, tydzień 1 %; Muse bez odczytu
+- Pewność decyzji: średnia
+- Wymagane testy i dowody: test Buga czerwony na szablonach sprzed poprawki, zielony z nią; pełny pakiet FE 10582/10582, lint, format, typy i build OK; Chrome 159 z zapisaną parą na lokalnych buildach: przed 0/4 i 0/4, po 4/4 i 4/4; PRE 1.36.4 (przebieg 52014423936): te same sondy 4/4 i 4/4
+- Defekty po odbiorze: brak w dniu wdrożenia (retest przed nami)
+- Wnioski: (1) Playwright `evaluate` i `waitForSelector` liczą się w Chrome jako gest i odsłaniają uzupełnione dane, więc sonda autouzupełniania nie może dotykać strony przed pierwszym kliknięciem; (2) menedżer haseł Chrome nie przyjął pary dla `http://localhost`, ale działa na `http://127.0.0.1`; (3) lokalny build produkcyjny sprzed poprawki i z poprawką, mierzony tą samą sondą, dał dowód przed wdrożeniem; (4) skok przycisku z #3773 robił zrzut `fullPage: true` w teście: rozmiar okna dopisany do każdej klatki pokazał okno 1×1 px
+- Commity: ZebraniFE `65ab5f18`, Dokumentacja `e75c7c11`
