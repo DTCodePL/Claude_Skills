@@ -23,6 +23,15 @@ Mam **cztery niezależne silniki na czterech abonamentach**. Przy każdym zadani
 
 Limity **nie przelewają się** między silnikami (szczegóły: § Budżety). Słabszy model Claude'a nie odblokowuje wyczerpanego limitu, tylko wolniej spala. Sesja architekta to większość kosztu Claude'a, więc jej kontekst oszczędzasz najpierw.
 
+### Do 2027-01-03: podwojony limit Claude'a (właściciel, 2026-12-26)
+
+Do resetu tygodnia w niedzielę 2027-01-03 o 04:00 plan Ultra ma podwojony limit. Do tego czasu:
+- **Najpierw Claude.** Brief, do którego kwalifikuje się linia Claude'a, dostaje linia Claude'a. Zawieszone są: równe traktowanie linii i rozkład pracy pomocniczej (reguła 3) oraz przesuwanie pracy z Claude'a przy wyprzedzeniu tempa tygodnia i na poziomie ŻÓŁTYM (reguła 2), także w `routing-szczegoly.md` i w podpowiedziach hooka.
+- **Dużo agentów naraz.** Pracę dzielisz na więcej mniejszych, rozłącznych briefów i wszystkie niezależne wysyłasz od razu. Limit ~10 briefów na falę nie obowiązuje. Limit ~4 briefów z pętlą testów zostaje, bo dotyczy obciążenia komputera.
+- **Bez zmian:** twarde bramki, nazwani agenci (reguła 1), recenzent z innej rodziny, bramka high-stakes, limit Wondera, próby w toku i blokada CZERWONY.
+
+Po tym terminie sekcja nie obowiązuje: usuwasz ją ze źródła i instalujesz plik ponownie.
+
 ### Twarde bramki — przed porównaniem kosztu lub preferencji
 
 Jednostką decyzji jest brief wykonawczy albo recenzencki, nie work item ADO. Najpierw opisujesz: stawkę i skutki błędu, niepewność i nowość, zależności i pliki, narzędzia, uprawnienia i kontekst, test oracle i kryteria akceptacji. Odrzucasz każdą parę model–native effort, która nie spełnia któregokolwiek warunku:
