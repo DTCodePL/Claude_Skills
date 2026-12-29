@@ -21280,3 +21280,15 @@ DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Te
 - Defekty znalezione poza recenzją: `input.required` w dyrektywie dziedziczącej po `Tooltip` czytane przy usuwaniu widoku (pełny zestaw testów); dymek zostający po dotknięciu (przeglądarka z dotykiem); ucięta nazwa programu w pasku sprzedawcy (skrypt układu przed/po)
 - Wnioski: (1) zmiana tokenu rozmiaru wymaga porównania układu wszystkich tras w obu językach przed zmianą i po niej, bo diff nie pokazuje skutków w niezmienionych plikach; (2) pomiar „przed” musi mieć potwierdzony język i motyw, bo konto narzuca je z serwera; (3) zdarzeń dotyku nie wystarcza testować w jsdom — przeglądarka dokłada emulowane najechanie myszą; (4) brief oparty na makiecie podaje, które z dwóch sprzecznych miejsc w Figmie wygrywa; (5) warunek z planu („przycisk na pierwszym ekranie 360×530”) skrypt sprawdza progiem, a nie tylko wypisuje liczbę: przekroczenie było w zrzutach od fali 3, a architekt zauważył je dopiero na PRE (1.37.1)
 - Commit: `ZebraniFE` 73c47eca i fce96744 (1.37.1), `Dokumentacja` f2d7276d
+
+### ZEB-4111 — jedno pole numeru telefonu ze stałym +48 na dziesięciu ekranach (PBI, Feature #4109) — 2026-12-29
+
+- Archetyp: wspólny komponent pola formularza (maska, wklejanie, autouzupełnianie), podmiana na dziesięciu ekranach, i18n, dokumentacja
+- Stawka: średnia; ekrany obok logowania, PIN-u i zakupu, bez plików niezmiennika i bez zmian w BE
+- Wykonawcy: `wykonawca` (Sonnet 5.6 `high`), 12 briefów w 3 falach; `mechanik` (Haiku 5.5 `low`), 1 brief porządków w tekstach
+- Recenzenci: Codex `gpt-6.2-sol` `high`, odczyt: R1 9 znalezisk (3 poprawione w briefie korekty, 1 przez architekta); R2 537 s, 8 znalezisk, jedyne P1 obalone odczytem BE, 4 drobne poprawione; R3 353 s, 5 znalezisk bez P0/P1 (2 poprawione, 1 starsze niż zadanie, 2 odrzucone z powodem)
+- Zgodność dokumentacji: Gemini Helium `high`, konto B, 304 s, 11 wierszy: 1 prawdziwy błąd kodu, 6 uzupełnień dokumentów, 4 odrzucone (stan sprzed zadania)
+- Rundy korekt: 2 (K1 po R1, fala 3) i drobne poprawki architekta
+- Wnioski: (1) zachowanie pola z maską sprawdza się w prawdziwym Chrome jednym skryptem dla wszystkich ekranów (74 sprawdzenia na ekran), bo jsdom nie pokazuje kursora, schowka ani cofania; (2) recenzja na zamrożonej kopii kodu pozwala wysłać kolejną falę bez czekania; (3) wspólny komponent z własnym stanem („odrzucony tekst”) potrzebuje sposobu na wyczyszczenie, gdy okno zostaje w pamięci; (4) recenzentowi FE trzeba podać, jakie dane dopuszcza BE, inaczej zgłasza przypadki niemożliwe
+- Sprawdzenie po wdrożeniu: 10 ekranów × 74 sprawdzenia na PRE; „kasa OK” była początkowo fałszywa, bo skrypt nie zalogował sprzedawcy i sprawdził pole logowania. Skrypt ma kończyć błędem, gdy nie dojdzie do właściwego ekranu
+- Commit: `ZebraniFE` a586c7ac, `Dokumentacja` 9bcccee6
