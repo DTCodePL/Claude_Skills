@@ -4,7 +4,7 @@
    (`--zeb-*`). This file only re-exports the same values under the package prefix `--z-*`.
    Figtree is self-hosted, covers Polish in both styles and is inherited by every PrimeNG mirror.
    Do not set a different family inside components and do not load the font from an external CDN.
-   Last synced with the product code: 2026-08-02. */
+   Last synced with the product code: 2026-12-29. */
 @font-face{
   font-family:"Figtree";
   font-style:normal;
@@ -29,7 +29,7 @@
 
   /* Nine steps, rem-relative to the 16px base. Roles per step are defined in PROD-TYPOGRAFIA;
      do not invent an intermediate size here. */
-  --z-text-xs:0.75rem;    /* 12px — micro labels: Badge, Tag, helper text inside controls, error under a field */
+  --z-text-xs:0.875rem;   /* 14px, the smallest text: Badge, Tag, helper text, error under a field, tooltip */
   --z-text-sm:0.875rem;   /* 14px — small inputs/buttons, helper text, message about a whole form */
   --z-text-base:1rem;     /* 16px — body, default control label */
   --z-text-lg:1.125rem;   /* 18px — large inputs/buttons */
@@ -39,8 +39,8 @@
   --z-text-4xl:2.25rem;   /* 36px */
   --z-text-5xl:3rem;      /* 48px — display headings: landing page and pricing */
 
-  /* Line-height steps paired with the size tokens: 12/16 through 48/56. */
-  --z-leading-xs:1rem;
+  /* Line-height steps paired with the size tokens: 14/20 through 48/56. */
+  --z-leading-xs:1.25rem;
   --z-leading-sm:1.25rem;
   --z-leading-base:1.5rem;
   --z-leading-lg:1.625rem;
@@ -50,7 +50,8 @@
   --z-leading-4xl:2.75rem;
   --z-leading-5xl:3.5rem;
 
-  /* Weights Aura uses: 500 on control labels, 600 on group/section labels, 700 on headings */
+  /* 400 body and data, 500 standalone links and emphasis, 600 button and field labels, menu groups,
+     card titles and column headers, 700 page headings */
   --z-weight-regular:400;--z-weight-medium:500;--z-weight-semibold:600;--z-weight-bold:700;
 
   /* Tracking is tight only on the 30px, 36px and 48px headings. */

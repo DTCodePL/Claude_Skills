@@ -21186,3 +21186,16 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak w dniu pushu; wdrożenie PRE czeka na kroki właściciela
 - Wnioski: (1) ostrzeżenie „raz na proces” przy danych, które może przysłać każdy, daje się zużyć jednym żądaniem, więc od razu projektuj okno czasowe; (2) brief recenzji dla Gemini z `-Access read` musi wprost zakazać każdej powłoki, bo jedno odrzucone polecenie kończy przebieg bez raportu; (3) test limitu czasowego nie może startować o pełnej godzinie; (4) `fala-odbior.py --pelny` wymaga `--baza` i `--pakiet`, a bez nich kończy się bez uruchomienia testów
 - Commity: ZebraniBE `ed20e82c`, Dokumentacja `c5f3ab11`
+
+### ZEB-4110 — wspólne zmiany wyglądu: małe teksty 14 px, zebra na sześciu ekranach, jedna reguła przycisków (PBI, Feature #4109) — 2026-12-29
+
+- Archetyp: motyw i tokeny, wspólne komponenty, ekrany z makiet Figmy, przegląd stylów w całej aplikacji, dokumentacja
+- Stawka: niska; bez plików niezmiennika, bez zmian w BE
+- Wykonawcy: `wykonawca` (Sonnet 5.6 `high`), 17 briefów w 3 falach i 2 paczkach poprawek; `mechanik` (Haiku 5.5 `low`), 1 brief i18n. Większość przebiegów 130–160 tys. tokenów i ok. 3 min
+- Próba S1 (klauzula z progiem): 1 słuszne zatrzymanie (2B: szerokość przycisku różna w dwóch miejscach Figmy), bez zatrzymań o drobiazgi
+- Recenzenci: Codex `gpt-6.2-sol` `high`, 2 przebiegi: R1 1 × P1 (obalone testem) i P2/P3 poprawione; R2 587 s, bez P0/P1, 6 × P2 i 11 × P3, większość potwierdzona. Audyt SCSS: Muse Spark 1.3 `max`, 727 s, 73 z 73 plików
+- Zgodność dokumentacji: Gemini Helium `high`, konto B, 183 s, 21 dokumentów: 15 zgłoszeń, z tego 2 poprawki dokumentów, 1 poprawka wagi w kodzie, 4 dopiski „do weryfikacji”, reszta obalona; bez powłoki nie przeszukał katalogów, zrobił to architekt
+- Rundy korekt: 2 (K1, K2) i drobne poprawki architekta
+- Defekty znalezione poza recenzją: `input.required` w dyrektywie dziedziczącej po `Tooltip` czytane przy usuwaniu widoku (pełny zestaw testów); dymek zostający po dotknięciu (przeglądarka z dotykiem); ucięta nazwa programu w pasku sprzedawcy (skrypt układu przed/po)
+- Wnioski: (1) zmiana tokenu rozmiaru wymaga porównania układu wszystkich tras w obu językach przed zmianą i po niej, bo diff nie pokazuje skutków w niezmienionych plikach; (2) pomiar „przed” musi mieć potwierdzony język i motyw, bo konto narzuca je z serwera; (3) zdarzeń dotyku nie wystarcza testować w jsdom — przeglądarka dokłada emulowane najechanie myszą; (4) brief oparty na makiecie podaje, które z dwóch sprzecznych miejsc w Figmie wygrywa
+- Commit: `ZebraniFE` 73c47eca, `Dokumentacja` f2d7276d

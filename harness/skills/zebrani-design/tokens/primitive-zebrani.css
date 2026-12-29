@@ -8,7 +8,7 @@
    ##  Regenerate in the ZebraniFE repository with:  npm run ds:tokens  ##
    #######################################################################
 
-   Last synced with the product code: 2026-12-23.
+   Last synced with the product code: 2026-12-29.
 
    Why a value is what it is: the rationale lives in the code comments of
    `ZebraniFE/src/app/theme/semantic-colors.ts` and in the rule sections of this package's
@@ -22,6 +22,8 @@
   --p-zebrani-wasabi-50:#F8FDE8;--p-zebrani-wasabi-100:#EFFAC6;--p-zebrani-wasabi-200:#E0F490;--p-zebrani-wasabi-300:#CCEB61;--p-zebrani-wasabi-400:#B7E34B;--p-zebrani-wasabi-500:#95C51F;--p-zebrani-wasabi-600:#74A20F;--p-zebrani-wasabi-700:#587D0E;--p-zebrani-wasabi-800:#466312;--p-zebrani-wasabi-900:#3B5413;--p-zebrani-wasabi-950:#1D2F06;
   /* zebraniJade */
   --p-zebrani-jade-50:#EFF8F6;--p-zebrani-jade-100:#D9EEEA;--p-zebrani-jade-200:#B5DDD6;--p-zebrani-jade-300:#86C4BB;--p-zebrani-jade-400:#56A59B;--p-zebrani-jade-500:#2F6F68;--p-zebrani-jade-600:#2B625D;--p-zebrani-jade-700:#27514E;--p-zebrani-jade-800:#234340;--p-zebrani-jade-900:#1E3836;--p-zebrani-jade-950:#0F201F;
+  /* zebraniTint */
+  --p-zebrani-tint-white:#FFFFFF;--p-zebrani-tint-ivory:#FFFEFA;--p-zebrani-tint-foam:#F3FADA;--p-zebrani-tint-mist:#F4F9DC;--p-zebrani-tint-pale:#EAF5B6;--p-zebrani-tint-bright:#DFF08F;--p-zebrani-tint-leaf:#8FB53C;--p-zebrani-tint-olive:#4E6A2B;--p-zebrani-tint-avocado:#566F2B;--p-zebrani-tint-moss:#3F5B36;--p-zebrani-tint-honey:#F3DFAE;--p-zebrani-tint-bronze:#6B552B;--p-zebrani-tint-sand:#EEE3C5;--p-zebrani-tint-umber:#614F34;--p-zebrani-tint-peach:#FFD0B9;--p-zebrani-tint-brick:#9E331A;--p-zebrani-tint-sage:#AEBCB7;--p-zebrani-tint-aqua:#9FC6BE;--p-zebrani-tint-frost:#D3ECE7;--p-zebrani-tint-mint:#C2E7DC;--p-zebrani-tint-teal:#205E57;--p-zebrani-tint-slate:#486360;--p-zebrani-tint-spruce:#3D5A55;--p-zebrani-tint-juniper:#3F5A56;--p-zebrani-tint-fern:#33504A;--p-zebrani-tint-lagoon:#274642;--p-zebrani-tint-abyss:#162E2C;
 
   /* Named brand anchors — the four colours the brand is described by. Aliases of the scales above. */
   --z-ink:var(--p-zebrani-ink-950);--z-cream:var(--p-zebrani-cream-100);--z-wasabi:var(--p-zebrani-wasabi-400);--z-jade:var(--p-zebrani-jade-500);

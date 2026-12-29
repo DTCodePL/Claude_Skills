@@ -4,9 +4,16 @@ path: Zebrani
 
 ## Last sync
 
-date: 2026-08-02
+date: 2026-12-29
 
 ### Updated in this project
+
+- Smallest text 14/20; 12px corners on buttons and fields, 24px on the bottom sheet; weight 600 on
+  button and field labels; tooltip and toast metrics, opaque toasts.
+- New `zebraniTint` primitives and `extend` colour tokens (ticket, avatars, customer card, charts,
+  shadows); button widths and the 48px icon button; the zebra on empty and end screens.
+
+### Previous sync — 2026-08-02
 
 - Re-read both product repositories. The previous entry claimed `ZebraniFE` was empty — that
   was already false when it was written and is corrected under "Related repositories" below.

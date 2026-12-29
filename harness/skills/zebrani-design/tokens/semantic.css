@@ -1,4 +1,4 @@
-/* Zebrani.pl semantic colour aliases — all 104 semantic colour tokens of
+/* Zebrani.pl semantic colour aliases — all 106 semantic colour tokens of
    Aura 3.0.0, overridden by the product preset. The preset expresses both modes with
    CSS light-dark(); here the two modes are split so the dark theme can be toggled with the
    class the Angular app registers as darkModeSelector: `.app-dark`. Light and dark share ONE
@@ -14,8 +14,8 @@
    `ZebraniFE/src/app/theme/{palette,semantic-colors,extended-tokens}.ts`; when they disagree,
    the code wins. `npm test` in ZebraniFE fails if this file drifts from the preset.
 
-   Tokens: 104 semantic + 20 Zebrani extend = 124 per colour scheme.
-   Last synced with the product code: 2026-12-23.
+   Tokens: 106 semantic + 45 Zebrani extend = 151 per colour scheme.
+   Last synced with the product code: 2026-12-29.
 
    Consume these aliases. Never write a brand HEX into a component.
 
@@ -44,6 +44,8 @@
   --p-form-field-focus-ring-color:#2F6F68;
   --p-form-field-focus-ring-shadow:0 0 0 3px color-mix(in srgb, #2F6F68, transparent 72%);
   --p-form-field-background:#FFFDF9;
+  --p-form-field-border-radius:12px;
+  --p-form-field-sm-font-size:0.875rem;
   --p-form-field-disabled-background:#F2EFE9;
   --p-form-field-filled-background:#FCF9F5;
   --p-form-field-filled-hover-background:#F2EFE9;
@@ -129,7 +131,7 @@
   --p-surface-900:#2B2722;
   --p-surface-950:#0C1C1C;
 
-  /* ── extend layer — Zebrani's own tokens, added on top of Aura's 104 ──────────
+  /* ── extend layer — Zebrani's own tokens, added on top of Aura's 106 ──────────
      Source: ZebraniFE/src/app/theme/extended-tokens.ts. Not part of Aura.
      accent-text  = Jade — links, focus accents, secondary actions on a surface.
      readable-primary = Wasabi in a TEXT/OUTLINE role; --p-primary-color is a
@@ -156,6 +158,31 @@
   --p-zebrani-chart-evening-color:#0F201F;
   --p-zebrani-chart-share-fill-color:#2F6F68;
   --p-zebrani-card-shadow:0 4px 12px -4px rgba(18, 33, 38, 0.16), 0 1px 3px -1px rgba(18, 33, 38, 0.10);
+  --p-zebrani-surface-divider-color:#E2DED7;
+  --p-zebrani-surface-muted-color:#F2EFE9;
+  --p-zebrani-ticket-background-color:#F4F9DC;
+  --p-zebrani-ticket-wave-near-color:#DFF08F;
+  --p-zebrani-ticket-wave-far-color:#EAF5B6;
+  --p-zebrani-ticket-perforation-color:color-mix(in srgb, #A59D90, transparent 50%);
+  --p-zebrani-ticket-empty-stamp-color:#A59D90;
+  --p-zebrani-ticket-secondary-text-color:#486360;
+  --p-zebrani-ticket-accent-color:#205E57;
+  --p-zebrani-ticket-danger-text-color:#9E331A;
+  --p-zebrani-ticket-past-background-color:#F2EFE9;
+  --p-zebrani-avatar-lime-color:#E0F490;
+  --p-zebrani-avatar-sand-color:#E2DED7;
+  --p-zebrani-avatar-honey-color:#F3DFAE;
+  --p-zebrani-customer-card-background-color:#FFFEFA;
+  --p-zebrani-customer-card-wave-low-color:#F3FADA;
+  --p-zebrani-level-track-color:#EEE3C5;
+  --p-zebrani-chart-strong-color:#2F6F68;
+  --p-zebrani-chart-weak-color:#E0F490;
+  --p-zebrani-program-mark-border-color:#AEBCB7;
+  --p-zebrani-shadow-card-near-color:rgba(18, 33, 38, 0.03);
+  --p-zebrani-shadow-card-far-color:rgba(18, 33, 38, 0.13);
+  --p-zebrani-shadow-ticket-color:rgba(59, 84, 19, 0.25);
+  --p-zebrani-shadow-dialog-near-color:rgba(18, 33, 38, 0.08);
+  --p-zebrani-shadow-dialog-far-color:rgba(18, 33, 38, 0.30);
 }
 .app-dark,[data-theme="dark"]{
   color-scheme:dark;
@@ -179,6 +206,8 @@
   --p-form-field-focus-ring-color:#86C4BB;
   --p-form-field-focus-ring-shadow:0 0 0 3px color-mix(in srgb, #86C4BB, transparent 72%);
   --p-form-field-background:#1F3231;
+  --p-form-field-border-radius:12px;
+  --p-form-field-sm-font-size:0.875rem;
   --p-form-field-disabled-background:#2B4845;
   --p-form-field-filled-background:#253B39;
   --p-form-field-filled-hover-background:#2B4845;
@@ -285,4 +314,29 @@
   --p-zebrani-chart-evening-color:#56A59B;
   --p-zebrani-chart-share-fill-color:#86C4BB;
   --p-zebrani-card-shadow:0 4px 12px -4px rgba(18, 33, 38, 0.16), 0 1px 3px -1px rgba(18, 33, 38, 0.10);
+  --p-zebrani-surface-divider-color:#3D5A55;
+  --p-zebrani-surface-muted-color:#335854;
+  --p-zebrani-ticket-background-color:#274642;
+  --p-zebrani-ticket-wave-near-color:#566F2B;
+  --p-zebrani-ticket-wave-far-color:#3F5B36;
+  --p-zebrani-ticket-perforation-color:color-mix(in srgb, #FFFFFF, transparent 75%);
+  --p-zebrani-ticket-empty-stamp-color:#9FC6BE;
+  --p-zebrani-ticket-secondary-text-color:#D3ECE7;
+  --p-zebrani-ticket-accent-color:#C2E7DC;
+  --p-zebrani-ticket-danger-text-color:#FFD0B9;
+  --p-zebrani-ticket-past-background-color:#162E2C;
+  --p-zebrani-avatar-lime-color:#4E6A2B;
+  --p-zebrani-avatar-sand-color:#3F5A56;
+  --p-zebrani-avatar-honey-color:#6B552B;
+  --p-zebrani-customer-card-background-color:#274642;
+  --p-zebrani-customer-card-wave-low-color:#33504A;
+  --p-zebrani-level-track-color:#614F34;
+  --p-zebrani-chart-strong-color:#8FB53C;
+  --p-zebrani-chart-weak-color:#3F5B36;
+  --p-zebrani-program-mark-border-color:#AEBCB7;
+  --p-zebrani-shadow-card-near-color:rgba(7, 19, 18, 0.25);
+  --p-zebrani-shadow-card-far-color:rgba(7, 19, 18, 0.40);
+  --p-zebrani-shadow-ticket-color:rgba(7, 19, 18, 0.40);
+  --p-zebrani-shadow-dialog-near-color:rgba(7, 19, 18, 0.27);
+  --p-zebrani-shadow-dialog-far-color:rgba(7, 19, 18, 0.73);
 }

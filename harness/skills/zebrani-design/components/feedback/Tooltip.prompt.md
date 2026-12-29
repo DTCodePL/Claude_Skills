@@ -1,4 +1,4 @@
-PrimeNG's `pTooltip` directive; use it to name an icon-only control on desktop. Never the native HTML `title` attribute.
+PrimeNG's tooltip names a button that has only an icon: every such button gets one. In the app use the `zebIconTooltip` directive (`ZebraniFE/src/app/shared/icon-tooltip/`), which shows it on hover and on keyboard focus. Never the native HTML `title` attribute.
 
 ```html
 <button
@@ -6,7 +6,8 @@ PrimeNG's `pTooltip` directive; use it to name an icon-only control on desktop. 
   pButton
   severity="secondary"
   [outlined]="true"
-  pTooltip="Pokaż kod QR"
+  class="zeb-icon-button"
+  zebIconTooltip="Pokaż kod QR"
   tooltipPosition="top"
   aria-label="Pokaż kod QR"
 >
@@ -14,4 +15,4 @@ PrimeNG's `pTooltip` directive; use it to name an icon-only control on desktop. 
 </button>
 ```
 
-Never put information ONLY in a tooltip: the mobile rules require every basic action to work without hover, so the wrapped control still needs its own `aria-label`. Shows on focus as well as hover.
+Never put information ONLY in a tooltip: the mobile rules require every basic action to work without hover, so the wrapped control still needs its own `aria-label`. The preset gives it 14px text, 6px × 10px padding and 6px corners.

@@ -49,9 +49,9 @@ Change component colour **through design tokens**. No global `.p-*` overrides, n
 | --- | --- |
 | `palette.ts` | The four brand families, `50–950`. The only raw colour values in the product. |
 | `semantic-colors.ts` | Brand primitives → Aura's semantic layer. Mirrored here as `tokens/semantic.css`. |
-| `component-tokens.ts` | PrimeNG component-token overrides (button severities). Mirrored in `styles/primeng-aura.css`. |
+| `component-tokens.ts` | PrimeNG component-token overrides: button severities and label weight, Tag, Badge, Chip, Message, Toast, Tooltip and ProgressBar metrics. Mirrored in `styles/primeng-aura.css`. |
 | `extended-tokens.ts` | Zebrani's own tokens added through `extend`, emitted as `--p-zebrani-*`. |
-| `foundations.scss` | The `--zeb-*` aliases: typography scale, weights, tracking, motion, spacing, radius. |
+| `foundations.scss` | The `--zeb-*` aliases: typography scale, weights, tracking, motion, spacing, radius, button widths. |
 
 The whole preset is also kept here verbatim as [`assets/primeng/zebrani-aura-preset.ts.txt`](assets/primeng/zebrani-aura-preset.ts.txt).
 
@@ -78,8 +78,9 @@ Both prefixes sit *on top of* PrimeNG's `--p-*` layer, which is identical on bot
 | — | `--zeb-primary-readable` | Alias of `--p-zebrani-readable-primary-color` (Wasabi 800 / 300). Wasabi in a text/outline role. Worst measured surface: 5.13:1 on `chrome` (light), 7.76:1 on a highlighted `raised` (dark). |
 | — | `--zeb-scan-plate`, `--zeb-scan-plate-ink`, `--zeb-chart-morning`, `--zeb-chart-midday`, `--zeb-chart-afternoon`, `--zeb-chart-evening`, `--zeb-chart-share-fill` | Product-only aliases of `--p-zebrani-scan-plate-color` / `--p-zebrani-scan-plate-ink-color` and `--p-zebrani-chart-*-color` (the QR scan plate and the owner dashboard charts). In this package use the `--p-*` tokens they point at. |
 | — | `--zeb-duration-*`, `--zeb-ease-*`, `--zeb-space-*`, `--zeb-radius` | Product-only. This package uses Aura's `--p-transition-duration` and the Aura radius tokens in `tokens/aura-base.css`. |
+| `--zeb-button-width-{search,value,default,main}` | `--zeb-button-width-{search,value,default,main}` | Button widths 80, 120, 144 and 200px. Declared under the product names in `styles/primeng-aura.css`, for mocks. |
 
-**Last synchronised with `ZebraniFE/src/app/theme/`: 2026-12-23.** Anything added to the theme after that date is not reflected here until someone re-runs the comparison.
+**Last synchronised with `ZebraniFE/src/app/theme/`: 2026-12-29.** Anything added to the theme after that date is not reflected here until someone re-runs the comparison.
 
 ---
 
@@ -106,7 +107,7 @@ Two programme models, one per programme: **stamps** (collect toward a reward) an
 
 - Landing page, dashboard or any complete application screen.
 - Layout components. They will be delivered later; until then a screen that needs one is `BLOCKED — MISSING LAYOUT COMPONENT`.
-- A zebra mascot, zebra illustrations or decorative "zebra stripes". The direction is approved; the style is not.
+- Zebra drawings. Where the zebra stands is decided (see [Imagery](#imagery)), but the files live in the product and this package ships none. New poses, other illustrations and decorative "zebra stripes" stay out: the mascot system is open.
 - Prices, marketing copy, FAQ answers, company details. All open questions.
 - New PrimeNG-like base components. Target: **0**.
 
@@ -166,27 +167,46 @@ Four rules that constrain layouts and are easy to break by accident, so they are
 - **Jade is not `success`.** It is brand hierarchy.
 - Colour is never the only carrier of an error, a success or a selection. Text, an icon or another signal comes with it.
 
+### Colours waiting for the new screens
+
+Besides the four families, `palette.ts` holds `zebraniTint`: single shades outside the scales, mirrored as `--p-zebrani-tint-*`. The `extend` layer in `tokens/semantic.css` names them by role, each with a light and a dark value:
+
+| Role | Tokens (`--p-zebrani-*`) |
+| --- | --- |
+| Surfaces | `surface-divider-color`, `surface-muted-color` |
+| Ticket | `ticket-background-color`, `ticket-wave-near-color`, `ticket-wave-far-color`, `ticket-perforation-color`, `ticket-empty-stamp-color`, `ticket-secondary-text-color`, `ticket-accent-color`, `ticket-danger-text-color`, `ticket-past-background-color` |
+| Avatars | `avatar-lime-color`, `avatar-sand-color`, `avatar-honey-color` |
+| Customer card | `customer-card-background-color`, `customer-card-wave-low-color`, `level-track-color`, `program-mark-border-color` |
+| Charts | `chart-strong-color`, `chart-weak-color` |
+| Shadow colours | `shadow-card-near-color`, `shadow-card-far-color`, `shadow-ticket-color`, `shadow-dialog-near-color`, `shadow-dialog-far-color` |
+
+No product screen uses them yet; `/design/kolory` shows them. They have no `--zeb-*` alias.
+
 ### Type
 
 **Figtree is the approved and only text family**, self-hosted from the supplied normal and italic variable WOFF2 files. Components inherit it through `--z-font-sans` in this package (`--zeb-font-ui` in the product); never override the family locally and never load it from an external CDN. There is no second display family, and the logo's letters are **outlines** in the SVG files — never re-typeset `Zebrani.pl` from a font.
 
 **The scale, the line heights, the weights and the tracking rule are normative in `PROD-TYPOGRAFIA`** (`Zebrani/produkt/typografia.md`), decided in `DEC-TYPOGRAFIA-FIGTREE`. The token mirror of that scale is [`tokens/typography.css`](tokens/typography.css); the specimen is [`guidelines/type-scale.card.html`](guidelines/type-scale.card.html). Do not add an intermediate size here — change `PROD-TYPOGRAFIA` first.
 
+The smallest text in the app is **14/20px**, so `xs` and `sm` carry the same value; this covers the error under a field, hints, small captions, status tags, badges, tooltips and the version number. The only exceptions are the lettering on the loyalty-card artwork and on the printed QR codes. Button labels and field labels are **600**; 500 stays for standalone links and emphasis.
+
 Polish is a release requirement. Both styles must render `ĄĆĘŁŃÓŚŹŻ ąćęłńóśźż` and the reference sentence `Zażółć gęślą jaźń. Właściciel konfiguruje program, a sprzedawca nalicza 7 z 10 pieczątek.` without falling back to another font.
 
 ### Surfaces, borders, radii, cards
 
-Radii are Aura's, mirrored in [`tokens/aura-base.css`](tokens/aura-base.css): `md` is the default control radius — inputs, buttons, panels, dropdown overlays; the larger step is for cards and the modal; pills are for `rounded` buttons, rounded Tags, Chips and Badges. Read the values from the token file rather than from prose.
+Radii are Aura's scale, mirrored in [`tokens/aura-base.css`](tokens/aura-base.css). Buttons and fields have **12px** corners (`xl`, set by the preset), the same step as cards and the modal; panels, messages, toasts, tooltips and dropdown overlays stay at `md` (6px); the sheet that slides up from the bottom has **24px** top corners; pills are for `rounded` buttons, rounded Tags, Chips and Badges. Read the values from the token file rather than from prose.
 
-A **card** is: `--p-content-background`, a **1px** `--p-content-border-color` border, the card radius, and one very soft shadow. That is all. No coloured left border, no gradient fill, no heavy drop shadow, no double border. A **panel** is the flatter, squarer sibling: control radius, no shadow, a header rule.
+**Button sizes.** Four widths: 80px (search), 120px (with a value), 144px (ordinary) and 200px (main), as `--zeb-button-width-*`. A button with only an icon is at least **48×48px** (class `zeb-icon-button`) and shows its name in a tooltip.
+
+A **card** is: `--p-content-background`, a **1px** `--p-content-border-color` border, the card radius, and one very soft shadow. That is all. No coloured left border, no gradient fill, no heavy drop shadow, no double border. A **panel** is the flatter, squarer sibling: content radius (`md`), no shadow, a header rule.
 
 ### Shadows
 
-Every shadow is tinted with **Ink** — never neutral black. This is one of the preset's deliberate departures from stock Aura. Four shadows exist, one per elevation: `formField`, `overlay.select`, `overlay.popover`, `overlay.modal`, rising in blur and opacity in that order. Take the exact values from `--p-form-field-shadow` and `--p-overlay-*-shadow` in [`tokens/semantic.css`](tokens/semantic.css); do not hand-write a fifth shadow.
+Every shadow is tinted with **Ink** — never neutral black. This is one of the preset's deliberate departures from stock Aura. Four shadows exist, one per elevation: `formField`, `overlay.select`, `overlay.popover`, `overlay.modal`, rising in blur and opacity in that order. Take the exact values from `--p-form-field-shadow` and `--p-overlay-*-shadow` in [`tokens/semantic.css`](tokens/semantic.css); do not hand-write a fifth shadow. The `--p-zebrani-shadow-*-color` tokens are shadow colours for the screens to come, not extra elevations.
 
 ### Transparency and blur
 
-Used sparingly and only where Aura uses it. The modal **mask** is Ink at 45% (light) / 72% (dark). `highlight` in dark mode is `color-mix(in srgb, {zebraniWasabi.300}, transparent 82%)`. Soft tag/message tints are `color-mix(… transparent 84–92%)` over the surface. Toast carries a 1.5px backdrop blur. There is **no** frosted-glass panel, no translucent sidebar, no blurred hero.
+Used sparingly and only where Aura uses it. The modal **mask** is Ink at 45% (light) / 72% (dark). `highlight` in dark mode is `color-mix(in srgb, {zebraniWasabi.300}, transparent 82%)`. Soft tag/message tints are `color-mix(… transparent 84–92%)` over the surface. Toast is opaque: no backdrop blur and a solid fill (step 50 of its family in light, 16% of step 500 mixed into Ink 800 in dark). There is **no** frosted-glass panel, no translucent sidebar, no blurred hero.
 
 ### Backgrounds
 
@@ -195,6 +215,8 @@ Flat Cream. **No** background images, no full-bleed photography, no repeating pa
 ### Motion
 
 One duration for everything: `--p-transition-duration: 0.2s`, with the browser default `ease`. Aura defines no custom curve, so this system does not invent one. Transitions apply to `background`, `color`, `border-color`, `box-shadow`, `outline-color` and open/close. **No** bounce, no spring, no scroll-triggered reveals, no animated content entrances. The only continuous animations are Aura's own: the button spinner, the indeterminate progress sweep, the skeleton pulse.
+
+**Exception — the stamp.** A stamp may bounce wherever a stamp appears: on the customer card when a new stamp is pressed (`--zeb-ease-stamp`, a slight overshoot to about 1.08, plus a short ink ring), and when a phone number is confirmed with the SMS code. The confirmation also follows [DEC-PIECZATKA-PRZY-POTWIERDZENIU-NUMERU](../decyzje/2026-12-27-pieczatka-przy-potwierdzeniu-numeru.md): the digits gather to the centre, the stamp drops and bounces once, all within one second of the server response; a wrong code shakes the cells once. With reduced motion the end state appears without movement. No confetti, glass or screen shake.
 
 ### Interaction states
 
@@ -217,7 +239,9 @@ Target viewports `1280×720` and `360×530`. One component with described respon
 
 ### Imagery
 
-None supplied and none invented. The only brand imagery that exists is the logo package and the official palette board (`assets/brand/paleta-zebrani.svg`). No stock photography, no illustration style, no mascot. Where a product screen would show a photo, leave the slot empty and flag it.
+This package ships the logo package and the official palette board (`assets/brand/paleta-zebrani.svg`). No stock photography, no illustration style. Where a product screen would show a photo, leave the slot empty and flag it.
+
+**The zebra** stands on empty and end screens ([DEC-WSPOLNY-WYGLAD](../decyzje/2026-12-29-wspolny-wyglad.md)), using the drawings that already exist in the product (`ZebraniFE/public/brand/`): the pair on an empty screen (`zeb-empty-state`), one pointing zebra next to the success badge on an end screen (`zeb-completion-mark`). It is decoration — screen readers skip it — never appears next to an error, and on a phone it must not push the main button below the first screen. The style of the mascot and new poses are still open: do not draw them.
 
 ---
 
@@ -262,7 +286,7 @@ The reference glyph set this system uses: `home · id-card · qrcode · gift · 
 
 ### `tokens/`
 
-`primitive-aura.css` (242 Aura colour tokens, generated) · `primitive-zebrani.css` (44 brand tokens + named anchors) · `semantic.css` (all 104 semantic colour aliases — Aura's 102 plus the product's `content.raisedBackground` and `content.chromeBackground` — and the 19 `--p-zebrani-*` extend tokens, as counted in the generated file's header, `:root` + `.app-dark`) · `aura-base.css` (radii, motion, form metrics — `NEEDS VERIFY`) · `typography.css` (local Figtree, base 16px, the nine size/line-height steps, weights, tracking) · `icons.css` (PrimeIcons)
+`primitive-aura.css` (242 Aura colour tokens, generated) · `primitive-zebrani.css` (44 brand-scale tokens, 27 single `--p-zebrani-tint-*` shades + named anchors) · `semantic.css` (all 106 semantic aliases — Aura's 102 colour tokens, the product's `content.raisedBackground` and `content.chromeBackground`, and the form-field radius and small-field text size — and the 45 `--p-zebrani-*` extend tokens, as counted in the generated file's header, `:root` + `.app-dark`) · `aura-base.css` (radii, motion, form metrics — `NEEDS VERIFY`) · `typography.css` (local Figtree, base 16px, the nine size/line-height steps, weights, tracking) · `icons.css` (PrimeIcons)
 
 ### `styles/`
 

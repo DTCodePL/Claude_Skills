@@ -42,7 +42,7 @@ ul{padding-left:19px}
 <div><b>0</b><span>własnych komponentów <strong>bazowych</strong></span></div>
 <div><b>0</b><span>implementacji komponentów w paczce — ogląda się je pod <code>/design/komponenty</code></span></div>
 <div><b>34</b><span>pliki <code>.prompt.md</code> z regułami użycia (31 nazywa komponent PrimeNG, 3 opisują użycie czegoś innego)</span></div>
-<div><b>573</b><span>tokenów CSS (w tym 9 stopni skali Figtree z interliniami i 2 tokeny <code>--p-zebrani-*</code> z warstwy <code>extend</code>)</span></div>
+<div><b>698</b><span>tokenów CSS (w tym 9 stopni skali Figtree z interliniami i 45 tokenów <code>--p-zebrani-*</code> z warstwy <code>extend</code>)</span></div>
 </div>
 
 <h2>Wyjątek główny — warstwa klas HTML</h2>
@@ -73,7 +73,7 @@ ul{padding-left:19px}
 
 <h2>MISSING SPEC — decyzje, których nie wolno dopowiadać</h2>
 <table><thead><tr><th style="width:26%">Obszar</th><th style="width:20%">Źródło</th><th>Status</th></tr></thead><tbody>
-<tr><td>Styl maskotki / zebry</td><td><code>PROD-IDENTYFIKACJA-WIZUALNA</code></td><td>Kierunek zatwierdzony, styl nie. Brak maskotki, ilustracji i „zebrzych pasów” w systemie.</td></tr>
+<tr><td>Styl maskotki / zebry</td><td><code>PROD-IDENTYFIKACJA-WIZUALNA</code></td><td>Kierunek zatwierdzony, styl i nowe pozy nie (<code>KO-SYSTEM-MASKOTKI</code>). Ustalone tylko miejsce: puste i końcowe ekrany, w istniejących rysunkach (<code>DEC-WSPOLNY-WYGLAD</code>). Paczka nie zawiera rysunków ani „zebrzych pasów”.</td></tr>
 <tr><td>Paleta i pakiet logo</td><td><code>AT-SYSTEM-KOLOROW-UI</code> (<code>do-weryfikacji</code>), pakiet logo (<code>do-weryfikacji</code>)</td><td>Wartości przyjęte 1:1 z presetu i plików, ale <strong>oba źródła czekają na decyzję właściciela biznesowego</strong>.</td></tr>
 <tr><td>Treść marketingowa, FAQ, cennik</td><td><code>KO-KOMUNIKACJA-MARKETINGOWA</code>, <code>KO-CENNIK</code></td><td>Otwarte. Ceny, hasło, deskryptor i struktura landing page nieustalone. W systemie użyto wyłącznie kopii neutralnej albo jawnie oznaczonej.</td></tr>
 <tr><td>Zakres podstron i kolejność menu</td><td><code>KO-WIDOKI-APLIKACJI</code></td><td>Częściowo rozstrzygnięte. Nazwy grup zatwierdzone, kolejność i odpowiedzialność większości podstron nie.</td></tr>
@@ -86,7 +86,8 @@ ul{padding-left:19px}
 
 <h2>Stan synchronizacji z kodem</h2>
 <div class="note"><p><strong>Źródłem wartości jest <code>ZebraniFE/src/app/theme/</code>, nie ta paczka.</strong> Paczka używa własnego prefiksu <code>--z-*</code>, produkt <code>--zeb-*</code> — to dwie przestrzenie nazw dla tych samych wartości; tabela mapowania jest w <code>readme.md</code>. Zasady normatywne pozostają w <code>Zebrani/</code>: skala i tracking w <code>PROD-TYPOGRAFIA</code>, role kolorów w <code>AT-SYSTEM-KOLOROW-UI</code>, kontrakt paczki w <code>AT-DESIGN-SYSTEM</code>.</p>
-<p><strong>Ostatnia synchronizacja: 2026-08-02.</strong> Objęła: skalę typografii (dziewięć stopni, <span class="mono">12/16</span> – <span class="mono">48/56</span>, tracking także przy 48 px), focus ring i obramowania pól przeniesione z Wasabi na Jade, <code>formField.borderColor</code> na Cream 600 / Ink 400, <code>content.borderColor</code> w Dark na Ink 600, <code>surface.0</code> na Cream 50, przycisk <code>secondary</code> na Jade, warianty funkcjonalne na schemat zależny od trybu oraz nowy token <code>--p-zebrani-readable-primary-color</code>.</p></div>
+<p><strong>Ostatnia synchronizacja: 2026-12-29.</strong> Objęła: najmniejszy tekst <span class="mono">14/20</span>, rogi 12 px na polach i przyciskach i 24 px na arkuszu z dołu, wagę 600 napisów przycisków i etykiet pól, dymek i powiadomienia, nowe kolory, szerokości przycisków i zebrę na pustych i końcowych ekranach.</p>
+<p><strong>Synchronizacja 2026-08-02.</strong> Objęła: skalę typografii (dziewięć stopni, <span class="mono">12/16</span> – <span class="mono">48/56</span>, tracking także przy 48 px), focus ring i obramowania pól przeniesione z Wasabi na Jade, <code>formField.borderColor</code> na Cream 600 / Ink 400, <code>content.borderColor</code> w Dark na Ink 600, <code>surface.0</code> na Cream 50, przycisk <code>secondary</code> na Jade, warianty funkcjonalne na schemat zależny od trybu oraz nowy token <code>--p-zebrani-readable-primary-color</code>.</p></div>
 
 <h2>PROPOSAL — komponenty bez potwierdzonego zastosowania</h2>
 <p>Dostępne w bibliotece i przygotowane, ale <strong>żaden dokument nie potwierdza ich użycia w Zebrani</strong>. Nie traktuj ich jako obowiązującej części produktu: <code>Textarea</code>, <code>InputNumber</code>, <code>ToggleSwitch</code>, <code>FloatLabel</code>, <code>Badge</code>, <code>Chip</code>, <code>Avatar</code>, <code>AvatarGroup</code>, <code>Skeleton</code>, <code>Panel</code>, <code>Tabs</code> oraz typy wykresów inne niż <code>line</code> i <code>bar</code> (te dwa używa Pulpit administratora).</p>

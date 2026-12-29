@@ -1,8 +1,8 @@
 /* Aura 3.0.0 non-colour base tokens — radii, motion, form-field and container metrics.
    Scope note: the uploaded inventory (assets/primeng/aura-3.0.0-color-tokens.json) covers COLOUR
-   tokens only — 1718 of them. The Zebrani preset changes nothing outside colour, so everything in
-   this file is standard Aura at base font size 16px and is reproduced here so static HTML mocks can
-   match the Angular app. Values were transcribed from PrimeNG Aura's base layer, not from the
+   tokens only — 1718 of them. This file is standard Aura at base font size 16px, except the
+   form-field radius (12px), which the Zebrani preset overrides. It is reproduced here so static
+   HTML mocks can match the Angular app. Values were transcribed from PrimeNG Aura's base layer, not from the
    uploaded inventory — treat this file as NEEDS VERIFY against @primeuix/themes@3.0.0 before using
    it as a normative source. In the app itself these come from the theme, not from this stylesheet. */
 :root{
@@ -16,7 +16,7 @@
   /* Focus ring — width/style/offset are Aura; colour + shadow come from the Zebrani preset */
   --p-focus-ring-width:1px;--p-focus-ring-style:solid; /* @kind other */--p-focus-ring-offset:2px;
   /* Form field metrics */
-  --p-form-field-padding-x:0.75rem;--p-form-field-padding-y:0.5rem;--p-form-field-border-radius:var(--p-border-radius-md);
+  --p-form-field-padding-x:0.75rem;--p-form-field-padding-y:0.5rem;--p-form-field-border-radius:var(--p-border-radius-xl);
   --p-form-field-sm-font-size:0.875rem;--p-form-field-sm-padding-x:0.625rem;--p-form-field-sm-padding-y:0.375rem;
   --p-form-field-lg-font-size:1.125rem;--p-form-field-lg-padding-x:0.825rem;--p-form-field-lg-padding-y:0.625rem;
   --p-form-field-transition-duration:var(--p-transition-duration);
