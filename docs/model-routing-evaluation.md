@@ -21165,6 +21165,26 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Wnioski: (1) Playwright `evaluate` i `waitForSelector` liczą się w Chrome jako gest i odsłaniają uzupełnione dane, więc sonda autouzupełniania nie może dotykać strony przed pierwszym kliknięciem; (2) menedżer haseł Chrome nie przyjął pary dla `http://localhost`, ale działa na `http://127.0.0.1`; (3) lokalny build produkcyjny sprzed poprawki i z poprawką, mierzony tą samą sondą, dał dowód przed wdrożeniem; (4) skok przycisku z #3773 robił zrzut `fullPage: true` w teście: rozmiar okna dopisany do każdej klatki pokazał okno 1×1 px
 - Commity: ZebraniFE `65ab5f18`, Dokumentacja `e75c7c11`
 
+### T99-PROSTE-DECYZJE — rozstrzygnięcie ok. 180 kwestii z makiet Team99CMS pod osobę nietechniczną i wprowadzenie ich do dokumentacji (bez elementu ADO) — 2026-12-26
+
+- Archetyp: decyzje produktowe architekta na zlecenie właściciela i dokumentacja produktu (Markdown); bez kodu i bez zmian w Figmie
+- Stawka: niska (dokumentacja serwisu przed budową od nowa)
+- Niepewność: średnia (rozstrzygnięcia przecinają ekrany, reguły, procesy i kontrakt API)
+- Pliki niezmiennika / pliki briefu: 0 / 106 plików w 6 rozłącznych briefach
+- Wykonawcy i recenzenci (linia / model / native effort; wynik):
+  - 6 briefów `wykonawca` Sonnet 5.6 `high`, wysłane naraz: 456–711 s, 47–124 wywołań; żaden bez poprawek architekta na styku plików (wspólne brzmienia, zwrot wpłaty, zapisy zamknięte w trakcie wypełniania)
+  - Recenzja strony klienta: Muse Spark 1.3 `max`, odczyt, 532 s: 9 P1, wszystkie potwierdzone
+  - Recenzja panelu: Muse Spark 1.3 `max`, odczyt, 606 s: 1 P0 i 4 P1, wszystkie potwierdzone (P0: ekran i reguła obiecywały notatkę uczestnika, której nie miał kontrakt API ani model danych)
+- Próba S1 (8 briefów: 6 wykonawczych, 2 recenzje): zatrzymania 0; luki zgłoszone w sekcji „Co uważasz za błędne”
+- Dopuszczone alternatywy: Codex `gpt-6.2-sol` do recenzji; Gemini B do odczytu
+- Sygnał dostępności: Claude ZIELONY (tydzień 3 %, podwojony limit); Codex 5 h 6 %, tydzień 1 %; Muse 67 % jednego z okien; Gemini A po resecie, B dostępne
+- Pewność decyzji: średnia
+- Rundy korekt: 0 briefów korekty; ok. 110 podmian zdań wprowadził architekt skryptem z kontrolą liczby wystąpień
+- Wymagane testy i dowody: kontrola linków i identyfikatorów (0 błędów), `git diff --check` czysty, wszystkie pliki LF
+- Defekty po odbiorze: brak w dniu pracy; decyzja czeka na zatwierdzenie właściciela
+- Wnioski: (1) jedna tabela brzmień komunikatów w decyzji ogranicza rozjazdy, ale tylko dla tekstów, które w niej są; rozjechały się te spoza tabeli; (2) recenzja według ścieżki klienta i osobno według ścieżki panelu znajduje sprzeczności między ekranem a kontraktem, których wykonawca jednego obszaru nie widzi; (3) brief dokumentacyjny powinien wymieniać kontrakt API i model danych przy każdym nowym polu na ekranie
+- Commity: brak (właściciel nie zlecił commita)
+
 ### ZEB-4037 — ostrzeżenie w logu BE o niezgodnym sekrecie krawędzi, najwyżej raz na godzinę — 2026-12-26
 
 - Archetyp: mała zmiana w pliku niezmiennika BE (tylko logowanie, z oknem czasowym i wyścigiem)
@@ -21186,6 +21206,67 @@ Okresowa analiza wpisów w rejestrze prowadzona jest w następującym rytmie ope
 - Defekty po odbiorze: brak w dniu pushu; wdrożenie PRE czeka na kroki właściciela
 - Wnioski: (1) ostrzeżenie „raz na proces” przy danych, które może przysłać każdy, daje się zużyć jednym żądaniem, więc od razu projektuj okno czasowe; (2) brief recenzji dla Gemini z `-Access read` musi wprost zakazać każdej powłoki, bo jedno odrzucone polecenie kończy przebieg bez raportu; (3) test limitu czasowego nie może startować o pełnej godzinie; (4) `fala-odbior.py --pelny` wymaga `--baza` i `--pakiet`, a bez nich kończy się bez uruchomienia testów
 - Commity: ZebraniBE `ed20e82c`, Dokumentacja `c5f3ab11`
+
+### DOK-PROSTY-INTERFEJS — wspólny standard projektowania ekranów, recenzja dokumentów — 2026-12-27
+
+- Archetyp: recenzja dokumentacji (standard UI/UX z badaniami oraz część o PrimeNG)
+- Stawka: niska; dokument ma status `do-weryfikacji`
+- Autor: sesja architekta (Claude Opus) z researchem agentów Sonnet 5.6 `high`
+- Recenzenci (linia / model / native effort; wynik):
+  - Codex `gpt-6.2-sol` `high`, odczyt, 624 s: standard, raport i decyzja; 6 P1, wszystkie potwierdzone i poprawione. Najważniejsze: błędne uzasadnienie liczby „trzy” (zestawienie mieszało rady z opisami przykładów)
+  - Gemini 4 Neon `high`, odczyt, 449 s: dokument PrimeNG i pliki kodu; 9 P1, z tego 8 potwierdzonych, 1 obalone (NG8022 zgłasza ścisła kontrola typów)
+- Rundy korekt: 1 po recenzji, 1 po uwadze właściciela
+- Defekty po odbiorze: właściciel odrzucił poziom szczegółu części o PrimeNG; kod i instrukcje wyszły z dokumentacji
+- Wnioski: (1) standard projektowania piszemy na poziomie decyzji o ekranie, a kod dopiero przy projekcie; pytanie o poziom szczegółu trzeba było zadać przed próbami w przeglądarce; (2) dzielenie recenzji na „treść i liczby” (Codex) oraz „kod” (Gemini) dało rozłączne, trafne znaleziska
+- Commity: brak, czeka na decyzję właściciela
+
+### T99-FIGMA-PRZEBUDOWA — wszystkie makiety Team99CMS pod standard prostego interfejsu — 2026-12-27
+
+- Archetyp: budowa i poprawa ekranów w Figmie przez `use_figma` (Figma MCP), potem recenzja zrzutów
+- Stawka: niska; same makiety i opisy, bez kodu
+- Wykonawcy: `wykonawca` (Sonnet 5.6 `high`), 19 briefów budujących i 8 poprawkowych; `mechanik` (Haiku 5.5 `low`) do przeglądu 56 stron skryptem
+- Recenzenci (linia / model / native effort; wynik):
+  - Codex `gpt-6.2-sol` `high`, odczyt: zapisy klienta, 129 arkuszy, 1 P0 potwierdzone, 1 P2 obalone; panel, 177 arkuszy, 665 s, 30 uwag, 1 odrzucona
+  - Gemini 4 Neon `high`, konto A, cztery przebiegi, 377 arkuszy: większość uwag potwierdzona; obalone „ucięte kadry” i 1 „P0”, które wynikały z błędu skryptu krojącego zrzuty
+- Rundy korekt: 2
+- Defekty po odbiorze: brak danych, właściciel jeszcze nie oglądał
+- Wnioski: (1) Figma wykonuje wywołania w jednym pliku po kolei, więc działa najwyżej około 7 budujących naraz; (2) wspólny zestaw funkcji zapisany w pliku Figmy dał jednolity wygląd 19 wykonawcom; (3) dane przykładowe trzeba ustalić przed budową, bo większość uwag P1 w panelu to różne daty, miejsca i liczby tego samego terminu; (4) zrzuty dla recenzenta trzeba sprawdzić przed wysłaniem
+- Commit: `Dokumentacja` e19bed09
+
+### T99-WYGLAD-PUBLICZNY — nowy wygląd stron publicznych, plan miejsc treningu, prototyp i prezentacja — 2026-12-27
+
+- Archetyp: budowa ekranów i komponentów w Figmie przez `use_figma`, dokumentacja projektowa, recenzja zrzutów
+- Stawka: niska; makiety i opisy, bez kodu
+- Wykonawcy: `wykonawca` (Sonnet 5.6 `high`), ok. 25 briefów; `mechanik` (Haiku 5.5 `low`) do pobierania zrzutów i przeglądu całego pliku
+- Recenzenci (linia / model / native effort; wynik):
+  - Muse Spark 1.3 `max`, odczyt, 389 s: dokumentacja, 8 P1 i 11 P2; potwierdzone 17, obalone 1 (rzekoma literówka), 1 przyjęte błędnie i cofnięte (cena treningu „za osobę” przy bezpłatnej osobie towarzyszącej)
+  - Gemini 4 Neon `high`, konto A, odczyt: 75 zrzutów, 24 znaleziska; większość potwierdzona, obalony kontrast czerwieni w ciemnym motywie. Pierwszy przebieg padł po 14 s na odrzuconym poleceniu powłoki
+- Rundy korekt: 2 po recenzji, 2 po uwagach właściciela (tabela miejsc treningu, brak całego dnia)
+- Defekty po odbiorze: dwa zgłoszone przez właściciela, oba w ekranie miejsc treningu
+- Wnioski: (1) przed uproszczeniem ekranu trzeba obejrzeć poprzednią wersję i zapisać, co w niej było lubiane; (2) brief recenzji obrazów dla Gemini podaje listę plików i zakaz powłoki; (3) trafne znalezisko recenzenta sprawdza się z regułą biznesową, zanim trafi do dokumentu; (4) wykonawcy sami znaleźli trzy sprzeczności z decyzjami właściciela
+- Commit: `Dokumentacja` 77250a09
+
+DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Team99: warianty wyglądu, dokumentacja i Figma — 2026-12-28
+
+- Archetyp: warianty HTML dla właściciela, dokumentacja reguł i ekranów, ekrany w Figmie przez `use_figma`, ilustracje, PDF ofertowy
+- Stawka: niska; opisy i makiety, bez kodu
+- Wykonawcy: `wykonawca` (Sonnet 5.6 `high`), ok. 20 briefów; Codex Sol `medium` do ilustracji (`image_gen`), 2 udane przebiegi
+- Recenzent: Gemini Helium `high`, konto B, odczyt, 2 przebiegi (drugi 265 s): 14 i 20 znalezisk, przyjęte prawie wszystkie, w tym liczenie własnych tarcz przy zmianie dystansów
+- Rundy korekt: 2 po recenzji; zasada osoby towarzyszącej zmieniona przez właściciela w trakcie
+- Niepowodzenia: 3 briefy Figmy przekroczyły 300 tys. kontekstu na rozpoznaniu (2 bez żadnej zmienionej ramki); Codex 2 razy zatrzymał się na nieistotnych szczegółach ekranu w briefie ilustracji
+- Wnioski: (1) brief Figmy to jedna strona i najwyżej ok. 10 stanów, z gotowymi identyfikatorami komponentów od poprzednika; (2) komponenty i ekrany to osobne briefy; (3) brief ilustracji nie opisuje zachowania strony; (4) `ekrany.md` generuje architekt na końcu, wykonawcy go nie edytują
+- Commit: `Dokumentacja` d267539b
+
+### ZEB-4109-FIGMA — makiety nowego wyglądu ośmiu ekranów obok starych i opisy zadań implementacyjnych — 2026-12-29
+
+- Archetyp: ekrany i komponenty w Figmie przez `use_figma` według zatwierdzonych prototypów HTML, potem opisy zadań w ADO
+- Stawka: niska; makiety i opisy, bez kodu
+- Wykonawcy: `wykonawca` (Sonnet 5.6 `high`, Figma MCP), 10 briefów ekranów; `mechanik` (Haiku 5.5 `low`), 4 paczki zapisu do ADO (40 pól)
+- Recenzenci: Codex `gpt-6.2-sol` `high`, odczyt, 2 przebiegi: 37 i 52 znaleziska, brak P0; przyjęte P1/P2 poprawione, odrzucone zapisane z powodem
+- Rundy korekt: 1 po recenzji, potem czysty audyt strukturalny
+- Defekty po odbiorze: brak danych, właściciel jeszcze nie oglądał makiet
+- Wnioski: (1) kopiowanie dzisiejszego ekranu i podmiana treści zachowuje ramę strony; (2) recenzent zderzający makiety z dokumentacją znajduje głównie brakujące stany, więc lista stanów należy do briefu; (3) mechanik przepisuje długi tekst ręcznie i robi literówki mimo kodu 200 (2 na 40 pól), więc zapis trzeba porównać ze źródłem maszynowo; (4) jedno zadanie ADO daje się tylko jednemu agentowi
+- Commit: bez commitu (Figma i ADO)
 
 ### ZEB-4110 — wspólne zmiany wyglądu: małe teksty 14 px, zebra na sześciu ekranach, jedna reguła przycisków (PBI, Feature #4109) — 2026-12-29
 

@@ -1231,6 +1231,12 @@ Plan pomiaru: co tydzień automatycznie hook SessionStart `~/.claude/bin/pomiar-
 
 Rundy korekt w rejestrze (wpisy z liczbą rund, linia pierwszego wykonawcy; 65 wpisów bez liczby pominiętych): 22.11–01.12 n = 98, średnio 0,54, pierwsze przejście 60/98; 02–13.12 n = 85, średnio 1,00, pierwsze przejście 25/85. Wzrost skupia się w Sparku `max` (0,53 → 1,06, 38 → 54 wpisy), który po regule `[powód]` z 2.12 przejął briefy bez Figmy od Sonneta (34 → 6 wpisów, 0,35 → 0,50). Opus 0,14 → 1,50 przy 7 i 4 wpisach, Neon 1,56 → 1,00 przy 9 i 3 wpisach. Pewność niska: po 2.12 przeważały paczki wysokiej stawki z bramką Sol `max`, która dokłada rundy, a liczba rund to pole tekstowe. Regułę `[powód]` dla Sonneta bez Figmy właściciel cofnął 10.12, więc pierwszy tydzień do porównania Sparka i Sonneta w briefach bez Figmy to 13–20.12.
 
+**Pomiar tygodni 13–20.12 i 20–27.12 (27.12, `pula-tygodnie.py`, stawka Ultra 24,4 $/pp).** Razem 99,5 pp i 88,2 pp wobec 51 pp w bazie 22–29.11:
+- architekt 39,4 i 45,6 pp (baza 30,5), sesje poza DTCode 21,3 i 16,4 pp;
+- `wykonawca` bez Figmy 18,7 pp (203 przebiegi) i 12,2 pp (150; baza 6,4), z Figmą 6,0 (60) i 5,0 pp (55; baza 2,6), `wykonawca-opus` 8,9 (46) i 8,1 pp (43; baza 9,6), `koordynator-fali` 4,6 pp (23) i 0 pp.
+
+Rundy korekt (wpisy z liczbą rund, liczone po dacie wpisu, innym skryptem niż 13.12, więc bez porównania z tamtymi średnimi): 02–12.12 n = 123, średnio 1,22; 13–19.12 n = 33, średnio 1,64; 20–27.12 n = 16, średnio 1,06. Wpisy z defektem po odbiorze: 21 z 123, 7 z 33, 3 z 16. Pewność niska: w dwóch ostatnich tygodniach 46 i 17 wpisów nie podaje liczby rund. Dane nie wskazują zmiany z 2.12 do cofnięcia. Wpis w rejestrze ma podawać liczbę rund cyfrą, inaczej tego nie da się rozliczyć.
+
 ## Konto Gemini B wraca — 2026-12-02
 
 Rano 2.12 konta B i C uznano za utracone; użytkowników `gemini2` i `gemini3` usunięto, wrapper zszedł do jednego konta. Po południu właściciel: „nie potrzebnie usunęliśmy”. Adres dawnego konta C wrócił jako **B** (WSL `gemini2`, tylko odczyt, bez MCP, `agy` 1.5.22); konto C nie istnieje. Właściciel widział na jednym z kont Hydrogen i Neon, ale `agy models` na B po zalogowaniu pokazał wyłącznie Hydrogen (`low`–`xhigh`).
