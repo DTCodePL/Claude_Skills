@@ -21407,3 +21407,13 @@ DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Te
 - Rundy korekt: A3b (jedno pole kontraktu), A6 po recenzji BE, A7 po bramce; drobne poprawki FE architekt robił sam
 - Wnioski: (1) recenzje fal przeszły po poprawkach, a przypadek „o porażce rozstrzyga zegar, nie operator” znalazła dopiero bramka; brief płatności ma wymieniać wszystkich odbiorców stanu zakupu (także odczyt strony wyniku), nie tylko miejsca zapisu
 - Commit: BE `dd380fa9`, FE `948f1c9e`, Dokumentacja `4e5e2e7b`
+
+### ZEB-4202 — Karty klienta: płynne rozwijanie i te same rozmiary obu kart (PBI, Feature #4109) — 2026-12-30
+
+- Archetyp: poprawki wyglądu i ruchu po uwagach właściciela do #4183: animacja rozwijania, historia bez skoku, wspólne rozmiary, portfel w jednym układzie, znak Zebranych na obu kartach, makieta, dokumentacja; bez zmian w BE, DB i i18n
+- Stawka: zwykła, bez plików niezmiennika
+- Wykonawcy: `wykonawca` (Sonnet 5.6 `high`), 4 równoległe briefy: rozwijanie i metal, góra karty pieczątkowej, historia, portfel. Znak na karcie poziomów, wspólne odstępy, makieta i dokumentacja: architekt
+- Recenzent: cały kod Muse Spark 1.3 `max` (2 P1: 1 potwierdzone i poprawione, 1 obalone; P2 i P3 potwierdzone i poprawione, 1 P3 zastane)
+- Rundy korekt: 0 u wykonawców; poprawki po recenzji i po obejrzeniu karty zwiniętej architekt robił sam
+- Wnioski: (1) Porównanie obu kart obok siebie w stanie zwiniętym i pomiar odległości od krawędzi pokazały różnice, których nie było w briefach: karty z jednej listy mierzy się razem, nie osobno. (2) Płynność sprawdza pomiar wysokości klatka po klatce, także przy błędzie i ponowieniu, bo zrzuty stanów końcowych skoku nie pokażą. (3) Jeden pełny przebieg testów pod obciążeniem dał 7 czerwonych w 4 plikach, drugi 0; pełny przebieg zapisuje cały log, nie ogon.
+- Commit: `ZebraniFE` `6d2c9d95`, `Dokumentacja` `5262ce56`
