@@ -21327,3 +21327,14 @@ DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Te
 - Rundy korekt: 1 (przeglądarka), do tego drobne poprawki architekta według reguły 11
 - Wnioski: (1) stan karty osoby (pauza, wybrany program, odsłonięty PIN) trzeba zerować z jednego klucza osoby przez `linkedSignal`; brief powinien wymienić wszystkie takie stany. (2) `computed` z tekstem tłumaczonym w TypeScript musi czytać bieżący język, inaczej zostaje w starym po przełączeniu. (3) Po błędzie wczytania fokus trzeba oddać na „Spróbuj ponownie”; test jednostkowy tego nie wymusi, jeśli brief go nie nazwie. (4) Dane próbne z wcześniejszego przebiegu scenariusza przeglądarki dają fałszywy błąd: scenariusz dodawania powinien używać nowego numeru
 - Commit: `ZebraniFE` `677d839a`, `Dokumentacja` `7fa0d890`
+
+### ZEB-4117 — Kody QR właściciela: bilety partii i tworzenie partii w trzech etapach (PBI, Feature #4109) — 2026-12-30
+
+- Archetyp: przebudowa ekranu listy i zamiana okna tworzenia na trzy etapy w treści strony, według makiet; wybór formatu wydruku, animacje, i18n, dokumentacja; BE bez zmian
+- Stawka: zwykła (bez plików niezmiennika). FE i 7 plików dokumentacji
+- Wykonawcy: `wykonawca` (Sonnet 5.6 `high`): fala 1 — 5 briefów równolegle (dokumentacja 360 s, 256 tys. tokenów; FE 514 s, 1165 s, 868 s, 692 s; po 101–269 tys.), fala 2 — lista i kontener 2253 s, 166 tys., 143 wywołania; poprawki po recenzjach: 17 punktów, 1123 s, 107 tys., 81 wywołań
+- Recenzenci: R1 FE Muse Spark 1.3 `max` (782 s): bez P0, 1 P1 potwierdzone (odpytywanie zadania pokazywało powiadomienie przy każdej nieudanej próbie), 2 P2 i 9 P3, z tego 4 obalone jednym poleceniem albo dokumentem
+- Audyt SCSS: Muse Spark 1.3 `max` (664 s): 5 punktów przyjętych, kosmetyczne odrzucone. Zgodność dokumentacji: Gemini 4 Neon `high`, konto A (469 s): 12 rozbieżności, 10 poprawionych w dokumentach, 2 w kodzie
+- Rundy korekt: 1, do tego drobne poprawki architekta według reguły 11
+- Wnioski: (1) `ngc`, `eslint` i testy nie widzą limitu 8 kB na style komponentu; przekroczył go dopiero `npm run build`, więc brief dużego ekranu podaje rozmiar po kompilacji. (2) Okno edycji liczyło nazwę automatyczną od dziś i po cichu zmieniało nazwę starej partii; ten stary błąd wyszedł dopiero na danych sprzed miesięcy. (3) Zbyt szeroka podmiana sieci w scenariuszu przeglądarki nadpisuje motyw i język: podmiana ma wąski wzorzec i `route.fallback()`
+- Commit: `ZebraniFE` `f9857d05`, `Dokumentacja` `1fed09c3`
