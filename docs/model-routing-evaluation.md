@@ -21349,3 +21349,15 @@ DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Te
 - Rundy korekt: 1, do tego drobne poprawki architekta według reguły 11
 - Wnioski: (1) P1 było starym błędem wspólnego mechanizmu: „Cofnij” zamykało wszystkie powiadomienia o tym samym kluczu; wyszło dopiero, gdy ekran dostał dwie takie podpowiedzi. (2) Test wybierał pozycję z `p-select`, zanim lista skończyła się otwierać, i AXE było czerwone tylko w pełnym zestawie. (3) Zbliżenie zrzutu pokazało powtarzające się tło pod perforacją biletu, także na ekranie wydanym wcześniej: gradient w tle potrzebuje `no-repeat`. (4) Kopię `readme.md` design systemu w skillu trzeba odświeżyć razem z dokumentacją
 - Commit: `ZebraniFE` `9159c32f`, `ZebraniBE` `6f8a7346`, `Dokumentacja` `c7b549ad`
+
+### ZEB-4116 — Kasa sprzedawcy: logowanie PIN-em z klawiaturą, jedna karta klienta, nowy skaner (PBI, Feature #4109) — 2026-12-30
+
+- Archetyp: przebudowa trzech ekranów według makiet z animacjami (logowanie, „Obsłuż klienta”, karta klienta), skaner w oknie i na telefonie, wydanie nagrody z dwoma pytaniami, i18n, dokumentacja; bez zmian w BE i DB
+- Stawka: wysoka. Pliki niezmiennika: `staff-login.ts` (PIN, limit prób), `customer-card.ts`, `counter.store.ts`, `recent-operations.store.ts`, `operation-lock.ts` (naliczanie i nagrody) — 5 z ok. 160 plików zadania
+- Wykonawcy: `wykonawca-opus` (Opus `xhigh`): 1B logowanie, 2A karta, 2C, 2D, 2E i 2F poprawki po recenzjach; `wykonawca` (Sonnet 5.6 `high`): 1A, 1C–1H, 2B, 3A–3D
+- Recenzenci: 1B Muse Wonder Full `max` („poprawny” 0,8, bez P0/P1); 2A Gemini 4 Neon `xhigh` (próba G4: 6 zgłoszonych P1, wszystkie potwierdzone jako P2/P3); reszta Muse Spark 1.3 `max` (1 P1 → P2, 2 P2, 3 P3); recenzent dodatkowy Gemini Helium `xhigh` na B (1 P1 → P2, 11 P2)
+- Bramka: `gpt-6.3-astra` `high` czterokrotnie: cała funkcja (2 P1, 12 P2, 5 P3), potem tylko poprawki: 1 P1 + 5 P2, następnie 3 P2 bez P0/P1 i na końcu 1 P2 bez P0/P1 (świadomie zostawione okno krótsze od klatki)
+- Audyt SCSS i zgodność dokumentacji: Gemini Helium `high` na B; zgodność znalazła 22 rozbieżności, w tym 1 cichy regres tekstu wzięty z makiety
+- Rundy korekt: 6 (2B, 2C z trzema domknięciami, 3A–3C, 2D + 3D, 2E, 2F); trzy ostatnie wywołała bramka
+- Wnioski: (1) Oba P1 bramki leżały na styku ekranów, a nie w pliku: decyzja „zapis przeżywa ekran” wymaga, żeby blokada żyła dłużej niż ekran. Brief takiej decyzji ma od razu podać, gdzie mieszka blokada. (2) Żadna z czterech wcześniejszych recenzji nie sprawdziła powrotu na ekran w trakcie zapisu; punkt dopisany do wspólnych briefów #4118 i #4113. (3) Test na żywym serwerze z opóźnioną odpowiedzią (`route` + 6 s) pokazuje takie błędy w minutę i warto go robić przed bramką. (4) Makieta potrafi cofnąć wcześniej poprawiony tekst; porównanie zmienionych kluczy z HEAD to wykrywa
+- Commit: `ZebraniFE` `29c6a243`, `Dokumentacja` `d87ddc69`
