@@ -21338,3 +21338,14 @@ DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Te
 - Rundy korekt: 1, do tego drobne poprawki architekta według reguły 11
 - Wnioski: (1) `ngc`, `eslint` i testy nie widzą limitu 8 kB na style komponentu; przekroczył go dopiero `npm run build`, więc brief dużego ekranu podaje rozmiar po kompilacji. (2) Okno edycji liczyło nazwę automatyczną od dziś i po cichu zmieniało nazwę starej partii; ten stary błąd wyszedł dopiero na danych sprzed miesięcy. (3) Zbyt szeroka podmiana sieci w scenariuszu przeglądarki nadpisuje motyw i język: podmiana ma wąski wzorzec i `route.fallback()`
 - Commit: `ZebraniFE` `f9857d05`, `Dokumentacja` `1fed09c3`
+
+### ZEB-4112 — Pulpit właściciela: sprawy obok wyników, bilet „Ostatnie 30 dni”, „Cofnij” przy podpowiedzi (PBI, Feature #4109) — 2026-12-30
+
+- Archetyp: przebudowa pulpitu według makiet (bilet zamiast kafli, tabela dni i pór dnia zamiast wykresu), mały endpoint BE cofający ukrycie podpowiedzi, animacje, i18n, dokumentacja, tokeny
+- Stawka: zwykła (bez plików niezmiennika). BE 18 plików, FE cały `business-dashboard`, 6 dokumentów i design system
+- Wykonawcy: `wykonawca` (Sonnet 5.6 `high`): fala 1 — 8 briefów równolegle (dokumentacja 511 s, 104 tys. tokenów; BE 325 s, 132 tys.; FE 811, 789, 441, 646, 477 i 255 s, po 97–269 tys.), fala 2 — składanie ekranu 1639 s, 108 tys., 130 wywołań; poprawki po recenzjach: dwa równoległe briefy, 227 s i 311 s
+- Recenzenci: R1 BE Muse Spark 1.3 `max` (374 s): zero znalezisk, „poprawny”. R2 FE Muse Spark 1.3 `max` (973 s): 1 P1 i 1 P2 potwierdzone, P3: 6 potwierdzonych, 2 obalone makietą i kodem
+- Audyt SCSS: Muse Spark 1.3 `max` (573 s): 3 zamiany na token i 6 powtórzonych bloków wydzielonych. Zgodność dokumentacji: Gemini 4 Neon `high`, konto A (408 s): 7 rozbieżności, 7 potwierdzonych; pierwsza próba padła na próbie użycia powłoki
+- Rundy korekt: 1, do tego drobne poprawki architekta według reguły 11
+- Wnioski: (1) P1 było starym błędem wspólnego mechanizmu: „Cofnij” zamykało wszystkie powiadomienia o tym samym kluczu; wyszło dopiero, gdy ekran dostał dwie takie podpowiedzi. (2) Test wybierał pozycję z `p-select`, zanim lista skończyła się otwierać, i AXE było czerwone tylko w pełnym zestawie. (3) Zbliżenie zrzutu pokazało powtarzające się tło pod perforacją biletu, także na ekranie wydanym wcześniej: gradient w tle potrzebuje `no-repeat`. (4) Kopię `readme.md` design systemu w skillu trzeba odświeżyć razem z dokumentacją
+- Commit: `ZebraniFE` `9159c32f`, `ZebraniBE` `6f8a7346`, `Dokumentacja` `c7b549ad`
