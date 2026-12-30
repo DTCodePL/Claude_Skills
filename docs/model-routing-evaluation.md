@@ -21396,3 +21396,14 @@ DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Te
 - Rundy korekt: 0 u wykonawców; architekt sam poprawił odcień przyciemnienia, rozmiar tekstu przycisku i progi szerokości
 - Wnioski: (1) Najpoważniejszy błąd wyglądu (łamanie długich nazw poziomów w środku słowa) znalazł pomiar w przeglądarce: każda kategoria ze słownika × szerokość karty co 4 px. Recenzja kodu go nie widziała i uznała listę za poprawną. (2) Wzór wyglądu ma brać kolory z tokenów aplikacji: Ink 950 zapisany z pamięci dał inny odcień w Figmie i w kodzie. (3) Próg szerokości ustala się pomiarem najdłuższego słowa, nie szacunkiem w planie: 472 px z planu okazało się za małe dla dwóch miejsc.
 - Commit: `ZebraniFE` `276afa0b`, `Dokumentacja` `b191b6e8`
+
+### ZEB-4190 — Zakup programu: jedna otwarta płatność na numer telefonu i automatyczny zwrot (Bug, Feature #1442) — 2026-12-30
+
+- Archetyp: naprawa błędu przepływu płatności: zamykanie starszych stron operatora, przeploty dwóch startów i zdarzeń operatora, anulowanie i zwrot zakupu bez konta, nowy stan strony wyniku, dokumentacja; bez migracji
+- Stawka: wysoka. Pliki niezmiennika / pliki BE: start płatności, rozliczenie, wywołania operatora, status (A4, A6, A7)
+- Wykonawcy: `tester` (Haiku 5.5 `xhigh`): A1 czerwone testy, A5 testy nowych dróg; `wykonawca-opus` (Opus `xhigh`): A4 łatka, A6 i A7 korekty; `wykonawca` (Sonnet 5.6 `high`): A2 dokumentacja, A3 i A3b ekran
+- Recenzenci: BE Gemini 4 Neon `xhigh` na A (do poprawy: 4 P1, wszystkie potwierdzone; 3 P2: 1 potwierdzone, 1 obalone, 1 świadome; pierwsza próba padła, bo worker użył wyłączonej powłoki); FE Gemini Helium `high` na B (0 P0/P1); recenzent dodatkowy Gemini Helium `xhigh` na B: FE (0 P0/P1, 3 drobne przyjęte), BE (0 P0/P1; 1 P2 świadome, 1 P3 przyjęte)
+- Bramka: `gpt-6.3-astra` `high`, FE i BE razem (niepoprawny 0,94: 2 P1 → P3 teoretyczne; 5 P2: 1 potwierdzone, 4 odrzucone; 3 P3: 2 przyjęte); drugi przebieg tylko na poprawkach (2,7 min): PASS 0,96, 3 P3 do komentarzy, przyjęte
+- Rundy korekt: A3b (jedno pole kontraktu), A6 po recenzji BE, A7 po bramce; drobne poprawki FE architekt robił sam
+- Wnioski: (1) recenzje fal przeszły po poprawkach, a przypadek „o porażce rozstrzyga zegar, nie operator” znalazła dopiero bramka; brief płatności ma wymieniać wszystkich odbiorców stanu zakupu (także odczyt strony wyniku), nie tylko miejsca zapisu
+- Commit: BE `dd380fa9`, FE `948f1c9e`, Dokumentacja `4e5e2e7b`
