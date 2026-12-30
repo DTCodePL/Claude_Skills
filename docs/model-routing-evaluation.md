@@ -21385,3 +21385,14 @@ DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Te
 - Rundy korekt: 3A–3D po recenzjach fal, 4A po recenzencie dodatkowym, 5A–5C po bramce, jedna dogrywka 5B po drugiej bramce; drobne poprawki do 10 linii architekt robił sam
 - Wnioski: (1) Naprawa jednego przebiegu nie zamyka niezmiennika: po poprawce szkicu wykonawca sam znalazł dwie dalsze drogi do faktury z NIP-em jednej firmy i danymi drugiej. Brief ma nazwać niezmiennik i kazać szukać innych dróg, a nie podawać jeden scenariusz. (2) Potwierdzone znalezisko P3 obalił dopiero wykonawca, cytując zatwierdzony dokument; triaż P3 też zaczyna się od dokumentacji. (3) Zrzuty z zamrożonej kopii (`ng build` + serwer na osobnym porcie) pozwalają porównywać wygląd, gdy inny agent pisze kod. (4) Przy tym samym diffie Neon znalazł lukę po odświeżeniu strony, której Wonder Full nie zgłosił, bo w trakcie jego czytania poprawka weszła już na dysk. Dwóm recenzentom czytającym dysk trzeba dać zamrożone drzewo, inaczej ich werdyktów nie da się porównać.
 - Commit: `ZebraniFE` `aa14c067`, `Dokumentacja` `f770e7ec`
+
+### ZEB-4183 — Rozwinięta karta poziomów jako jedna metaliczna karta (PBI, Feature #4109) — 2026-12-30
+
+- Archetyp: przebudowa wyglądu jednej karty według zatwierdzonego obrazu (metal, komora, kafelki poziomów, historia, portfel), makiety w Figmie przed kodem, dokumentacja; bez zmian w BE, DB i i18n
+- Stawka: zwykła, bez plików niezmiennika
+- Wykonawcy: `wykonawca` (Sonnet 5.6 `high`): 1A, 1B (Figma i dokumentacja), 2A (metal i podgląd karty), 2B (lista poziomów i kreska ze znakiem), 2C (karta, historia, portfel)
+- Recenzenci: cały kod Muse Spark 1.3 `max` (niepoprawny 0,85: 1 P2 obalone jako nieosiągalne, 2 P3: 1 potwierdzone i poprawione, 1 zastane)
+- Audyt SCSS: Muse Spark 1.3 `max` (0 P0/P1, 2 drobne poprawki przyjęte). Zgodność dokumentacji: Gemini Helium `high` na B (10 rozbieżności: 5 poprawionych, reszta zastana albo świadoma)
+- Rundy korekt: 0 u wykonawców; architekt sam poprawił odcień przyciemnienia, rozmiar tekstu przycisku i progi szerokości
+- Wnioski: (1) Najpoważniejszy błąd wyglądu (łamanie długich nazw poziomów w środku słowa) znalazł pomiar w przeglądarce: każda kategoria ze słownika × szerokość karty co 4 px. Recenzja kodu go nie widziała i uznała listę za poprawną. (2) Wzór wyglądu ma brać kolory z tokenów aplikacji: Ink 950 zapisany z pamięci dał inny odcień w Figmie i w kodzie. (3) Próg szerokości ustala się pomiarem najdłuższego słowa, nie szacunkiem w planie: 472 px z planu okazało się za małe dla dwóch miejsc.
+- Commit: `ZebraniFE` `276afa0b`, `Dokumentacja` `b191b6e8`
