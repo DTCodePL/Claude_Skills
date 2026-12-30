@@ -21316,3 +21316,14 @@ DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Te
 - Rundy korekt: FE 2 (fala 3 i drobne poprawki architekta), BE 1 (testy)
 - Wnioski: (1) `@let` w treści rzutowanej do wspólnego okna przerywa render serwerowy (NG0502, strona 500), a testy jednostkowe tego nie widzą: potrzebne otwarcie strony przez SSR. (2) Klasy narzędziowe Bootstrapa spoza vendorowanego wycinka po cichu nic nie robią, więc brief podaje listę istniejących. (3) Najwięcej różnic wobec makiety to wysokości przycisków i odstępy brane na oko; brief wymaga teraz przejścia ekranu punkt po punkcie. (4) Zmiana wspólnego okna wymaga zrzutów okien z innych ekranów: rozciągnięty przycisk dzielony wyszedł dopiero w recenzji. (5) Porównanie pikselowe zrzutów przed i po porządkach SCSS wystarcza jako dowód braku zmiany wyglądu
 - Commit: `ZebraniFE` `e857f8de`, `ZebraniBE` `acd3c66c`, `Dokumentacja` `44360632`
+
+### ZEB-4115 — Sprzedawcy właściciela: spis osób i jeden identyfikator z PIN-em do każdego programu (PBI, Feature #4109) — 2026-12-30
+
+- Archetyp: przebudowa ekranu listy według makiet: spis osób obok identyfikatora, samoczynny pokaz programów, pola PIN-u, cztery okna, i18n, dokumentacja; BE bez zmian
+- Stawka: zwykła (bez plików niezmiennika). FE i 8 plików dokumentacji
+- Wykonawcy: `wykonawca` (Sonnet 5.6 `high`): fala 1 — 5 briefów równolegle (dokumentacja 411 s, 266 tys. tokenów; FE 958 s, 1748 s z jedną korektą, 484 s, 673 s; po 140–258 tys. tokenów), fala 2 — kontener 1124 s i poprawki 298 s, fala 3 — poprawki po przeglądzie w przeglądarce 224 s u tego samego agenta
+- Recenzenci: R1 FE Muse Spark 1.3 `max` (896 s): 1 P0 i 1 P1 obalone jednym poleceniem (render serwerowy ekranu za logowaniem pokazuje tylko wczytywanie; okno PrimeNG usuwa treść po zamknięciu), 1 P1 potwierdzone i poprawione (pauza pokazu przechodziła na następną osobę), 1 P2 i 4 P3 poprawione, 1 P3 pominięte
+- Audyt SCSS: Muse Spark 1.3 `max` (662 s): 5 podmian na tokeny przyjętych, wydzielenia wymagające nowych tokenów odłożone. Zgodność dokumentacji: Gemini 4 Neon `high`, konto A (465 s): 16 rozbieżności, wszystkie rozliczone; niezależnie znalazła ten sam P1 co R1
+- Rundy korekt: 1 (przeglądarka), do tego drobne poprawki architekta według reguły 11
+- Wnioski: (1) stan karty osoby (pauza, wybrany program, odsłonięty PIN) trzeba zerować z jednego klucza osoby przez `linkedSignal`; brief powinien wymienić wszystkie takie stany. (2) `computed` z tekstem tłumaczonym w TypeScript musi czytać bieżący język, inaczej zostaje w starym po przełączeniu. (3) Po błędzie wczytania fokus trzeba oddać na „Spróbuj ponownie”; test jednostkowy tego nie wymusi, jeśli brief go nie nazwie. (4) Dane próbne z wcześniejszego przebiegu scenariusza przeglądarki dają fałszywy błąd: scenariusz dodawania powinien używać nowego numeru
+- Commit: `ZebraniFE` `677d839a`, `Dokumentacja` `7fa0d890`
