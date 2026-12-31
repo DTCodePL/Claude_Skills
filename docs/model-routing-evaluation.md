@@ -21417,3 +21417,32 @@ DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Te
 - Rundy korekt: 0 u wykonawców; poprawki po recenzji i po obejrzeniu karty zwiniętej architekt robił sam
 - Wnioski: (1) Porównanie obu kart obok siebie w stanie zwiniętym i pomiar odległości od krawędzi pokazały różnice, których nie było w briefach: karty z jednej listy mierzy się razem, nie osobno. (2) Płynność sprawdza pomiar wysokości klatka po klatce, także przy błędzie i ponowieniu, bo zrzuty stanów końcowych skoku nie pokażą. (3) Jeden pełny przebieg testów pod obciążeniem dał 7 czerwonych w 4 plikach, drugi 0; pełny przebieg zapisuje cały log, nie ogon.
 - Commit: `ZebraniFE` `6d2c9d95`, `Dokumentacja` `5262ce56`
+
+### ZEB-4191 — Kasa: ponowione „Wydaj nagrodę” oddaje wynik pierwszej próby (Bug, Feature #1829) — 2026-12-30
+
+- Autorzy: czerwony test `tester` (Haiku 5.5 `xhigh`, 50 wywołań, 7,2 min, 217 tys.); BE z migracją `wykonawca-sonnet-xhigh` (próba C2, trzeci brief ramienia Sonneta; 0 istotnych odchyleń, 1176/1176 w filtrze briefu); FE i dokumentacja `wykonawca` (Sonnet 5.6 `high`; FE 23 wywołania, 7,7 min, 160 tys., docs 24 wywołania, 2,4 min, 151 tys.)
+- Pliki niezmiennika / pliki briefu BE: 5 (handler, repozytorium ewidencji, dwa pliki SQL, migracja) / 14 zmienionych i 6 nowych
+- Recenzenci: FE Gemini 4 Neon `high` na A (0 P0/P1, 3 drobne przyjęte, 1 P2 odrzucone); BE Muse Wonder Full `max` (0 P0–P2, 2 P3, jeden przyjęty: test zasobu SQL; 38,6 min); recenzent dodatkowy Gemini Helium `xhigh` na B: FE (0 P0/P1; 2 P2 odrzucone, 4 P3 bez zmian), BE (0 P0/P1; 3 P2 i 5 P3 odrzucone albo poza zakresem)
+- Bramka: `gpt-6.3-astra` `high`, FE i BE razem (nie przepuścić 0,92: 1 P1 naprawione (przeplot „karta usunięta i założona od nowa”), 3 P2 odrzucone jako rzadkie i bez drugiej nagrody, 3 P3: 1 przyjęte; drugi przebieg tylko na poprawkach (2,5 min): przepuścić 0,99)
+- Rundy korekt: FE 1 (wykonawca podważył trzy założenia briefu o końcu próby: 401/403/429, cofnięcie, okno „Cofnij”); BE 1 po bramce (`wykonawca-opus`, 14 wywołań, 3,3 min, 116 tys.); architekt dopisał jeden test zasobu i jedną asercję ekranu
+- Wnioski: (1) klucz powtórzenia nie wystarcza, gdy sam obiekt może się podmienić między dwoma odczytami: brief ma wymagać, by identyfikator z pierwszego odczytu był sprawdzony w drugim; tego nie znalazł żaden recenzent fali, dopiero bramka
+- Commit: BE `f8d1f4d2`, FE `6fa3425f`, Dokumentacja `d139b8ba`
+
+### ZEB-4192 — Dane do faktury w panelu: nowy NIP nie idzie z danymi poprzedniej firmy (Bug, Feature #1755) — 2026-12-31
+
+- Autorzy: czerwone testy `tester` (Haiku 5.5 `xhigh`, 49 wywołań, 10 min, 262 tys.; dwa scenariusze trafnie wstrzymane, dopisane po wyjaśnieniu); FE `wykonawca` (Sonnet 5.6 `high`, 28 wywołań, 10,1 min, 206 tys.); dokumentacja `wykonawca`
+- Pliki niezmiennika / pliki briefu: 0 / 12 (bez wysokiej stawki, bez bramki)
+- Recenzent: Gemini 4 Neon `high` na A (452 s): 1 P1 i 1 P2 potwierdzone i poprawione przez architekta (powrót do zapisanego NIP-u w trakcie pytania o inny pytał rejestr drugi raz), 3 P2 i 1 P3 odrzucone
+- Rundy korekt: 1 (architekt; dwa nowe testy czerwienieją bez poprawki)
+- Wnioski: (1) testy „powrotu do poprzedniej wartości” muszą wpisać po drodze inną POPRAWNĄ wartość, a nie tylko skasować cyfrę: skasowanie cyfry nie uruchamia zapytania i błąd przechodzi na zielono
+- Commit: FE `b3fcec06`, Dokumentacja `a3a3dea5`
+
+### ZEB-4193 — Zakup: zapłata tylko z adresem e-mail, dla którego potwierdzono numer (Bug, Feature #1442) — 2026-12-31
+
+- Autorzy: czerwone testy `tester` (Haiku 5.5 `xhigh`, 37 wywołań, 8,6 min, 229 tys.); BE z migracją `wykonawca-opus` (Opus `xhigh`, próba C2, ramię Opusa; 55 wywołań, 22,9 min, 144 tys., 1002/1002 w filtrze briefu); dokumentacja `wykonawca`
+- Pliki niezmiennika / pliki briefu BE: 9 / 28 zmienionych i 6 nowych
+- Recenzenci: BE Gemini 4 Neon `xhigh` na A (próba G4, 655 s: 0 P0/P1, 2 P2 w testach przyjęte, 1 P3 odrzucone); recenzent dodatkowy Gemini Helium `xhigh` na B (212 s: 0 P0/P1, te same dwie luki w testach, 4 P3 odrzucone)
+- Bramka: `gpt-6.3-astra` `high`, BE (akceptacja z uwagami 0,94: 0 P0/P1; 2 P2: 1 potwierdzone, 1 istniejące wcześniej i poza zakresem; 4 P3 odrzucone); drugi przebieg na poprawce ekranu (2 P2: 1 przyjęte, 1 odrzucone jako rzadkie; 1 P3 przyjęte); trzeci przebieg (1,7 min): 1 P2 odrzucone jako teoretyczne (grecka końcowa sigma w adresie; serwer i tak odmawia), dla ASCII poprawne
+- Rundy korekt: 0 na BE poza dopisanymi testami; FE dołożone po bramce przez architekta (jeden plik kodu, sześć testów)
+- Wnioski: (1) warunek „wszystko w jednym wierszu” trzeba testować dwoma pasującymi wierszami tego samego klucza, inaczej rozbicie zapytania na dwa `EXISTS` przechodzi na zielono; obaj recenzenci znaleźli to niezależnie; (2) gdy serwer zaczyna odmawiać czegoś, co dotąd przepuszczał, plan ma przejść wszystkie drogi ekranu do tej odmowy: założenie „ekran wystarczy, jaki jest” obaliła dopiero bramka
+- Commit: BE `93da507c`, FE `75216c32`, Dokumentacja `64c28033`
