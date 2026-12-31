@@ -21482,4 +21482,5 @@ DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Te
 - Zgodność dokumentacji: Gemini Helium `high` na B (3 min: 11 rozbieżności, wszystkie rozstrzygnięte; 2 w kodzie, reszta w dokumentach)
 - Rundy korekt: pierwsze przejście każdego briefu bez zwrotu; drobne korekty architekta (podpowiedzi w danych konta, odłączana grupa kontaktów, karta konta po usunięciu)
 - Wnioski: (1) Okno, które znika z animacją, nadal przyjmuje klawiaturę: Tab wchodził do okna płatności i Enter mógł ją powtórzyć. Zamykane okno musi być od razu `inert`; wykryła to recenzja, nie testy ani oglądanie klatek. (2) Wydłużenie życia zamkniętego okna wymaga przejrzenia każdego rodzica, który czyści dane przy zamknięciu; najtaniej robi to jeden wspólny kontrakt (`closeFinished`) i osobne briefy per grupa okien. (3) Element zostawiony w drzewie na czas ruchu zmienia też wykrywanie zgubionego fokusu; wyłapał to istniejący test.
-- Commit: FE `118d985f` (1.51.0), Dokumentacja `9e15261a`
+- Defekt po odbiorze: architekt podniósł wersję ręcznie i pominął `version.json`, więc PRE pokazywał 1.50.0; potrzebne drugie wdrożenie. Wersję podnosi się tylko przez `release_version.py`
+- Commit: FE `118d985f`, numer wersji `9d5b7f09` i `de190578` (1.51.0), Dokumentacja `9e15261a`
