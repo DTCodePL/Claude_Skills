@@ -109,7 +109,7 @@ Two programme models, one per programme: **stamps** (collect toward a reward) an
 
 - Landing page, dashboard or any complete application screen.
 - Layout components. They will be delivered later; until then a screen that needs one is `BLOCKED — MISSING LAYOUT COMPONENT`.
-- Zebra drawings. Where the zebra stands is decided (see [Imagery](#imagery)), but the files live in the product and this package ships none. New poses, other illustrations and decorative "zebra stripes" stay out: the mascot system is open. The functional stripes of the page-loading state are not decoration (see [Motion](#motion)).
+- Zebra drawings. Where the zebra stands is decided (see [Imagery](#imagery)), but the files live in the product and this package ships none. The drawings of the empty panel pages are product files too. New poses, further illustrations and decorative "zebra stripes" stay out: the mascot system is open. The functional stripes of the page-loading state are not decoration (see [Motion](#motion)).
 - Prices, marketing copy, FAQ answers, company details. All open questions.
 - New PrimeNG-like base components. Target: **0**.
 
@@ -251,7 +251,7 @@ Target viewports `1280×720` and `360×530`. One component with described respon
 
 This package ships the logo package and the official palette board (`assets/brand/paleta-zebrani.svg`). No stock photography, no illustration style. Where a product screen would show a photo, leave the slot empty and flag it.
 
-**The zebra** stands on empty and end screens ([DEC-WSPOLNY-WYGLAD](../decyzje/2026-12-29-wspolny-wyglad.md)), using the drawings that already exist in the product (`ZebraniFE/public/brand/`): the pair on an empty screen (`zeb-empty-state`), one pointing zebra next to the success badge on an end screen (`zeb-completion-mark`). It is decoration — screen readers skip it — never appears next to an error, and on a phone it must not push the main button below the first screen. The style of the mascot and new poses are still open: do not draw them.
+**The zebra** stands on empty and end screens ([DEC-WSPOLNY-WYGLAD](../decyzje/2026-12-29-wspolny-wyglad.md)), using the drawings that already exist in the product (`ZebraniFE/public/brand/`): one zebra pointing right on a ticket, next to a drawing of what the page will hold, on an empty panel page (`zeb-empty-state`), one pointing zebra next to the success badge on an end screen (`zeb-completion-mark`). It is decoration — screen readers skip it — never appears next to an error, and on a phone it must not push the main button below the first screen. The style of the mascot and new poses are still open: do not draw them.
 
 ---
 
