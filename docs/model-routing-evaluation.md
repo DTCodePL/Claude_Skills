@@ -21495,3 +21495,20 @@ DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Te
 - Rundy korekt: pierwsze przejście każdego briefu bez zwrotu; drobne korekty architekta (dopasowanie menu bez parametrów adresu, wstrzymanie kolejki po nieudanym pobraniu, zejście biletu po dłuższym czekaniu)
 - Wnioski: (1) Koncepcję wskaźnika oceniaj na zrzucie pomniejszonym do 300 px sprzed i po kliknięciu, zanim zobaczy ją właściciel: runda 1 przepadła na tym, czego nikt nie sprawdził. (2) WebKit zapamiętuje błąd importu modułu do przeładowania strony, a Chrome i Firefox ponawiają; „Spróbuj ponownie” musi mieć osobną próbę w każdym silniku. (3) Przejście między ramami (publiczna, panel) zmienia prostokąt treści w trakcie znikania nakładki; wykrył to dopiero pomiar klatka po klatce, a test wykonawcy objął tylko krótkie czekanie i przepuścił połowę błędu.
 - Commit: FE `a812ad6a` (1.52.0), Dokumentacja `dedbe368`
+
+### ZEB-4230, ZEB-4231 — Fokus: powiadomienie zabierało go stronie, a kadrowanie logo gubiło (Bugi) — 2026-12-31
+
+- Archetyp: naprawa fokusu i Escape w powiadomieniach oraz w oknie kadrowania logo; test-first; dokumentacja; bez BE i DB
+- Stawka: zwykła, bez plików niezmiennika
+- Wykonawcy: `tester` (Haiku 5.5 `xhigh`, 3 przebiegi), `wykonawca` (Sonnet 5.6 `high`); sesja główna: Escape w kreatorze i korekta oddawania fokusu
+- Recenzent: cały kod Muse Spark 1.3 `max` (7 min: bez P0 i P1, 1 P2 potwierdzone i naprawione, 4 P3)
+- Commit: FE `a4607a99` i `b173ebe3` (1.52.1), Dokumentacja `fb500f81`
+
+### ZEB-4236 — Kolejność okien po zmianie szerokości ekranu (Bug) — 2026-12-31
+
+- Archetyp: wspólna kolejność okien i arkuszy niezależna od ich postaci; zmiana mechanizmu używanego przez wszystkie okna; test-first; dokumentacja; bez BE i DB
+- Stawka: zwykła, bez plików niezmiennika
+- Wykonawcy: `zwiadowca` (Haiku 5.5 `low`), `tester` (Haiku 5.5 `xhigh`, 2 agentów, 4 przebiegi), `wykonawca` (Sonnet 5.6 `high`, brief i 1 korekta); sesja główna: brak przewijania przy oddaniu fokusu, kolejność zamykania karty kontaktu, zawężenie ratowania fokusu
+- Recenzent: cały kod Muse Spark 1.3 `max` (15 min: werdykt „poprawny”, 1 P2 obalone w WebKicie, 5 P3 nieosiągalnych w aplikacji albo testowych); druga recenzja samej zmiany po recenzji: werdykt „poprawny” (6 min), 1 P2 świadomie pominięte (zbieg w jednej klatce), z P3 dwie uwagi wdrożone
+- Wnioski: (1) Zmiana wspólnego mechanizmu okien wymaga pełnego zestawu testów przed recenzją: wykonawca sprawdził 7 katalogów, a pełny zestaw pokazał 8 czerwonych testów w oknach poza nimi, w tym jedną prawdziwą regresję na stronie użytkowników, której recenzja nie zgłosiła. (2) Automatyczne ratowanie zgubionego fokusu ogranicz do przypadku, który je uzasadnia; strona może celowo czekać z fokusem na odświeżenie danych. (3) Regresję powrotu fokusu w Safari pokazał dopiero WebKit, bo kliknięty przycisk nie dostaje tam fokusu.
+- Commit: FE `7ef5d4f2` (1.52.2), Dokumentacja `63925b07`
