@@ -43,7 +43,7 @@ Change component colour **through design tokens**. No global `.p-*` overrides, n
 
 ## Relationship to the product code
 
-**The values shipping to users live in `ZebraniFE/src/app/theme/`. This package is a mirror of them, not their source.** When the two disagree, the code is right and this package is stale — fix the package, never the other way round. Five files hold everything:
+**The values shipping to users live in `ZebraniFE/src/app/theme/`. This package is a mirror of them, not their source.** When the two disagree, the code is right and this package is stale — fix the package, never the other way round. Seven files hold everything:
 
 | File in `ZebraniFE/src/app/theme/` | What it owns |
 | --- | --- |
@@ -52,6 +52,8 @@ Change component colour **through design tokens**. No global `.p-*` overrides, n
 | `component-tokens.ts` | PrimeNG component-token overrides: button severities and label weight, Tag, Badge, Chip, Message, Toast, Tooltip and ProgressBar metrics. Mirrored in `styles/primeng-aura.css`. |
 | `extended-tokens.ts` | Zebrani's own tokens added through `extend`, emitted as `--p-zebrani-*`. |
 | `foundations.scss` | The `--zeb-*` aliases: typography scale, weights, tracking, motion, spacing, radius, button widths. |
+| `panel-shell.scss` | The `--zeb-panel-*` colours of the logged-in panel menu and header. Not mirrored here; the values are in `AT-SYSTEM-KOLOROW-UI`, „Rewizja 2026-12-31”. |
+| `overlay-motion.scss` | The `--zeb-overlay-*` durations and curves of dialogs and the bottom sheet. Not mirrored here; the timings are in `WP-NAKLADKI-MOBILE`, „Ruch”. |
 
 The whole preset is also kept here verbatim as [`assets/primeng/zebrani-aura-preset.ts.txt`](assets/primeng/zebrani-aura-preset.ts.txt).
 
@@ -76,11 +78,11 @@ Both prefixes sit *on top of* PrimeNG's `--p-*` layer, which is identical on bot
 | — | `--zeb-primary`, `--zeb-primary-contrast` | Aliases of `--p-primary-color` / `--p-primary-contrast-color`. Wasabi as a **background**, Ink as its label. |
 | — | `--zeb-accent-text` | Alias of `--p-zebrani-accent-text-color` (Jade). Links, focus accents, secondary actions **as text**. |
 | — | `--zeb-primary-readable` | Alias of `--p-zebrani-readable-primary-color` (Wasabi 800 / 300). Wasabi in a text/outline role. Worst measured surface: 5.13:1 on `chrome` (light), 7.76:1 on a highlighted `raised` (dark). |
-| — | `--zeb-scan-plate`, `--zeb-scan-plate-ink`, `--zeb-chart-morning`, `--zeb-chart-midday`, `--zeb-chart-afternoon`, `--zeb-chart-evening`, `--zeb-chart-share-fill` | Product-only aliases of `--p-zebrani-scan-plate-color` / `--p-zebrani-scan-plate-ink-color` and `--p-zebrani-chart-*-color` (the QR scan plate and the owner dashboard charts). In this package use the `--p-*` tokens they point at. |
+| — | `--zeb-scan-plate`, `--zeb-scan-plate-ink`, `--zeb-chart-share-fill` | Product-only aliases of `--p-zebrani-scan-plate-color` / `--p-zebrani-scan-plate-ink-color` and `--p-zebrani-chart-share-fill-color` (the QR scan plate and the owner dashboard bars). In this package use the `--p-*` tokens they point at. |
 | — | `--zeb-duration-*`, `--zeb-ease-*`, `--zeb-space-*`, `--zeb-radius` | Product-only. This package uses Aura's `--p-transition-duration` and the Aura radius tokens in `tokens/aura-base.css`. |
 | `--zeb-button-width-{search,value,default,main}` | `--zeb-button-width-{search,value,default,main}` | Button widths 80, 120, 144 and 200px. Declared under the product names in `styles/primeng-aura.css`, for mocks. |
 
-**Last synchronised with `ZebraniFE/src/app/theme/`: 2026-12-29.** Anything added to the theme after that date is not reflected here until someone re-runs the comparison.
+**Last synchronised with `ZebraniFE/src/app/theme/`: 2026-12-31.** Anything added to the theme after that date is not reflected here until someone re-runs the comparison.
 
 ---
 
@@ -127,7 +129,7 @@ Two programme models, one per programme: **stamps** (collect toward a reward) an
 
 **Language is Polish.** Product and UI copy is Polish; multilingual support is planned but the list of languages is undecided. Language names in the chooser are **autonyms** — `Polski`, `English`, `Deutsch` — independent of the active page language. (Those three are examples in the spec, not an approved list.)
 
-**Sentence case, never Title Case, never ALL CAPS.** Approved strings: `Moje karty`, `Mój biznes`, `Administracja`, `Zacznij teraz`, `Zaloguj`, `Strona główna`, `Cennik`, `Ustawienia cookies`, `Umów rozmowę`, `Regulamin`, `Polityka prywatności`, `Polityka cookies`, `O nas`, `Kontakt`. Only `FAQ` is uppercase, because it is an abbreviation. Small caps / uppercase is reserved for micro-labels like a menu group heading in a specimen — never for body copy or button labels.
+**Sentence case, never Title Case, never ALL CAPS.** Approved strings: `Moje karty`, `Mój biznes`, `Administracja`, `Zacznij teraz`, `Zaloguj`, `Strona główna`, `Cennik`, `Ustawienia cookies`, `Umów rozmowę`, `Regulamin`, `Polityka prywatności`, `Polityka cookies`, `O nas`, `Kontakt`. Only `FAQ` is uppercase, because it is an abbreviation. A menu group heading is sentence case too. Small caps / uppercase is reserved for micro-labels in specimens — never for body copy, button labels or menu headings.
 
 **Address the user in second person, implicitly.** The observable UI strings are imperative or nominal, not first person and not chatty: `Zacznij teraz`, `Zaloguj`, `Akceptuję regulamin` (the user's own voice on a consent), `Umów rozmowę`. There is no "we" in the interface. DTCode appears once, as the copyright line in the public footer: `© {rok} DTCode · Wszelkie prawa zastrzeżone`.
 
@@ -167,7 +169,7 @@ Four rules that constrain layouts and are easy to break by accident, so they are
 - **Jade is not `success`.** It is brand hierarchy.
 - Colour is never the only carrier of an error, a success or a selection. Text, an icon or another signal comes with it.
 
-### Colours waiting for the new screens
+### Colours of the new screens
 
 Besides the four families, `palette.ts` holds `zebraniTint`: single shades outside the scales, mirrored as `--p-zebrani-tint-*`. The `extend` layer in `tokens/semantic.css` names them by role, each with a light and a dark value:
 
@@ -177,10 +179,10 @@ Besides the four families, `palette.ts` holds `zebraniTint`: single shades outsi
 | Ticket | `ticket-background-color`, `ticket-wave-near-color`, `ticket-wave-far-color`, `ticket-perforation-color`, `ticket-empty-stamp-color`, `ticket-secondary-text-color`, `ticket-accent-color`, `ticket-danger-text-color`, `ticket-past-background-color` |
 | Avatars | `avatar-lime-color`, `avatar-sand-color`, `avatar-honey-color` |
 | Customer card | `customer-card-background-color`, `customer-card-wave-low-color`, `level-track-color`, `program-mark-border-color` |
-| Charts | `chart-strong-color`, `chart-weak-color` |
+| Charts | `chart-strong-color`, `chart-weak-color`, `chart-peak-color` |
 | Shadow colours | `shadow-card-near-color`, `shadow-card-far-color`, `shadow-ticket-color`, `shadow-dialog-near-color`, `shadow-dialog-far-color` |
 
-No product screen uses them yet; `/design/kolory` shows them. They have no `--zeb-*` alias.
+The customer card colours, `level-track-color` and `program-mark-border-color` are not used by any product screen yet; the owner's lists and the owner dashboard use the rest. `/design/kolory` shows them all. They have no `--zeb-*` alias.
 
 ### Type
 
@@ -194,7 +196,7 @@ Polish is a release requirement. Both styles must render `ĄĆĘŁŃÓŚŹŻ ą�
 
 ### Surfaces, borders, radii, cards
 
-Radii are Aura's scale, mirrored in [`tokens/aura-base.css`](tokens/aura-base.css). Buttons and fields have **12px** corners (`xl`, set by the preset), the same step as cards and the modal; panels, messages, toasts, tooltips and dropdown overlays stay at `md` (6px); the sheet that slides up from the bottom has **24px** top corners; pills are for `rounded` buttons, rounded Tags, Chips and Badges. Read the values from the token file rather than from prose.
+Radii are Aura's scale, mirrored in [`tokens/aura-base.css`](tokens/aura-base.css). Buttons and fields have **12px** corners (`xl`, set by the preset), the same step as cards and the modal; panels, messages, toasts, tooltips and dropdown overlays stay at `md` (6px); the sheet that slides up from the bottom has **24px** top corners; the logged-in panel uses 24px for menu items and phone drawers, 20px for header popovers and 16px for „Skanuj kod” in the menu; pills are for `rounded` buttons, rounded Tags, Chips and Badges. Read the values from the token file rather than from prose.
 
 **Button sizes.** Four widths: 80px (search), 120px (with a value), 144px (ordinary) and 200px (main), as `--zeb-button-width-*`. A button with only an icon is at least **48×48px** (class `zeb-icon-button`) and shows its name in a tooltip.
 
@@ -214,9 +216,15 @@ Flat Cream. **No** background images, no full-bleed photography, no repeating pa
 
 ### Motion
 
-One duration for everything: `--p-transition-duration: 0.2s`, with the browser default `ease`. Aura defines no custom curve, so this system does not invent one. Transitions apply to `background`, `color`, `border-color`, `box-shadow`, `outline-color` and open/close. **No** bounce, no spring, no scroll-triggered reveals, no animated content entrances. The only continuous animations are Aura's own: the button spinner, the indeterminate progress sweep, the skeleton pulse.
+One duration for everything: `--p-transition-duration: 0.2s`, with the browser default `ease`. Aura defines no custom curve, so this system does not invent one. Transitions apply to `background`, `color`, `border-color`, `box-shadow` and `outline-color`. **No** bounce, no spring, no scroll-triggered reveals, no animated content entrances. The only continuous animations are Aura's own: the button spinner, the indeterminate progress sweep, the skeleton pulse.
 
 **Exception — the stamp.** A stamp may bounce wherever a stamp appears: on the customer card when a new stamp is pressed (`--zeb-ease-stamp`, a slight overshoot to about 1.08, plus a short ink ring), and when a phone number is confirmed with the SMS code. The confirmation also follows [DEC-PIECZATKA-PRZY-POTWIERDZENIU-NUMERU](../decyzje/2026-12-27-pieczatka-przy-potwierdzeniu-numeru.md): the digits gather to the centre, the stamp drops and bounces once, all within one second of the server response; a wrong code shakes the cells once. With reduced motion the end state appears without movement. No confetti, glass or screen shake.
+
+**Exception — the new owner screens.** Lists, tickets and the owner dashboard follow the "Ruch" section of their own screen document: an entrance of rows, stamps pressed the first time they come into view, rolling numbers. With reduced motion the end state appears at once.
+
+**Exception — the logged-in panel menu and header.** The side menu, the header, the drawers on a phone and the entrance of a newly opened page have their own motion and timing: for example the selection pill travels to the new item, labels unfold from under their icons, cards unroll one after another, and an item gives slightly when pressed. The rules and the current motion version live only in the section „Oddzielenie i ruch” of [UI-LAYOUT-ZALOGOWANY](../interfejsy/layout/zalogowany/README.md). In every version nothing shows through, nothing loops, a click during motion works at once, and with reduced motion the end state appears at once.
+
+**Exception — dialogs and the bottom sheet.** Dialogs, the bottom sheet and confirmation questions have their own motion across the app: on a wide screen a window grows from the clicked row or button (or from the centre when there is none) and folds back into that place, on a narrow screen the sheet slides up from the bottom edge and back down. The rules and timings live only in the section „Ruch” of [WP-NAKLADKI-MOBILE](../wymagania-przekrojowe/nakladki-na-waskim-ekranie.md). The menu and account drawers and the owner's first-steps wizard are not covered.
 
 ### Interaction states
 
@@ -225,7 +233,7 @@ Behaviour, not values — the values are tokens, and the tokens are in `tokens/s
 | State | Behaviour |
 | --- | --- |
 | **hover** | A step *further from* the page background, never opacity. Outlined and text buttons gain a `color-mix(… transparent 92%)` wash of their own colour. A field's border turns **Jade**. |
-| **active / press** | One step further again. **No** scale, no translate, no shrink. |
+| **active / press** | One step further again. **No** scale, no translate, no shrink. The logged-in panel menu and header, with the account menu, are the exception, see Motion. |
 | **focus** | `outline` + `box-shadow` from the `focusRing` tokens, always visible; `outline:none` without a replacement is forbidden. The ring is **Jade**, not Wasabi — it has to clear 3:1 against the surface and Wasabi does not. A focused field also switches its border to Jade. |
 | **selected** | Soft Wasabi `highlight.background` **plus** a check icon. |
 | **disabled** | `--p-disabled-opacity`, pointer events off. Fields instead take `--p-form-field-disabled-background` at full opacity. |
@@ -233,7 +241,7 @@ Behaviour, not values — the values are tokens, and the tokens are in `tokens/s
 
 ### Layout
 
-Content sits in the **body slot of a layout component** — nothing else. Layouts are not yet delivered, so no fixed header, sidebar or footer geometry is defined here. What *is* fixed: the authenticated layout has **no footer**; the header is identical for every role; roles change only which left-menu groups are visible.
+Content sits in the **body slot of a layout component** — nothing else. Layouts are not yet delivered, so no fixed header, sidebar or footer geometry is defined here. What *is* fixed: the authenticated layout has **no footer**; roles change which left-menu groups are visible and whether the header shows „Skanuj kod” and „Dokończ konfigurację”. The sizes of the menu and the header are in [UI-LAYOUT-ZALOGOWANY](../interfejsy/layout/zalogowany/README.md).
 
 Target viewports `1280×720` and `360×530`. One component with described responsive behaviour, never two independent designs. Below 640px multi-column compositions become single-column, the toolbar stacks, the menubar collapses behind a hamburger, and a fixed-width element (table, chart, QR code) gets its own scrolling container so the page itself never scrolls horizontally.
 
@@ -264,7 +272,7 @@ This package ships the logo package and the official palette board (`assets/bran
 - **No custom SVG icons at all.** A glyph PrimeIcons does not have is a `LIBRARY GAP` recorded in `guidelines/99-audit.html`, not a licence to draw.
 - Sizes come from tokens: `--z-icon-sm .875rem`, `md 1rem`, `lg 1.25rem`, `xl 1.5rem`. Aura's own icon size is `1rem`.
 - Decorative icons are `aria-hidden`. An icon that carries meaning on its own gets an accessible name.
-- Icons inside fields are Jade (`--p-form-field-icon-color`); icons in menus follow `--p-navigation-item-icon-color`.
+- Icons inside fields are Jade (`--p-form-field-icon-color`); icons in menus follow `--p-navigation-item-icon-color`, except the logged-in panel menu and header, where they are Jade and the icon of the open page takes the text colour.
 
 The **logo** is not iconography: it is a fixed set of seven production SVGs in `assets/logo/`, used in the product through the `BrandLogo` component (`zeb-brand-logo`). `zebrani-symbol-*` is the small-UI variant, minimum `16×16`; the full lock-up has a `24px` minimum. Only the app icons and the favicon carry a fixed Cream background — every other PNG is transparent.
 
@@ -286,7 +294,7 @@ The reference glyph set this system uses: `home · id-card · qrcode · gift · 
 
 ### `tokens/`
 
-`primitive-aura.css` (242 Aura colour tokens, generated) · `primitive-zebrani.css` (44 brand-scale tokens, 27 single `--p-zebrani-tint-*` shades + named anchors) · `semantic.css` (all 106 semantic aliases — Aura's 102 colour tokens, the product's `content.raisedBackground` and `content.chromeBackground`, and the form-field radius and small-field text size — and the 45 `--p-zebrani-*` extend tokens, as counted in the generated file's header, `:root` + `.app-dark`) · `aura-base.css` (radii, motion, form metrics — `NEEDS VERIFY`) · `typography.css` (local Figtree, base 16px, the nine size/line-height steps, weights, tracking) · `icons.css` (PrimeIcons)
+`primitive-aura.css` (242 Aura colour tokens, generated) · `primitive-zebrani.css` (44 brand-scale tokens, 27 single `--p-zebrani-tint-*` shades + named anchors) · `semantic.css` (all 106 semantic aliases — Aura's 102 colour tokens, the product's `content.raisedBackground` and `content.chromeBackground`, and the form-field radius and small-field text size — and the 42 `--p-zebrani-*` extend tokens, as counted in the generated file's header, `:root` + `.app-dark`) · `aura-base.css` (radii, motion, form metrics — `NEEDS VERIFY`) · `typography.css` (local Figtree, base 16px, the nine size/line-height steps, weights, tracking) · `icons.css` (PrimeIcons)
 
 ### `styles/`
 

@@ -9,7 +9,7 @@
 //
 // Source of truth: `ZebraniFE/src/app/theme/` (five files). This is a faithful copy,
 // not a paraphrase — the product code wins on every disagreement.
-// Last synced: 2026-12-29.
+// Last synced: 2026-12-30.
 //
 // The product splits the preset across five files (one public declaration per file,
 // per the frontend standard). They are concatenated below in dependency order, each
@@ -1640,42 +1640,20 @@ export const zebraniComponentTokens = {
  *
  * ---
  *
- * `chartMorningColor` … `chartEveningColor` to RAMPA SEKWENCYJNA pór dnia w bloku
- * „Kiedy przychodzą" na Pulpicie właściciela (PBI #1634; UI-WLASCICIEL-DASHBOARD ›
- * „Kiedy przychodzą"; mechanizm rampy z UI-ADMINISTRATOR-DASHBOARD › „Wykresy i barwy"):
- * rano → wieczór, w Light coraz ciemniej (Jade 500 · 700 · 900 · 950), w Dark coraz
- * jaśniej (Jade 50 · 200 · 300 · 400).
+ * `chartWeakColor`, `chartStrongColor` i `chartPeakColor` to stopnie 1–3 tła komórek tabeli
+ * „Kiedy przychodzą” na Pulpicie właściciela; stopień 0 to `surfaceMutedColor`. Od drugiego
+ * stopnia tło jest ciemne w Light i jasne w Dark, dlatego liczba ma tam kolor karty
+ * (`content.raisedBackground`), a nie kolor tekstu.
  *
- * `chartShareFillColor` to WYPEŁNIENIE PASKA w wierszach udziałów „Którą drogą" —
- * „jedna seria = jedna barwa": Jade 500 w Light, Jade 300 w Dark. Wiersz rozkładu po
- * poziomach przebija go barwą poziomu przez `[style.background-color]` — barwy poziomów
- * to dane z bazy, nie token marki.
- *
- * PRÓG: 3:1 (WCAG 1.4.11, część grafiki potrzebna do zrozumienia treści). Rampa stoi na
- * karcie bloku — tło `content.raisedBackground`; wypełnienie stoi na torze w barwie
- * `content.chromeBackground`. Wiążący pomiar to pary na `/design/kolory`
- * (`contrast-pairs.ts`); do 2026-11-04 te kolory zmierzył jednorazowo skrypt (wobec
- * karty: Light 5,75–16,58:1, Dark 4,11–11,02:1).
- *
- * Sąsiednie pory nie mają par między sobą — rozróżnialność odcieni (najmniej 1,34:1,
- * Light 900/950) właściciel zaakceptował na bramie PBI #1634, bo kolor nie jest jedynym
- * nośnikiem pory: kolejność w słupku jest stała (od dołu rano), segmenty rozdziela
- * odstęp, jest legenda i ukryta wizualnie tabela.
- *
- * Do PBI #2892 te wartości stały wprost w SCSS komponentów; przeniesienie do presetu
- * nie zmieniło żadnej wartości.
- *
- * Generuje `--p-zebrani-chart-morning-color`, `--p-zebrani-chart-midday-color`,
- * `--p-zebrani-chart-afternoon-color`, `--p-zebrani-chart-evening-color`
- * i `--p-zebrani-chart-share-fill-color`, wystawiane dalej jako aliasy `--zeb-chart-morning`,
- * `--zeb-chart-midday`, `--zeb-chart-afternoon`, `--zeb-chart-evening`
- * i `--zeb-chart-share-fill` w `foundations.scss`.
+ * `chartShareFillColor` to wypełnienie paska udziału w „Którą drogą” (jedna seria, jedna barwa),
+ * wystawiane dalej jako alias `--zeb-chart-share-fill`. Wiersz rozkładu po poziomach przebija je
+ * barwą poziomu przez `[style.background-color]`, bo barwy poziomów to dane z bazy, nie token.
  *
  * ---
  *
- * Kolory biletu, awatarów, karty klienta, wykresów i cienie (od `surfaceDividerColor`
- * w dół) czekają na ekrany, które ich użyją; dziś pokazuje je tylko `/design/kolory`.
- * Wartości pochodzą z makiety.
+ * Tokeny od `surfaceDividerColor` w dół pochodzą z makiet. `customerCardBackgroundColor`,
+ * `customerCardWaveLowColor`, `levelTrackColor` i `programMarkBorderColor` czekają jeszcze na
+ * ekrany, które ich użyją; dziś pokazuje je tylko `/design/kolory`.
  */
 export const zebraniExtendedTokens = {
   zebrani: {
@@ -1693,10 +1671,6 @@ export const zebraniExtendedTokens = {
     switchHandleColor: 'light-dark({zebrani.cream.50}, {zebrani.ink.900})',
     scanPlateColor: '{zebrani.cream.50}',
     scanPlateInkColor: '{zebrani.ink.950}',
-    chartMorningColor: 'light-dark({zebrani.jade.500}, {zebrani.jade.50})',
-    chartMiddayColor: 'light-dark({zebrani.jade.700}, {zebrani.jade.200})',
-    chartAfternoonColor: 'light-dark({zebrani.jade.900}, {zebrani.jade.300})',
-    chartEveningColor: 'light-dark({zebrani.jade.950}, {zebrani.jade.400})',
     chartShareFillColor: 'light-dark({zebrani.jade.500}, {zebrani.jade.300})',
     // Cień karty stoi tutaj, a nie tylko w tokenie komponentu `card.root.shadow`, bo PrimeNG
     // wstrzykuje zmienne komponentu dopiero, gdy `p-card` jest na stronie. Własne kontenery kart
@@ -1723,6 +1697,7 @@ export const zebraniExtendedTokens = {
     levelTrackColor: 'light-dark({zebrani.tint.sand}, {zebrani.tint.umber})',
     chartStrongColor: 'light-dark({zebrani.jade.500}, {zebrani.tint.leaf})',
     chartWeakColor: 'light-dark({zebrani.wasabi.200}, {zebrani.tint.moss})',
+    chartPeakColor: 'light-dark({zebrani.jade.700}, {zebrani.jade.200})',
     programMarkBorderColor: 'light-dark({zebrani.tint.sage}, {zebrani.tint.sage})',
     shadowCardNearColor: 'light-dark(rgba(18, 33, 38, 0.03), rgba(7, 19, 18, 0.25))',
     shadowCardFarColor: 'light-dark(rgba(18, 33, 38, 0.13), rgba(7, 19, 18, 0.40))',

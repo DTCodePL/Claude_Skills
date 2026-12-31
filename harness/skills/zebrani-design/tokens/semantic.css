@@ -14,8 +14,8 @@
    `ZebraniFE/src/app/theme/{palette,semantic-colors,extended-tokens}.ts`; when they disagree,
    the code wins. `npm test` in ZebraniFE fails if this file drifts from the preset.
 
-   Tokens: 106 semantic + 45 Zebrani extend = 151 per colour scheme.
-   Last synced with the product code: 2026-12-29.
+   Tokens: 106 semantic + 42 Zebrani extend = 148 per colour scheme.
+   Last synced with the product code: 2026-12-30.
 
    Consume these aliases. Never write a brand HEX into a component.
 
@@ -152,10 +152,6 @@
   --p-zebrani-switch-handle-color:#FFFDF9;
   --p-zebrani-scan-plate-color:#FFFDF9;
   --p-zebrani-scan-plate-ink-color:#0C1C1C;
-  --p-zebrani-chart-morning-color:#2F6F68;
-  --p-zebrani-chart-midday-color:#27514E;
-  --p-zebrani-chart-afternoon-color:#1E3836;
-  --p-zebrani-chart-evening-color:#0F201F;
   --p-zebrani-chart-share-fill-color:#2F6F68;
   --p-zebrani-card-shadow:0 4px 12px -4px rgba(18, 33, 38, 0.16), 0 1px 3px -1px rgba(18, 33, 38, 0.10);
   --p-zebrani-surface-divider-color:#E2DED7;
@@ -177,6 +173,7 @@
   --p-zebrani-level-track-color:#EEE3C5;
   --p-zebrani-chart-strong-color:#2F6F68;
   --p-zebrani-chart-weak-color:#E0F490;
+  --p-zebrani-chart-peak-color:#27514E;
   --p-zebrani-program-mark-border-color:#AEBCB7;
   --p-zebrani-shadow-card-near-color:rgba(18, 33, 38, 0.03);
   --p-zebrani-shadow-card-far-color:rgba(18, 33, 38, 0.13);
@@ -308,10 +305,6 @@
   --p-zebrani-switch-handle-color:#1F3231;
   --p-zebrani-scan-plate-color:#FFFDF9;
   --p-zebrani-scan-plate-ink-color:#0C1C1C;
-  --p-zebrani-chart-morning-color:#EFF8F6;
-  --p-zebrani-chart-midday-color:#B5DDD6;
-  --p-zebrani-chart-afternoon-color:#86C4BB;
-  --p-zebrani-chart-evening-color:#56A59B;
   --p-zebrani-chart-share-fill-color:#86C4BB;
   --p-zebrani-card-shadow:0 4px 12px -4px rgba(18, 33, 38, 0.16), 0 1px 3px -1px rgba(18, 33, 38, 0.10);
   --p-zebrani-surface-divider-color:#3D5A55;
@@ -333,6 +326,7 @@
   --p-zebrani-level-track-color:#614F34;
   --p-zebrani-chart-strong-color:#8FB53C;
   --p-zebrani-chart-weak-color:#3F5B36;
+  --p-zebrani-chart-peak-color:#B5DDD6;
   --p-zebrani-program-mark-border-color:#AEBCB7;
   --p-zebrani-shadow-card-near-color:rgba(7, 19, 18, 0.25);
   --p-zebrani-shadow-card-far-color:rgba(7, 19, 18, 0.40);

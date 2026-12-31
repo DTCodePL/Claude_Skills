@@ -21471,3 +21471,15 @@ DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Te
 - Rundy korekt: panele telefonu 1, zmiana motywu 1, makieta 1; po recenzji i audycie dwa briefy: A kod i testy, B porządki w stylach (pierwsze przejście A bez korekty; B: bez korekty, wykonawca wykrył wpływ klas Bootstrapa na audyt AXE); druga recenzja samych poprawek Muse Spark 1.3 `max` (7,5 min, 38 plików): 0 defektów
 - Wnioski: (1) Kliknięcie w trakcie przejścia widoku (`startViewTransition`) przepada w Chrome i WebKit; wykrył to dopiero pomiar w przeglądarce, nie testy ani prototyp. (2) Strony z własnym wejściem trzeba wypisać w briefie z nazwy, inaczej ruch powłoki nakłada się na ich ruch. (3) Ujemny `clip-path: inset()` nie powiększa obszaru kliknięcia; takie znalezisko rozstrzyga `elementFromPoint`, nie lektura arkusza.
 - Commit: FE `f5117362` (1.50.0), Dokumentacja `2f2ee6ba`
+
+### ZEB-4216 — Ruch okien, panelu z dołu i pytań z potwierdzeniem (PBI, Feature #4109) — 2026-12-31
+
+- Archetyp: ruch wspólnych nakładek (okno, arkusz, potwierdzenie) według prototypu HTML i utrzymanie treści okna do jego zniknięcia w ok. 35 oknach; dokumentacja; bez BE i DB
+- Stawka: zwykła, bez plików niezmiennika
+- Koncepcje: `gpt-6.3-astra` `high`: dwie wersje ruchu na prawdziwych oknach aplikacji; przyjęta pierwsza
+- Wykonawcy: `wykonawca` (Sonnet 5.6 `high`), 8 briefów: fala 1 dokumentacja, okno, arkusz; fala 2 przejście z okna do okna i dwa briefy treści okien; po recenzji dwa briefy poprawek
+- Recenzent: cały kod Muse Spark 1.3 `max` (20 min: 1 P0 i P1 o jednej przyczynie, potwierdzone w przeglądarce i naprawione; z P2 i P3 większość naprawiona, jedna uwaga obalona w trzech silnikach)
+- Zgodność dokumentacji: Gemini Helium `high` na B (3 min: 11 rozbieżności, wszystkie rozstrzygnięte; 2 w kodzie, reszta w dokumentach)
+- Rundy korekt: pierwsze przejście każdego briefu bez zwrotu; drobne korekty architekta (podpowiedzi w danych konta, odłączana grupa kontaktów, karta konta po usunięciu)
+- Wnioski: (1) Okno, które znika z animacją, nadal przyjmuje klawiaturę: Tab wchodził do okna płatności i Enter mógł ją powtórzyć. Zamykane okno musi być od razu `inert`; wykryła to recenzja, nie testy ani oglądanie klatek. (2) Wydłużenie życia zamkniętego okna wymaga przejrzenia każdego rodzica, który czyści dane przy zamknięciu; najtaniej robi to jeden wspólny kontrakt (`closeFinished`) i osobne briefy per grupa okien. (3) Element zostawiony w drzewie na czas ruchu zmienia też wykrywanie zgubionego fokusu; wyłapał to istniejący test.
+- Commit: FE `118d985f` (1.51.0), Dokumentacja `9e15261a`
