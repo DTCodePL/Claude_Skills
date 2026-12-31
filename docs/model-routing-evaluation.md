@@ -21537,3 +21537,16 @@ DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Te
 - Bramka: `gpt-6.3-astra` `high`, trzy czytania; pierwsze „niepoprawny” (3 P1: jedno obalone sondą, jedno obniżone do P2 i naprawione, jedno odrzucone; z 7 P2 cztery potwierdzone, trzy odrzucone; 1 P3 naprawione); drugie (same poprawki) 3 P1 i 3 P2 w nowych wzorcach czyszczenia, wszystkie na wartościach ułożonych pod wzorzec; trzecie przeszło (0 P0 i P1, 5 P2 o czasie wzorców przyjęte)
 - Wnioski: (1) Czyszczenie danych w dzienniku miało luki w każdym czytaniu (komunikaty .NET, Dappera, prefiks `0048`); w briefie takiej funkcji podaj od razu listę bibliotek, których komunikaty cytują wartości. (2) Diff dla recenzenta bez dostępu do repozytorium sprawdzaj na ucięcie przed wysłaniem; tu brakowało końcówki 73 kB. (3) Zanim zmienisz przekazywanie jednego sekretu, sprawdź wzorzec pozostałych: poprawka zgodna z recenzją łamała regułę całego repozytorium i została cofnięta. (4) Przy ponownym czytaniu poprawek podaj w briefie, co jest P1, a co przypadkiem ułożonym pod wzorzec; bez tego każda poprawka wyrażenia regularnego rodzi kolejne P1
 - Commit: BE `47f73850` (1.43.0), Dokumentacja `4be3713d`
+
+### ZEB-2702 — Aktualizacja zależności frontendu do najnowszych wersji (PBI, Feature #1440) — 2026-12-31
+
+- Archetyp: podniesienie 35 pakietów (Angular 22.3, PrimeNG 22.1.7, Vitest 5, Stripe.js 10) bez zmiany wyglądu, tekstu i zachowania; dostosowanie kodu i testów; dokumentacja; bez BE i DB
+- Stawka: high-stakes (sesja i płatności Stripe); pliki niezmiennika osobno u Opusa: 6 plików z 80
+- Wykonawcy: `wykonawca-opus` (Opus `xhigh`: sesja i dwa przepływy płatności, z jedną korektą), `wykonawca` (Sonnet 5.6 `high`: kod, maski, dokumentacja, próba płatności), `tester` (Haiku 5.5 `xhigh`: testy dostępności, tytułu, fokusu, testy po bramce)
+- Recenzje fali: Muse Wonder Full `max` na plikach niezmiennika („poprawny”, 2 P3 naprawione), Muse Spark 1.3 `max` na reszcie („poprawny”, 2 P3 naprawione)
+- Recenzent dodatkowy: Gemini Helium `xhigh` na B (202 s; bez P0 i P1, 1 P2 i 1 P3 obalone, 2 P3 naprawione)
+- Zgodność dokumentacji: Gemini Helium `high` na B (127 s; 28 zgodnych, 12 rozbieżności: 3 poprawione, 9 odrzuconych albo informacyjnych)
+- Bramka: `gpt-6.3-astra` `high` (510 s; bez P0 i P1, 1 P2 i 1 P3, oba potwierdzone i naprawione); ponowne czytanie poprawek (213 s): bez P0–P2, 2 P3 o testach naprawione
+- Sprawdzenia: 13 072 testy zielone; 108 par zrzutów stara–nowa wersja bez różnic; 363 kroki interakcji; cztery ścieżki płatności kartami testowymi
+- Wnioski: (1) Przed planem zrób próbną instalację w kopii repozytorium: dała prawdziwą listę wersji, dwa wyjątki i liczbę czerwonych testów, a spis w PBI był nieaktualny. (2) Kopia ze starą wersją obok nowej rozstrzyga większość sporów z recenzentem jednym porównaniem. (3) Po podniesieniu biblioteki komponentów porównaj domyślne teksty i regiony `aria-live` obu wersji: ukrytego angielskiego komunikatu nie pokazały ani zrzuty, ani AXE, ani 13 tysięcy testów. (4) Gdy aktualizacja usuwa wyjątek w teście AXE, sprawdź, czy ten wyjątek nie pilnował przy okazji czegoś innego.
+- Commit: FE `ca680428`, `9474e9bc`, `fbef9524` (1.53.1), Dokumentacja `86b8202a`

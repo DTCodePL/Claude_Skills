@@ -27,7 +27,7 @@ Everything here traces to a source. Nothing was invented to fill a gap; unconfir
 
 ### Technical base
 
-PrimeNG **22** with the **Aura** theme and `@primeuix/themes` **3.0.0**, at base font size `16px` (standard Aura, not `aura-compat`). Active Figma libraries for design work: `Primeng Design system (Zebrani)`, `PrimeIcons (Community)`, `ChartJS (…) (Community)`.
+PrimeNG **22** with the **Aura** theme and `@primeuix/themes` **3.1.1** (its Aura file is identical to 3.0.0), at base font size `16px` (standard Aura, not `aura-compat`). Active Figma libraries for design work: `Primeng Design system (Zebrani)`, `PrimeIcons (Community)`, `ChartJS (…) (Community)`.
 
 Registration in the Angular app:
 
@@ -322,7 +322,7 @@ Thirty-one of these name a PrimeNG component directly. Three are not PrimeNG com
 
 - `Logo` — the brand mark. In the product it is the `BrandLogo` component (`zeb-brand-logo`); PrimeNG cannot have an equivalent.
 - `Icon` — PrimeIcons. There is nothing to import: it is a font, used as `<i class="pi pi-*">`. The rule exists to force one icon source and to keep the decorative/meaningful distinction explicit.
-- `Chart` — Chart.js 4.6.3 behind one thin project component (PrimeNG `p-chart` is deprecated in PrimeNG 22), plus the rule that axis/grid/legend colours are read from live tokens so charts follow Light/Dark.
+- `Chart` — Chart.js 4.6 behind one thin project component (PrimeNG `p-chart` is deprecated in PrimeNG 22), plus the rule that axis/grid/legend colours are read from live tokens so charts follow Light/Dark.
 
 The target of **`0` own base components** is unchanged, and now it is structurally true: there is no component code in this package to drift.
 

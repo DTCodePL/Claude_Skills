@@ -1,4 +1,4 @@
-Direct **Chart.js 4.6.3** wrapped in a single thin project component — do **not** use PrimeNG `p-chart`, which is `@deprecated` in PrimeNG 22. On the Admin Dashboard (`UI-ADMINISTRATOR-DASHBOARD`), all charts render through `zeb-admin-chart` (`AdminChart`, see `AT-PULPIT-ADMINISTRATORA`).
+Direct **Chart.js 4.6** wrapped in a single thin project component — do **not** use PrimeNG `p-chart`, which is `@deprecated` in PrimeNG 22. On the Admin Dashboard (`UI-ADMINISTRATOR-DASHBOARD`), all charts render through `zeb-admin-chart` (`AdminChart`, see `AT-PULPIT-ADMINISTRATORA`).
 
 ```html
 <zeb-admin-chart type="bar" [data]="revenueData()" [options]="revenueOptions()" height="200px" />

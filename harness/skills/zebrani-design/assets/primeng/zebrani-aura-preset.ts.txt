@@ -9,7 +9,7 @@
 //
 // Source of truth: `ZebraniFE/src/app/theme/` (five files). This is a faithful copy,
 // not a paraphrase — the product code wins on every disagreement.
-// Last synced: 2026-12-30.
+// Last synced: 2026-12-31.
 //
 // The product splits the preset across five files (one public declaration per file,
 // per the frontend standard). They are concatenated below in dependency order, each

@@ -1,5 +1,5 @@
-/* Aura 3.0.0 primitive colour palettes — all 242 colour primitives of
-   the INSTALLED `@primeuix/themes@3.0.0`, read from `Aura.primitive` at generation time.
+/* Aura 3.1.1 primitive colour palettes — all 242 colour primitives of
+   the INSTALLED `@primeuix/themes@3.1.1`, read from `Aura.primitive` at generation time.
    Provenance: dist/aura/index.mjs of that package, sha256
    dacb61274aa467e759f0ba4dd8854df5852ad3e2d014060e6f27bf9e3b6f96b8.
 
@@ -14,7 +14,7 @@
    them next to the brand palette. Only colour families live here — Aura’s non-colour
    primitives (borderRadius) belong to `tokens/aura-base.css`.
 
-   Families: 22 × 11 shades. Last regenerated from the installed package: 2026-12-30.
+   Families: 22 × 11 shades. Last regenerated from the installed package: 2026-12-31.
    Bumping `@primeuix/themes` and not re-running the generator is exactly the drift this
    header exists to make visible.
 

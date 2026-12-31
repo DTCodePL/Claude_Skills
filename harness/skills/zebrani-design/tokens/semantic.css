@@ -1,5 +1,5 @@
 /* Zebrani.pl semantic colour aliases — all 106 semantic colour tokens of
-   Aura 3.0.0, overridden by the product preset. The preset expresses both modes with
+   Aura 3.1.1, overridden by the product preset. The preset expresses both modes with
    CSS light-dark(); here the two modes are split so the dark theme can be toggled with the
    class the Angular app registers as darkModeSelector: `.app-dark`. Light and dark share ONE
    source of tokens.
@@ -15,7 +15,7 @@
    the code wins. `npm test` in ZebraniFE fails if this file drifts from the preset.
 
    Tokens: 106 semantic + 42 Zebrani extend = 148 per colour scheme.
-   Last synced with the product code: 2026-12-30.
+   Last synced with the product code: 2026-12-31.
 
    Consume these aliases. Never write a brand HEX into a component.
 
