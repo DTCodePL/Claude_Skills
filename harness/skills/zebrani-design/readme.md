@@ -109,7 +109,7 @@ Two programme models, one per programme: **stamps** (collect toward a reward) an
 
 - Landing page, dashboard or any complete application screen.
 - Layout components. They will be delivered later; until then a screen that needs one is `BLOCKED — MISSING LAYOUT COMPONENT`.
-- Zebra drawings. Where the zebra stands is decided (see [Imagery](#imagery)), but the files live in the product and this package ships none. New poses, other illustrations and decorative "zebra stripes" stay out: the mascot system is open.
+- Zebra drawings. Where the zebra stands is decided (see [Imagery](#imagery)), but the files live in the product and this package ships none. New poses, other illustrations and decorative "zebra stripes" stay out: the mascot system is open. The functional stripes of the page-loading state are not decoration (see [Motion](#motion)).
 - Prices, marketing copy, FAQ answers, company details. All open questions.
 - New PrimeNG-like base components. Target: **0**.
 
@@ -212,7 +212,7 @@ Used sparingly and only where Aura uses it. The modal **mask** is Ink at 45% (li
 
 ### Backgrounds
 
-Flat Cream. **No** background images, no full-bleed photography, no repeating patterns, no textures, no gradients, no noise. Depth comes from a 1px border and a soft Ink shadow, not from a gradient. If a background must carry a logo, use a variant with readable contrast or a controlled surface beneath it.
+Flat Cream. **No** background images, no full-bleed photography, no repeating patterns, no textures, no gradients, no noise. Depth comes from a 1px border and a soft Ink shadow, not from a gradient. If a background must carry a logo, use a variant with readable contrast or a controlled surface beneath it. The one exception to "no repeating patterns" is the page-loading state (see [Motion](#motion)).
 
 ### Motion
 
@@ -222,7 +222,9 @@ One duration for everything: `--p-transition-duration: 0.2s`, with the browser d
 
 **Exception — the new owner screens.** Lists, tickets and the owner dashboard follow the "Ruch" section of their own screen document: an entrance of rows, stamps pressed the first time they come into view, rolling numbers. With reduced motion the end state appears at once.
 
-**Exception — the logged-in panel menu and header.** The side menu, the header, the drawers on a phone and the entrance of a newly opened page have their own motion and timing: for example the selection pill travels to the new item, labels unfold from under their icons, cards unroll one after another, and an item gives slightly when pressed. The rules and the current motion version live only in the section „Oddzielenie i ruch” of [UI-LAYOUT-ZALOGOWANY](../interfejsy/layout/zalogowany/README.md). In every version nothing shows through, nothing loops, a click during motion works at once, and with reduced motion the end state appears at once.
+**Exception — the logged-in panel menu and header.** The side menu, the header, the drawers on a phone and the entrance of a newly opened page have their own motion and timing: for example the selection pill travels to the new item, labels unfold from under their icons, cards unroll one after another, and an item gives slightly when pressed. The rules and the current motion version live only in the section „Oddzielenie i ruch” of [UI-LAYOUT-ZALOGOWANY](../interfejsy/layout/zalogowany/README.md). In every version nothing shows through, nothing loops, a click during motion works at once, and with reduced motion the end state appears at once. The page-loading state below is not part of this menu motion.
+
+**Exception — page loading.** A slow page change shows moving zebra stripes across the window and a ticket with the page name on a striped background that lets the previous page show through. The stripes loop only while waiting; with reduced motion the stripes and the ticket stand still. The rules live only in [WP-WCZYTYWANIE-STRONY](../wymagania-przekrojowe/wczytywanie-strony.md).
 
 **Exception — dialogs and the bottom sheet.** Dialogs, the bottom sheet and confirmation questions have their own motion across the app: on a wide screen a window grows from the clicked row or button (or from the centre when there is none) and folds back into that place, on a narrow screen the sheet slides up from the bottom edge and back down. The rules and timings live only in the section „Ruch” of [WP-NAKLADKI-MOBILE](../wymagania-przekrojowe/nakladki-na-waskim-ekranie.md). The menu and account drawers and the owner's first-steps wizard are not covered.
 

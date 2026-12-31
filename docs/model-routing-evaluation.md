@@ -21484,3 +21484,14 @@ DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Te
 - Wnioski: (1) Okno, które znika z animacją, nadal przyjmuje klawiaturę: Tab wchodził do okna płatności i Enter mógł ją powtórzyć. Zamykane okno musi być od razu `inert`; wykryła to recenzja, nie testy ani oglądanie klatek. (2) Wydłużenie życia zamkniętego okna wymaga przejrzenia każdego rodzica, który czyści dane przy zamknięciu; najtaniej robi to jeden wspólny kontrakt (`closeFinished`) i osobne briefy per grupa okien. (3) Element zostawiony w drzewie na czas ruchu zmienia też wykrywanie zgubionego fokusu; wyłapał to istniejący test.
 - Defekt po odbiorze: architekt podniósł wersję ręcznie i pominął `version.json`, więc PRE pokazywał 1.50.0; potrzebne drugie wdrożenie. Wersję podnosi się tylko przez `release_version.py`
 - Commit: FE `118d985f`, numer wersji `9d5b7f09` i `de190578` (1.51.0), Dokumentacja `9e15261a`
+
+### ZEB-4223 — Wczytywanie stron: paski, bilet z nazwą strony i pobieranie w tle (PBI, Feature #4109) — 2026-12-31
+
+- Archetyp: globalny wskaźnik nawigacji na zdarzeniach rutera, obsługa nieudanego pobrania strony, własna strategia pobierania w tle; dokumentacja; bez BE i DB
+- Stawka: zwykła, bez plików niezmiennika
+- Koncepcje: `gpt-6.3-astra` `high`, dwie rundy po trzy wersje; pierwsza odrzucona w całości (wskaźnik za mało widoczny), z drugiej przyjęta trzecia z półprzezroczystym tłem
+- Wykonawcy: `wykonawca` (Sonnet 5.6 `high`), 5 briefów: fala 1 wskaźnik, pobieranie w tle, menu i nazwy stron, dokumentacja; po recenzji jeden brief poprawek
+- Recenzent: cały kod Gemini 4 Neon `high` na A (9 min: 1 P1 potwierdzone o niskim skutku, 3 z 4 P2 naprawione, 1 P2 świadomie pominięte, z P3 dwie uwagi obalone albo odrzucone)
+- Rundy korekt: pierwsze przejście każdego briefu bez zwrotu; drobne korekty architekta (dopasowanie menu bez parametrów adresu, wstrzymanie kolejki po nieudanym pobraniu, zejście biletu po dłuższym czekaniu)
+- Wnioski: (1) Koncepcję wskaźnika oceniaj na zrzucie pomniejszonym do 300 px sprzed i po kliknięciu, zanim zobaczy ją właściciel: runda 1 przepadła na tym, czego nikt nie sprawdził. (2) WebKit zapamiętuje błąd importu modułu do przeładowania strony, a Chrome i Firefox ponawiają; „Spróbuj ponownie” musi mieć osobną próbę w każdym silniku. (3) Przejście między ramami (publiczna, panel) zmienia prostokąt treści w trakcie znikania nakładki; wykrył to dopiero pomiar klatka po klatce, a test wykonawcy objął tylko krótkie czekanie i przepuścił połowę błędu.
+- Commit: FE `a812ad6a` (1.52.0), Dokumentacja `dedbe368`
