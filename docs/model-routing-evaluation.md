@@ -21458,3 +21458,16 @@ DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Te
 - Wnioski: (1) Kryterium „powrót w to samo miejsce” spełniał test fokusu, a lista i tak skakała na górę: router z przywracaniem przewijania reaguje na każdą zmianę parametru adresu. Karta otwierana parametrem wymaga `scroll: 'manual'` i pomiaru pozycji w przeglądarce; żaden recenzent tego nie zgłosił. (2) Niewidoczny fokus w menu był błędem wspólnego stylu, nie nowej strony: znalezisko o wspólnym elemencie sprawdza się od razu u wszystkich konsumentów. (3) Lista plików dla recenzenta z `git status` bez odfiltrowania usuniętych zawierała ponad 40 nieistniejących ścieżek; obaj recenzenci zgłosili to jako błąd briefu.
 - Po wdrożeniu: jedna poprawka architekta (1.49.1). Nazwa widoku łamała się w środku słowa przy trzycyfrowej liczbie kont na 360 px; atrapy do zrzutów miały małe liczby. Wniosek: atrapa do zrzutów niesie liczby tego rzędu co PRE.
 - Commit: `ZebraniFE` `ab8c9ee7`, `3387bf42`; `Dokumentacja` `b0db3747`, `28f6cbd6`
+
+### ZEB-4209 — Menu i nagłówek panelu: wspólne jasne tło, zaokrąglone zaznaczenie i ruch (PBI, Feature #4109) — 2026-12-31
+
+- Archetyp: wygląd i ruch powłoki panelu według prototypu HTML: menu, nagłówek, panele na telefonie, zmiana motywu kołem, wejście kart; makieta i dokumentacja; bez BE i DB
+- Stawka: zwykła, bez plików niezmiennika
+- Koncepcje: `gpt-6.3-astra` `high`: trzy propozycje wyglądu (14 min), pierwsza wersja animacji (6 min, przerwana limitem 5 h po gotowej wersji 1); wersje 2 i 3: 12 min 20 s i 11 min 55 s równolegle, obie przyjęte bez korekt (0 problemów w `sprawdz.mjs`, płynne w Chrome; szybkie klikanie i ograniczony ruch w trzech silnikach); obie razem ok. 44% okna 5 h i 7 pkt proc. tygodnia Codexa
+- Wykonawcy: `wykonawca` (Sonnet 5.6 `high`), 7 briefów w dwóch falach: makieta, dokumentacja, menu, nagłówek; panele telefonu, zmiana motywu, karty
+- Recenzent: cały kod Muse Spark 1.3 `max` (12 min: 0 P0/P1; 2 P2 obalone w przeglądarce; 13 P3, z tego 2 odrzucone)
+- Audyt SCSS: Muse Spark 1.3 `max` (7,4 min, 33 z 33 plików; martwego kodu brak, 11 propozycji: 9 przyjętych, 2 odrzucone)
+- Zgodność dokumentacji: Gemini Helium `high` na B (3 min: ok. 128 zgodnych, 18 rozbieżności, wszystkie prawdziwe; 16 w dokumentach, 2 w kodzie)
+- Rundy korekt: panele telefonu 1, zmiana motywu 1, makieta 1; po recenzji i audycie dwa briefy: A kod i testy, B porządki w stylach (pierwsze przejście A bez korekty; B: bez korekty, wykonawca wykrył wpływ klas Bootstrapa na audyt AXE); druga recenzja samych poprawek Muse Spark 1.3 `max` (7,5 min, 38 plików): 0 defektów
+- Wnioski: (1) Kliknięcie w trakcie przejścia widoku (`startViewTransition`) przepada w Chrome i WebKit; wykrył to dopiero pomiar w przeglądarce, nie testy ani prototyp. (2) Strony z własnym wejściem trzeba wypisać w briefie z nazwy, inaczej ruch powłoki nakłada się na ich ruch. (3) Ujemny `clip-path: inset()` nie powiększa obszaru kliknięcia; takie znalezisko rozstrzyga `elementFromPoint`, nie lektura arkusza.
+- Commit: FE `f5117362` (1.50.0), Dokumentacja `2f2ee6ba`
