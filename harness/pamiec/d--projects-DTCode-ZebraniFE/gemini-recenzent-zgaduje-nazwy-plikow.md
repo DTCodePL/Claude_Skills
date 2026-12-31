@@ -33,3 +33,5 @@ Nawrót 2026-10-26 (Bug #2840, R2-FE): brief miał zakaz „nie uruchamiaj polec
 Nawrót 2026-11-10 (PBI #2933, R1): brief podał obrazy wzorcem `figma\*.png` i katalog `overlay-panel/`. Gemini zgadywał nazwy PNG (`skan-desktop.png`, `ScanCard.png`…), czytał `.git/logs/HEAD`, a na końcu sięgnął po `/home/gemini2/.bash_history` (poza `D:\projects\DTCode`). Odmowa wyzerowała turę: exit 3 po 396 s i ~5 mln tokenów cache, raport pusty. **Globy (`*.png`) to też katalog** — każdy obraz i plik kontekstu podawaj pełną ścieżką.
 
 Pokrewne: [[powershell-start-job-ginie-z-sesja-narzedzia]], [[bash-heredoc-zjada-odwrotne-ukosniki]].
+
+Nawrót 2026-12-21 (Bugi #3826/#3851, recenzja pliku podglądu QA Sphere, Neon `medium` A): brief recenzji pliku QAS nie miał zakazu poleceń, bo szablon recenzji kodu go nie obejmował. Gemini sięgnął po `python`, pusta tura, exit 3 po 26 s. Zakaz poleceń ze skutkiem należy do **każdego** briefu Gemini `-Access read`, także recenzji dokumentów i plików QAS.

@@ -15,6 +15,7 @@ Podindeks MEMORY.md — jedna linia na wpis; pliki leżą w tym samym katalogu.
 - [Podkreślenie scoped do inline-block](zebrani-fe-podkreslenie-scoped-do-inline-block.md) — margines z paddingu
 - [text-button: border na hover](zebrani-primeng-text-button-hover-border-jump.md) — skok 2px
 - [focus-visible po roving tabindex](zebrani-focus-visible-niekonsekwentny-po-roving-tabindex.md) — `data-active`
+- [ng test po zmianie wersji](ng-test-po-zmianie-wersji-npm-test.md) — register-version-endpoint pada; użyj `npm test`
 - [ng test a dev server](ng-test-pada-przez-pozostawiony-dev-server.md) — kolizja, nie regresja
 - [`[text]` bez tokenu hoveru](zebrani-primeng-text-hover-brak-tokenu-koloru.md) — specyficzność `:not`
 - [Pierścień fokusu przykleja się](zebrani-pierscien-fokusu-przykleja-sie.md) — dowód różnicowy
@@ -62,8 +63,11 @@ Podindeks MEMORY.md — jedna linia na wpis; pliki leżą w tym samym katalogu.
 - [SCSS: `$-` prywatne, wyrocznia `dist`](scss-prywatne-zmienne-i-wyrocznia-dist.md) — `$_` odrzuca stylelint kebab; czysty refaktor = identyczne skróty builda (Bug #2943)
 - [Router testowy: catch-all tylko lokalnie](router-testowy-catch-all-tylko-lokalnie.md) — globalny `**` przesłania trasy speców; NG0205 po kliknięciu routerLink (22.2); waliduj pełnym npm test
 - [Playwright: locator.click przewija przyklejone](playwright-locator-click-przewija-przyklejone.md) — pomiar scrollY: page.mouse.click albo klawiatura, baza tą samą metodą
+- [Chrome: odczyt Playwrighta = gest przy autouzupełnianiu](chrome-autouzupelnianie-odczyt-playwright-liczy-sie-jako-gest.md) — sonda haseł nie dotyka strony przed kliknięciem; 127.0.0.1 zamiast localhost
 - [Spec lustra DS a nieaktualna Dokumentacja](ds-mirror-spec-nieaktualna-kopia-dokumentacji.md) — 2 fałszywe porażki w pełnym ng test; ZEBRANI_DS_PACKAGE na worktree z origin/main
 - [Spec z-index level-category-select niestabilny](spec-z-index-level-category-select-niestabilny.md) — pada w pełnym ng test, osobno zielony; poza zakresem fali
 - [p-chart w PrimeNG 22 jest @deprecated](primeng-22-p-chart-deprecated.md) — wykresy przez Chart.js + własny AdminChart; sprawdzaj @deprecated przed wyborem komponentu
 - [Tokeny `--p-<komponent>-*` tylko z komponentem](primeng-tokeny-komponentu-tylko-z-komponentem.md) — `--p-card-shadow` pusty bez `p-card` na stronie; używaj tokenów semantycznych (7 zastanych miejsc)
 - [Chart.js: zrzut w trakcie animacji](chartjs-zrzut-w-trakcie-animacji.md) — pusty wykres ≠ defekt; `animation: false` albo czekaj ≥ 1,5 s
+- [`@let` w treści okna wywraca SSR](angular-let-w-tresci-rzutowanej-wywraca-ssr.md) — strona 500, testy zielone; też: `gap-*` i `list-unstyled` nie istnieją
+- [Parametr adresu przewija na górę](router-parametr-adresu-przewija-na-gore.md) — karta pod `?konto=` wymaga `scroll: 'manual'`; mierz scrollY w przeglądarce

@@ -17,6 +17,6 @@ metadata:
 **Decyzja właściciela 2026-10-05:** „recenzja na Astra max to idiotyzm, który nie ma prawa działać w planie Plus” → reguła 6 zmieniona na stałe: bramka = `gpt-6.1-sol` `max` (globalny CLAUDE.md, sekcja wspólna, skill v5.18, commity 2026-10-05). Dla PBI #1604+#2370 przy zablokowanym Codexie właściciel zlecił jednorazowo bramkę na Sparku `max`.
 
 **How to apply:**
-- Bramka: 6.2 Sol `max` (`gpt-6.2-sol`; Sol 6.2 od 2026-11-25, w dniu decyzji z 2026-10-05 był to 6.1), osobno FE i BE, **sekwencyjnie**, każde repo w całości. Astry do bramki nie proponuj.
+- Bramka od 2026-12-22: `gpt-6.3-astra` `high` (reguła 6), nigdy Astra `max`. FE i BE osobno. Pomiar PBI #3980+#3981: oba stosy razem 40 pp okna 5 h w pierwszej rundzie, 58 pp w trzech rundach.
 - Przed bramką sprawdź rozmiar diffu (`git status --porcelain | Measure-Object`). Przy ≥ ~150 plikach licz się z tym, że jeden przebieg `max` może nie zmieścić się w jednym oknie. Recenzji nie wolno dzielić na porcje (reguła 6), a limit nie uprawnia do słabszej bramki — przy takim ryzyku zgłoś blokadę z góry.
 - Powiązane: [[pomiar-zuzycia-claude-2026-09-28]], [[proba-fal-rownoleglych-dane]].

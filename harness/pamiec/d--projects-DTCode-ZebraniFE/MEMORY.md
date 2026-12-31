@@ -1,11 +1,12 @@
 - [Indeks: pułapki Figmy](figma-indeks.md) — czytaj przed pracą w Figmie
 - [Indeks: workerzy, routing i pomiary](workerzy-indeks.md) — czytaj przed zleceniem pracy
 - [Analiza czasu sesji 16.11](analiza-czasu-sesji-2026-11-16.md) — uśpienie PC = 26 h zawieszeń; rework ≈ 2–3× pierwszego przebiegu
-- [Nie czekaj na reset — zmień silnik](nie-czekaj-na-reset-zmien-silnik.md) — linia zablokowana = kwalifikuj dostępną teraz; recenzent w tle nie blokuje bramy; „czekam do X” = uruchom niezależne kroki od razu
+- [Nie czekaj na reset — zmień silnik](nie-czekaj-na-reset-zmien-silnik.md) — linia zablokowana = kwalifikuj dostępną teraz; także bramka końcowa (Codex w limicie → Wonder Full + Neon `xhigh`); recenzent w tle nie blokuje bramy; „czekam do X” = uruchom niezależne kroki od razu
 - [Praca w tle bez „czekam”](praca-w-tle-bez-czekania.md) — przy agencie w tle rób rejestr/raport/przygotowanie; status: „wznowię sam po powiadomieniu”
 - [Indeks: Angular, PrimeNG i testy FE](angular-primeng-testy-indeks.md) — czytaj przed briefem FE i walidacją
 - [Indeks: powłoka, git i BE](narzedzia-powloka-be-indeks.md) — PowerShell, Git Bash, dotnet, T-SQL
-- [Indeks: QA Sphere](qasphere-indeks.md) — czytaj przed generowaniem testów
+- [TWARDE: QA Sphere poza workflow](qas-poza-workflow-piotr-mapa-pokrycia.md) — od 22.12 zero przypadków QAS; Piotr ma mapę pokrycia, w ADO dostaje „Co sprawdzić”
+- [Indeks: QA Sphere](qasphere-indeks.md) — tylko gdy właściciel wprost każe użyć QAS
 - [Indeks: Zebrani UI, tokeny i kontrast](zebrani-ui-tokeny-indeks.md) — czytaj przed pracą z UI, tokenami, kolorami
 - [Indeks: domena, ADO, Stripe i integracje](zebrani-domena-ado-platnosci-indeks.md) — czytaj przed ADO, płatnościami, logowaniem, PRE
 - [CLAUDE.md bywa nieaktualny](zebrani-claudemd-bywa-nieaktualny-wobec-decyzji.md) — sprawdź katalog decyzji
@@ -18,16 +19,27 @@
 - [Zdania kłamiące o statusie](zdania-klamiace-o-statusie.md) — front matter przeczony prozą
 - [Instrukcje Zebrani: AGENTS.md pełny, CLAUDE.md architekta](zebrani-instrukcje-to-dwie-osobne-kopie.md) — od 20.12 AGENTS.md generowany
 - [Jedno źródło reguł i harnessu](wspolna-sekcja-routingu-we-wszystkich-projektach.md) — Claude_Skills/reguly + reguly.py; harness.py; nigdy edycja AGENTS.md
-- [Konta demo w skryptach seed](zebrani-konta-demo-w-skryptach-seed.md) — hasła w pliku seed; PRE `programy.demo`, `wlasciciel.demo`
 - [Bez diagnostyki poniżej minimum](brak-diagnostyki-ponizej-wspieranego-minimum.md) — 300 px to artefakt
 - [Parafraza PBI ≠ dokument](parafraza-pbi-nie-zastepuje-dokumentu.md) — decyzje z cytatu
 - [TWARDE: dokumentacja = źródło prawdy](dokumentacja-zrodlem-prawdy-nigdy-pomijana.md) — na bieżąco + przegląd zgodności przed bramą
+- [Mapa dokumentacji: synonimy i atrybut](mapa-dokumentacji-szukaj-synonimow.md) — „odnośnik”, „odesłanie”, waga; nie samo słowo z PBI
 - [TWARDE: Playwright bez E2E w kodzie](playwright-tylko-reczne-odtworzenie-bez-e2e.md) — tylko ręczne odtworzenie
 - [Claude_Skills jest PUBLICZNE](claude-skills-repo-publiczne.md) — grep sekretów przed pushem
 - [Pliki pracy w _robocze](pliki-pracy-w-robocze.md) — nigdy folder w korzeniu DTCode
 - [AGENTS.md dokumentacji w Zebrani](dokumentacja-agents-md-w-podkatalogu-zebrani.md) — nie w korzeniu; §8/§10/§14 w INSTRUKCJA-DLA-AI.md
 - [Postęp „Krok X/N”](postep-krok-x-z-n.md) — lista kroków przed startem, X/N w każdej wiadomości
 - [Decyzje blokujące z góry w planie](decyzje-blokujace-z-gory-w-planie.md) — brama, push, deploy PRE, rewizje — przed akceptacją planu
+- [Audyt Figmy = UI/UX, nie treść makiet](audyt-figmy-ocenia-ui-ux-nie-tresc-makiet.md) — ceny, kwoty, dane przykładowe w makiecie to wypełnienie; nie zgłaszaj
+- [Raport bez „do sprawdzenia”](raport-bez-do-sprawdzenia.md) — rozstrzygnij w kodzie albo na PRE; audyt makiet kończy zderzenie z aplikacją
+- [TWARDE: propozycja wyglądu zderzona z dokumentacją](propozycja-wygladu-zderzona-z-dokumentacja.md) — lista funkcji ekranu przed pokazaniem obrazu „po”; upraszczanie to nie usuwanie
+- [Nowy wygląd Zebranych: decyzje 29.12](zebrani-nowy-wyglad-decyzje.md) — Epic #4108; 8 ekranów robimy + karty klienta #4183 i #4202 (30.12: obie karty tak samo, znak nad „Pokaż kod”), kreator jak dziś; menu i nagłówek: wariant A „Jasna rama” wdrożony w 1.50.0, animacje w pierwszej wersji, zaznaczenie bez obrysu (31.12); 14 px, zebra na pustych i końcowych; ikona czy napis: wersja Astry, jeden ołówek na kartę
+- [Koncepcje wyglądu: Astra, nie Neon](zebrani-koncepcje-wygladu-tylko-astra.md) — właściciel 28.12: „neon to strata czasu”
+- [Wskaźnik czekania ma rzucać się w oczy](zebrani-wskaznik-ma-rzucac-sie-w-oczy.md) — 31.12: dyskretne etykiety w nagłówku odrzucone; paski na całą szerokość okna; próba na zrzucie 300 px
+- [TWARDE: menu Zebranych po lewej](zebrani-menu-zostaje-po-lewej.md) — nowe wyglądy nie przenoszą nawigacji na górę; wpisuj w brief
+- [Zebrani: barwy, jasne pola i ruch](zebrani-pola-jasne-i-dopracowany-ruch.md) — 28.12: barwy jak w dzisiejszej aplikacji (krem+limonka / atrament+oliwka), bez mięty i beżu; żadnych ciemnych paneli w jasnym; nic nie prześwituje w ruchu
+- [Telefon: zawsze +48 i maska](zebrani-telefon-polski-maska.md) — od 1.38.0 (#4111) wszędzie; nowe pole = wspólne pole z `shared/phone`
+- [TWARDE: teksty UI = jedno zdanie](teksty-jedno-zdanie.md) — nagłówek i najwyżej 1 zdanie, punkt to kilka słów; „czy ono coś zmieni?”
+- [Wybór wyglądu: obrazy, nie ASCII](wybor-wygladu-obrazy-nie-ascii.md) — PNG/render przez SendUserFile przed pytaniem; ASCII „nie da się wybrać”
 - [BE: testy integracyjne na SQLEXPRESS](be-testy-integracyjne-lokalny-sqlexpress.md) — ZEBRANI_TEST_SQLSERVER, inaczej ~950 pominiętych
 - [Czerwony test tylko dla dowodu](brief-czerwony-test-tylko-dla-dowodu-poprawki.md) — regresja zostaje zielona
 - [Codex deleguje do `claude --print`](codex-deleguje-do-claude-cli.md) — brief: zakaz innych CLI modeli
@@ -36,9 +48,11 @@
 - [Skille claude.ai off w Zebrani](skille-claude-ai-wylaczone-per-projekt.md) — klucz z prefiksem anthropic-skills:
 - [Nieudane logowanie → Turnstile](browser-check-nieudane-logowanie-wlacza-turnstile.md) — nie ponawiaj; hasło z seeda, nie z transkryptu
 - [Kroki ręczne w konsolach → wdrozenie/](zebrani-dokument-wdrozeniowy-kroki-reczne.md) — Cloudflare/Google/Apple/FB/Stripe: dopisuj do konfiguracja-reczna.md
-- [Brief QAS: requirements zawsze](qas-brief-requirements-zawsze-z-work-itemem.md) — wpis Bug/PBI w każdym przypadku zestawu + hasło w warunku
-- [CI na runnerze WSL tego PC](ci-self-hosted-runner-wsl.md) — CI na `local`, deploy na `local-deploy` (od 12.12, bez kolejki); CI BE ~9 min od 14.12 (wzorzec bazy + równoległe klasy, #3625); zapas mały → PBI #3644
+- [CI na runnerze WSL tego PC](ci-self-hosted-runner-wsl.md) — CI na `local`, deploy na `local-deploy` (od 12.12, bez kolejki); CI BE ~9 min od 14.12 (wzorzec bazy + równoległe klasy, #3625); zapas mały → PBI #3644; `queued` > 10 min → próba `reguly.yml` w FE i BE (30.12: GitHub stał 3 h)
 - [ng test: litera dysku D:, nie d:](ng-test-wielkosc-litery-dysku.md) — „failed to find the runner” na wszystkich specach = cwd d:\
 - [PRE: fill przed hydratacją gubi tekst](browser-check-pre-wpisanie-przed-hydratacja.md) — w scenariuszu PRE `wait` 3000 przed `fill`
+- [PRE: motyw konta w zrzutach](browser-check-pre-motyw-konta.md) — podmień `shell.themePreference` w odpowiedzi `/api/auth/**`; window.ng i localStorage nie działają
 - [TWARDE: junction przed worktree remove](git-worktree-remove-przechodzi-przez-junction.md) — skanuj ReparsePoint i usuń link, inaczej kasuje node_modules repo (2× do 12.12)
 - [Sprzątanie pamięci 20.12](sprzatanie-pamieci-2026-12-20.md) — jednorazowe z akceptacją, kopia zip; Auto Dream nie włączony
+- [Cloudflare tylko plan Free](cloudflare-tylko-plan-free.md) — właściciel nie płaci za Cloudflare; sprawdź „Availability” przed propozycją
+- [Wersja tylko przez release_version.py](wersja-tylko-przez-release-version.md) — `version.json` to źródło numeru; ręczna edycja package.json dała na PRE stary numer (31.12)

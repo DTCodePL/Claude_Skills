@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: ccc3253f-6fcd-441e-a398-7a094856e0b7
-  modified: 2026-11-16T15:29:57.895Z
+  modified: 2026-12-21T18:18:04.133Z
 ---
 
 Podindeks MEMORY.md — jedna linia na wpis; pliki leżą w tym samym katalogu.
@@ -17,7 +17,7 @@ Podindeks MEMORY.md — jedna linia na wpis; pliki leżą w tym samym katalogu.
 - [Start-Job ginie z sesją](powershell-start-job-ginie-z-sesja-narzedzia.md) — osobne wywołania
 - [worktree remove przez junction](git-worktree-remove-przechodzi-przez-junction.md) — kasuje node_modules
 - [Zablokowany bin\Debug → Release](dotnet-zablokowany-debug-buduj-release.md) — MSB3027
-- [Mutacja przywrócona Copy-Item zostaje w DLL (4×)](dotnet-przywrocenie-copy-item-zachowuje-mtime.md) — dotknij datę W TYM SAMYM poleceniu; scalanie robocopy → `--no-incremental`
+- [Mutacja przywrócona Copy-Item zostaje w DLL (5×)](dotnet-przywrocenie-copy-item-zachowuje-mtime.md) — dotknij datę W TYM SAMYM poleceniu; scalanie robocopy → `--no-incremental`
 - [Dev server a Select-String -First](dev-server-wiesza-sie-na-select-string-first.md) — loguj do pliku
 - [T-SQL zagnieżdża komentarze](tsql-zagniezdzone-komentarze-blokowe.md) — wywala batch 0
 - [static readonly DateTime leniwe](xunit-static-readonly-utcnow-beforefieldinit.md) — beforefieldinit

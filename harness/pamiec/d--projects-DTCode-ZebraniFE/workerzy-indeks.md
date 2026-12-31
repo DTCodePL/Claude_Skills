@@ -47,13 +47,14 @@ Podindeks MEMORY.md — jedna linia na wpis; pliki leżą w tym samym katalogu.
 - [Mechanik a gałęzie i18n](mechanik-psuje-przenoszenie-galezi-i18n.md) — przenoś skryptem
 - [Nie blokuj mocnego wykonawcy](nie-blokuj-mocnego-wykonawcy-na-zapas.md) — furtka [konieczny]
 - [Wspólna sekcja routingu](wspolna-sekcja-routingu-we-wszystkich-projektach.md) — generator reguly.py i harness w Claude_Skills (od 20.12)
+- [Nowe ID modelu Claude wymaga klienta](nowe-id-modelu-claude-wymaga-klienta.md) — 2.1.353 odrzucał 5.6 (`unrecognized_model`); trzy klienty: VS Code Insiders, desktop, npm; test bez `--bare`
 - [Strażnik kontekstu subagentów](straznik-kontekstu-subagentow.md) — 300k/450k → przekazanie
 - [Rozpoznanie Figmy zjada kontekst](brief-figma-rozpoznanie-zjada-kontekst.md) — podawaj node id
 - [Gemini: Figma MCP jako `figma_figma`](gemini-figma-mcp-nazwa-serwera.md) — sonda 20.12 OK po logowaniu; w briefie nazwy narzędzi bez serwera
 - [Jev / TypeSafe SDK: fakty](jev-typesafe-sdk-fakty.md) — ~260 ms, 0,042 $/Mtok, tylko choice
 - [browser-check: matrix + flows z Jev](browser-check-narzedzie.md) — PoC 8× szybciej; integracja = zgoda
 - [Playwright CLI vs MCP — pomiar](playwright-cli-pomiar.md) — wdrożone 2026-10-12 w linii Spark (~3,3× mniej tokenów); Gemini i Codex zostają przy MCP
-- [Bramka Codex równolegle wyczerpuje Plus](codex-bramka-rownolegla-wyczerpuje-okno-plus.md) — Astra nie mieści się w Plusie → bramka = Sol max od 05.10
+- [Bramka Codex równolegle wyczerpuje Plus](codex-bramka-rownolegla-wyczerpuje-okno-plus.md) — Astra `max` nie mieści się w Plusie; bramka = Astra `high` od 22.12
 - [token-report zaniżał output Claude'a](token-report-zanizal-wyjscie-claude.md) — do 05.10 pierwsza linia żądania
 - [Linia Muse: Wonder drogi, Spark contributor tani](muse-wonder-dostepny-power-usage.md) — od 2026-10-25: Wonder bez trybu contributor; Full tylko high-stakes, od 11-01 limit 10/tydz. i 3/dzień egzekwuje wrapper (-WonderPowod); KOREKTA 11-01: Spark ≈ 0,07 % tygodnia, nie 0,5 %
 - [Pomiar czterech pul 2026-11-01](pule-silnikow-pomiar-2026-11-01.md) — wagi licznika Claude, odczyt Codexa przez app-server, darmowy reset do 30.11, Google AI Pro wygląda na próbne, nie kupować 2. licencji
@@ -64,3 +65,5 @@ Podindeks MEMORY.md — jedna linia na wpis; pliki leżą w tym samym katalogu.
 - [pwcli: demon blokuje katalog roboczy](pwcli-demon-blokuje-katalog-roboczy.md) — przed sprzątaniem _robocze `pwcli -s=<nazwa> close`; szukaj cliDaemon.js
 - [worker-run: fałszywe „usuniety” przy -Repo w podkatalogu git](worker-run-repo-w-podkatalogu-falszywe-usuniety.md) — Dokumentacja\Zebrani; sprawdzaj git status
 - [Muse windows: pusty raport w konsoli](muse-windows-pusty-raport-konsoli.md) — raport w session.jsonl; najpierw lista zmian repo
+- [Gemini w odczycie: bez poleceń powłoki](gemini-odczyt-bez-polecen-powloki.md) — `git show` w briefie = pusty przebieg, exit 3; diff plikiem .patch; 2× 21.12 (#3878, #3623) — nie skracaj zakazu z szablonu
+- [Gemini-recenzja Figmy bez pikseli](gemini-recenzja-figmy-bez-probkowania-pikseli.md) — bez zakazu 187 kroków próbkowania i brak raportu

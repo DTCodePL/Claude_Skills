@@ -46,3 +46,5 @@ Podindeks MEMORY.md — jedna linia na wpis; pliki leżą w tym samym katalogu.
 - [Pomysł w ADO = krótka notatka](ado-pomysl-to-krotka-notatka.md) — pomysł + do ustalenia, bez pełnego szablonu
 - [Ready for Review = 2 znaczenia](ado-ready-for-review-dwa-znaczenia.md) — Fix To Do = czeka na dev; QA Blocked PBI czekają na te Bugi
 - [Komentarz domknięcia: uwagi architekta](ado-komentarz-uwagi-architekta-dla-testera.md) — metoda retestu, artefakt automatu, ryzyko resztkowe (20.12)
+- [Adres w Stripe po porzuconym zakupie: odrzucone](zebrani-adres-w-stripe-po-porzuceniu-odrzucone.md) — #4090 zbędny (23.12); wyniki próby Checkout, nie proponować ponownie
+- [Zapis opisów przez agentów: porównaj](ado-zapis-przez-agentow-porownaj.md) — kod 200 mimo literówek; odczyt get_batch i porównanie słów

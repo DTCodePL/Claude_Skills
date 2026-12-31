@@ -28,3 +28,10 @@
 - [MPLRT: atrapy API a SSR](mplrt-atrapy-api-ssr.md) — route na listy tylko przy nawigacji klienckiej; błąd mapy przez zawieszone żądanie, nie abort
 - [MPLRT bez testów E2E](mplrt-bez-testow-e2e.md) — nie zakładać tasków „E2e tests”; 58 otwartych odrzucone 16.12
 - [Python: zapis bez CRLF](python-zapis-lf-windows.md) — write_text na Windows przepisuje plik na CRLF; edytuj przez write_bytes
+- [Mało pytań naraz](malo-pytan-naraz.md) — interfejs dla osoby zupełnie nietechnicznej (klient i moderator), krótkie kroki zamiast długich formularzy; drobne decyzje UX rozstrzygam sam
+- [Liczby ze źródłem](liczby-ze-zrodlem.md) — liczba w regule UI/UX tylko ze źródeł, nigdy z wyczucia; polskie serwisy państwowe to nie wzór
+- [Dokumentacja: reguły, nie kod](dokumentacja-reguly-nie-kod.md) — standardy UI/UX na poziomie projektowania; kod pól PrimeNG odłożony w `_robocze/primeng-pola-i-motyw` na start Team99CMS
+- [Linki pogrubione, bez podkreślenia](linki-pogrubione-bez-podkreslenia.md) — każdy projekt: pogrubienie i kolor łącza jak w Zebranych, nigdy podkreślenie
+- [Terminy mają być ładne](terminy-maja-byc-ladne.md) — kalendarz i strona główna Team99CMS: karty z charakterem, nie tabelka z tekstem
+- [Plan zamiast tabeli w panelu](plan-zamiast-tabeli-w-panelu.md) — miejsca i grafik jako karty z przeciąganiem, także cały dzień; bez formularzy przy każdej osobie
+- [Reguły wykonalne w PrimeNG](reguly-wykonalne-w-primeng.md) — każda reguła i makieta do zrobienia w PrimeNG; sprawdzać w kodzie pakietu, inaczej zmienić makietę

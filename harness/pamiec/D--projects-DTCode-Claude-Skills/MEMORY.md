@@ -1,0 +1,1 @@
+- [Próby modeli na prawdziwej historii](proby-modeli-na-prawdziwej-historii.md) — odtwarzaj stare briefy, nie wymyślaj zadań; skrypty w _robocze\EM-ocena

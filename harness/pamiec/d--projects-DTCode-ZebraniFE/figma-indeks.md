@@ -51,7 +51,7 @@ Podindeks MEMORY.md — jedna linia na wpis; pliki leżą w tym samym katalogu.
 - [Siatki zawijanej nie da się wyjustować](figma-siatka-zawijana-nie-daje-sie-wyjustowac.md) — SPACE_BETWEEN/layoutGrow psują
 - [Rozszerzanie zestawu wariantow: piec pulapek](figma-rozszerzenie-zestawu-przez-appendchild.md) — clone() gubi właściwości/obrys
 - [Nowe węzły nie renderują się](figma-nowe-wezly-nie-renderuja.md) — 1x1 / absoluteRenderBounds null = leniwe rysowanie
-- [Wskaźnik aktywnej pozycji jest zapieczony](figma-wskaznik-aktywnej-pozycji-jest-zapieczony.md) — resize nie działa
+- [Wskaźnik aktywnej pozycji menu](figma-wskaznik-aktywnej-pozycji-jest-zapieczony.md) — od 21.12 ukryty Wskaznik w każdym wierszu; ekran: State=Selected + visible
 - [Dzieci instancji ładują się leniwie](figma-dzieci-instancji-ladowane-leniwie.md) — swapComponent gubi połowę wariantów
 - [Addon Input-group nie ma obrysu](figma-input-group-addon-bez-obrysu.md) — pole zeruje krawędź; promienie: 4 pole, 8 karta
 - [Biblioteczne komórki mają własną geometrię](figma-biblioteczne-komorki-maja-wlasna-geometrie.md) — TH gubi sortowanie
@@ -72,3 +72,7 @@ Podindeks MEMORY.md — jedna linia na wpis; pliki leżą w tym samym katalogu.
 - [MultiSelect z biblioteki nie ma placeholdera](figma-multiselect-bez-placeholdera.md) — Default i Active bez chipów = 0 dzieci; stan pusty tylko słownie
 - [Ukrycie dziecka slotu usuwa węzeł](figma-ukrycie-dziecka-slotu-usuwa-wezel.md) — visible=false na HUG z instancjami w slocie = cichy brak; usuwaj jawnie
 - [Domyślny tekst komponentu a instancje poza zakresem](figma-domyslny-tekst-komponentu-a-instancje-poza-zakresem.md) — dziedziczące instancje rozstrzyga brief; nie przypinaj starego napisu (PBI #2873, K1 ×42)
+- [description tylko na komponentach](figma-description-tylko-na-komponentach.md) — ramka: annotations; resetOverrides zdejmuje warianty
+- [Przeniesienie ramki w slocie psuje ID dzieci](figma-przenoszenie-ramki-w-slocie-psuje-id.md) — render OK, API wskazuje cały ekran; wstawiaj świeżą kopię
+- [Nowy wygląd stoi obok starych makiet](figma-nowy-wyglad-obok-starych.md) — sekcje „NOWY WYGLĄD (#PBI)”; stare usuwamy po implementacji #4109
+- [Pułapki z budowy nowego wyglądu](figma-pulapki-z-nowego-wygladu.md) — Messages prześwituje, tekst przycisku przez characters, limity zrzutów

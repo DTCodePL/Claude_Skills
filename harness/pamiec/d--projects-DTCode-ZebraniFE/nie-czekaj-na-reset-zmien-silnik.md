@@ -29,3 +29,11 @@ Gdy recenzent albo wykonawca czeka na reset puli, nie planujesz opóźnionego st
 **Czwarte polecenie (paczka 11 bugów #3487, 12.12 ok. 22:00):** „po chuj czekasz na 22:15, masz w chuj limitu na claude”. Napisałem „po 22:15 powtórzę zrzuty” i nic nie uruchomiłem. Powodem była lokalna blokada Turnstile kont demo, nie pula.
 - Każde „czekam do X” pokazuje właścicielowi bezczynność. W tej samej wiadomości uruchamiasz wszystkie niezależne kroki: bramkę bez recenzenta dodatkowego, pełny zestaw testów, kolejny brief.
 - Lokalną blokadę logowania sprawdzasz zapytaniem tylko do odczytu: `LoginThrottles.LastFailedAt` + 15 min (`LoginThrottlePolicy.IdleResetWindow`). Godzinę podajesz dokładnie, bez zaokrąglania w górę. Próby odrzucone przez Turnstile nie przesuwają okna.
+
+**Piąte polecenie (#3977–#3979, 2026-12-22):** „Nie czekaj, to glupie. Inny silnik uzyj albo nawet niech claude to zrobi”. Pięć recenzji plików niezmiennika odłożyłem na po północy z powodu dziennego limitu Wondera, choć pula Muse była zużyta w 41 %.
+- Dzienny albo tygodniowy limit Wondera to też blokada linii: recenzja plików niezmiennika idzie od razu do Sparka 1.3 `max` (inna rodzina niż Claude), a gdy nie ma innej rodziny, do agenta Claude'a z innym modelem niż autor.
+- Posiadane zgody na `-WonderPowod` wykorzystujesz tego samego dnia na najbardziej ryzykowne części, zamiast planować je na następny dzień.
+
+**Szóste polecenie (#4118, 2026-12-30):** „nie czekaj na reset codexa zmien silnik szkoda czasu”, „masz przeciez muse i gemini neon”. Bramkę końcową wysokiej stawki zaplanowałem na 55 min później, po resecie okna Codexa.
+- Dotyczy też bramki końcowej z reguły 6: gdy Codex jest zablokowany, cały diff czytają od razu Muse Wonder Full `max` i Gemini Neon `xhigh`, każdy swoją część, zamiast czekać na Astrę.
+- W raporcie końcowym piszesz, że bramka poszła inną linią i dlaczego.

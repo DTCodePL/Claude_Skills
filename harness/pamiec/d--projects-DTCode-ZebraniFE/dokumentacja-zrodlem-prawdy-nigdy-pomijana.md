@@ -8,8 +8,8 @@ metadata:
   modified: 2026-10-12T17:29:00.887Z
 ---
 
-Dokumentacja produktowa (`d:\projects\DTCode\Dokumentacja\Zebrani`) jest **źródłem prawdy (SoT)**. Kod, testy,
-przypadki QA Sphere i makiety idą za nią. Każde zadanie — także refaktor i Bug — ma w planie punkt „Dokumentacja”
+Dokumentacja produktowa (`d:\projects\DTCode\Dokumentacja\Zebrani`) jest **źródłem prawdy (SoT)**. Kod, testy
+i makiety idą za nią. Każde zadanie — także refaktor i Bug — ma w planie punkt „Dokumentacja”
 (co się zmienia albo „bez zmian” z uzasadnieniem), zmiana idzie w tym samym zadaniu przed bramą (dokument
 `zatwierdzony` — datowaną rewizją na końcu pliku, wzór „## Rewizja RRRR-MM-DD — …”, commit w repo `Dokumentacja`
 z numerem PBI), a raport bramy ma punkt „Dokumentacja”. Zachowanie w kodzie, którego dokument nie opisuje albo

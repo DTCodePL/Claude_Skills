@@ -17,3 +17,5 @@ Od 2026-11-16 (PBI #2967) CI obu repozytoriów działa na runnerze `DESKTOP-6PSR
 
 **Why:** 1 827 z 2 000 minut zużyte do 16.11, ok. 40% przebiegów to duplikaty tego samego commita.
 **How to apply:** CI „queued” bez postępu → sprawdź runner (`gh api repos/DTCodePL/ZebraniFE/actions/runners`) i czy WSL działa, zanim podejrzewasz workflow. Instrukcja: `Dokumentacja/Zebrani/wdrozenie/konfiguracja-reczna.md`, sekcja „GitHub — runner CI na komputerze”. Powiązane: [[be-testy-integracyjne-lokalny-sqlexpress]].
+
+**2026-12-30: GitHub nie przydzielał runnerów w całej organizacji od 18:15 do ok. 21:00** (CI poprzedniego kroku przeszło normalnie, status GitHuba zielony, runnery `online`, `busy=false`). Restart usługi runnera i ponowne zlecenie nie pomogły, `runner=github` też stał. Szybka diagnoza: uruchom `reguly.yml` (tylko sprawdza) w FE i BE — gdy oba stoją, to GitHub, nie PC. Zadanie zostaw w kolejce, ruszy samo; token `gh` nie ma `admin:org`, więc ustawień grup runnerów nie odczyta. Czekanie na wdrożenie zawsze z alarmem po ok. 10 min w `queued`: `gh run watch` czeka bez końca i przestój wyszedł na jaw dopiero po pytaniu właściciela.

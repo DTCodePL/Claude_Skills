@@ -18,13 +18,14 @@ W kroku 4 plik wraca bajt w bajt, ale ze **starym czasem modyfikacji**, starszym
 
 Sam dowód buduje się dobrze, bo zepsuty plik jest nowszy od wyniku kompilacji.
 
-**Zmierzone 4 razy:**
+**Zmierzone 5 razy:**
 - 2026-09-28, PBI #1762: 2 fałszywe czerwone;
 - 2026-10-14, PBI #2694;
 - 2026-10-20, PBI #2723, `cp -p`: 4 fałszywe;
 - 2026-11-16, PBI #2912: 20 fałszywych, dokładnie zbiór mutacji. Pełny zestaw (13 min) do powtórki.
+- 2026-12-21, PBI #3623, O5: brief z mutacją SQL nie miał wzorca; wykonawca sam zauważył build 2 s i 3 fałszywe czerwone, dotknął daty. Architekt i tak przebudował z `--no-incremental` przed pełnym zestawem.
 
-Za czwartym razem wpis istniał, ale nie został przeczytany przed mutacją. Pomaga tylko wzorzec w samym poleceniu, nie pamiętanie o kroku „potem”.
+Za czwartym i piątym razem wpis istniał, ale nie trafił do briefu (piąty: brief O5 mówił tylko „kopia + hash”). Pomaga tylko wzorzec w samym poleceniu, nie pamiętanie o kroku „potem”.
 
 **Why:** build przyrostowy porównuje czasy plików, nie treść. Skrót SHA-256 dowodzi przywrócenia pliku, nie przebudowy.
 

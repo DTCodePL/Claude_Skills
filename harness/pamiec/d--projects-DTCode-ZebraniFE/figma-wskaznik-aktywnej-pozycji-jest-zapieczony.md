@@ -1,21 +1,15 @@
 ---
 name: figma-wskaznik-aktywnej-pozycji-jest-zapieczony
-description: Wysokość Wskaznika w Layout/Logged/* jest zapieczona per wiersz — instancja ekranu nie może przenieść zaznaczenia na inną pozycję menu
-metadata: 
+description: Wskaźnik aktywnej pozycji menu w Layout/Logged/* — od 2026-12-21 każdy wiersz ma własny ukryty Wskaznik; ekran zaznacza pozycję dwoma nadpisaniami (State + visible)
+metadata:
   node_type: memory
   type: project
   originSessionId: 537de48d-6b9c-4716-951a-36e0ac74f560
-  modified: 2026-08-18T19:04:28.825Z
+  modified: 2026-12-21T15:54:50.417Z
 ---
 
-W `Layout/Logged/Desktop` aktywna pozycja menu niesie **dwa** sygnały: właściwość `State=Selected` na instancji `Menuitem-Link` oraz prostokąt `Wskaznik` o wysokości **pełnego wiersza (40 px)**, podczas gdy pozycje spoczynkowe mają `Wskaznik` **20 px wyśrodkowany**.
+**Wzorzec od 2026-12-21 (PBI #3891):** w 34 wariantach `Layout/Logged/Desktop` (16), `Rail` (2) i `Layout/Logged/Mobile/Drawer` (16) każdy wiersz menu (także nagłówki grup) ma własny `Wskaznik`: `layoutPositioning=ABSOLUTE`, x=0, 3 px, wysokość wiersza (40 desktop/Rail, 48 szuflada; nagłówki 32/36), zmienna koloru, `visible=false`; wiersz ma `paddingLeft=3`; `Menuitem-Link` w komponencie zawsze `State=Default`. Ekran zaznacza swoją pozycję **dwoma nadpisaniami na tym samym wierszu**: `State=Selected` na `Menuitem-Link` i `visible=true` na `Wskazniku`. Strony bez pozycji w menu (Ustawienia, Zmiana abonamentu, Kreator) nie zaznaczają nic.
 
-**Tylko pierwsze da się nadpisać w instancji ekranu.** Geometria `Wskaznika` jest zapieczona w komponencie layoutu:
-- `wsk.y = …` rzuca `Error: in set_y: This property cannot be overridden in an instance: relative-transform`;
-- `wsk.resize(3, 40)` **nie rzuca błędem, tylko po cichu nie działa** — odczyt kontrolny zwraca dalej 20.
+**Why:** Wcześniej geometria `Wskaznika` była zapieczona w komponencie (pełne 40 px tylko przy „Karty”/„Programy”), a w instancji `y` rzuca błędem, `resize` jest po cichu ignorowany — więc każdy ekran pokazywał dwie aktywne pozycje albo krótki pasek. Widoczność w instancji nadpisuje się normalnie, geometria nie. Ta sama klasa pułapki co [[figma-resize-nie-ustawia-fixed]] i [[figma-instancja-narzuca-geometrie]].
 
-Skutek: w każdym ekranie zbudowanym na tym layoucie **pozycja `Programy` jest jedyną, która może wyglądać na w pełni zaznaczoną**, bo to jej wiersz dostał w komponencie `Wskaznik` 40 px. Ustawienie `State=Selected` na innej pozycji daje poprawne tło i wagę tekstu, ale pasek zostaje krótki. Zauważone 2026-08-18 przy budowie `Screen/Dashboard/Desktop/*`.
-
-**Why:** Ekran wygląda na poprawny — zaznaczenie jest widoczne — więc rozbieżność paska łatwo przeoczyć, a `resize` nie daje żadnego sygnału, że został zignorowany. To ta sama klasa pułapki co [[figma-resize-nie-ustawia-fixed]] i [[figma-instancja-narzuca-geometrie]].
-
-**How to apply:** Nie próbuj naprawiać tego w ekranie — napraw w komponencie layoutu, w **34 wariantach trzech zestawów** (`Layout/Logged/Desktop` 16, `Rail` 2, `Mobile/Drawer` 16), tak samo jak przy dokładaniu pozycji menu. Docelowo `Wskaznik` powinien być własnością wiersza sterowaną boolem albo częścią `Menuitem-Link`, a nie ręcznie ustawioną wysokością. Przy odbiorze ekranu sprawdzaj wysokość `Wskaznika`, a nie samo `State`. Powiązane: [[zebrani-figma-file-layout]].
+**How to apply:** Nowy ekran zalogowany: na wierszu swojej pozycji ustaw oba nadpisania, reszta wierszy bez zmian. Bez `ABSOLUTE` ukryty `Wskaznik` wypada z auto-layoutu i etykiety przesuwają się o 3 px. Przy odbiorze sprawdzaj, że liczba widocznych `Wskaznikow` = liczba `State=Selected` ≤ 1 i oba są w tym samym wierszu. Nowa pozycja menu: dołóż wiersz z ukrytym `Wskaznikiem` w każdym z 34 wariantów. Powiązane: [[zebrani-figma-file-layout]].

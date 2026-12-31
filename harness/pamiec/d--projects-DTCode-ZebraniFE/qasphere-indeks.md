@@ -8,6 +8,8 @@ metadata:
   modified: 2026-11-03T22:19:57.496Z
 ---
 
+**Tylko na wyraźne polecenie właściciela** — QA Sphere jest poza domyślnym przebiegiem od 2026-12-22 ([[qas-poza-workflow-piotr-mapa-pokrycia]]).
+
 Podindeks MEMORY.md — jedna linia na wpis; pliki leżą w tym samym katalogu.
 
 - [API QA Sphere niszczy diakrytyki — OBALONE 2026-09-22](qasphere-api-niszczy-diakrytyki.md) — REST i MCP trzymają UTF-8; mojibake był w kliencie; body z pliku, nie literał
@@ -26,3 +28,4 @@ Podindeks MEMORY.md — jedna linia na wpis; pliki leżą w tym samym katalogu.
 - [Backtick w kodzie wierszowym rozbija Markdown](qas-backtick-w-kodzie-wierszowym.md) — PowerShell `n tylko w blokach ```; push --limit 1 → verify --only; limity minutowe wysyłką równoległą (Bug #2951)
 - [Stan cyklu w tle: osiągalny mechanizm](qas-stan-cyklu-w-tle-osiagalny-mechanizm.md) — pusta kolejka = udany przebieg; zmienna PRE dopiero po ponownym wdrożeniu (PBI #3599)
 - [Aktualizacja przypadku: od oryginału](qas-aktualizacja-od-oryginalu.md) — zmieniasz tylko wskazane zdania; difflib z context.json przed recenzją (Bug #3612: 7× P1 z przepisanych kroków)
+- [Brief QAS: requirements zawsze](qas-brief-requirements-zawsze-z-work-itemem.md) — wpis Bug/PBI w każdym przypadku zestawu + hasło w warunku
