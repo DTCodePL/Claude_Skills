@@ -21446,3 +21446,14 @@ DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Te
 - Rundy korekt: 0 na BE poza dopisanymi testami; FE dołożone po bramce przez architekta (jeden plik kodu, sześć testów)
 - Wnioski: (1) warunek „wszystko w jednym wierszu” trzeba testować dwoma pasującymi wierszami tego samego klucza, inaczej rozbicie zapytania na dwa `EXISTS` przechodzi na zielono; obaj recenzenci znaleźli to niezależnie; (2) gdy serwer zaczyna odmawiać czegoś, co dotąd przepuszczał, plan ma przejść wszystkie drogi ekranu do tej odmowy: założenie „ekran wystarczy, jaki jest” obaliła dopiero bramka
 - Commit: BE `93da507c`, FE `75216c32`, Dokumentacja `64c28033`
+
+### ZEB-4119 — Administrator: sprawy obok biletu usług i jedna lista użytkowników (PBI, Feature #4109) — 2026-12-31
+
+- Archetyp: przebudowa dwóch stron według makiet (kolejka spraw, bilet z sześcioma usługami i saldem, karta wyników, lista osób zamiast tabeli i kart, działania tylko w karcie osoby), i18n, dokumentacja; bez zmian w BE i DB
+- Stawka: zwykła, bez plików niezmiennika
+- Wykonawcy: `wykonawca` (Sonnet 5.6 `high`): fala 1 — dziewięć równoległych briefów (dwa dokumentacji, siedem ekranów), fala 2 — dwa (złożenie strony Użytkowników, poprawki Pulpitu po zrzutach); razem 553 wywołania. Fakty z repozytorium: `zwiadowca` (Haiku 5.5 `low`)
+- Recenzenci: Pulpit Muse Spark 1.3 `max` (poprawny 0,8; 2 P3, jedno odrzucone jako stan niemożliwy); Użytkownicy Gemini 4 Neon `high` na A (niepoprawny 0,95: 1 P1 potwierdzone pomiarem, P2 i P3 w większości potwierdzone, 2 odrzucone: konwencja całej aplikacji i brak widocznego skutku)
+- Audyt SCSS: Muse Spark 1.3 `max`, 44 pliki, bez poważnych. Zgodność dokumentacji: Pulpit Neon `high` (9 rozbieżności, wszystkie to braki w dokumentach), Użytkownicy Muse Spark `max` (3: 2 potwierdzone, 1 obalone odczytem SQL)
+- Rundy korekt: 1 brief poprawek Pulpitu; poprawki po recenzji, audycie i zrzutach Użytkowników robił architekt
+- Wnioski: (1) Kryterium „powrót w to samo miejsce” spełniał test fokusu, a lista i tak skakała na górę: router z przywracaniem przewijania reaguje na każdą zmianę parametru adresu. Karta otwierana parametrem wymaga `scroll: 'manual'` i pomiaru pozycji w przeglądarce; żaden recenzent tego nie zgłosił. (2) Niewidoczny fokus w menu był błędem wspólnego stylu, nie nowej strony: znalezisko o wspólnym elemencie sprawdza się od razu u wszystkich konsumentów. (3) Lista plików dla recenzenta z `git status` bez odfiltrowania usuniętych zawierała ponad 40 nieistniejących ścieżek; obaj recenzenci zgłosili to jako błąd briefu.
+- Commit: `ZebraniFE` `ab8c9ee7`, `Dokumentacja` `b0db3747`
