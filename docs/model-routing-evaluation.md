@@ -21550,3 +21550,13 @@ DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Te
 - Sprawdzenia: 13 072 testy zielone; 108 par zrzutów stara–nowa wersja bez różnic; 363 kroki interakcji; cztery ścieżki płatności kartami testowymi
 - Wnioski: (1) Przed planem zrób próbną instalację w kopii repozytorium: dała prawdziwą listę wersji, dwa wyjątki i liczbę czerwonych testów, a spis w PBI był nieaktualny. (2) Kopia ze starą wersją obok nowej rozstrzyga większość sporów z recenzentem jednym porównaniem. (3) Po podniesieniu biblioteki komponentów porównaj domyślne teksty i regiony `aria-live` obu wersji: ukrytego angielskiego komunikatu nie pokazały ani zrzuty, ani AXE, ani 13 tysięcy testów. (4) Gdy aktualizacja usuwa wyjątek w teście AXE, sprawdź, czy ten wyjątek nie pilnował przy okazji czegoś innego.
 - Commit: FE `ca680428`, `9474e9bc`, `fbef9524` (1.53.1), Dokumentacja `86b8202a`
+
+### ZEB-1937, ZEB-1938 — Skrzynki, DNS poczty i lista dozwolonych odbiorców na pre-prod (PBI, Feature #1335) — 2026-12-31
+
+- Archetyp: filtr odbiorców w kolejce poczty (ustawienie środowiska, statusy, testy); konfiguracja u dostawców (SeoHost, Cloudflare, GitHub); dokumentacja z instrukcją dla testera; bez FE i migracji
+- Stawka: zwykła (bez plików niezmiennika), bez bramki
+- Wykonawcy: `wykonawca` (Sonnet 5.6 `high`), dwa briefy: kod listy z testami oraz dokumentacja (9 plików); oba przyjęte w pierwszym przejściu; sesja główna: panele dostawców, drobne korekty opisów i nazwa folderu IMAP
+- Recenzje fali: Muse Spark 1.3 `max` na kodzie (1 P1 potwierdzone: faktury wysyła Fakturownia z pominięciem listy; 4 P3, jedno przyjęte), Gemini Helium `medium` na B dla dokumentacji (1 P1 obalone odczytem DNS; P2 i P3 trafne, poprawione)
+- Sprawdzenia: 16 139 testów zielonych; próba na prawdziwej poczcie po wdrożeniu znalazła dwa błędy, których nie widziały testy ani recenzje (nazwa folderu IMAP z kropką, skrzynki bez aliasów z plusem)
+- Wnioski: (1) Przy filtrze kanału wysyłki sprawdź w planie, czy ktoś wysyła poza naszą kolejką; tu robił to dostawca faktur i znalazła to dopiero recenzja. (2) Recenzent dokumentacji bez dostępu do sieci zgłasza jako brak to, co jest ustawione u dostawcy; podaj w briefie stan DNS z datą. (3) Kod integracji wyłączony flagą od miesięcy traktuj jak niesprawdzony: pierwsze włączenie zaplanuj z próbą na prawdziwym serwerze i zapasem na poprawkę. (4) Nie łącz odczytu wyniku CI z uruchomieniem wdrożenia w jednym poleceniu: wdrożenie ruszyło mimo czerwonego CI i trzeba było je zatrzymać. (5) Test limitu czasu PDF pada, gdy na tym samym komputerze działa CI drugiego repozytorium (65 s zamiast 17–27 s)
+- Commit: BE `77714021`, `89b141df`, `5a96d0ff` (1.44.0), Dokumentacja `be75eeaa`, `3c409915`
