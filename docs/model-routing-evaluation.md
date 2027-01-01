@@ -21560,3 +21560,17 @@ DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Te
 - Sprawdzenia: 16 139 testów zielonych; próba na prawdziwej poczcie po wdrożeniu znalazła dwa błędy, których nie widziały testy ani recenzje (nazwa folderu IMAP z kropką, skrzynki bez aliasów z plusem)
 - Wnioski: (1) Przy filtrze kanału wysyłki sprawdź w planie, czy ktoś wysyła poza naszą kolejką; tu robił to dostawca faktur i znalazła to dopiero recenzja. (2) Recenzent dokumentacji bez dostępu do sieci zgłasza jako brak to, co jest ustawione u dostawcy; podaj w briefie stan DNS z datą. (3) Kod integracji wyłączony flagą od miesięcy traktuj jak niesprawdzony: pierwsze włączenie zaplanuj z próbą na prawdziwym serwerze i zapasem na poprawkę. (4) Nie łącz odczytu wyniku CI z uruchomieniem wdrożenia w jednym poleceniu: wdrożenie ruszyło mimo czerwonego CI i trzeba było je zatrzymać. (5) Test limitu czasu PDF pada, gdy na tym samym komputerze działa CI drugiego repozytorium (65 s zamiast 17–27 s)
 - Commit: BE `77714021`, `89b141df`, `5a96d0ff` (1.44.0), Dokumentacja `be75eeaa`, `3c409915`
+
+### ZEB-4251, ZEB-4252 — Zakup z panelu: kwota pobrana równa pokazanej, pole karty bez Link (Bugi, Feature #1755) — 2026-12-31
+
+- Archetyp: serwer porównuje kwotę z ekranu ze swoją ceną, zanim ruszy operator; komunikat z odświeżeniem strony; wyłączenie Link w trzech polach karty; test-first
+- Stawka: high-stakes (płatności Stripe); pliki niezmiennika / pliki zmiany: BE 5 / 15, FE 4 / 27
+- Wykonawcy: `wykonawca-opus` (Opus `xhigh`, ramię C2: BE-1, FE-1, FE-3, FE-4), `wykonawca` (Sonnet 5.6 `high`: ekran i teksty, dwie próby w przeglądarce), `tester` (Haiku 5.5 `xhigh`: czerwone testy przed każdą łatką)
+- Klauzula stopu (S1): dwa zatrzymania, oba słuszne: brief zakładał nazwę pola w odpowiedzi 400 oraz zieloną atrapę odnowienia bez renderu
+- Recenzje fali: BE Muse Wonder Full `max` („poprawny” 0,9; 1 P2 o testach naprawione, 2 P3 obalone); FE Neon `xhigh` (próba G4: „niepoprawny” 0,85, **P1 potwierdzony**: wyścig `blur` i `click` na Androidzie; po poprawce „poprawny” 0,94, 586 s)
+- Recenzent dodatkowy: Gemini Helium `xhigh` na B, BE i FE („poprawny” 0,88 i 0,88; bez P0–P1, FE 283 s)
+- Zgodność dokumentacji: Gemini Helium `high` na B (128 s; 9 rozbieżności: 5 poprawionych, 2 pominięte, 2 odrzucone)
+- Bramka: `gpt-6.3-astra` `high`: BE bez P0–P2, 3 P3; FE 208 s, „niepoprawny” 0,92: P1 obalony pomiarem w przeglądarce, 2 P2 (jeden przyjęty, jeden obalony), 1 P3 przyjęty; ponowne czytanie poprawek 94 s, „poprawny”
+- Sprawdzenia: BE 16 158 testów, FE 13 086 testów; dwie próby z testowym Stripe, w tym pomiar kolejności zdarzeń dotyku i myszy
+- Wnioski: (1) Gdy kwota zależy od pola liczby, sprawdź, kiedy kontrolka oddaje wartość: PrimeNG `InputNumber` bez `keydown` robi to dopiero przy `blur`, a testy z atrapą tego nie pokażą. (2) Spór o kolejność zdarzeń rozstrzyga pomiar prawdziwym dotknięciem i myszą; blok `evaluate` nie daje przeglądarce czasu na render i ukrywa różnicę. (3) Nową blokadę wstawioną do wspólnego `if` sprawdź pod kątem tego, co metoda czyści niżej: stary komunikat został na ekranie. (4) Ten sam wyścig był w sąsiednim przepływie; po potwierdzonym P1 szukaj bliźniaka od razu.
+- Commit: FE `e9013b24` (1.53.2), BE `0a9f023` (1.44.1), Dokumentacja `a69efe20`
