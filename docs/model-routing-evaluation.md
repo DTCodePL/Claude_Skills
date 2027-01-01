@@ -21584,3 +21584,13 @@ DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Te
 - Sprawdzenia: BE 16 168 testów, FE 1030 plików testów, build; skrypt przeglądarkowy na pre-prod uruchomiony najpierw na starej wersji, gdzie czerwone były tylko punkty zmiany
 - Wnioski: (1) Nowy fakt dopisuj jako osobną datowaną rewizję, także gdy zmieniasz jedno zdanie obok; recenzent czyta historię dokumentu dosłownie. (2) P2 o „drugiej furtce” sprawdź u wywołującego: cykl kont odrzucał taki adres wcześniej, niż patrzył recenzent. (3) Skrypt sprawdzenia uruchom przed wdrożeniem; błędne selektory wychodzą wtedy od razu.
 - Commit: FE `caeea837` (1.54.0), BE `9818ae2` (1.45.0), Dokumentacja `4b45904e`
+
+### ZEB-4180 — Bieżący krok kreatora czytelny w jasnym motywie (Bug) — 2027-01-01
+
+- Archetyp: kolor komponentu w motywie PrimeNG, czerwony test kontrastu, rewizja dwóch dokumentów
+- Stawka: zwykła (wygląd); diff FE 11 plików, dokumentacja 2
+- Wykonawcy: `tester` (Haiku 5.5 `xhigh`) napisał czerwony test, przyjęty za pierwszym razem i niezmieniony po poprawce; poprawkę tokenów i dokumentację zrobił architekt (zmiana tańsza od briefu)
+- Recenzja: Muse Spark 1.3 `max`, cały diff w jednym przebiegu (384 s; „poprawny” 0,9): bez P0–P2, 2 P3 (nieaktualne komentarze poprawione, drugie odrzucone pomiarem)
+- Sprawdzenia: CI FE zielone; na pre-prod pomiar kontrastu trzech kroków w obu motywach i widok telefonu
+- Wnioski: (1) Wybór wyglądu na obrazach zmienił rozwiązanie z opisu zadania; pokaż warianty przed czerwonym testem, bo test zapisuje próg, nie kolor. (2) Gdy druga sesja ma zmiany w tym samym katalogu, commit przez osobny indeks na bazie `origin/main` nie rusza jej gałęzi.
+- Commit: FE `5a17fc68` (1.54.1), Dokumentacja `deeba9b0`
