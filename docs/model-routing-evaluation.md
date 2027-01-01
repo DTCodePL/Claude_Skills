@@ -21594,3 +21594,16 @@ DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Te
 - Sprawdzenia: CI FE zielone; na pre-prod pomiar kontrastu trzech kroków w obu motywach i widok telefonu
 - Wnioski: (1) Wybór wyglądu na obrazach zmienił rozwiązanie z opisu zadania; pokaż warianty przed czerwonym testem, bo test zapisuje próg, nie kolor. (2) Gdy druga sesja ma zmiany w tym samym katalogu, commit przez osobny indeks na bazie `origin/main` nie rusza jej gałęzi.
 - Commit: FE `5a17fc68` (1.54.1), Dokumentacja `deeba9b0`
+
+### ZEB-4264 — Komunikat o przeliczonej kwocie po odrzuconej karcie i zmianie ceny (Bug, Feature #1755) — 2027-01-01
+
+- Archetyp: stan przepływu płatności po wznowionym oczekiwaniu, fokus i przewinięcie do komunikatu, zgoda odznaczana po nowym cenniku; test-first
+- Stawka: high-stakes (płatności Stripe); pliki niezmiennika / pliki zmiany: 1 / 16, tylko FE
+- Wykonawcy: `tester` (Haiku 5.5 `xhigh`: 7 czerwonych testów, potem dopisane regresje), `wykonawca-opus` (Opus `xhigh`: przepływ odnowienia, jedna korekta po recenzjach), `wykonawca` (Sonnet 5.6 `high`: okno, dyrektywa przewijania, pięć prób z testowym Stripe); drobne korekty: architekt
+- Klauzula stopu (S1): jeden sprzeciw testera (zgoda po zmianie liczby miejsc) słuszny: dokumentacja milczy, test nie powstał, pytanie poszło do właściciela
+- Recenzje fali: Neon `xhigh`, bo Wonder w limicie: przepływ 474 s, „poprawny” 0,9, bez P0–P1; po zmianach okna 717 s: P1 obalony odczytem kolejki odświeżania Angulara i próbą, P2 o cofaniu przewinięcia potwierdzony
+- Recenzent dodatkowy: Gemini Helium `xhigh` na B, 205 s, bez P0–P2, 4 P3
+- Bramka: `gpt-6.3-astra` `high`, 189 s: bez P0–P1, 1 P2 potwierdzony (przewijanie na marginesie arkusza), 5 P3 (1 przyjęty); ponowne czytanie poprawek: okno 5 h Codexa wyczerpane (18 % → 81 % po jednej bramce), więc na polecenie właściciela poprawki przeczytał Neon `xhigh` (367 s, „poprawny”, 1 P3)
+- Sprawdzenia: pełny zestaw FE z buildem, katalog okna 1279 testów, próby w przeglądarce na 1280×720 i 360×530
+- Wnioski: (1) Zielony test komunikatu nie mówi, czy komunikat widać; próba w przeglądarce pokazała go poza ekranem i zmieniła zakres Buga. (2) Sam fokus nie utrzyma elementu w widoku, gdy treść nad nim dorasta (pole karty Stripe); potrzebny nasłuch zmiany wysokości, który ustępuje przy pierwszym ruchu użytkownika. (3) Ten nasłuch zakładaj na dokumencie, bo arkusz na telefonie ma margines poza treścią. (4) Bramka Astry zużywa większość okna 5 h; ponowne czytanie poprawek planuj od razu na innej rodzinie. (5) `linkedSignal` ze źródłem-funkcją przelicza się przy każdej zmianie odczytanego kontekstu; gdy liczy się jedno pole, źródłem ma być osobny `computed`.
+- Commit: FE `d726e990` (1.54.2), Dokumentacja `0c4f3363`
