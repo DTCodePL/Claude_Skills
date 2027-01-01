@@ -21607,3 +21607,23 @@ DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Te
 - Sprawdzenia: pełny zestaw FE z buildem, katalog okna 1279 testów, próby w przeglądarce na 1280×720 i 360×530
 - Wnioski: (1) Zielony test komunikatu nie mówi, czy komunikat widać; próba w przeglądarce pokazała go poza ekranem i zmieniła zakres Buga. (2) Sam fokus nie utrzyma elementu w widoku, gdy treść nad nim dorasta (pole karty Stripe); potrzebny nasłuch zmiany wysokości, który ustępuje przy pierwszym ruchu użytkownika. (3) Ten nasłuch zakładaj na dokumencie, bo arkusz na telefonie ma margines poza treścią. (4) Bramka Astry zużywa większość okna 5 h; ponowne czytanie poprawek planuj od razu na innej rodzinie. (5) `linkedSignal` ze źródłem-funkcją przelicza się przy każdej zmianie odczytanego kontekstu; gdy liczy się jedno pole, źródłem ma być osobny `computed`.
 - Commit: FE `d726e990` (1.54.2), Dokumentacja `0c4f3363`
+
+### ZEB-4070 — Wygasły certyfikat Apple Wallet wyłącza tylko karty Apple (PBI, Feature #1544) — 2027-01-01
+
+- Archetyp: rozdzielenie „włączony” i „dostępny” u dostawcy, odkładanie kolejki bez liczenia prób, nowy sygnał Pulpitu, rewizja 7 dokumentów
+- Stawka: zwykła (bez plików niezmiennika); diff BE 52 pliki, FE 10 i trzy pliki wersji, dokumentacja 7
+- Wykonawcy: trzy briefy `wykonawca` (Sonnet 5.6 `high`: BE, FE, dokumentacja), równolegle; wszystkie przyjęte za pierwszym razem, w dokumentacji trzy zdania doprecyzował architekt
+- Recenzja fali: Muse Spark 1.3 `max`, cały diff w jednym przebiegu (779 s; „niepoprawny” 0,85 wyłącznie przez brak testu): 1 P2 potwierdzony mutacją kodu (pobranie jednorazowe po wygaśnięciu bez testu), 2 P3 (nieaktualne komentarze); wszystkie poprawione przez architekta jako drobna korekta
+- Przegląd zgodności dokumentacji: Gemini Helium `high` na B (151 s): ok. 70 twierdzeń zgodnych, 12 rozbieżności w tabeli, z tego 9 naniesionych, 3 bez zmian (zasada celowo ostrzejsza, wartość spoza repozytorium, zastane słownictwo)
+- Sprawdzenia: BE 16 194 testy, FE 13 129; próba lokalna na osobnej bazie z naprawdę wygasłym certyfikatem i jego podmianą na ważny
+- Commit: FE `0828893d` (1.55.0), BE `8dc7795` (1.46.0), Dokumentacja `8bbc7b25`
+- Wnioski: (1) Gdy brief wymienia konsumentów przestawianej metody, lista scenariuszy testowych musi objąć każdego z nich; luka recenzji wzięła się z tabeli bez odpowiednika w scenariuszach. (2) Wyszukiwanie polskich słów podawaj z formami z ogonkami (`wygas|wygaś`). (3) Recenzent na B nie ma wyszukiwania tekstu; grep po całej dokumentacji robi architekt.
+
+### ZEB-SPRZEDAZ-PROTOTYPY — Ekrany sprzedaży Zebranych: Astra i Neon na tych samych ekranach (koncepcja, bez PBI) — 2027-01-01
+
+- Archetyp: klikalne prototypy HTML w istniejącym stylu aplikacji; stawka zwykła, bez kodu aplikacji
+- Astra (`gpt-6.3-astra` `high`): przegląd lejka i cztery zestawy, 48 ekranów; dwa zestawy przerwane limitem okna 5 h tuż przed końcem, brakujące opisy i drobne poprawki dokończył architekt
+- Neon (`gemini-4-neon-high`, `write`): dwa briefy, 6 ekranów, 449 s i 521 s; strona główna i „Dla firm” z tego samego briefu co Astra, trzy ekrany Ustawień według gotowych ekranów Astry
+- Decyzja właściciela (2027-01-01): wszystkie projekty wyglądu Zebranych robi Astra, Neon „robi to dużo gorzej”
+- Ocena architekta: strona główna i „Dla firm” wyraźnie dla Astry; ekrany Ustawień blisko remisu; ilustracja postaci z narzędzia obrazów `agy` zgodna ze wzorem
+- Wnioski: (1) Neon powtarza gotowy styl, słabiej wymyśla nowy; brief z gotowymi ekranami jako wzorem daje wyraźnie lepszy wynik niż sam opis. (2) Cztery równoległe prototypy Astry zużyły całe okno 5 h; planuj najwyżej dwa naraz, gdy w tym oknie ma się zmieścić bramka. (3) Pewność niska: jedna próba, 6 ekranów.
