@@ -21574,3 +21574,13 @@ DYSTANSE-I-TARCZE — wybór dystansów, pula tarcz i obsługa zapisów przez Te
 - Sprawdzenia: BE 16 158 testów, FE 13 086 testów; dwie próby z testowym Stripe, w tym pomiar kolejności zdarzeń dotyku i myszy
 - Wnioski: (1) Gdy kwota zależy od pola liczby, sprawdź, kiedy kontrolka oddaje wartość: PrimeNG `InputNumber` bez `keydown` robi to dopiero przy `blur`, a testy z atrapą tego nie pokażą. (2) Spór o kolejność zdarzeń rozstrzyga pomiar prawdziwym dotknięciem i myszą; blok `evaluate` nie daje przeglądarce czasu na render i ukrywa różnicę. (3) Nową blokadę wstawioną do wspólnego `if` sprawdź pod kątem tego, co metoda czyści niżej: stary komunikat został na ekranie. (4) Ten sam wyścig był w sąsiednim przepływie; po potwierdzonym P1 szukaj bliźniaka od razu.
 - Commit: FE `e9013b24` (1.53.2), BE `0a9f023` (1.44.1), Dokumentacja `a69efe20`
+
+### ZEB-4267 — Adres e-mail ma przed `@` tylko znaki ASCII (PBI, Feature #1379) — 2027-01-01
+
+- Archetyp: zaostrzenie jednego wspólnego wzorca w BE i FE, nowy komunikat w czterech formularzach, rewizja 11 dokumentów
+- Stawka: zwykła (wzorzec formatu, bez sesji, limitów i porównywania adresów); diff BE 13 plików, FE 25, dokumentacja 13
+- Wykonawcy: trzy briefy `wykonawca` (Sonnet 5.6 `high`: BE, FE, dokumentacja), równolegle; BE i FE przyjęte za pierwszym razem, w dokumentacji jedno zdanie poprawił architekt
+- Recenzja fali: Muse Spark 1.3 `max`, cały diff w jednym przebiegu (582 s; „niepoprawny” 0,8 wyłącznie przez dokumentację): 1 P1 potwierdzony (dopisek architekta w historycznej rewizji), 2 P2 obalone odczytem kodu, 4 P3 bez zmian (zastane albo zamierzone)
+- Sprawdzenia: BE 16 168 testów, FE 1030 plików testów, build; skrypt przeglądarkowy na pre-prod uruchomiony najpierw na starej wersji, gdzie czerwone były tylko punkty zmiany
+- Wnioski: (1) Nowy fakt dopisuj jako osobną datowaną rewizję, także gdy zmieniasz jedno zdanie obok; recenzent czyta historię dokumentu dosłownie. (2) P2 o „drugiej furtce” sprawdź u wywołującego: cykl kont odrzucał taki adres wcześniej, niż patrzył recenzent. (3) Skrypt sprawdzenia uruchom przed wdrożeniem; błędne selektory wychodzą wtedy od razu.
+- Commit: FE `caeea837` (1.54.0), BE `9818ae2` (1.45.0), Dokumentacja `4b45904e`
