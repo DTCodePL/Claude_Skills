@@ -26,6 +26,10 @@ coś się zmienia (obalona premisa, poprawka z recenzji, korekta na bramie). W s
 `~/.claude/worker-status/tasks/<numer>-dokumentacja.md`, sekcja raportu wykonawcy „Odchylenia od dokumentacji”,
 Faza 4c (macierz zgodności w obie strony) przed bramą.
 
+**Usterki znalezione obok zadania (2027-01-02, #4274):** porównaj każdą z dokumentacją, zanim nazwiesz ją Bugiem na
+bramie. Z 13 zgłoszonych „starszych usterek” 5 okazało się opisanym zachowaniem, czyli zmianą zasady (PBI), i trzeba
+było to prostować po zgodzie właściciela.
+
 **How to apply:** reguła siedzi w `AGENTS.md`/`.claude/CLAUDE.md` obu repo (Project Coordinates, merge FE `6d6d4a7`,
 BE `e5e4d59`) i w skillu `implement-ado-feature-zebrani` (od v5.7, mechanizmy z v5.23) — stosuj też poza skillem
 (bugi, drobiazgi). Bugi idą przez `implement-ado-feature-zebrani` (`fix-devops-bug-zebrani` wycofany 2026-12-20): zgłoszenie sprzeczne

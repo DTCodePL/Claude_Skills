@@ -1,6 +1,6 @@
 ---
 name: zebrani-nowy-wyglad-decyzje
-description: Decyzje właściciela z 2026-12-29 o nowym wyglądzie Zebranych (Epic ADO 4108) — które ekrany robimy i pięć rozstrzygnięć
+description: Decyzje właściciela o nowym wyglądzie Zebranych (Epic ADO 4108) — ekrany z 2026-12-29, ekrany sprzedaży przyjęte w całości 2027-01-02, pomysły w backlogu
 metadata:
   type: project
 ---
@@ -24,6 +24,14 @@ Właściciel zdecydował 2026-12-29 na podstawie klikalnych prototypów Astry. P
 - Dwa ołówki na jednej karcie są „mylące”: wizytówka w Ustawieniach ma jeden, a numer telefonu zmienia się w oknie „Dane konta”. „Usuń konto” to napis z koszem w środku.
 - Animacje: każdy PBI ekranu (#4112–#4119) ma w kryteriach akceptacji sekcję „Ruch” z czasami i w załączniku podgląd `ruch-<ekran>.html` z przyciskami „Odtwórz”. Właściciel sam zaproponował takie wycinki HTML w zadaniach.
 
+## Ekrany sprzedaży (Feature #4274, właściciel 2027-01-02: „Wszystko tak”)
+
+- Strona główna, „Dla firm”, zakup, rozbudowa planu, utrzymanie, zaległość, odnowienie i Pulpit: przyjęte w całości i od 2027-01-02 na PRE (aplikacja 1.56.0, serwer 1.47.0). PBI #4275–#4284 czekają na testy Piotra.
+- „O nas” jest ukryte w menu i stopce, dopóki nie powstanie strona (#1897).
+- Nagłówki w jednym kolorze obowiązują też na stronach klientów. Strzałki w przyciskach i „·” na pozostałych ekranach usuwa #4405 (Feature #4404).
+- Pomysły w backlogu (Epic #2017), żaden nie jest zleconym zadaniem. Robić: #4413 wybór z cennika przechodzi do zakupu, #4415 oszczędność za rok na Pulpicie, #4417 pytanie o powód po anulowaniu. Na później: #4419 wybór programów, które wracają, #4421 przerwa sezonowa.
+- Nie zgłaszaj jako błędów: po płatności na „Kup” nie ma automatycznego przejścia do kreatora; „Cofnij anulowanie” działa od razu; zgoda zostaje zaznaczona, gdy ktoś sam zmieni miejsca albo okres; „−/+”, strzałki wierszy i rozwijania oraz kłódka przy przycisku płatności zostają; daty na Pulpicie są bez roku.
+
 **Why:** pierwsze propozycje gubiły funkcje i były zbyt zachowawcze; te ekrany właściciel obejrzał i wybrał sam.
 
-**How to apply:** przy PBI z #4109 nie pytaj ponownie o te sprawy i nie proponuj przebudowy kart klienta (poza #4183 i #4202) ani kreatora. Prototypy: załącznik HTML w #4109 i `D:\projects\DTCode\_robocze\zebrani-audyt-nowe-zasady\` (plik `.zachowaj`); generator podglądów ruchu: `skrypty/wycinki/` (`buduj.py`, `test.mjs`). Zob. [[zebrani-menu-zostaje-po-lewej]], [[zebrani-pola-jasne-i-dopracowany-ruch]], [[zebrani-telefon-polski-maska]], [[teksty-jedno-zdanie]], [[zebrani-koncepcje-wygladu-tylko-astra]].
+**How to apply:** przy PBI z #4109 nie pytaj ponownie o te sprawy i nie proponuj przebudowy kart klienta (poza #4183 i #4202) ani kreatora. Prototypy: załącznik HTML w #4109 i `D:\projects\DTCode\_robocze\zebrani-audyt-nowe-zasady\` (plik `.zachowaj`); generator podglądów ruchu: `skrypty/wycinki/` (`buduj.py`, `test.mjs`). Prototypy sprzedaży: `D:\projects\DTCode\_robocze\zebrani-sprzedaz\wynik\` (plik `.zachowaj`). Zob. [[zebrani-menu-zostaje-po-lewej]], [[zebrani-pola-jasne-i-dopracowany-ruch]], [[zebrani-telefon-polski-maska]], [[teksty-jedno-zdanie]], [[zebrani-koncepcje-wygladu-tylko-astra]].

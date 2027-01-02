@@ -68,8 +68,8 @@ Both prefixes sit *on top of* PrimeNG's `--p-*` layer, which is identical on bot
 | `--z-font-sans` | `--zeb-font-ui` | Same Figtree stack. The product also aliases `--zeb-font-display` to it; there is no separate display face. |
 | `--z-font-mono` | `--zeb-font-mono` | Code, token names, technical examples only. |
 | `--z-font-size-base`, `--z-line-height-base` | — | Package-only; the product sets the `16px` base in `html`/`body`. |
-| `--z-text-{xs…5xl}` | `--zeb-text-{xs…5xl}` | Same nine steps, same rem values. |
-| `--z-leading-{xs…5xl}` | `--zeb-text-{xs…5xl}-lh` | Same nine line heights. Note the shape: the product suffixes `-lh` onto the size token instead of using a separate `leading` family. |
+| `--z-text-{xs…6xl}` | `--zeb-text-{xs…6xl}` | Same ten steps, same values. |
+| `--z-leading-{xs…6xl}` | `--zeb-text-{xs…6xl}-lh` | Same ten line heights. Note the shape: the product suffixes `-lh` onto the size token instead of using a separate `leading` family. |
 | `--z-weight-{regular,medium,semibold,bold}` | `--zeb-weight-{regular,medium,semibold,bold}` | Identical names after the prefix. |
 | `--z-tracking-{tight,normal}` | `--zeb-tracking-{tight,normal}` | Identical names after the prefix. |
 | `--z-ink`, `--z-cream`, `--z-wasabi`, `--z-jade` | — | Package-only named anchors over the `--p-zebrani-*` scales. The product reads the scale token or the semantic token directly. |

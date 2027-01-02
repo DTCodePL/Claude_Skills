@@ -74,5 +74,5 @@ Podindeks MEMORY.md — jedna linia na wpis; pliki leżą w tym samym katalogu.
 - [Domyślny tekst komponentu a instancje poza zakresem](figma-domyslny-tekst-komponentu-a-instancje-poza-zakresem.md) — dziedziczące instancje rozstrzyga brief; nie przypinaj starego napisu (PBI #2873, K1 ×42)
 - [description tylko na komponentach](figma-description-tylko-na-komponentach.md) — ramka: annotations; resetOverrides zdejmuje warianty
 - [Przeniesienie ramki w slocie psuje ID dzieci](figma-przenoszenie-ramki-w-slocie-psuje-id.md) — render OK, API wskazuje cały ekran; wstawiaj świeżą kopię
-- [Nowy wygląd stoi obok starych makiet](figma-nowy-wyglad-obok-starych.md) — sekcje „NOWY WYGLĄD (#PBI)”; stare usuwamy po implementacji #4109
+- [Nowy wygląd stoi obok starych makiet](figma-nowy-wyglad-obok-starych.md) — rama ekranu panelu z #4209, nie stary layout; sekcje „NOWY WYGLĄD (#PBI)”; stare usuwamy po implementacji #4109
 - [Pułapki z budowy nowego wyglądu](figma-pulapki-z-nowego-wygladu.md) — Messages prześwituje, tekst przycisku przez characters, limity zrzutów

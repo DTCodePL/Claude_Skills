@@ -9,7 +9,7 @@
 //
 // Source of truth: `ZebraniFE/src/app/theme/` (five files). This is a faithful copy,
 // not a paraphrase — the product code wins on every disagreement.
-// Last synced: 2026-12-31.
+// Last synced: 2027-01-02.
 //
 // The product splits the preset across five files (one public declaration per file,
 // per the frontend standard). They are concatenated below in dependency order, each
@@ -1345,6 +1345,18 @@ export const zebraniComponentTokens = {
       colorTwo: '{text.muted.color}',
       colorThree: '{text.muted.color}',
       colorFour: '{text.muted.color}',
+    },
+  },
+  // Aura maluje nazwę i numer bieżącego kroku kolorem głównym. Nasz Wasabi nadaje się na tło,
+  // nie na tekst (1,47:1 w jasnym motywie), dlatego wypełnia kółko, a nazwa ma kolor tekstu.
+  stepper: {
+    stepTitle: {
+      activeColor: '{text.color}',
+    },
+    stepNumber: {
+      activeBackground: '{primary.color}',
+      activeBorderColor: '{primary.color}',
+      activeColor: '{primary.contrast.color}',
     },
   },
 } as const;

@@ -37,3 +37,7 @@ Gdy recenzent albo wykonawca czeka na reset puli, nie planujesz opóźnionego st
 **Szóste polecenie (#4118, 2026-12-30):** „nie czekaj na reset codexa zmien silnik szkoda czasu”, „masz przeciez muse i gemini neon”. Bramkę końcową wysokiej stawki zaplanowałem na 55 min później, po resecie okna Codexa.
 - Dotyczy też bramki końcowej z reguły 6: gdy Codex jest zablokowany, cały diff czytają od razu Muse Wonder Full `max` i Gemini Neon `xhigh`, każdy swoją część, zamiast czekać na Astrę.
 - W raporcie końcowym piszesz, że bramka poszła inną linią i dlaczego.
+
+**Siódme polecenie (#4264, 2027-01-01):** „bramke konca niech zrobi kto inny niz codex”. Codex przeczytał cały diff, a na ponowne czytanie poprawek zabrakło mu okna 5 h.
+- Poprawki po bramce czyta wtedy od razu inna rodzina (Gemini Neon `xhigh`), a Codex do tego zadania nie wraca, także po resecie.
+- Jedna bramka Astry `high` potrafi zużyć ponad 60 % okna 5 h (18 % → 81 %), więc przy starcie bramki z góry planuj inną linię do ponownego czytania.

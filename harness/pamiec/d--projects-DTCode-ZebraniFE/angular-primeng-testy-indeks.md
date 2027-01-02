@@ -71,3 +71,4 @@ Podindeks MEMORY.md — jedna linia na wpis; pliki leżą w tym samym katalogu.
 - [Chart.js: zrzut w trakcie animacji](chartjs-zrzut-w-trakcie-animacji.md) — pusty wykres ≠ defekt; `animation: false` albo czekaj ≥ 1,5 s
 - [`@let` w treści okna wywraca SSR](angular-let-w-tresci-rzutowanej-wywraca-ssr.md) — strona 500, testy zielone; też: `gap-*` i `list-unstyled` nie istnieją
 - [Parametr adresu przewija na górę](router-parametr-adresu-przewija-na-gore.md) — karta pod `?konto=` wymaga `scroll: 'manual'`; mierz scrollY w przeglądarce
+- [InputNumber oddaje wartość dopiero po blur](primeng-inputnumber-zapis-dopiero-po-blur.md) — Android: click ze starą kwotą na ekranie; porównaj kwotę pokazaną z wysyłaną (#4251)

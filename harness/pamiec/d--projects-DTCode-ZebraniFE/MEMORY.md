@@ -32,13 +32,16 @@
 - [Audyt Figmy = UI/UX, nie treść makiet](audyt-figmy-ocenia-ui-ux-nie-tresc-makiet.md) — ceny, kwoty, dane przykładowe w makiecie to wypełnienie; nie zgłaszaj
 - [Raport bez „do sprawdzenia”](raport-bez-do-sprawdzenia.md) — rozstrzygnij w kodzie albo na PRE; audyt makiet kończy zderzenie z aplikacją
 - [TWARDE: propozycja wyglądu zderzona z dokumentacją](propozycja-wygladu-zderzona-z-dokumentacja.md) — lista funkcji ekranu przed pokazaniem obrazu „po”; upraszczanie to nie usuwanie
-- [Nowy wygląd Zebranych: decyzje 29.12](zebrani-nowy-wyglad-decyzje.md) — Epic #4108; 8 ekranów robimy + karty klienta #4183 i #4202 (30.12: obie karty tak samo, znak nad „Pokaż kod”), kreator jak dziś; menu i nagłówek: wariant A „Jasna rama” wdrożony w 1.50.0, animacje w pierwszej wersji, zaznaczenie bez obrysu (31.12); 14 px, zebra na pustych i końcowych; ikona czy napis: wersja Astry, jeden ołówek na kartę
-- [Koncepcje wyglądu: Astra, nie Neon](zebrani-koncepcje-wygladu-tylko-astra.md) — właściciel 28.12: „neon to strata czasu”
+- [Nowy wygląd Zebranych: decyzje](zebrani-nowy-wyglad-decyzje.md) — Epic #4108; sprzedaż (#4274) przyjęta w całości 02.01 i na PRE, pięć pomysłów tylko w backlogu; 8 ekranów robimy + karty klienta #4183 i #4202 (30.12: obie karty tak samo, znak nad „Pokaż kod”), kreator jak dziś; menu i nagłówek: wariant A „Jasna rama” wdrożony w 1.50.0, animacje w pierwszej wersji, zaznaczenie bez obrysu (31.12); 14 px, zebra na pustych i końcowych; ikona czy napis: wersja Astry, jeden ołówek na kartę
+- [Puste strony: wersja C „Pierwszy bilet”](zebrani-puste-strony-pierwszy-bilet.md) — wybór 31.12, wszystkie puste strony panelu; A i B odrzucone; bez filiżanek
+- [TWARDE: ekrany bez manier AI](zebrani-ekrany-bez-manier-ai.md) — 01.01: bez strzałek w przyciskach (także PrimeIcons), nagłówek w jednym kolorze (od 02.01 także strony klientów), bez „·”; przed Figmą i kodem policz objawy
+- [Koncepcje wyglądu: Astra, nie Neon](zebrani-koncepcje-wygladu-tylko-astra.md) — właściciel 28.12: „neon to strata czasu”; 01.01 po porównaniu 6 ekranów: „wszystko musi być w astrze”, także proste ekrany
 - [Wskaźnik czekania ma rzucać się w oczy](zebrani-wskaznik-ma-rzucac-sie-w-oczy.md) — 31.12: dyskretne etykiety w nagłówku odrzucone; paski na całą szerokość okna; próba na zrzucie 300 px
 - [TWARDE: menu Zebranych po lewej](zebrani-menu-zostaje-po-lewej.md) — nowe wyglądy nie przenoszą nawigacji na górę; wpisuj w brief
 - [Zebrani: barwy, jasne pola i ruch](zebrani-pola-jasne-i-dopracowany-ruch.md) — 28.12: barwy jak w dzisiejszej aplikacji (krem+limonka / atrament+oliwka), bez mięty i beżu; żadnych ciemnych paneli w jasnym; nic nie prześwituje w ruchu
 - [Telefon: zawsze +48 i maska](zebrani-telefon-polski-maska.md) — od 1.38.0 (#4111) wszędzie; nowe pole = wspólne pole z `shared/phone`
 - [TWARDE: teksty UI = jedno zdanie](teksty-jedno-zdanie.md) — nagłówek i najwyżej 1 zdanie, punkt to kilka słów; „czy ono coś zmieni?”
+- [Jak najmniejsze tarcie](jak-najmniejsze-tarcie.md) — 01.01: bez dodatkowych kliknięć w zakupie; zgoda zostaje, gdy użytkownik sam zmienia miejsca albo okres
 - [Wybór wyglądu: obrazy, nie ASCII](wybor-wygladu-obrazy-nie-ascii.md) — PNG/render przez SendUserFile przed pytaniem; ASCII „nie da się wybrać”
 - [BE: testy integracyjne na SQLEXPRESS](be-testy-integracyjne-lokalny-sqlexpress.md) — ZEBRANI_TEST_SQLSERVER, inaczej ~950 pominiętych
 - [Czerwony test tylko dla dowodu](brief-czerwony-test-tylko-dla-dowodu-poprawki.md) — regresja zostaje zielona
@@ -56,3 +59,4 @@
 - [Sprzątanie pamięci 20.12](sprzatanie-pamieci-2026-12-20.md) — jednorazowe z akceptacją, kopia zip; Auto Dream nie włączony
 - [Cloudflare tylko plan Free](cloudflare-tylko-plan-free.md) — właściciel nie płaci za Cloudflare; sprawdź „Availability” przed propozycją
 - [Wersja tylko przez release_version.py](wersja-tylko-przez-release-version.md) — `version.json` to źródło numeru; ręczna edycja package.json dała na PRE stary numer (31.12)
+- [TWARDE: podgląd HTML w Chrome + „Kopiuj wybór”](podglad-html-otworz-w-chrome.md) — sam otwieram w Chrome i piszę „jest otwarte”; każdy podgląd ma przycisk z tekstem wyborów do wklejenia

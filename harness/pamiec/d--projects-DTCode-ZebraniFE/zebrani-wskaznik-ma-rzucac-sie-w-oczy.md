@@ -15,3 +15,5 @@ Tego samego dnia wybrał „Pieczątkę Z”: paski przez całe okno i duży bil
 **Why:** osoba po kliknięciu patrzy w menu albo na środek strony, nie na nagłówek. Wskaźnik, którego trzeba szukać, nie rozwiązuje problemu „strona się zacięła”.
 
 **How to apply:** element, który ma powiedzieć „coś się dzieje”, projektuj na całą szerokość albo w środku ekranu i sprawdź na zrzucie zmniejszonym do 300 px, czy różnicę widać od razu. Nie polecaj wersji „najspokojniejszej” tylko dlatego, że jest spokojna. Gdy właściciel prosi o jedną zmianę w zaakceptowanym projekcie, zmień tylko ją, bez poprawiania barw i kształtów obok. Materiały: `D:\projects\DTCode\_robocze\zebrani-wczytywanie-stron\`. Zob. [[zebrani-koncepcje-wygladu-tylko-astra]], [[wybor-wygladu-obrazy-nie-ascii]], [[zebrani-pola-jasne-i-dopracowany-ruch]].
+
+**Stan 2026-12-31:** wdrożone na PRE w 1.52.0 (PBI #4223): paski przez całe okno po 0,15 s, bilet z nazwą strony po 0,3 s, tło 80%, strony z menu pobierane w tle. Zasady: `Dokumentacja/Zebrani/wymagania-przekrojowe/wczytywanie-strony.md`.

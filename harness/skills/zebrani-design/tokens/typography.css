@@ -4,7 +4,7 @@
    (`--zeb-*`). This file only re-exports the same values under the package prefix `--z-*`.
    Figtree is self-hosted, covers Polish in both styles and is inherited by every PrimeNG mirror.
    Do not set a different family inside components and do not load the font from an external CDN.
-   Last synced with the product code: 2026-12-29. */
+   Last synced with the product code: 2027-01-02. */
 @font-face{
   font-family:"Figtree";
   font-style:normal;
@@ -27,7 +27,7 @@
   --z-font-size-base:16px;
   --z-line-height-base:1.5;
 
-  /* Nine steps, rem-relative to the 16px base. Roles per step are defined in PROD-TYPOGRAFIA;
+  /* Ten steps, rem-relative to the 16px base. Roles per step are defined in PROD-TYPOGRAFIA;
      do not invent an intermediate size here. */
   --z-text-xs:0.875rem;   /* 14px, the smallest text: Badge, Tag, helper text, error under a field, tooltip */
   --z-text-sm:0.875rem;   /* 14px — small inputs/buttons, helper text, message about a whole form */
@@ -38,8 +38,9 @@
   --z-text-3xl:1.875rem;  /* 30px */
   --z-text-4xl:2.25rem;   /* 36px */
   --z-text-5xl:3rem;      /* 48px — display headings: landing page and pricing */
+  --z-text-6xl:clamp(3rem,5.1vw,4.5rem); /* 48 to 72px, only the h1 of the home page and "Dla firm" from 992px */
 
-  /* Line-height steps paired with the size tokens: 14/20 through 48/56. */
+  /* Line-height steps paired with the size tokens: 14/20 through 48/56; 6xl uses a unitless 1.05. */
   --z-leading-xs:1.25rem;
   --z-leading-sm:1.25rem;
   --z-leading-base:1.5rem;
@@ -49,19 +50,20 @@
   --z-leading-3xl:2.375rem;
   --z-leading-4xl:2.75rem;
   --z-leading-5xl:3.5rem;
+  --z-leading-6xl:1.05;
 
   /* 400 body and data, 500 standalone links and emphasis, 600 button and field labels, menu groups,
      card titles and column headers, 700 page headings */
   --z-weight-regular:400;--z-weight-medium:500;--z-weight-semibold:600;--z-weight-bold:700;
 
-  /* Tracking is tight only on the 30px, 36px and 48px headings. */
+  /* Tracking is tight only on the 30px, 36px and 48px headings and on 6xl. */
   --z-tracking-tight:-0.01em;--z-tracking-normal:0;
 }
 html{font-size:var(--z-font-size-base);font-synthesis:none}
 body{font-family:var(--z-font-sans);line-height:var(--z-leading-base);color:var(--p-text-color);background:var(--p-zebrani-cream-100)}
-a{color:var(--p-zebrani-jade-500);text-decoration:none}
-a:hover{color:var(--p-zebrani-jade-600);text-decoration:underline}
-.app-dark a{color:var(--p-zebrani-jade-300)}
-.app-dark a:hover{color:var(--p-zebrani-jade-200)}
+/* Links are never underlined. A link inside a sentence, label or message is also bold. */
+a{color:var(--p-zebrani-accent-text-color);text-decoration:none}
+a:hover,a:focus-visible{color:var(--p-text-color)}
+:is(p,label) a{font-weight:var(--z-weight-bold)}
 .app-dark body{background:var(--p-zebrani-ink-950)}
 *:focus-visible{outline:var(--p-focus-ring-width) var(--p-focus-ring-style) var(--p-focus-ring-color);outline-offset:var(--p-focus-ring-offset);box-shadow:var(--p-focus-ring-shadow)}

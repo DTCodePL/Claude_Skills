@@ -15,3 +15,5 @@ Stan na 2026-12-29: makiety dla PBI #4110–#4119 są gotowe. Każda sekcja ma n
 **Why:** w czasie implementacji obie wersje istnieją naraz i łatwo wziąć starą makietę za obowiązującą.
 
 **How to apply:** przy PBI z #4109 bierz tylko sekcje „NOWY WYGLĄD”. Starych nie usuwaj przed zakończeniem całego #4109. Decyzje: [[zebrani-nowy-wyglad-decyzje]].
+
+**Rama ekranu panelu (od 1.50.0, sprawdzone 2026-12-31):** nowa makieta panelu dostaje „Jasną ramę” z sekcji „NOWY WYGLĄD (#4209)”, czyli `Layout/Logged/Nowy/Menu` (`4647:3300`), `Layout/Logged/Nowy/Header` (`4648:2598`) i na telefonie `Layout/Logged/Nowy/Mobile/Header` (`4649:1013`); ekran to zwykła ramka 1280 × 720 albo 360 × 720. Instancja starego `Layout/Logged/Desktop` albo `Mobile` i makiety #4110 jako wzór ramy dają nieaktualne menu i nagłówek: przy #4239 trzeba było przez to wymienić ramę w 32 ekranach. Wskaż te węzły w briefie. Wzór gotowego ekranu w tej ramie: dowolna sekcja „NOWY WYGLĄD (#4239)”; wspólny bilet pustej strony to `4659:3284`.
